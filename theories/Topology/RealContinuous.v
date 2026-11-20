@@ -3,9 +3,10 @@
     and [Topology/RealMetric]'s topology on [R], exactly when it is
     continuous in the epsilon-delta sense: for each [x] and [e > 0]
     some ball around [x] is sent within [e] of [f x]
-    ([continuous_real_iff]). Constants are continuous, and so are sums,
-    negations, differences, constant multiples, absolute values, maxima
-    and minima of continuous functions. The set where one continuous
+    ([continuous_real_iff]). Negations, constant multiples, absolute
+    values, maxima and minima of continuous functions are continuous;
+    constants, sums and differences are [Topology/RealSpace]'s, on any
+    space, which a metric space's topology is one of. The set where one continuous
     function lies strictly below another is open ([open_lt]), so the
     rays of [R] are open ([open_R_gt], [open_R_lt]), and a
     continuous function is bounded on each compact subset
@@ -14,12 +15,11 @@
 
     Original; the statements are the textbook ones (Rudin, Principles of
     Mathematical Analysis, 4.9 and 4.15), with Mathlib's
-    [Continuous.add], [Continuous.max] and [isOpen_lt] read for the
-    shapes.
+    [Continuous.max] and [isOpen_lt] read for the shapes.
 
     Contents:
     1. The epsilon-delta form
-    2. Constants, sums and multiples
+    2. Negations and multiples
     3. Absolute values, maxima and minima
     4. Strict-inequality sets
     5. Boundedness on a compact space
@@ -82,29 +82,7 @@ Section RealContinuous.
     split; [apply hf | apply hg]; linarith.
   Qed.
 
-  (** * 2. Constants, sums and multiples *)
-
-  Lemma continuous_real_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      (c : R) : IsContinuous (fun _ : X => c).
-  Proof.
-    apply (snd (continuous_real_iff _)). intros x e p. refine (tr (1; (Rlt_0_1, fun y _ => _))).
-    assert (e1 : c - c = 0) by cring_paths. rewrite e1, Rabs_R0. exact p.
-  Qed.
-
-  Lemma continuous_real_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
-    : IsContinuous (fun x => f x + g x).
-  Proof.
-    apply (snd (continuous_real_iff _)). intros x e p.
-    assert (p2 : 0 < e / 2) by linarith.
-    pose proof (continuous_real_at_two f g x (fst (continuous_real_iff f) cf x)
-                  (fst (continuous_real_iff g) cg x) (e / 2) p2) as h.
-    strip_truncations. destruct h as [r [q h]]. refine (tr (r; (q, fun y b => _))).
-    destruct (h y b) as [h1 h2].
-    pose proof (Rabs_triang (f y - f x) (g y - g x)) as t.
-    assert (e1 : f y + g y - (f x + g x) = f y - f x + (g y - g x)) by cring_paths.
-    rewrite e1. linarith.
-  Qed.
+  (** * 2. Negations and multiples *)
 
   Lemma continuous_real_opp `{lem : ExcludedMiddle} `{ua : Univalence}
       (f : X -> R) (cf : IsContinuous f) : IsContinuous (fun x => - f x).
@@ -115,11 +93,6 @@ Section RealContinuous.
     assert (e1 : - f y - - f x = - (f y - f x)) by cring_paths.
     rewrite e1, Rabs_Ropp. exact (h y b).
   Qed.
-
-  Lemma continuous_real_minus `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
-    : IsContinuous (fun x => f x - g x).
-  Proof. exact (continuous_real_plus f _ cf (continuous_real_opp g cg)). Qed.
 
   Lemma continuous_real_scal `{lem : ExcludedMiddle} `{ua : Univalence}
       (c : R) (f : X -> R) (cf : IsContinuous f)
@@ -239,11 +212,13 @@ End RealContinuous.
 Lemma open_R_gt `{lem : ExcludedMiddle} `{ua : Univalence}
     `{Funext} (r : R) : is_open (fun y : R => Build_HProp (r < y)).
 Proof.
-  exact (open_lt Rdist (fun _ => r) idmap (continuous_real_const Rdist r) continuous_idmap).
+  exact (open_lt Rdist (fun _ => r) idmap
+           (continuous_const (IsTopology0 := istopology_metric Rdist) r) continuous_idmap).
 Qed.
 
 Lemma open_R_lt `{lem : ExcludedMiddle} `{ua : Univalence}
     `{Funext} (r : R) : is_open (fun y : R => Build_HProp (y < r)).
 Proof.
-  exact (open_lt Rdist idmap (fun _ => r) continuous_idmap (continuous_real_const Rdist r)).
+  exact (open_lt Rdist idmap (fun _ => r) continuous_idmap
+           (continuous_const (IsTopology0 := istopology_metric Rdist) r)).
 Qed.

@@ -42,7 +42,7 @@ From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous
+From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous RealSpace
   FunctionAlgebra.
 From Quince.Probability Require Import ClosureLattice.
 
@@ -129,7 +129,8 @@ Section StoneWeierstrass.
     pose (U := fun (i : I) t => Build_HProp (f t - e < i.1 t)).
     assert (oU : forall i, is_open (U i)).
     { intros i. exact (open_lt d (fun t => f t - e) i.1
-                         (continuous_real_minus d f _ cf (continuous_real_const d e))
+                         (continuous_space_minus (H0 := istopology_metric d) f _ cf
+                            (continuous_const (IsTopology0 := istopology_metric d) e))
                          (hA _ (fst i.2))). }
     assert (cov : covers U ⊤).
     { intros t _. pose proof (falg_interpolate A sep f x t) as k. strip_truncations.
@@ -141,7 +142,7 @@ Section StoneWeierstrass.
       + exact (uniform_closure_member A _ (falg_const _)).
       + intros i. exact (uniform_closure_member A _ (fst i.2)).
     - apply (list_fmax_closed _ _ IsContinuous (continuous_real_max d)).
-      + exact (continuous_real_const d _).
+      + exact (continuous_const (IsTopology0 := istopology_metric d) _).
       + intros i. exact (hA _ (fst i.2)).
     - apply list_fmax_le; [exact (Rle_refl _) |]. intros i. rewrite (snd i.2).
       exact (Rle_refl _).
@@ -167,7 +168,8 @@ Section StoneWeierstrass.
     pose (V := fun (j : J) t => Build_HProp (j.1 t < f t + e)).
     assert (oV : forall j, is_open (V j)).
     { intros j. exact (open_lt d j.1 (fun t => f t + e) (snd (fst j.2))
-                         (continuous_real_plus d f _ cf (continuous_real_const d e))). }
+                         (continuous_space_plus (H0 := istopology_metric d) f _ cf
+                            (continuous_const (IsTopology0 := istopology_metric d) e))). }
     assert (cov : covers V ⊤).
     { intros x _. pose proof (lower_envelope cK A hA sep f cf e p x) as k. strip_truncations.
       destruct k as [g [[[hg cg] gx] gl]]. refine (tr ((g; (hg, cg, gl)); _)). cbn.

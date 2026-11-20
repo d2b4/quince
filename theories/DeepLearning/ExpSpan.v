@@ -33,8 +33,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Exp ExpDerivative.
-From Quince.Topology Require Import Space Metric RealMetric RealContinuous SupMetric CompactBox
-  CompactSubspace FunctionAlgebra.
+From Quince.Topology Require Import Space Metric RealMetric RealContinuous RealSpace SupMetric
+  CompactBox CompactSubspace FunctionAlgebra.
 From Quince.Probability Require Import StoneWeierstrass.
 
 Local Open Scope hierarchy_scope.
@@ -50,8 +50,9 @@ Lemma continuous_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
   : @IsContinuous X R (open_metric dX) open_R (fun x => sum_fin n (fun i => h i x)).
 Proof.
   induction n as [|n IH].
-  - exact (continuous_real_const dX 0).
-  - exact (continuous_real_plus dX _ _ (IH (fun i => h (inl i)) (fun i => ch (inl i)))
+  - exact (continuous_const (IsTopology0 := istopology_metric dX) 0).
+  - exact (continuous_space_plus (H0 := istopology_metric dX) _ _
+             (IH (fun i => h (inl i)) (fun i => ch (inl i)))
              (ch (inr tt))).
 Qed.
 
@@ -168,8 +169,8 @@ Section Box.
     : IsContinuous (fun x : box_space => exp_sum l x.1).
   Proof.
     induction l as [|[c a] l IH]; cbn.
-    - exact (continuous_real_const box_dist 0).
-    - refine (continuous_real_plus box_dist _ _ _ IH).
+    - exact (continuous_const (IsTopology0 := istopology_metric box_dist) 0).
+    - refine (continuous_space_plus (H0 := istopology_metric box_dist) _ _ _ IH).
       refine (continuous_real_scal box_dist c _ _).
       exact (@continuous_compose box_space R R _ _ _ (fun x : box_space => dot a x.1) exp (continuous_dot a)
                (fst (continuity_iff exp) continuity_exp)).

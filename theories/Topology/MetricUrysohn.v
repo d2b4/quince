@@ -26,8 +26,8 @@ From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuous
-  RealContinuousMult DistSet.
+From Quince.Topology Require Import Space Compact Metric RealMetric RealSpace RealSpaceMult
+  DistSet.
 
 Local Open Scope hierarchy_scope.
 
@@ -59,7 +59,7 @@ Section MetricUrysohn.
   Proof.
     unfold dist_or_one. destruct (LEM _ _) as [ne | _].
     - exact (continuous_dist_set d A ne).
-    - exact (continuous_real_const d 1).
+    - exact (continuous_const (IsTopology0 := istopology_metric d) (1 : R)).
   Qed.
 
   Lemma dist_or_one_zero_iff `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -101,9 +101,10 @@ Section MetricUrysohn.
     Lemma continuous_urysohn_fun `{lem : ExcludedMiddle} `{ua : Univalence}
         : IsContinuous (urysohn_fun A B).
     Proof.
-      apply (continuous_real_div d).
+      apply (continuous_space_div (H0 := istopology_metric d)).
       - exact (continuous_dist_or_one A).
-      - exact (continuous_real_plus d _ _ (continuous_dist_or_one A) (continuous_dist_or_one B)).
+      - exact (continuous_space_plus (H0 := istopology_metric d) _ _ (continuous_dist_or_one A)
+                 (continuous_dist_or_one B)).
       - exact denom_ne.
     Qed.
 

@@ -85,7 +85,8 @@ Section CompactMin.
       destruct (Rle_lt_dec (f x) (f y)) as [a | a]; [exact a |].
       apply Empty_rec, n, tr. exact ((y; ky); a). }
     pose proof (cK {y : X & K y} (fun j x => Build_HProp (f j.1 < f x))
-                  (fun j => open_lt d (fun _ => f j.1) f (continuous_real_const d _) cf)
+                  (fun j => open_lt d (fun _ => f j.1) f
+                              (continuous_const (IsTopology0 := istopology_metric d) _) cf)
                   below) as c.
     strip_truncations. destruct c as [l c].
     destruct l as [| j0 l].

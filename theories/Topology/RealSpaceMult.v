@@ -4,8 +4,8 @@
     of an open [V] is the union of the level-set intervals
     [c - e < f x < c + e] whose image under [h] lies in [V]. Absolute
     values, squares and reciprocals follow, and products by
-    [f g = ((f + g)^2 - f^2 - g^2) / 2], as RealContinuousMult does on a
-    metric space.
+    [f g = ((f + g)^2 - f^2 - g^2) / 2]. On a metric space they apply
+    through the metric's topology, [Metric.istopology_metric].
 
     Original. The inputs are Analysis Continuity's and Reciprocal's
     pointwise continuity of maps of [R], and RealSpace's level sets.

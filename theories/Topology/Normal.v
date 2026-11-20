@@ -143,7 +143,7 @@ Proof.
   destruct (urysohn_metric d (complement P) (complement Q) (cl P oP) (cl Q oQ) disj)
     as [f [[[cf _] f0] f1]].
   pose proof (continuous_real_scal d 2 f cf) as c2.
-  pose proof (continuous_real_const d 1) as c1.
+  pose proof (continuous_const (H0 := open_R) (IsTopology0 := istopology_metric d) (1 : R)) as c1.
   refine (tr (fun x => Build_HProp (2 * f x < 1); (fun x => Build_HProp (1 < 2 * f x);
     ((((open_lt d _ _ c2 c1, open_lt d _ _ c1 c2), fun x np => _), fun x nq => _),
      fun x u v => _)))); cbn in *.

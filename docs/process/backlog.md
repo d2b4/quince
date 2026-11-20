@@ -351,7 +351,7 @@ maintain status columns. Pitfalls met while proving are in
   page: unread alone in `Topology/OrderTopology` (Munkres, section 14),
   `TopAdjunction` (Munkres, section 13; Mac Lane, IV.1; Leinster, *Basic
   Category Theory*, arXiv:1612.09375v2, Example 2.1.5, p. 47, states both
-  adjunctions and could be cited instead), `RealContinuousMult` (Rudin, 4.9),
+  adjunctions and could be cited instead),
   `LaxMilgram` (Evans, 6.2.1, Theorem 1; Brezis, Corollary 5.8),
   `Probability/Bernstein` and `Weierstrass` (Feller, vol. II, VII.2; Rudin,
   7.26), `Topology/FunctionAlgebra` (Rudin, 7.28-7.31),

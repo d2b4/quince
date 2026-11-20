@@ -153,19 +153,4 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S12-23.** `Topology/RealContinuousMult` proves on a metric space the five lemmas
-`Topology/RealSpaceMult` proves on any topological space (`comp`, `sq`, `mult`, `inv`,
-`div`), and `Topology/RealContinuous`'s `continuous_real_plus`, `_minus` and `_const`
-are `RealSpace`'s `continuous_space_plus`, `_minus` and `_const` on a metric space.
-Section 12's review `019b400f` (2026-10-29) left this unrecorded because the metric lemmas took only
-`Funext` and the space lemmas `Univalence`; on the cuts both take `lem` and `ua`, and
-a metric's topology (`MetricLimit.istopology_X'`, under `Funext`, `lem` and `ua`)
-gives each in one line (checked: `continuous_real_plus` is `continuous_space_plus
-(istopology_X' d)` applied to its two hypotheses). Gains one statement per fact and
-about 90 lines. Built on: `MetricUrysohn` (`div`, `plus`, `const`), `Normal`,
-`CompactMin`, `Probability/StoneWeierstrass` and `DeepLearning/ExpSpan` (`plus`,
-`minus`, `const`). Fix, one batch: delete `RealContinuousMult` and the three
-`RealContinuous` lemmas, point each caller at the space lemma with the metric's
-topology, and update the Urysohn (a) row, which names `RealContinuousMult`.
-`continuous_real_opp`, `_scal` and `_abs` stay: `RealSpace` and `RealSpaceMult` prove
-theirs from them at `R`.
+None open.
