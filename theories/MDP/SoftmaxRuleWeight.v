@@ -48,14 +48,9 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
   SoftmaxOptimal BanditLists.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A positive function on a finite type has a positive lower bound at
     most 1: [1/(1 + Σ_x 1/c_x)]. *)
-Lemma finite_pos_lower {X : Type} `{Finite X} (c : X -> R) (h : forall x, 0 < c x)
+Lemma finite_pos_lower `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Finite X} (c : X -> R) (h : forall x, 0 < c x)
   : {b : R & ((0 < b) * (b ≤ 1) * (forall x, b ≤ c x))%type}.
 Proof.
   set (S := fsum (fun x => / c x)).
@@ -78,26 +73,28 @@ Section RuleWeight.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (θ1 : forall s, A s -> R)
-    (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
-    (hopt : forall x a, InList a (acts x)
-                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
-                           ≤ ltv t reward σ γ hγ0 hγ1 x)
-    (huniq : forall x a, InList a (acts x)
-                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
-                            = ltv t reward σ γ hγ0 hγ1 x -> a = σ x).
+    (hμ : forall s, 0 < μ s) (θ1 : forall s, A s -> R)
+    (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s)).
 
   Local Notation η := (step_size γ).
   Local Notation hη0 := (step_size_pos γ hγ0 hγ1).
   Local Notation hη1 := (Rle_refl (step_size γ)).
   Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
-  Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Al hμ1 := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation ind hμ1 := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** * 1. Actions of limit advantage 0 *)
 
-  Lemma adv_zero_rule (x : X) (a : A x) (i : InList a (acts x)) (h : Al x a = 0) : a = σ x.
+  Lemma adv_zero_rule `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1)
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+    (huniq : forall x a, InList a (acts x)
+                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                            = ltv t reward σ γ hγ0 hγ1 x -> a = σ x)
+    (x : X) (a : A x) (i : InList a (acts x)) (h : (Al hμ1) x a = 0) : a = σ x.
   Proof.
     apply (huniq x a i).
     assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1
@@ -106,12 +103,20 @@ Section RuleWeight.
       exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ η hη0 θ1 hμ1 hη1 σ hσ
           hopt y). }
     rewrite <- e, <- (q_lim_act t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a).
-    unfold adv_lim in h. exact ((group_eq_of_op_inv (op := plus) _ _ h) @ ap10 e x).
+    unfold adv_lim in h. exact (group_eq_of_op_inv (op := plus) _ _ h).
   Qed.
 
   (** * 2. The rule's weight from some time on *)
 
-  Theorem rule_weight_eventually (x : X)
+  Theorem rule_weight_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1)
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+    (huniq : forall x a, InList a (acts x)
+                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                            = ltv t reward σ γ hγ0 hγ1 x -> a = σ x)
+    (x : X)
     : merely {K : nat & forall k, (K <= k)%nat
                          -> / (2 * INR (length (acts x))) ≤ p k x (σ x)}.
   Proof.
@@ -122,11 +127,11 @@ Section RuleWeight.
                                     x (hμ x) _ h2)).
     intros [K hK]. exists K. intros k hk.
     pose proof (fst (Rdist_lt_bounds _ _ _ (hK k hk))) as b.
-    assert (hl : forall a, InList a (acts x) -> ind x a * p k x a ≤ p k x (σ x)).
+    assert (hl : forall a, InList a (acts x) -> ind hμ1 x a * p k x a ≤ p k x (σ x)).
     { intros a i. destruct (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1
         hμ1 hη1 x a)
         as [[e z] | [e _]]; rewrite e.
-      - destruct (adv_zero_rule x a i z). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
+      - destruct (adv_zero_rule hμ1 hopt huniq x a i z). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
       - assert (e0 : 0 * p k x a = 0) by cring_paths. rewrite e0.
         exact (softmax_nonneg acts ne (th k) x (σ x)). }
     pose proof (list_sum_map_le_const _ _ (acts x) hl) as hs. rewrite <- INR_of_nat in hs.
@@ -142,12 +147,20 @@ Section RuleWeight.
 
   (** * 3. A lower bound at all times and states (lemma 9) *)
 
-  Lemma rule_weight_state (x : X)
+  Lemma rule_weight_state `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1)
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+    (huniq : forall x a, InList a (acts x)
+                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                            = ltv t reward σ γ hγ0 hγ1 x -> a = σ x)
+    (x : X)
     : merely {c : R & ((0 < c) * (forall k, c ≤ p k x (σ x)))%type}.
   Proof.
     pose proof (list_length_ge_one (acts x) (ne x)) as hn.
     assert (hn0 : 0 < 2 * INR (length (acts x))) by linarith.
-    refine (Trunc_functor (-1) _ (rule_weight_eventually x)). intros [K hK].
+    refine (Trunc_functor (-1) _ (rule_weight_eventually hμ1 hopt huniq x)). intros [K hK].
     destruct (nat_pos_lower (fun k => p k x (σ x))
                 (fun k => weight_pos t reward acts ne γ hγ0 hγ1 μ η θ1 k x (σ x)) K) as [e [he hk]].
     exists (Rmin e (/ (2 * INR (length (acts x))))). split.
@@ -157,22 +170,37 @@ Section RuleWeight.
       + exact (Rle_trans _ _ _ (Rmin_r _ _) (hK k (leq_succ_l l))).
   Qed.
 
-  Theorem rule_weight_lower
+  Theorem rule_weight_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1)
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+    (huniq : forall x a, InList a (acts x)
+                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                            = ltv t reward σ γ hγ0 hγ1 x -> a = σ x)
     : merely {c : R & ((0 < c) * (c ≤ 1) * (forall k x, c ≤ p k x (σ x)))%type}.
   Proof.
-    refine (Trunc_functor (-1) _ (finite_choice _ (fun _ => tt) rule_weight_state)). intros g.
+    refine (Trunc_functor (-1) _ (finite_choice _ (fun _ => tt) (rule_weight_state hμ1 hopt huniq))). intros g.
     destruct (finite_pos_lower (fun x => (g x).1) (fun x => fst (g x).2)) as [c [[hc hc1] hb]].
     exists c. refine ((hc, hc1), _). intros k x. exact (Rle_trans _ _ _ (hb x) (snd (g x).2 k)).
   Qed.
 
   (** * 4. The rate from any start (theorem 4) *)
 
-  Theorem softmax_rate_any (m : R) (hm : 0 < m) (hm1 : m ≤ 1) (hμm : forall x, m ≤ μ x)
+  Theorem softmax_rate_any `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1)
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+    (huniq : forall x a, InList a (acts x)
+                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                            = ltv t reward σ γ hγ0 hγ1 x -> a = σ x)
+    (m : R) (hm : 0 < m) (hm1 : m ≤ 1) (hμm : forall x, m ≤ μ x)
     : merely {c : R & prod (0 < c)
                        (forall T, softmax_gap t reward acts ne γ hγ0 hγ1 μ σ (th T)
                                   * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ))}.
   Proof.
-    refine (Trunc_functor (-1) _ rule_weight_lower). intros [c [[hc hc1] hb]].
+    refine (Trunc_functor (-1) _ (rule_weight_lower hμ1 hopt huniq)). intros [c [[hc hc1] hb]].
     exists c. split; [exact hc |]. intros T.
     exact (softmax_pseudo_rate t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hσ hμ1 hopt θ1 m c hm hc
              hm1 hc1 hμm T (fun k _ x => hb k x)).
@@ -182,8 +210,6 @@ End RuleWeight.
 
 (** * 5. Examples *)
 
-Example finite_pos_lower_unit
+Example finite_pos_lower_unit `{lem : ExcludedMiddle} `{ua : Univalence}
   : 0 < (finite_pos_lower (X := Unit) (fun _ => 1) (fun _ => Rlt_0_1)).1.
 Proof. exact (fst (fst (finite_pos_lower (X := Unit) (fun _ => 1) (fun _ => Rlt_0_1)).2)). Qed.
-
-End Classical.

@@ -55,17 +55,12 @@ From Quince.MDP Require Import Pmf PmfVariance Mdp BellmanResidual
   OptimalVarianceBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section RuleLoss.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t u : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
-    (n : nat) (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+    (n : nat) (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation Vt := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation Vu := (opt_value inh u reward γ hγ0 hγ1).
@@ -79,13 +74,14 @@ Section RuleLoss.
 
   (** The bound of [MDP/OptimalVarianceBound], with the variance off by
       [e₁] and the target off by [e₂]. *)
-  Definition var_dev_bound (L e1 e2 : R) : R
+  Definition var_dev_bound `{lem : ExcludedMiddle} `{ua : Univalence} (L e1 e2 : R) : R
     := sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B + (sqrt e1 + γ * e2) * / (1 - γ))
        + 4 * B * L / (3 * N) * / (1 - γ).
 
   (** * 1. Lemma 11 for any rule *)
 
-  Theorem rule_main_bound (σ : DecRule) (w : forall x, A x -> R) (hw : forall x a, 0 ≤ w x a)
+  Theorem rule_main_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (σ : DecRule) (w : forall x, A x -> R) (hw : forall x a, 0 ≤ w x a)
     (L e1 τ g : R) (hL : 0 ≤ L)
     (hdev : forall x a, Rabs (pd Vt x a) ≤ rad (w x a) L)
     (he1 : forall x a, Rabs (w x a - pmf_variance (u x a) (fun y => reward x a y + γ * Vt y))
@@ -114,16 +110,16 @@ Section RuleLoss.
   (** * 2. Lemma 14 for any rule *)
 
   (** [d ≤ a + κd] with [κ < 1] gives [d ≤ a/(1 - κ)]. *)
-  Lemma le_solve_linear (d a κ : R) (hκ : κ < 1) (h : d ≤ a + κ * d) : d ≤ a * / (1 - κ).
+  Lemma le_solve_linear `{lem : ExcludedMiddle} `{ua : Univalence} (d a κ : R) (hκ : κ < 1) (h : d ≤ a + κ * d) : d ≤ a * / (1 - κ).
   Proof.
-    clear hρ hρ0.
+    clear hρ0.
     assert (q : 0 < 1 - κ) by linarith.
     assert (h1 : (1 - κ) * d ≤ a).
     { rewrite (ltac:(cring_paths) : (1 - κ) * d = d - κ * d). linarith. }
     exact (le_div_of_mult d a (1 - κ) q h1).
   Qed.
 
-  Lemma var_dev_bound_nonneg (L e1 e2 : R) (hL : 0 ≤ L) (he2 : 0 ≤ e2)
+  Lemma var_dev_bound_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (L e1 e2 : R) (hL : 0 ≤ L) (he2 : 0 ≤ e2)
     : 0 ≤ var_dev_bound L e1 e2.
   Proof.
     pose proof (INR_S_pos n) as hN.
@@ -139,7 +135,8 @@ Section RuleLoss.
       apply Rlt_le_incl. apply Rinv_pos. exact (Rmult_lt_0_compat _ _ (ltac:(linarith) : (0 : R) < 3) hN).
   Qed.
 
-  Theorem rule_loss_bound (σ : DecRule) (c g e k : R) (hc0 : 0 ≤ c) (he0 : 0 ≤ e) (hk0 : 0 ≤ k)
+  Theorem rule_loss_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (σ : DecRule) (c g e k : R) (hc0 : 0 ≤ c) (he0 : 0 ≤ e) (hk0 : 0 ≤ k)
     (hk : γ * k * / (1 - γ) < 1)
     (hsim : forall s, Rabs (Lu σ s - Lt σ s - Du σ s (fun x => pd Vt x (σ x)))
                       ≤ γ * (k * sup_dist (Lt σ) Vt * / (1 - γ)))
@@ -147,7 +144,7 @@ Section RuleLoss.
     (hg : sup_dist (Lu σ) Vu ≤ g) (he : forall s, Rabs (Vu s - Vt s) ≤ e)
     : sup_dist (Lt σ) Vt ≤ (c + g + e) * / (1 - γ * k * / (1 - γ)).
   Proof.
-    clear hρ hρ0.
+    clear hρ0.
     apply le_solve_linear; [exact hk |].
     set (d := sup_dist (Lt σ) Vt) in *.
     assert (hd0 : 0 ≤ d) by exact (sup_dist_nonneg _ _).
@@ -179,11 +176,9 @@ End RuleLoss.
 (** * 3. Examples *)
 
 (** With no slack in the level the bound vanishes. *)
-Example var_dev_bound_zero (γ : R) (n : nat) (ρ e1 e2 : R) : var_dev_bound γ n ρ 0 e1 e2 = 0.
+Example var_dev_bound_zero `{lem : ExcludedMiddle} `{ua : Univalence} (γ : R) (n : nat) (ρ e1 e2 : R) : var_dev_bound γ n ρ 0 e1 e2 = 0.
 Proof.
   unfold var_dev_bound.
   rewrite (ltac:(cring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0.
   cring_paths.
 Qed.
-
-End Classical.

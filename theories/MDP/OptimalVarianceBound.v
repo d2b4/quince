@@ -45,17 +45,12 @@ From Quince.MDP Require Import Pmf PmfVariance Mdp BellmanResidual
   OptimalSimulation.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section OptimalVarianceBound.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t u : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
-    (n : nat) (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+    (n : nat) (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation Vt := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation Vu := (opt_value inh u reward γ hγ0 hγ1).
@@ -67,7 +62,9 @@ Section OptimalVarianceBound.
 
   (** * 1. The discounted deviations along one rule *)
 
-  Theorem rule_dev_variance_bound (σ : DecRule) (W w : X -> R) (hw : forall x, 0 ≤ w x)
+  Theorem rule_dev_variance_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+    (σ : DecRule) (W w : X -> R) (hw : forall x, 0 ≤ w x)
     (L e1 e2 : R) (hL : 0 ≤ L)
     (hdev : forall x, Rabs (pd W x (σ x)) ≤ rad (w x) L)
     (he1 : forall x, Rabs (w x - pmf_variance (u x (σ x)) (fun y => reward x (σ x) y + γ * W y))
@@ -134,7 +131,9 @@ Section OptimalVarianceBound.
 
   (** * 2. The optimal values *)
 
-  Theorem opt_value_variance_bound (w : forall x, A x -> R) (hw : forall x a, 0 ≤ w x a)
+  Theorem opt_value_variance_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+    (w : forall x, A x -> R) (hw : forall x a, 0 ≤ w x a)
     (L e1 τ : R) (hL : 0 ≤ L)
     (hdev : forall x a, Rabs (pd Vt x a) ≤ rad (w x a) L)
     (he1 : forall x a, Rabs (w x a - pmf_variance (u x a) (fun y => reward x a y + γ * Vt y))
@@ -152,7 +151,7 @@ Section OptimalVarianceBound.
     assert (he2t : forall y, Rabs (ltv u reward σt γ hγ0 hγ1 y - Vt y) ≤ τ * / (1 - γ)).
     { intro y. rewrite (ltv_greedy_sim inh t u reward γ hγ0 hγ1 σt g y).
       exact (disc_expect_abs_bound u γ hγ0 hγ1 σt y _ τ (fun x => hτ x (σt x))). }
-    pose proof (rule_dev_variance_bound σt Vt (fun x => w x (σt x)) (fun x => hw x _) L e1 _ hL
+    pose proof (rule_dev_variance_bound hρ σt Vt (fun x => w x (σt x)) (fun x => hw x _) L e1 _ hL
                   (fun x => hdev x _) (fun x => he1 x _) he2t s) as bt.
     pose proof (opt_value_sim_lower inh t u reward γ hγ0 hγ1 σt g s) as lo.
     assert (hlo : Du σt s (fun x => (-1) * Rabs (pd Vt x (σt x)))
@@ -163,7 +162,7 @@ Section OptimalVarianceBound.
     assert (he2u : forall y, Rabs (ltv u reward σu γ hγ0 hγ1 y - Vt y) ≤ τ * / (1 - γ)).
     { intro y. rewrite (ap10 (greedy_ltv inh u reward γ hγ0 hγ1 σu g') y).
       exact (opt_value_close inh t u reward γ hγ0 hγ1 τ hτ y). }
-    pose proof (rule_dev_variance_bound σu Vt (fun x => w x (σu x)) (fun x => hw x _) L e1 _ hL
+    pose proof (rule_dev_variance_bound hρ σu Vt (fun x => w x (σu x)) (fun x => hw x _) L e1 _ hL
                   (fun x => hdev x _) (fun x => he1 x _) he2u s) as bu.
     pose proof (opt_value_sim_upper inh t u reward γ hγ0 hγ1 σu g' s) as up.
     assert (hup : Du σu s (fun x => pd Vt x (σu x)) ≤ Du σu s (fun x => Rabs (pd Vt x (σu x))))
@@ -172,5 +171,3 @@ Section OptimalVarianceBound.
   Qed.
 
 End OptimalVarianceBound.
-
-End Classical.

@@ -45,6 +45,14 @@ is written and when to add one.
   explicit arguments, the moved binder. Name the arguments, by position
   (`@lemma _ t r _ φ ua`) where `(ua := ua)` is refused, or close the
   goals by number, `2: exact m.`, before the next tactic (2026-11-19).
+- `rewrite <- e` changing more of the goal once a `Context` binder moves
+  onto the lemma: in `MDP/SoftmaxRuleWeight.adv_zero_rule`, with `hopt`
+  and `huniq` in the section's `Context` it rewrote `ltv …` inside
+  `act_value` only, and the proof closed with `… @ ap10 e x`; with them
+  on the lemma it rewrote the right-hand `ltv … x` too, and that `exact`
+  failed with "has type … while it is expected to have type". Drop the
+  step that undid the rewrite, as `SoftmaxOptimalWeight.adv_zero_optimal`
+  does (2026-11-19).
 - `rewrite` of a term it fails to elaborate though the same term checks
   elsewhere: `rewrite (_ : P) by tac`, "Cannot infer this placeholder";
   `rewrite (lemma ... (fun _ _ _ b => b)) in h`, "`⊥ a` expected `⊥ a0`",
