@@ -17,10 +17,11 @@
     LIPIcs 193, 23:1-23:20, section 4: Fact 19 (p. 23:8), Lemma 23,
     Fact 24 and Theorem 25 (p. 23:9), and Theorem 26 (p. 23:9) without
     its last step. The extended version, J. Autom. Reason. 67:13
-    (2023), numbers these Facts 20 and 25 and Theorem 34 (by the
-    concept map's row; it was not read for this file), and replaces
-    Theorem 26's [LEM] by the Friedman translation holding in ℕ, as
-    here. Differences: the models are Tarski structures with an
+    (2023), read later in its rendered pp. 10, 11 and 13, numbers these
+    Fact 20 (p. 10), Lemma 24, Fact 25 and Theorems 26 and 27 (p. 11),
+    and adds Theorem 34 (p. 13), which replaces Theorem 27's [LEM] by
+    the Friedman translation holding in ℕ ([ℕ ⊨ A^F]), as here; the
+    last step is [Logic/QPrimeHalting]. Differences: the models are Tarski structures with an
     exploding reading of [⊥] and equality a predicate, so Fact 19 is
     reached through Fact 24 and soundness rather than through the
     homomorphism [µ]; Theorem 25 carries parameters; the last step of

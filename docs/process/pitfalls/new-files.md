@@ -42,3 +42,12 @@ is written and when to add one.
   the Bash limit. Run history reads as `timeout 60 git -c gc.auto=0 -c
   maintenance.auto=false log ...`, and prefer `--follow -- <path>` to `-S`
   (2026-11-11).
+- A source's PDF behind a bot check ("Client Challenge" from
+  link.springer.com, "Making sure you're not a bot!" from a DSpace
+  repository such as the Saarland one): curl and WebFetch both get the
+  challenge page. The Internet Archive often holds the repository's copy:
+  `https://archive.org/wayback/available?url=<landing page>` names a
+  snapshot whose HTML links the bitstream, and
+  `http://web.archive.org/web/2025id_/<bitstream URL>` returns the PDF
+  itself. OpenAlex (`api.openalex.org/works/doi:<doi>`) lists the
+  repositories that hold a copy (2026-11-20).

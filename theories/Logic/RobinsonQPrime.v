@@ -13,9 +13,10 @@
     incompleteness of first-order axiom systems in Coq", ITP 2021,
     LIPIcs 193, 23:1-23:20, section 4: the list [Q′] (p. 23:7) and
     Lemma 22 (p. 23:9). The extended version, J. Autom. Reason. 67:13
-    (2023), was not read for this file. Derivations are [nd intu] from
-    [qpctx] at scope 0: once numerals are substituted every term is
-    closed.
+    (2023), read later in its rendered pp. 9 and 11, gives [Q′] on
+    p. 9 and numbers Lemma 22 as Lemma 23 (p. 11). Derivations are
+    [nd intu] from [qpctx] at scope 0: once numerals are substituted
+    every term is closed.
 
     Contents:
     1. The axioms of [Q′]

@@ -6846,6 +6846,17 @@ half.
 is opaque, so F4's route through `mu_code_compiles` needs `mu_machine`
 itself.
 
+**Landed** (2026-11-20): (e4a2b) as `Logic/QPrimeHalting`
+(`self_halt_theory`, `theory_undecidable`, `complete_decides_self_halt`,
+`complete_decides_mm`, `theory_incomplete`, and the example
+`robinson_incomplete_mu`). The halting problem is `mu_self_halt` and
+`mm_problem`, not Turing machines'; the semi-decider that
+`complete_decides_h10` takes is Fact 9's enumerability, and
+`tprv_semi_decidable` gives it from an enumerator. The journal version
+was read this time (pitfalls, new files, on its download): Fact 20 is on
+p. 10, Fact 25 on p. 11 and Theorem 34 on p. 13; the ITP Theorem 25 is
+the journal's Theorem 26 (`H10 ⪯ Q′`).
+
 ## Incompleteness and ordinal analysis (f1b)
 
 Continues the **Landed** paragraph of (f1).
