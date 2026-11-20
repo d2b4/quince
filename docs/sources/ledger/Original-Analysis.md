@@ -584,6 +584,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/DerivTower.v` | original over `Functional/BoundedMultilinearCurry`, `Differential/FDerivChain`; Wang 2.3, p. 7 [174] |
 | `theories/Differential/Schwarz.v` | original over `Differential/DerivTower`, `MeanValueCurve`, `MeanValueIneq`; Wang 2.3.1, p. 7 [175] |
 | `theories/Differential/DerivTowerSymmetric.v` | original over `Differential/Schwarz`, `Algebra/Transpositions`; Wang 2.3.2, Exercise 10, p. 8 [176] |
+| `theories/Differential/TaylorCurve.v` | original over `Differential/FDerivBilinear`, `MeanValueIneq`, `Analysis/TaylorPoly` |
+| `theories/Differential/TaylorLittleO.v` | original over `Differential/DerivTower`, `MeanValueCurve`, `TaylorCurve`; Wang 2.3.3, p. 8 [177] |
 
 Notes:
 
@@ -763,3 +765,4 @@ Notes:
 174. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3, p. 7, rendered 2026-11-20: the second derivative as the derivative of `x ↦ f' (x)` into `L(E, L(E, F)) = L(E, E; F)`, for `f` in `C¹(U, F)`. Not in Wang: a tower of every order at once, with `f` total and only differentiable; `L(E, L^k)` identified with `L^(k+1)` by the last argument, where Wang uses the first; uniqueness and the towers of constants and bounded linear maps.)
 175. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.1, p. 7, rendered 2026-11-20: for `f` in `C²(U, F)`, `f''(x)(h, k) = f''(x)(k, h)`, through the limit of the second difference over `ts`. Not in Wang: the proof by the mean value inequality, so that `f` need only be differentiable with `f'` differentiable at `x`; the exchange of the last two arguments of `D (k + 2) x` in a tower.)
 176. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.2, Exercise 10, p. 8, rendered 2026-11-20: for `f` in `Cᵖ(U, F)`, `f⁽ᵖ⁾(x)` is in `Sᵖ(E, F)`, the symmetric continuous `p`-linear maps. Not in Wang: the statement for a tower of order `n` and every `k ≤ n`, with no continuity of the derivatives; the proof, by induction on `k` through the decomposition of a permutation of `Fin (k + 1)` as one fixing the last place followed by a transposition with it.)
+177. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.3, p. 8, rendered 2026-11-20: for `Cᵖ⁺¹` maps, `f(x + h) = Σ_{k ≤ p} f⁽ᵏ⁾(x) h⁽ᵏ⁾ / k! + ∫₀¹ (1 - t)ᵖ / p! f⁽ᵖ⁺¹⁾(x + th) h⁽ᵖ⁺¹⁾ dt`. Not in Wang: the remainder as little-o of `‖h‖ⁿ⁺¹` for a tower of order `n + 1`, with no continuity of the derivatives; the proof, by the mean value inequality along `t ↦ x + t h` applied to the difference for fixed first arguments, by induction on the order.)

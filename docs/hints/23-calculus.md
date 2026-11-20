@@ -1313,6 +1313,18 @@ derivatives, `fderiv_unique`) and a transposition with the last place,
 which is the last-two exchange conjugated by `swap (inl a) (inl fin_last)`
 (`swap_through`, from `Algebra/SymmetricGroup.swap_conj`; `Algebra/Transpositions.perm_extend_swap`).
 
+**Landed (c3)** (2026-11-20), `Differential/TaylorCurve` and `TaylorLittleO`.
+`taylor_little_o` takes a tower of order `n + 1` (for order `0` the
+claim would be continuity, which a tower of order `0` does not give).
+Step 5's route needed no symmetry: `taylor_curve_bound` fixes the first
+arguments `ws` and bounds
+`D j (x + t h) ws - Σ_{i ≤ m} tⁱ / i! D (j + i) x (ws, h, …, h)` for
+`t ∈ [0, 1]`, by induction on `m`, with `mvi_curve` in `t`; its
+`t`-derivative is the same difference for `D (j + 1)` at `(ws, h)`.
+Appending `h` by `add_tail`/`snoc_rep`, a tail-recursive sum, makes the
+shifted constants definitionally equal. `taylor_sum D x h m` is
+`taylor_curve` at `t = 1`, coefficients `tcoef i t = tⁱ / i!`.
+
 **Split.** (c1) bounded multilinear maps (section 27 (b)), towers,
 `derivtower_one`, `derivtower_shift`; (c2) Schwarz and the symmetry of
 order `k`; (c3) Taylor with the little-o remainder; (c4) the integral
