@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing OrderedSquares CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Completeness.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 

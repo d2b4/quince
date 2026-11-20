@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Abs.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Algebra Require Import Module.
 From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
   MetricLimit CompleteMetric ClosedLimit CompactSubspace.
