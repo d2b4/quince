@@ -1335,6 +1335,16 @@ map `R → R` into section 5's `derivable_pt_lim`. The integrand's
 integrability is a hypothesis (`pr`), since a tower has no continuity of
 its derivatives. Exercise 11's bound is not stated.
 
+**Landed (c5)** (2026-11-20), `Differential/DerivTowerRn`. Under the
+Euclidean norm (`FDerivEuclid.isnormed_dot`), `derivtower_derivative_form`
+gives `D k y vs = derivative_form P k y vs` for `k ≤ K`, by induction on
+`k`: `array_form (k + 1)` sums over the last argument's coordinates,
+`D (k + 1) y (ws, eᵢ)` is the `i`-th partial of `z ↦ D k z ws`
+(`rpartial_of_fderiv`), and the partial passes through `array_form` by
+`Tensor/IteratedDirectional.derivable_array_form`. `derivative_form_perm`
+then has the form symmetric under every permutation from
+`derivtower_perm`, without `PartialsContinuous`.
+
 **Split.** (c1) bounded multilinear maps (section 27 (b)), towers,
 `derivtower_one`, `derivtower_shift`; (c2) Schwarz and the symmetry of
 order `k`; (c3) Taylor with the little-o remainder; (c4) the integral
