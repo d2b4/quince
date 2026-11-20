@@ -2795,7 +2795,7 @@ End Forgetting.
 
 **Split.** (a) is one batch, `Learning/SequentialRegression`. (b) is
 one or two: Lemmas 16 and 22 for any finite family of orthogonal
-projections (`LinearAlgebra/ProjectionProducts`), then
+projections (`Topology/ProjectionProducts`; see "Landed", (b)), then
 `cyclic_forgetting_le`. Theorem 6 (3) on principal angles, Theorem 11's
 lower bound and its dimension-dependent bound (Lemma 23), and the random
 orderings of section 6 would be later rows.
@@ -2815,6 +2815,25 @@ route (a) with these differences:
 - Vector identities are proved pointwise: `path_forall`, then `change`
   to the coordinates, then `cring_paths`. `cring_paths` fails on `fvec`
   terms that are not unfolded.
+
+**Landed (2026-11-20), (b).** One batch, two files, with these
+differences from route (b):
+
+- The lemmas are in `Topology/ProjectionProducts`, not
+  `LinearAlgebra/`: they need `Topology/` (`NearestPoint`,
+  `OrthoProjection`) and `Analysis/` (`Sqrt`, `SquareSums`), which the
+  `LinearAlgebra/` layer may not import. `chain` and `cyc` are named
+  `proj_prod` and `cyc_op`.
+- `dot_sum_le` goes through `norm_sum_range_le` (the triangle
+  inequality) and `sum_square_le`, not coordinates.
+- `proj_prod_residual_le` (`‖u - P_{k-1} ⋯ P_0 u‖² ≤ k (‖u‖² - ‖P_{k-1} ⋯ P_0 u‖²)`)
+  serves both 22a and 22b.
+- `cyclic_forgetting_le` is in `Learning/CyclicForgetting`, through
+  `proj_chain_cycles` and `sum_range_cycles` (each task `n` times in
+  `n T`), proved there: `MDP/ChainPoissonBounds.sum_range_blocks` is in
+  a layer `Learning/` may not import.
+- `proj_idem` and its kin take the submodule instance implicitly:
+  `proj_idem _ P hP`.
 
 **Checked against.** Evron et al., arXiv 2205.09588v2, pp. 3–7, 10,
 20–21, 26–27 and 33–38 (text extracted from the PDF); the arithmetic of
