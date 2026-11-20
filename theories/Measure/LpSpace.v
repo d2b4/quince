@@ -41,94 +41,106 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section LpSpace.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p).
+    (mu : (X -> HProp) -> ennreal) (p : R) (hp : 1 ≤ p).
 
-  Let hp0 : 0 < p.
+  Let hp0 `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < p.
   Proof. pose proof Rlt_0_1. linarith. Qed.
 
   (** * 1. [Lᵖ] functions as a type *)
 
-  Record LpFun := Build_LpFun { lp_fun :> X -> R ; lp_fun_islp :: IsLp mu p lp_fun }.
+  Record LpFun `{lem : ExcludedMiddle} `{ua : Univalence}
+      := Build_LpFun { lp_fun :> X -> R ; lp_fun_islp :: IsLp mu p lp_fun }.
+  Arguments Build_LpFun {lem ua} lp_fun lp_fun_islp.
 
-  Definition lpf_zero : LpFun := Build_LpFun (fun _ => 0) _.
+  Definition lpf_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      : LpFun := Build_LpFun (fun _ => 0) _.
 
-  Definition lpf_plus (f g : LpFun) : LpFun
+  Definition lpf_plus `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (f g : LpFun) : LpFun
     := Build_LpFun (fun x => f x + g x) (islp_plus mu p hp f g).
 
-  Definition lpf_neg (f : LpFun) : LpFun := Build_LpFun (fun x => - f x) _.
+  Definition lpf_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : LpFun) : LpFun := Build_LpFun (fun x => - f x) _.
 
-  Definition lpf_scal (c : R) (f : LpFun) : LpFun := Build_LpFun (fun x => c * f x) _.
+  Definition lpf_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (c : R) (f : LpFun) : LpFun := Build_LpFun (fun x => c * f x) _.
 
-  Definition lpf_minus (f g : LpFun) : LpFun
+  Definition lpf_minus `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (f g : LpFun) : LpFun
     := Build_LpFun (fun x => f x - g x) (islp_minus mu p hp f g).
 
-  Example lpf_plus_at (f g : LpFun) (x : X) : lpf_plus f g x = f x + g x := idpath.
+  Example lpf_plus_at `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (f g : LpFun) (x : X) : lpf_plus f g x = f x + g x := idpath.
 
   (** * 2. The quotient and its operations *)
 
-  Definition lp_rel (f g : LpFun) : Type := ae_eq mu f g.
+  Definition lp_rel `{lem : ExcludedMiddle} `{ua : Univalence} (f g : LpFun) : Type := ae_eq mu f g.
 
-  Definition Lp : Type := Quotient lp_rel.
+  Definition Lp `{lem : ExcludedMiddle} `{ua : Univalence} : Type := Quotient lp_rel.
 
-  Definition lp_class (f : LpFun) : Lp := class_of lp_rel f.
+  Definition lp_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : LpFun) : Lp := class_of lp_rel f.
 
-  Definition lp_zero : Lp := lp_class lpf_zero.
+  Definition lp_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      : Lp := lp_class lpf_zero.
 
-  Definition lp_plus : Lp -> Lp -> Lp
+  Definition lp_plus `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu} : Lp -> Lp -> Lp
     := Quotient_rec2 lp_rel Lp (fun f g => lp_class (lpf_plus f g))
          (fun f f' g e => qglue (ae_mono mu _ _ (fun x q => ap (fun t => t + g x) q) e))
          (fun f g g' e => qglue (ae_mono mu _ _ (fun x q => ap (fun t => f x + t) q) e)).
 
-  Definition lp_neg : Lp -> Lp
+  Definition lp_neg `{lem : ExcludedMiddle} `{ua : Univalence} : Lp -> Lp
     := Quotient_rec lp_rel Lp (fun f => lp_class (lpf_neg f))
          (fun f f' e => qglue (ae_mono mu _ _ (fun x q => ap (fun t => - t) q) e)).
 
-  Definition lp_scal (c : R) : Lp -> Lp
+  Definition lp_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu} (c : R) : Lp -> Lp
     := Quotient_rec lp_rel Lp (fun f => lp_class (lpf_scal c f))
          (fun f f' e => qglue (ae_mono mu _ _ (fun x q => ap (fun t => c * t) q) e)).
 
-  Example lp_plus_class (f g : LpFun)
+  Example lp_plus_class `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu} (f g : LpFun)
     : lp_plus (lp_class f) (lp_class g) = lp_class (lpf_plus f g) := idpath.
 
-  Lemma lp_class_eq (f g : LpFun) (h : ae_eq mu f g) : lp_class f = lp_class g.
+  Lemma lp_class_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : LpFun) (h : ae_eq mu f g) : lp_class f = lp_class g.
   Proof. exact (@qglue _ lp_rel f g h). Qed.
 
   (** * 3. The norm *)
 
-  Definition lp_qnorm : Lp -> R
+  Definition lp_qnorm `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu} : Lp -> R
     := Quotient_rec lp_rel R (fun f => lp_norm mu p f) (fun f g e => lp_norm_ae_eq mu p f g e).
 
-  Example lp_qnorm_class (f : LpFun) : lp_qnorm (lp_class f) = lp_norm mu p f := idpath.
+  Example lp_qnorm_class `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (f : LpFun) : lp_qnorm (lp_class f) = lp_norm mu p f := idpath.
 
-  Lemma lp_qnorm_nonneg (u : Lp) : 0 ≤ lp_qnorm u.
+  Lemma lp_qnorm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (u : Lp) : 0 ≤ lp_qnorm u.
   Proof.
     revert u. srapply Quotient_ind_hprop. intros f. exact (lp_norm_nonneg mu p f).
   Qed.
 
-  Lemma lp_qnorm_zero : lp_qnorm lp_zero = 0.
+  Lemma lp_qnorm_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      : lp_qnorm lp_zero = 0.
   Proof. exact (lp_norm_zero mu p). Qed.
 
-  Theorem lp_qnorm_scal (c : R) (u : Lp) : lp_qnorm (lp_scal c u) = Rabs c * lp_qnorm u.
+  Theorem lp_qnorm_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (c : R) (u : Lp) : lp_qnorm (lp_scal c u) = Rabs c * lp_qnorm u.
   Proof.
     revert u. srapply Quotient_ind_hprop. intros f. exact (lp_norm_scal mu p hp0 c f).
   Qed.
 
-  Theorem lp_qnorm_plus (u v : Lp) : lp_qnorm (lp_plus u v) ≤ lp_qnorm u + lp_qnorm v.
+  Theorem lp_qnorm_plus `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (u v : Lp) : lp_qnorm (lp_plus u v) ≤ lp_qnorm u + lp_qnorm v.
   Proof.
     revert u v. srapply Quotient_ind2_hprop. intros f g. exact (minkowski mu p hp f g).
   Qed.
 
-  Theorem lp_qnorm_eq_zero (u : Lp) (z : lp_qnorm u = 0) : u = lp_zero.
+  Theorem lp_qnorm_eq_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (u : Lp) (z : lp_qnorm u = 0) : u = lp_zero.
   Proof.
     revert u z. srapply Quotient_ind_hprop. intros f z.
     exact (@qglue _ lp_rel f lpf_zero (ae_zero_of_lp_norm mu p hp0 f z)).
@@ -136,15 +148,16 @@ Section LpSpace.
 
   (** * 4. The metric, and the representatives of equal classes *)
 
-  Definition lp_dist : Lp -> Lp -> R
+  Definition lp_dist `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu} : Lp -> Lp -> R
     := Quotient_rec2 lp_rel R (fun f g => lp_norm mu p (lpf_minus f g))
          (fun f f' g e => lp_norm_ae_eq mu p _ _ (ae_mono mu _ _ (fun x q => ap (fun t => t - g x) q) e))
          (fun f g g' e => lp_norm_ae_eq mu p _ _ (ae_mono mu _ _ (fun x q => ap (fun t => f x - t) q) e)).
 
-  Example lp_dist_class (f g : LpFun)
+  Example lp_dist_class `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu} (f g : LpFun)
     : lp_dist (lp_class f) (lp_class g) = lp_norm mu p (fun x => f x - g x) := idpath.
 
-  Global Instance ismetric_lp : IsMetric lp_dist.
+  Global Instance ismetric_lp `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      : IsMetric lp_dist.
   Proof.
     split.
     - srapply Quotient_ind_hprop. intros f.
@@ -166,7 +179,8 @@ Section LpSpace.
 
   (** Two classes are equal only when their representatives agree almost everywhere: the
       distance between them vanishes. *)
-  Theorem ae_eq_of_lp_class (f g : LpFun) (e : lp_class f = lp_class g) : ae_eq mu f g.
+  Theorem ae_eq_of_lp_class `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+      (f g : LpFun) (e : lp_class f = lp_class g) : ae_eq mu f g.
   Proof.
     assert (z : lp_dist (lp_class f) (lp_class g) = 0).
     { rewrite e. refine (lp_norm_of_ae_zero mu p _ (ae_of_all mu _ _)). intros x. cbn. cring_paths. }
@@ -176,4 +190,8 @@ Section LpSpace.
 
 End LpSpace.
 
-End Classical.
+Arguments Build_LpFun {X H} mu p {lem ua} lp_fun lp_fun_islp.
+Arguments LpFun_rect {X H} mu p {lem ua} P f l.
+Arguments LpFun_ind {X H} mu p {lem ua} P f l.
+Arguments LpFun_rec {X H} mu p {lem ua} P f l.
+Arguments LpFun_sind {X H} mu p {lem ua} P f l.

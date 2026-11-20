@@ -66,6 +66,10 @@ is written and when to add one.
   the section for its own uses and the full one,
   `Arguments Build_LinfFun {X H} mu {lem ua} linf_fun linf_fun_islinf.`,
   after `End` (2026-11-19).
+  The record's eliminators (`_rect`, `_ind`, `_rec`, `_sind`) lose the
+  implicit `lem ua` the same way, which `Search _ inside` shows but no
+  build catches: give each `Arguments LpFun_rect {X H} mu p {lem ua} P f l.`
+  after `End` as well (Measure/LpSpace, 2026-11-19).
 - `srefine` leaving goals for `Univalence` or `PropResizing` ahead of
   upstream's bullets, in a port that splits an upstream section over several
   files: the section's `Context` classes become implicit arguments of the
