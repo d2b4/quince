@@ -32,32 +32,30 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section ComplexLp.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Complex [Lᵖ] functions *)
 
-  Class IsCLp (p : R) (g : X -> C) : Type := {
+  Class IsCLp `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (g : X -> C) : Type := {
     clp_re :: IsLp mu p (fun x => Re (g x)) ;
     clp_im :: IsLp mu p (fun x => Im (g x)) }.
 
-  Global Instance ishprop_isclp (p : R) (g : X -> C) : IsHProp (IsCLp p g).
+  Global Instance ishprop_isclp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (g : X -> C) : IsHProp (IsCLp p g).
   Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsCLp p g)). Qed.
 
-  Global Instance clp_measurable_cmod (p : R) (g : X -> C) `{!IsCLp p g}
+  Global Instance clp_measurable_cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (g : X -> C) `{!IsCLp p g}
     : IsMeasurableMap (fun x => Cmod (g x)).
   Proof. exact (measurable_Cmod_of_parts g). Qed.
 
-  Lemma measurable_cmod_power (p : R) (hp : 0 < p) (g : X -> C)
+  Lemma measurable_cmod_power `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp : 0 < p) (g : X -> C)
     `{!IsMeasurableMap (fun x => Cmod (g x))}
     : IsMeasurableMap (fun x => power (Cmod (g x)) p).
   Proof.
@@ -67,20 +65,23 @@ Section ComplexLp.
   Qed.
 
   (** [|g|ᵖ ≤ 2ᵖ (|Re g|ᵖ + |Im g|ᵖ)]. *)
-  Lemma power_cmod_le_parts (p : R) (hp : 0 < p) (z : C)
+  Lemma power_cmod_le_parts `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (hp : 0 < p) (z : C)
     : power (Cmod z) p ≤ power 2 p * (power (Rabs (Re z)) p + power (Rabs (Im z)) p).
   Proof.
     refine (Rle_trans _ _ _ (power_le_base _ _ p (Rlt_le_incl _ _ hp) (Cmod_le_parts z)) _).
     exact (power_plus_le _ _ p (Rabs_pos _) (Rabs_pos _) hp).
   Qed.
 
-  Lemma power_re_le (p : R) (hp : 0 < p) (z : C) : power (Rabs (Re z)) p ≤ power (Cmod z) p.
+  Lemma power_re_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp : 0 < p) (z : C) : power (Rabs (Re z)) p ≤ power (Cmod z) p.
   Proof. exact (power_le_base _ _ p (Rlt_le_incl _ _ hp) (Rabs_Re_le z)). Qed.
 
-  Lemma power_im_le (p : R) (hp : 0 < p) (z : C) : power (Rabs (Im z)) p ≤ power (Cmod z) p.
+  Lemma power_im_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp : 0 < p) (z : C) : power (Rabs (Im z)) p ≤ power (Cmod z) p.
   Proof. exact (power_le_base _ _ p (Rlt_le_incl _ _ hp) (Rabs_Im_le z)). Qed.
 
-  Lemma clp_integrable (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
+  Lemma clp_integrable `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
     : IsIntegrable mu (fun x => power (Cmod (g x)) p).
   Proof.
     pose proof (measurable_cmod_power p hp g).
@@ -92,7 +93,8 @@ Section ComplexLp.
     refine (Rle_trans _ _ _ (power_cmod_le_parts p hp (g x)) (Rle_abs _)).
   Qed.
 
-  Lemma isclp_of_integrable (p : R) (hp : 0 < p) (g : X -> C)
+  Lemma isclp_of_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp : 0 < p) (g : X -> C)
     `{mr : !IsMeasurableMap (fun x => Re (g x))} `{mi : !IsMeasurableMap (fun x => Im (g x))}
     `{!IsIntegrable mu (fun x => power (Cmod (g x)) p)}
     : IsCLp p g.
@@ -109,49 +111,60 @@ Section ComplexLp.
 
   (** * 2. The norm *)
 
-  Definition clp_integral (p : R) (g : X -> C) : R := integral mu (fun x => power (Cmod (g x)) p).
+  Definition clp_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (g : X -> C) : R := integral mu (fun x => power (Cmod (g x)) p).
 
-  Definition clp_norm (p : R) (g : X -> C) : R := power (clp_integral p g) (/ p).
+  Definition clp_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (g : X -> C) : R := power (clp_integral p g) (/ p).
 
-  Lemma clp_integral_nonneg (p : R) (g : X -> C) : 0 ≤ clp_integral p g.
+  Lemma clp_integral_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (g : X -> C) : 0 ≤ clp_integral p g.
   Proof. exact (integral_nonneg mu _ (fun x => power_nonneg _ _)). Qed.
 
-  Lemma clp_norm_nonneg (p : R) (g : X -> C) : 0 ≤ clp_norm p g.
+  Lemma clp_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (g : X -> C) : 0 ≤ clp_norm p g.
   Proof. exact (power_nonneg _ _). Qed.
 
-  Lemma clp_norm_power (p : R) (hp : 0 < p) (g : X -> C)
+  Lemma clp_norm_power `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C)
     : power (clp_norm p g) p = clp_integral p g.
   Proof. exact (power_cancel_inv _ p (clp_integral_nonneg p g) hp). Qed.
 
-  Lemma lp_integral_re_le (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
+  Lemma lp_integral_re_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
     : lp_integral mu p (fun x => Re (g x)) ≤ clp_integral p g.
   Proof.
     pose proof (clp_integrable p hp g).
     exact (integral_mono mu _ _ (fun x => power_re_le p hp (g x))).
   Qed.
 
-  Lemma lp_integral_im_le (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
+  Lemma lp_integral_im_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
     : lp_integral mu p (fun x => Im (g x)) ≤ clp_integral p g.
   Proof.
     pose proof (clp_integrable p hp g).
     exact (integral_mono mu _ _ (fun x => power_im_le p hp (g x))).
   Qed.
 
-  Lemma lp_norm_re_le (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
+  Lemma lp_norm_re_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
     : lp_norm mu p (fun x => Re (g x)) ≤ clp_norm p g.
   Proof.
     refine (power_le_base _ _ _ _ (lp_integral_re_le p hp g)).
     exact (Rlt_le_incl _ _ (Rinv_pos _ hp)).
   Qed.
 
-  Lemma lp_norm_im_le (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
+  Lemma lp_norm_im_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
     : lp_norm mu p (fun x => Im (g x)) ≤ clp_norm p g.
   Proof.
     refine (power_le_base _ _ _ _ (lp_integral_im_le p hp g)).
     exact (Rlt_le_incl _ _ (Rinv_pos _ hp)).
   Qed.
 
-  Lemma clp_integral_le_parts (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
+  Lemma clp_integral_le_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (g : X -> C) `{!IsCLp p g}
     : clp_integral p g
       ≤ power 2 p * (lp_integral mu p (fun x => Re (g x)) + lp_integral mu p (fun x => Im (g x))).
   Proof.
@@ -164,16 +177,19 @@ Section ComplexLp.
   Qed.
 
   (** The [δ] of [clp_norm_lt_of_parts]: [2ᵖ (δᵖ + δᵖ) = εᵖ]. *)
-  Definition clp_parts_radius (p eps : R) : R := eps / 2 * power (/ 2) (/ p).
+  Definition clp_parts_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p eps : R) : R := eps / 2 * power (/ 2) (/ p).
 
-  Lemma clp_parts_radius_pos (p eps : R) (he : 0 < eps) : 0 < clp_parts_radius p eps.
+  Lemma clp_parts_radius_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p eps : R) (he : 0 < eps) : 0 < clp_parts_radius p eps.
   Proof.
     unfold clp_parts_radius.
     apply Rmult_lt_0_compat; [apply Rmult_lt_0_compat; [exact he |] | apply power_pos];
       exact (Rinv_pos _ Rlt_0_2).
   Qed.
 
-  Lemma clp_parts_radius_power (p eps : R) (hp : 0 < p) (he : 0 < eps)
+  Lemma clp_parts_radius_power `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p eps : R) (hp : 0 < p) (he : 0 < eps)
     : power 2 p * (power (clp_parts_radius p eps) p + power (clp_parts_radius p eps) p)
       = power eps p.
   Proof.
@@ -189,7 +205,9 @@ Section ComplexLp.
     cfield_paths. exact (Rlt_neq _ hq, Rlt_neq _ h2).
   Qed.
 
-  Theorem clp_norm_lt_of_parts (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps) (g : X -> C)
+  Theorem clp_norm_lt_of_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps) (g : X -> C)
     `{!IsCLp p g}
     (hr : lp_norm mu p (fun x => Re (g x)) < clp_parts_radius p eps)
     (hi : lp_norm mu p (fun x => Im (g x)) < clp_parts_radius p eps)
@@ -216,20 +234,19 @@ End ComplexLp.
 Section Examples.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
-  Example isclp_zero_two : IsCLp mu 2 (fun _ => 0).
+  Example isclp_zero_two `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : IsCLp mu 2 (fun _ => 0).
   Proof. split; exact (islp_zero mu 2). Qed.
 
-  Example clp_integral_at (p : R) (g : X -> C)
+  Example clp_integral_at `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (g : X -> C)
     : clp_integral mu p g = integral mu (fun x => power (Cmod (g x)) p) := idpath.
 
-  Example clp_norm_at (p : R) (g : X -> C)
+  Example clp_norm_at `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (g : X -> C)
     : clp_norm mu p g = power (integral mu (fun x => power (Cmod (g x)) p)) (/ p) := idpath.
 
-  Example clp_parts_radius_at (p eps : R)
+  Example clp_parts_radius_at `{lem : ExcludedMiddle} `{ua : Univalence} (p eps : R)
     : clp_parts_radius p eps = eps / 2 * power (/ 2) (/ p) := idpath.
 
 End Examples.
-
-End Classical.

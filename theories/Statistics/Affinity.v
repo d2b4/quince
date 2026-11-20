@@ -41,11 +41,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of [ln] on positive functions *)
@@ -54,7 +49,8 @@ Section Measurability.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
-  Lemma measurable_ln_pos (f : X -> R) `{!IsMeasurableMap f} (hf : forall x, 0 < f x)
+  Lemma measurable_ln_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsMeasurableMap f} (hf : forall x, 0 < f x)
     : IsMeasurableMap (fun x => ln (f x)).
   Proof.
     apply measurable_real_of_gt; intro t.
@@ -66,7 +62,8 @@ Section Measurability.
 End Measurability.
 
 (** [√(a b) ≤ (a + b)/2]. *)
-Lemma sqrt_le_mean (a b : R) (ha : 0 ≤ a) (hb : 0 ≤ b) : sqrt (a * b) ≤ (a + b) / 2.
+Lemma sqrt_le_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : R) (ha : 0 ≤ a) (hb : 0 ≤ b) : sqrt (a * b) ≤ (a + b) / 2.
 Proof.
   rewrite (sqrt_mult_nonneg _ _ ha hb).
   pose proof (sqrt_sqrt a ha) as ea. pose proof (sqrt_sqrt b hb) as eb.
@@ -79,7 +76,8 @@ Proof.
 Qed.
 
 (** [ln w ≤ 2 (√w - 1)]. *)
-Lemma ln_le_sqrt (w : R) (hw : 0 < w) : ln w ≤ 2 * (sqrt w - 1).
+Lemma ln_le_sqrt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (w : R) (hw : 0 < w) : ln w ≤ 2 * (sqrt w - 1).
 Proof.
   pose proof (ln_le_sub1 _ (sqrt_lt_pos _ hw)) as h. rewrite (ln_sqrt _ hw) in h.
   assert (e : ln w = 2 * (ln w / 2)). { cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
@@ -87,7 +85,7 @@ Proof.
 Qed.
 
 (** [max (ln u) (ln c) ≤ 2 (√u + √c - 1)]. *)
-Lemma ln_trunc_le (u c : R) (hu : 0 < u) (hc : 0 < c)
+Lemma ln_trunc_le `{lem : ExcludedMiddle} `{ua : Univalence} (u c : R) (hu : 0 < u) (hc : 0 < c)
   : Rmax (ln c) (ln u) ≤ 2 * (sqrt u + sqrt c - 1).
 Proof.
   pose proof (ln_le_sqrt _ hu). pose proof (ln_le_sqrt _ hc).
@@ -98,26 +96,29 @@ Qed.
 Section Affinity.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 2. The affinity *)
 
   (** [A(q, q₀) = ∫ √(q q₀) dμ]. *)
-  Definition hellinger_affinity (q q0 : X -> R) : R := integral mu (fun x => sqrt (q x * q0 x)).
+  Definition hellinger_affinity `{lem : ExcludedMiddle} `{ua : Univalence}
+    (q q0 : X -> R) : R := integral mu (fun x => sqrt (q x * q0 x)).
 
-  Context (q q0 : X -> R) (hq : forall x, 0 < q x) (hq0 : forall x, 0 < q0 x)
-    `{!IsIntegrable mu q} `{!IsIntegrable mu q0}
-    (tq : integral mu q = 1) (tq0 : integral mu q0 = 1).
+  Context (q q0 : X -> R) (hq : forall x, 0 < q x) (hq0 : forall x, 0 < q0 x).
 
-  Lemma measurable_q : IsMeasurableMap q.
+  Lemma measurable_q `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsIntegrable0 : !IsIntegrable mu q} : IsMeasurableMap q.
   Proof. exact (@integrable_measurable _ _ _ _ mu q _). Qed.
 
-  Lemma measurable_q0 : IsMeasurableMap q0.
+  Lemma measurable_q0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsIntegrable1 : !IsIntegrable mu q0} : IsMeasurableMap q0.
   Proof. exact (@integrable_measurable _ _ _ _ mu q0 _). Qed.
 
   #[local] Existing Instances measurable_q measurable_q0.
 
-  Lemma integrable_affinity : IsIntegrable mu (fun x => sqrt (q x * q0 x)).
+  Lemma integrable_affinity `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    : IsIntegrable mu (fun x => sqrt (q x * q0 x)).
   Proof.
     assert (hm : IsMeasurableMap (fun x => sqrt (q x * q0 x))).
     { exact (measurable_sqrt (fun x => q x * q0 x)). }
@@ -130,22 +131,30 @@ Section Affinity.
 
   #[local] Existing Instance integrable_affinity.
 
-  Lemma integral_mean : integral mu (fun x => / 2 * (q x + q0 x)) = 1.
+  Lemma integral_mean `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    (tq : integral mu q = 1) (tq0 : integral mu q0 = 1)
+    : integral mu (fun x => / 2 * (q x + q0 x)) = 1.
   Proof.
     rewrite (integral_scal mu (/ 2) (fun x => q x + q0 x)).
     rewrite (integral_plus mu q q0), tq, tq0.
     cfield_paths. apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
-  Lemma affinity_le_one : hellinger_affinity q q0 ≤ 1.
+  Lemma affinity_le_one `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    (tq : integral mu q = 1) (tq0 : integral mu q0 = 1) : hellinger_affinity q q0 ≤ 1.
   Proof.
-    rewrite <- integral_mean. refine (integral_mono mu _ _ _).
+    rewrite <- (integral_mean tq tq0). refine (integral_mono mu _ _ _).
     intro x. pose proof (sqrt_le_mean _ _ (Rlt_le_incl _ _ (hq x)) (Rlt_le_incl _ _ (hq0 x))).
     assert (e : (q x + q0 x) / 2 = / 2 * (q x + q0 x)) by cring_paths. rewrite <- e. assumption.
   Qed.
 
   (** An affinity of [1] forces [q = q₀] almost everywhere. *)
-  Lemma affinity_one_ae (h1 : hellinger_affinity q q0 = 1) : ae mu (fun x => q x = q0 x).
+  Lemma affinity_one_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    (tq : integral mu q = 1) (tq0 : integral mu q0 = 1)
+    (h1 : hellinger_affinity q q0 = 1) : ae mu (fun x => q x = q0 x).
   Proof.
     set (h := fun x => / 2 * (q x + q0 x) + - sqrt (q x * q0 x)).
     assert (hn : forall x, 0 ≤ h x).
@@ -154,7 +163,8 @@ Section Affinity.
     assert (hi : integral mu h = 0).
     { unfold h.
       rewrite (integral_plus mu (fun x => / 2 * (q x + q0 x)) (fun x => - sqrt (q x * q0 x))).
-      rewrite integral_mean, integral_opp. unfold hellinger_affinity in h1. rewrite h1. cring_paths. }
+      rewrite (integral_mean tq tq0), integral_opp. unfold hellinger_affinity in h1. rewrite h1.
+      cring_paths. }
     assert (hm : IsMeasurableMap h) by (unfold h; exact _).
     assert (hl : lintegral mu (fun x => of_real (h x)) = 0).
     { apply to_real_le_zero.
@@ -182,7 +192,7 @@ Section Affinity.
 
   (** * 3. The truncated Gibbs inequality *)
 
-  Lemma trunc_upper (c : R) (hc : 0 < c) (x : X)
+  Lemma trunc_upper `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (hc : 0 < c) (x : X)
     : Rmax (ln c) (ln (q x) - ln (q0 x)) * q0 x
       ≤ 2 * sqrt (q x * q0 x) + 2 * sqrt c * q0 x + - (2 * q0 x).
   Proof.
@@ -203,11 +213,15 @@ Section Affinity.
     rewrite t in k. exact k.
   Qed.
 
-  Lemma trunc_lower (c : R) (x : X) : ln c * q0 x ≤ Rmax (ln c) (ln (q x) - ln (q0 x)) * q0 x.
+  Lemma trunc_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) (x : X) : ln c * q0 x ≤ Rmax (ln c) (ln (q x) - ln (q0 x)) * q0 x.
   Proof. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (hq0 x)) (Rmax_l _ _)). Qed.
 
   (** The log-likelihood ratio truncated below at [ln c], weighted by [q₀]. *)
-  Lemma integrable_truncated (c : R) (hc : 0 < c)
+  Lemma integrable_truncated `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    (c : R) (hc : 0 < c)
     : IsIntegrable mu (fun x => Rmax (ln c) (ln (q x) - ln (q0 x)) * q0 x).
   Proof.
     pose proof (measurable_ln_pos q hq). pose proof (measurable_ln_pos q0 hq0).
@@ -229,7 +243,10 @@ Section Affinity.
 
   #[local] Existing Instance integrable_truncated.
 
-  Theorem truncated_gibbs (c : R) (hc : 0 < c)
+  Theorem truncated_gibbs `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    (tq0 : integral mu q0 = 1)
+    (c : R) (hc : 0 < c)
     : integral mu (fun x => Rmax (ln c) (ln (q x) - ln (q0 x)) * q0 x)
       ≤ 2 * (hellinger_affinity q q0 - 1 + sqrt c).
   Proof.
@@ -246,17 +263,21 @@ Section Affinity.
 
   (** Unless [q = q₀] almost everywhere, some truncation level leaves a
       negative mean. *)
-  Theorem truncated_gibbs_gap (hne : ~ ae mu (fun x => q x = q0 x))
+  Theorem truncated_gibbs_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    `{IsIntegrable0 : !IsIntegrable mu q} `{IsIntegrable1 : !IsIntegrable mu q0}
+    (tq : integral mu q = 1) (tq0 : integral mu q0 = 1)
+    (hne : ~ ae mu (fun x => q x = q0 x))
     : {c : R & prod (0 < c) (integral mu (fun x => Rmax (ln c) (ln (q x) - ln (q0 x)) * q0 x) < 0)}.
   Proof.
-    pose proof affinity_le_one as h1.
+    pose proof (affinity_le_one tq tq0) as h1.
     assert (hl : hellinger_affinity q q0 < 1).
     { destruct (Rle_lt_dec 1 (hellinger_affinity q q0)) as [k | k]; [| exact k].
-      destruct (hne (affinity_one_ae (Rle_antisym _ _ h1 k))). }
+      destruct (hne (affinity_one_ae tq tq0 (Rle_antisym _ _ h1 k))). }
     set (s := (1 - hellinger_affinity q q0) / 2).
     assert (sp : 0 < s) by (unfold s; linarith).
     exists (s * s). split; [exact (Rmult_lt_0_compat _ _ sp sp) |].
-    pose proof (truncated_gibbs (s * s) (Rmult_lt_0_compat _ _ sp sp)) as k.
+    pose proof (truncated_gibbs tq0 (s * s) (Rmult_lt_0_compat _ _ sp sp)) as k.
     rewrite (sqrt_square _ (Rlt_le_incl _ _ sp)) in k.
     assert (e : 2 * (hellinger_affinity q q0 - 1 + s) = hellinger_affinity q q0 - 1).
     { unfold s; cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
@@ -268,11 +289,9 @@ End Affinity.
 (** * 4. Examples *)
 
 (** A density's affinity with itself is its integral. *)
-Example affinity_self {X : Type} `{Measurable X}
+Example affinity_self `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (q : X -> R) (hq : forall x, 0 ≤ q x)
   : hellinger_affinity mu q q = integral mu q.
 Proof.
   unfold hellinger_affinity. apply ap, path_forall; intro x. exact (sqrt_square _ (hq x)).
 Qed.
-
-End Classical.

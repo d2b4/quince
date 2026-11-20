@@ -30,32 +30,32 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section LpModule.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p).
+    (mu : (X -> HProp) -> ennreal) (p : R) (hp : 1 ≤ p).
 
   (** * 1. The operations *)
 
-  Definition plus_lp : Plus (Lp mu p) := lp_plus mu p hp.
-  Definition zero_lp : Zero (Lp mu p) := lp_zero mu p.
-  Definition neg_lp : Neg (Lp mu p) := lp_neg mu p.
-  Definition scalar_lp : Scalar R (Lp mu p) := lp_scal mu p.
+  Definition plus_lp `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : Plus (Lp mu p) := lp_plus mu p hp.
+  Definition zero_lp `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : Zero (Lp mu p) := lp_zero mu p.
+  Definition neg_lp `{lem : ExcludedMiddle} `{ua : Univalence} : Neg (Lp mu p) := lp_neg mu p.
+  Definition scalar_lp `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : Scalar R (Lp mu p) := lp_scal mu p.
 
   #[local] Existing Instances plus_lp zero_lp neg_lp scalar_lp.
 
-  Example plus_lp_class (f g : LpFun mu p)
+  Example plus_lp_class `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f g : LpFun mu p)
     : lp_class mu p f + lp_class mu p g = lp_class mu p (lpf_plus mu p hp f g)
     := idpath.
 
-  Example scalar_lp_class (c : R) (f : LpFun mu p)
+  Example scalar_lp_class `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (c : R) (f : LpFun mu p)
     : scalar c (lp_class mu p f) = lp_class mu p (lpf_scal mu p c f)
     := idpath.
 
@@ -63,7 +63,8 @@ Section LpModule.
 
   Local Ltac pointwise := apply lp_class_eq, (ae_of_all mu); intros x; cbn; cring_paths.
 
-  Theorem isleftmodule_lp : IsLeftModule R (Lp mu p).
+  Theorem isleftmodule_lp `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : IsLeftModule R (Lp mu p).
   Proof.
     snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
       (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
@@ -83,5 +84,3 @@ Section LpModule.
   Qed.
 
 End LpModule.
-
-End Classical.

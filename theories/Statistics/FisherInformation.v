@@ -44,15 +44,10 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** [C² ≤ A B] when [A - 2 l C + l² B ≥ 0] for every [l] and [B ≥ 0]. *)
-Lemma quadratic_cauchy_schwarz (A B C : R) (hB : 0 ≤ B)
+Lemma quadratic_cauchy_schwarz `{lem : ExcludedMiddle} `{ua : Univalence} (A B C : R) (hB : 0 ≤ B)
   (h : forall l, 0 ≤ A - 2 * l * C + l * l * B)
   : C * C ≤ A * B.
 Proof.
@@ -82,11 +77,11 @@ Qed.
 Section Fisher.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Regular models *)
 
-  Class IsRegularModel (p p' : R -> X -> R) := {
+  Class IsRegularModel `{lem : ExcludedMiddle} `{ua : Univalence} (p p' : R -> X -> R) := {
     regular_measurable' : forall th, IsMeasurableMap (p' th) ;
     regular_pos : forall th x, 0 < p th x ;
     regular_integrable : forall th, IsIntegrable mu (p th) ;
@@ -94,26 +89,31 @@ Section Fisher.
     regular_derivative : forall th x, derivable_pt_lim (fun s => p s x) th (p' th x) }.
 
   (** The score [∂ log p / ∂θ = p' / p]. *)
-  Definition score (p p' : R -> X -> R) (th : R) (x : X) : R := p' th x / p th x.
+  Definition score `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p p' : R -> X -> R) (th : R) (x : X) : R := p' th x / p th x.
 
   (** [E_θ T = ∫ T p θ dμ]. *)
-  Definition model_expect (p : R -> X -> R) (th : R) (T : X -> R) : R
+  Definition model_expect `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R -> X -> R) (th : R) (T : X -> R) : R
     := integral mu (fun x => T x * p th x).
 
   (** [I(θ) = E_θ (score²)]. *)
-  Definition fisher_info (p p' : R -> X -> R) (th : R) : R
+  Definition fisher_info `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p p' : R -> X -> R) (th : R) : R
     := model_expect p th (fun x => score p p' th x * score p p' th x).
 
   (** * 2. A weighted Cauchy–Schwarz inequality *)
 
   Section CauchySchwarz.
 
-    Context (u v w : X -> R) (hw : forall x, 0 ≤ w x)
-      `{!IsMeasurableMap (fun x => u x * v x * w x)}
-      `{!IsIntegrable mu (fun x => u x * u x * w x)}
-      `{!IsIntegrable mu (fun x => v x * v x * w x)}.
+    Context (u v w : X -> R) (hw : forall x, 0 ≤ w x).
 
-    Lemma integrable_weighted_cross : IsIntegrable mu (fun x => u x * v x * w x).
+    Lemma integrable_weighted_cross `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      `{IsMeasurableMap0 : !IsMeasurableMap (fun x => u x * v x * w x)}
+      `{IsIntegrable0 : !IsIntegrable mu (fun x => u x * u x * w x)}
+      `{IsIntegrable1 : !IsIntegrable mu (fun x => v x * v x * w x)}
+      : IsIntegrable mu (fun x => u x * v x * w x).
     Proof.
       refine (integrable_dominated mu _ (fun x => u x * u x * w x + v x * v x * w x) _).
       intro x. refine (Rle_trans _ _ _ _ (Rle_abs _)).
@@ -134,7 +134,11 @@ Section Fisher.
     Qed.
 
     (** [(∫ u v w)² ≤ ∫ u² w · ∫ v² w]. *)
-    Theorem weighted_cauchy_schwarz
+    Theorem weighted_cauchy_schwarz `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      `{IsMeasurableMap0 : !IsMeasurableMap (fun x => u x * v x * w x)}
+      `{IsIntegrable0 : !IsIntegrable mu (fun x => u x * u x * w x)}
+      `{IsIntegrable1 : !IsIntegrable mu (fun x => v x * v x * w x)}
       : integral mu (fun x => u x * v x * w x) * integral mu (fun x => u x * v x * w x)
         ≤ integral mu (fun x => u x * u x * w x) * integral mu (fun x => v x * v x * w x).
     Proof.
@@ -163,13 +167,18 @@ Section Fisher.
 
   (** * 3. The score *)
 
-  Context `{HasTrChoice 0 nat} (p p' : R -> X -> R) `{!IsRegularModel p p'}.
+  Context `{HasTrChoice 0 nat} (p p' : R -> X -> R).
 
-  Lemma score_times (th : R) (x : X) : score p p' th x * p th x = p' th x.
+  Lemma score_times `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsRegularModel0 : !IsRegularModel p p'}
+    (th : R) (x : X) : score p p' th x * p th x = p' th x.
   Proof. unfold score. cfield_paths. exact (Rlt_neq _ (regular_pos th x)). Qed.
 
   (** [∫ p' θ = 0], differentiating [∫ p s = 1]. *)
-  Lemma integral_derivative_zero (th : R) (g : X -> R) `{!IsIntegrable mu g} (delta : R)
+  Lemma integral_derivative_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    `{IsRegularModel0 : !IsRegularModel p p'}
+    (th : R) (g : X -> R) `{!IsIntegrable mu g} (delta : R)
     (hdelta : 0 < delta) (hdom : forall s x, Rabs (s - th) < delta -> Rabs (p' s x) ≤ g x)
     : IsIntegrable mu (p' th) * (integral mu (p' th) = 0).
   Proof.
@@ -182,7 +191,9 @@ Section Fisher.
   Qed.
 
   (** The score has mean [0]. *)
-  Theorem score_mean (th : R) (g : X -> R) `{!IsIntegrable mu g} (delta : R)
+  Theorem score_mean `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsRegularModel0 : !IsRegularModel p p'}
+    (th : R) (g : X -> R) `{!IsIntegrable mu g} (delta : R)
     (hdelta : 0 < delta) (hdom : forall s x, Rabs (s - th) < delta -> Rabs (p' s x) ≤ g x)
     : model_expect p th (score p p' th) = 0.
   Proof.
@@ -191,7 +202,9 @@ Section Fisher.
   Qed.
 
   (** [d/dθ E_θ T = E_θ ((T - E_θ T) score)]. *)
-  Theorem score_covariance (T : X -> R) `{!IsMeasurableMap T} (th : R)
+  Theorem score_covariance `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsRegularModel0 : !IsRegularModel p p'}
+    (T : X -> R) `{!IsMeasurableMap T} (th : R)
     (hT : forall s, IsIntegrable mu (fun x => T x * p s x))
     (g gT : X -> R) `{!IsIntegrable mu g} `{!IsIntegrable mu gT} (delta : R) (hdelta : 0 < delta)
     (hdom : forall s x, Rabs (s - th) < delta -> Rabs (p' s x) ≤ g x)
@@ -217,7 +230,9 @@ Section Fisher.
   (** * 4. The Cramér–Rao bound *)
 
   (** [(d/dθ E_θ T)² ≤ Var_θ T · I(θ)]. *)
-  Theorem cramer_rao (T : X -> R) `{!IsMeasurableMap T} (th e : R)
+  Theorem cramer_rao `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    `{IsRegularModel0 : !IsRegularModel p p'}
+    (T : X -> R) `{!IsMeasurableMap T} (th e : R)
     (hT : forall s, IsIntegrable mu (fun x => T x * p s x))
     (g gT : X -> R) `{!IsIntegrable mu g} `{!IsIntegrable mu gT} (delta : R) (hdelta : 0 < delta)
     (hdom : forall s x, Rabs (s - th) < delta -> Rabs (p' s x) ≤ g x)
@@ -252,14 +267,17 @@ Section Fisher.
 
   (** * 5. Examples *)
 
-  Example score_at (th : R) (x : X) : score p p' th x = p' th x / p th x := idpath.
+  Example score_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (th : R) (x : X) : score p p' th x = p' th x / p th x := idpath.
 
-  Example fisher_info_at (th : R)
+  Example fisher_info_at `{lem : ExcludedMiddle} `{ua : Univalence} (th : R)
     : fisher_info p p' th
       = integral mu (fun x => score p p' th x * score p p' th x * p th x) := idpath.
 
   (** Under a regular model, [E_θ 1 = 1]. *)
-  Example model_expect_one (th : R) : model_expect p th (fun _ => 1) = 1.
+  Example model_expect_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsRegularModel0 : !IsRegularModel p p'}
+    (th : R) : model_expect p th (fun _ => 1) = 1.
   Proof.
     unfold model_expect.
     rewrite (ap (integral mu) (path_forall (fun x => 1 * p th x) (p th) (fun x => Rmult_1_l _))).
@@ -267,5 +285,3 @@ Section Fisher.
   Qed.
 
 End Fisher.
-
-End Classical.
