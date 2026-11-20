@@ -2765,6 +2765,15 @@ End InContextPreconditioned.
 **Split.** One batch, in `DeepLearning/InContextGD` or beside it; needs
 (a).
 
+**Landed (2026-11-20).** `DeepLearning/InContextPrecond`, beside
+`InContextGD`, follows the route. Tokens are `ahn_token x c`; one
+layer is `ahn_layer_step` (the label moves by
+`-(1/N) Σ_i c_i ⟨x_i, A x⟩`), from `lin_attn_values` (values
+`(0, v_i)` under any keys) and `sum_range_at` (a vector sum read at a
+coordinate). `ahn_forward_gd` uses `dot_transpose_apply` and
+`StageQPoint.dot_sum_range`. `(i < N)%nat` needs
+`Spaces.Nat.Core`.
+
 **Checked against.** Ahn et al., arXiv 2306.00297v2, pp. 3–5 and 33–34,
 and the LaTeX source of Lemma 1 and C.1; the transpose worked out here
 from (3), (4) and (8); the statements typechecked at `25c3dc2`, with
