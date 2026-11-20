@@ -41,7 +41,7 @@ Local Open Scope hierarchy_scope.
 
 Section Sample.
 
-  Context `{Funext} {X : Type} `{Finite X} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
+  Context {X : Type} `{Finite X} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R).
 
   Local Notation Φ := (feat φ).

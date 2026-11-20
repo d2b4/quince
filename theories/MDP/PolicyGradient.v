@@ -47,7 +47,7 @@ Local Open Scope hierarchy_scope.
 
 Section PolicyGradient.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (pol : R -> ListPolicy acts).
 
@@ -182,7 +182,7 @@ End PolicyGradient.
 (** A family constant in [u]: the integrand is 0, and so is the
     derivative. *)
 Example policy_gradient_constant `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+    {X : Type} `{Finite X} {A : X -> Type}
   (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
   (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (q : ListPolicy acts) (u : R) (s : X)
   : derivable_pt_lim (fun _ : R => pol_value t reward acts q γ hγ0 hγ1 s) u 0.

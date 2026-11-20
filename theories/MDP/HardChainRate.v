@@ -110,7 +110,7 @@ Section HardRate.
 
   (** * 2. Lemma 16 for the class *)
 
-  Context {S Ac : Type} `{Finite S} `{Finite Ac} (inhA : merely Ac) `{Funext}.
+  Context {S Ac : Type} `{Finite S} `{Finite Ac} (inhA : merely Ac) .
 
   (** For any estimator [f] of the [t] draws from [stay (s, a)], under
       the chain with [p ≡ p₀] or the one with [p ≡ p₀ + α] it misses the

@@ -49,7 +49,7 @@ Local Open Scope list_scope.
 
 Section Weight.
 
-  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 ≤ η) (hη2 : η ≤ 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -111,7 +111,7 @@ End Weight.
 
 Section Mei.
 
-  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
     (θ1 : B -> R) (c : R) (hc : 0 < c).

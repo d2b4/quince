@@ -62,7 +62,7 @@ Section HardPairs.
 
   (** Its optimal Q-value at the start of each pair. *)
   Definition hard_target `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
+      (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
       (m : S * Ac -> Bool) (z : S * Ac) : R
     := opt_q (hc_inh inhA) (hard_model hq0 hq1 hr0 hr1 m) hc_reward γ hγ0 hγ1 (hc_start (fst z); snd z).
 
@@ -70,7 +70,7 @@ Section HardPairs.
       of every pair's optimal Q-value with probability at least [1 - δ],
       then [1 - δ ≤ exp (-Σ_z exp (-1024 t_z ε² u³)/4)]. *)
   Theorem hard_lemma17 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
       (hr1 : p0 + α ≤ 1) (t : S * Ac -> nat) (f : pair_hist t -> S * Ac -> R) (δ : R)
     (hδ : forall m : S * Ac -> Bool,
         1 - δ ≤ prob (pair_space t p0 (p0 + α) hq0 hq1 hr0 hr1 m) (all_hit t f (hard_target hq0 hq1 hr0 hr1 m) ε))
@@ -110,7 +110,7 @@ End HardPairs.
 
 Example hard_target_value `{lem : ExcludedMiddle} `{ua : Univalence}
     (γ ε : R) (hγ1 : γ < 1) {S Ac : Type} `{Finite S} `{Finite Ac}
-  (inhA : merely Ac) `{Funext} (hq0 : 0 ≤ hard_p γ) (hq1 : hard_p γ ≤ 1)
+  (inhA : merely Ac) (hq0 : 0 ≤ hard_p γ) (hq1 : hard_p γ ≤ 1)
   (hr0 : 0 ≤ hard_p γ + hard_alpha γ ε) (hr1 : hard_p γ + hard_alpha γ ε ≤ 1) (hγ0 : 0 ≤ γ)
   (m : S * Ac -> Bool) (z : S * Ac)
   : hard_target γ ε hγ1 inhA hγ0 hq0 hq1 hr0 hr1 m z

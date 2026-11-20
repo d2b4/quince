@@ -105,7 +105,7 @@ Section HardChain.
 
   (** * 3. The optimal value and Q-function *)
 
-  Context `{Funext} (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
+  Context (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
   Local Notation V := (opt_value hc_inh hc_trans hc_reward γ hγ0 hγ1).
 

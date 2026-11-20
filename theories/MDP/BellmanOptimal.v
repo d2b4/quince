@@ -102,7 +102,6 @@ Section Optimal.
 
   (** * 3. The optimal value and value iteration *)
 
-  Context `{Funext}.
 
   Definition opt_value `{lem : ExcludedMiddle} `{ua : Univalence} : X -> R
     := (banach_fixed_point sup_dist γ bellman_max_op (tr (fun _ => 0))).1.

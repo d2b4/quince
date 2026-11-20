@@ -47,7 +47,7 @@ Local Open Scope list_scope.
 
 Section BackwardInduction.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ).
 
@@ -69,7 +69,7 @@ Section BackwardInduction.
     | S n' => fun r => fst r :: rules_list (snd r)
     end.
 
-  Fixpoint finite_rules (n : nat) : Finite (rules n) :=
+  Fixpoint finite_rules `{Funext} (n : nat) : Finite (rules n) :=
     match n with
     | O => finite_unit
     | S n' => @finite_prod _ _ _ (finite_rules n')
@@ -155,7 +155,7 @@ Example rules_list_two `{Funext} {X : Type} {A : X -> Type} (ρ σ : DecRule (A 
 Proof. reflexivity. Qed.
 
 (** One state, one action paid [r]: one step is worth [r]. *)
-Example opt_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (r γ : R)
+Example opt_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} (r γ : R)
   : opt_fin (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ 1 (pmf_ret tt)
     = r.
@@ -170,7 +170,7 @@ Proof.
   unfold step_reward. rewrite pmf_expect_ret. cring_paths.
 Qed.
 
-Example max_ltv_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (r γ : R) (hγ0 : 0 ≤ γ)
+Example max_ltv_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} (r γ : R) (hγ0 : 0 ≤ γ)
   : max_ltv_fin (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ 1 (pmf_ret tt)
     = r.

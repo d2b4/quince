@@ -56,7 +56,7 @@ Definition avg_reward {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
 
 Section AverageReward.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (acts : forall s, list (A s)) (pol : R -> ListPolicy acts)
     (d : R -> Pmf X).
 
@@ -167,7 +167,7 @@ Qed.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (acts : forall s, list (A s)) (pol : R -> ListPolicy acts)
     (d : R -> Pmf X) (u : R) {m : nat} {δ : R} {ν : Pmf X} (hm : (1 <= m)%nat) (hδ : 0 < δ)
     (hδ1 : δ ≤ 1).

@@ -65,17 +65,17 @@ Local Open Scope hierarchy_scope.
 
 (** [Y (m + k) ≤ c] for every [m]. *)
 Definition tail_le `{ua : Univalence}
-    `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat) : X -> HProp
+    {X : Type} (Y : nat -> X -> R) (c : R) (k : nat) : X -> HProp
   := inf_seq (fun m => preimage (Y (m + k)%nat) (ray_le c)).
 
-Lemma tail_le_succ `{ua : Univalence} `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat)
+Lemma tail_le_succ `{ua : Univalence} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat)
   : subset (tail_le Y c k) (tail_le Y c (S k)).
 Proof.
   intros z h m. change (Y (m + S k)%nat z ≤ c). rewrite nat_add_succ_r. exact (h (S m)).
 Qed.
 
 Example tail_le_const `{ua : Univalence}
-    `{Funext} {X : Type} (c : R) (k : nat) (z : X) : tail_le (fun _ _ => c) c k z
+    {X : Type} (c : R) (k : nat) (z : X) : tail_le (fun _ _ => c) c k z
   := fun _ => Rle_refl c.
 
 Section Tails.

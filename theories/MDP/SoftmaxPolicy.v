@@ -166,7 +166,7 @@ Proof. positivity. Qed.
 
 Section SoftmaxGradient.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
     (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
     (θ d : forall s, A s -> R) (u : R).

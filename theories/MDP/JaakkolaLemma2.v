@@ -64,7 +64,7 @@ Section Lemma2.
   Qed.
 
   Lemma clip_run_multiple `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (C : R) (G : nat -> (Fin n -> R) -> Fin n -> R)
+      (n : nat) (C : R) (G : nat -> (Fin n -> R) -> Fin n -> R)
       (hG : forall t (b : R) (v : Fin n -> R), 0 ≤ b -> forall i, G t (fun j => b * v j) i = b * G t v i)
       (x xc : nat -> Fin n -> R) (hx : forall t i, x (S t) i = G t (x t) i)
       (hxc0 : forall i, xc 0%nat i = clip n C (x 0%nat) i)
@@ -78,7 +78,7 @@ Section Lemma2.
   Qed.
 
   Lemma clip_run_norm `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (C : R) (G : nat -> (Fin n -> R) -> Fin n -> R)
+      (n : nat) (C : R) (G : nat -> (Fin n -> R) -> Fin n -> R)
       (hG : forall t (b : R) (v : Fin n -> R), 0 ≤ b -> forall i, G t (fun j => b * v j) i = b * G t v i)
       (x xc : nat -> Fin n -> R) (hx : forall t i, x (S t) i = G t (x t) i)
       (hxc0 : forall i, xc 0%nat i = clip n C (x 0%nat) i)
@@ -91,7 +91,7 @@ Section Lemma2.
 
   (** Below the radius the clip does nothing, so the factor stays. *)
   Lemma clip_run_factor_fix `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (C : R) (hC : 0 < C) (G : nat -> (Fin n -> R) -> Fin n -> R)
+      (n : nat) (C : R) (hC : 0 < C) (G : nat -> (Fin n -> R) -> Fin n -> R)
       (x xc : nat -> Fin n -> R) (hxc : forall t i, xc (S t) i = clip n C (G t (xc t)) i)
       (t : nat) (h : vmax_abs n (xc (S t)) < C)
     : clip_run_factor n C G x xc (S t) = (clip_run_factor n C G x xc) t.
@@ -105,7 +105,7 @@ Section Lemma2.
   (** * 2. Lemma 2, pointwise *)
 
   Theorem jaakkola_lemma2_pt `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (C : R) (hC : 0 < C) (G : nat -> (Fin n -> R) -> Fin n -> R)
+      (n : nat) (C : R) (hC : 0 < C) (G : nat -> (Fin n -> R) -> Fin n -> R)
       (hG : forall t (b : R) (v : Fin n -> R), 0 ≤ b -> forall i, G t (fun j => b * v j) i = b * G t v i)
       (x xc : nat -> Fin n -> R) (hx : forall t i, x (S t) i = G t (x t) i)
       (hxc0 : forall i, xc 0%nat i = clip n C (x 0%nat) i)

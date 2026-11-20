@@ -59,18 +59,18 @@ Local Open Scope hierarchy_scope.
 
 (** [Y m ≤ c] for every [m] from some point on. *)
 Definition eventually_le `{ua : Univalence}
-    `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) : X -> HProp
+    {X : Type} (Y : nat -> X -> R) (c : R) : X -> HProp
   := sup (fun N => tail_le Y c N).
 
 Lemma eventually_le_mono `{ua : Univalence}
-    `{Funext} {X : Type} (Y : nat -> X -> R) (c c' : R) (h : c ≤ c')
+    {X : Type} (Y : nat -> X -> R) (c c' : R) (h : c ≤ c')
   : subset (eventually_le Y c) (eventually_le Y c').
 Proof.
   intros z w. refine (Trunc_functor _ _ w). intros [N t]. exact (N; fun m => Rle_trans _ _ _ (t m) h).
 Qed.
 
 Example eventually_le_const `{ua : Univalence}
-    `{Funext} {X : Type} (c : R) (z : X) : eventually_le (fun _ _ => c) c z
+    {X : Type} (c : R) (z : X) : eventually_le (fun _ _ => c) c z
   := tr (0%nat; tail_le_const c 0 z).
 
 (** The geometric bounds [C (1 + ε)⁻ᵏ]. *)

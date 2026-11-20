@@ -57,7 +57,7 @@ Local Open Scope hierarchy_scope.
 
 Section RuleLoss.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t u : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
     (n : nat) (ρ : R) (hρ0 : 0 < ρ).

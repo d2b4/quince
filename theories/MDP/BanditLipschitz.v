@@ -82,7 +82,6 @@ Section Lipschitz.
 
   (** * 2. The mean Lipschitz in the scores *)
 
-  Context `{Funext}.
 
   Theorem bandit_mean_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
       (θ u f : B -> R) (m c M : R)

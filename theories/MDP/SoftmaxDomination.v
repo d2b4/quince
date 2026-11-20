@@ -58,7 +58,7 @@ Local Open Scope list_scope.
 
 Section Domination.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, DecidablePaths (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, DecidablePaths (A s)}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (θ : forall s, A s -> R)

@@ -65,7 +65,7 @@ Local Open Scope hierarchy_scope.
 
 Section PolicyGradientAverage.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (acts : forall s, list (A s)) (pol : R -> ListPolicy acts)
     (d : R -> Pmf X).
 
@@ -225,7 +225,7 @@ End PolicyGradientAverage.
 (** A family constant in [v]: the integrand is 0, and so is the
     derivative of the average reward. *)
 Example avg_policy_gradient_constant `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+    {X : Type} `{Finite X} {A : X -> Type}
   (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
   (q : ListPolicy acts) (d0 : Pmf X) (hst : is_stationary d0 (pol_chain t acts q)) (u : R)
   {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (pol_chain t acts q) m δ ν)

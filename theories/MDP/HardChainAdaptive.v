@@ -136,7 +136,7 @@ Section HardAdaptive.
 
   (** The optimal Q-value of [m] at the start of [z], by [m z]. *)
   Lemma hard_target_eq `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
+      (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
       (m : S * Ac -> Bool) (z : S * Ac)
     : (target hq0 hq1 hr0 hr1) m z = γ / (1 - γ * (if m z then p0 + α else p0)).
   Proof.
@@ -151,7 +151,7 @@ Section HardAdaptive.
       probabilities summing to at least
       [exp (-2048 ε² u³ E₀[T_z]) / 2]. *)
   Theorem hard_adaptive_lemma16 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
       (hr1 : p0 + α ≤ 1) (sel : sampler (S * Ac)) (T : nat)
     (f : hist T -> S * Ac -> R) (z : S * Ac)
     : exp (- (2 * (4 * 4 * 4 * 4 * 4 * (ε * ε * (u * u * u))) * mean_visits (law all_low) sel z T))
@@ -184,7 +184,7 @@ Section HardAdaptive.
       probability at most [δ] under every model draws
       [T ≥ N ln (1/(4δ)) / (2048 ε² u³)] times in all. *)
   Theorem hard_adaptive_theorem3 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
       (hr1 : p0 + α ≤ 1) (sel : sampler (S * Ac)) (T : nat)
     (f : hist T -> S * Ac -> R) (δ : R) (hδ0 : 0 < δ) (hN : 0 < INR (fcard (S * Ac)))
     (hδ : forall (m : S * Ac -> Bool) (z : S * Ac),

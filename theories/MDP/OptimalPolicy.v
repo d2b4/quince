@@ -52,7 +52,7 @@ Section Coinduction.
 
   (** The iterates from [W] tend to [V] at each point. *)
   Lemma iter_near_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
+      {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
       `{IsContraction0 : !IsContraction sup_dist k F} (V : X -> R) (fV : F V = V)
       (W : X -> R) (x : X) (e : R) (p : 0 < e)
     : merely {n : nat & Rdist (V x) (nat_iter n F W x) < e}.
@@ -65,7 +65,7 @@ Section Coinduction.
   Qed.
 
   Theorem contraction_coinduction_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
+      {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
       `{IsContraction0 : !IsContraction sup_dist k F}
       (mono : forall W W', (forall x, W x ≤ W' x) -> forall x, F W x ≤ F W' x) (V : X -> R)
       (fV : F V = V) (W : X -> R) (h : forall x, W x ≤ F W x) (x : X)
@@ -84,7 +84,7 @@ Section Coinduction.
   Qed.
 
   Theorem contraction_coinduction_ge `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
+      {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
       `{IsContraction0 : !IsContraction sup_dist k F}
       (mono : forall W W', (forall x, W x ≤ W' x) -> forall x, F W x ≤ F W' x) (V : X -> R)
       (fV : F V = V) (W : X -> R) (h : forall x, F W x ≤ W x) (x : X)
@@ -106,7 +106,7 @@ End Coinduction.
 
 Section OptimalPolicy.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 

@@ -43,7 +43,7 @@ Local Open Scope hierarchy_scope.
 
 Section Bounds.
 
-  Context `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
+  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
     (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R)
     (γ : R) {n : nat} (φ : X -> Fin n -> R) (θs : Fin n -> R).
 
@@ -237,7 +237,7 @@ End Bounds.
 
 (** At [θ = θs] the perturbation [H] vanishes. *)
 Example td_H_at_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+    {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
   {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
   (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs : Fin n -> R) (x : X)
@@ -249,7 +249,7 @@ Qed.
 
 (** The constant [KH] is at least one. *)
 Example td_KH_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+    {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
   {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
   (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs : Fin n -> R)

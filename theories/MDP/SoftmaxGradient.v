@@ -41,7 +41,7 @@ Local Open Scope list_scope.
 
 Section Visits.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule (A := A)).
 
   Local Notation D := (disc_expect t γ hγ0 hγ1 σ).
@@ -88,7 +88,7 @@ End Visits.
 
 Section Gradient.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+  Context {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R).
@@ -174,7 +174,7 @@ End Gradient.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (a0 : forall s, A s) (γ : R) (hγ0 : 0 ≤ γ)
     (hγ1 : γ < 1) (μ θ : X -> R).
 

@@ -68,7 +68,7 @@ Section Bandit.
       (θ : B -> R) (a : B) : bandit_grad l r' θ a = - bandit_grad l r θ a.
   Proof. unfold bandit_grad. rewrite bandit_value_reflect. cring_paths. Qed.
 
-  Context `{Funext}
+  Context
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1).
 
   (** The upper half of lemma 2, with the constant 1. *)
@@ -139,7 +139,7 @@ Section Mdp.
     cfield_paths. repeat split; positivity.
   Qed.
 
-  Context `{Funext} (ne : forall s, acts s <> nil) (θ u : forall s, A s -> R).
+  Context (ne : forall s, acts s <> nil) (θ u : forall s, A s -> R).
 
   Local Notation dir rw := (softmax_dir t rw acts ne γ hγ0 hγ1 θ u).
 

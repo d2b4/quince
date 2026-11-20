@@ -103,25 +103,22 @@ None open.
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
 **S15-18: `Funext` bound beside `Univalence`, which gives it.**
-- 306 declarations in 72 files of `MDP/` take both a `Funext` and a
-  `Univalence` hypothesis (`About`, over every declaration of the
-  directory), as `BellmanPolicy.bellman_fixed_unique` does: a section's
-  `` Context `{Funext} `` and the declaration's own `` `{ua : Univalence} ``,
-  which the cuts brought to every result over `R`. Coq-HoTT's instance
-  `Univalence_implies_Funext` gives the first from the second. A grep
-  finds about 360 files library-wide with a `Funext` in a section
-  `Context` and declarations binding `ua`, most in `Differential/` (86),
-  `MDP/` (67), `DeepLearning/` (50), `Analysis/` (29), `Tensor/` (23) and
-  `Topology/` (22).
+- Declarations take both a `Funext` and a `Univalence` hypothesis: a
+  section's `` Context `{Funext} `` and the declaration's own
+  `` `{ua : Univalence} ``, which the cuts brought to every result over
+  `R`. Coq-HoTT's instance `Univalence_implies_Funext` gives the first
+  from the second. `MDP/` is done; a grep finds about 290 files elsewhere
+  with a `Funext` in a section `Context` and declarations binding `ua`,
+  most in `Differential/` (86), `DeepLearning/` (50), `Analysis/` (29),
+  `Tensor/` (23) and `Topology/` (22).
 - Every statement over them carries a needless hypothesis, and a caller
   must supply both; each new file copies the pattern.
-- *Fix:* per file, remove `Funext` from the section `Context`s and give
-  `` `{Funext} `` to the declarations that use it and bind no `ua`;
-  `About` may change only by the dropped binder, and callers that pass
-  arguments by position are fixed by name. `BellmanPolicy` compiles with
-  its `` Context `{Funext} `` (line 89) deleted. Too many files for one
-  batch: one batch per directory, `MDP/` first, each by script, then the
-  build.
+- *Fix, one batch per directory,* as the `MDP/` batch did: remove `Funext` from the section `Context`s, and from the
+  binders of declarations that bind `ua`; give `` `{Funext} `` to the
+  declarations that use it and bind no `ua`, found by the build (a
+  `Context` hypothesis that needs it moves onto the declarations that use
+  it). `About` of every declaration of the directory, before and after,
+  may differ only by the dropped binder.
 
 **S15-19: map rows and headers on `Funext` and `Univalence` that the files no longer match.**
 - Section 15's rows Markov decision processes (a), (b1), (b3) and (c)

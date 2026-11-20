@@ -86,7 +86,6 @@ Section Bellman.
     : bellman_op σ (ltv t reward σ γ hγ0 hγ1) s = ltv t reward σ γ hγ0 hγ1 s.
   Proof. exact (ltv_corec t reward σ γ hγ0 hγ1 s)^. Qed.
 
-  Context `{Funext}.
 
   Theorem ltv_bellman_fixed `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule)
     : bellman_op σ (ltv t reward σ γ hγ0 hγ1) = ltv t reward σ γ hγ0 hγ1.

@@ -34,7 +34,7 @@ Local Open Scope hierarchy_scope.
 
 Section FiniteSelect.
 
-  Context `{Funext} {Y : Type} `{Finite Y}.
+  Context {Y : Type} `{Finite Y}.
 
   Lemma fsum_select `{ua : Univalence}
       (f : Y -> R) (y : Y) : f y = fsum (fun x => f x * point_ind y x).
@@ -93,7 +93,7 @@ Lemma dot_minus_r `{ua : Univalence} {n : nat} (u v w : Fin n -> R)
 Proof. unfold dot. rewrite sum_fin_minus. apply sum_fin_ext. intro j. cring_paths. Qed.
 
 Lemma dot_plus_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (u v : Fin n -> R)
+    {n : nat} (u v : Fin n -> R)
   : dot (fun j => u j + v j) (fun j => u j + v j) ≤ 3 * dot u u + 3 * dot v v.
 Proof.
   pose proof (dot_step u v 1) as e.

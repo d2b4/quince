@@ -96,7 +96,6 @@ Section Bounds.
 
   (** * 3. The ascent inequality *)
 
-  Context `{Funext}.
 
   Theorem bandit_ascent `{lem : ExcludedMiddle} `{ua : Univalence} (θ u : B -> R)
     : bandit_value l r θ + list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)
@@ -146,7 +145,7 @@ End Bounds.
 
 Section Examples.
 
-  Context `{Funext} {B : Type} (b : B) (r θ u : B -> R).
+  Context {B : Type} (b : B) (r θ u : B -> R).
 
   (** On a one-arm support the ascent inequality reads
       [r b + 0 - u(b)² / 2 ≤ r b]. *)

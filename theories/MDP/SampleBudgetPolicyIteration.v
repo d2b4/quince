@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 Section PolicyIteration.
 
   Context `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+      {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
@@ -225,7 +225,7 @@ End PluginPolicyIteration.
 
 (** A rule greedy for its own value, repeated, is a policy iteration. *)
 Example policy_iteration_const `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+    {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
   (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule)
   (g : IsGreedy t reward γ (ltv t reward σ γ hγ0 hγ1) σ)

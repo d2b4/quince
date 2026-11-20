@@ -191,10 +191,10 @@ End Arithmetic.
 
 Section RuleLevel.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}.
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}.
 
   #[local] Existing Instance OptimalSampleComplexity.finite_pairs.
-  #[local] Instance finite_rules_level : Finite (DecRule (A := A)) := finite_forall A.
+  #[local] Instance finite_rules_level `{Funext} : Finite (DecRule (A := A)) := finite_forall A.
 
   Local Notation K := (INR (fcard (DecRule (A := A) * {x : X & A x}))).
 
@@ -202,9 +202,7 @@ Section RuleLevel.
       state-action pair. *)
   Definition rule_level `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) : R := ln (4 * K / δ).
 
-  Context (hK : 0 < K).
-
-  Lemma rule_level_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  Lemma rule_level_pos `{lem : ExcludedMiddle} `{ua : Univalence} (hK : 0 < K)
       (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) : 0 < rule_level δ.
   Proof.
     unfold rule_level. rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
@@ -221,7 +219,7 @@ Section RuleLevel.
     rewrite (ltac:(cring_paths) : 4 * K * 1 = 4 * K) in h. linarith.
   Qed.
 
-  Lemma fsum_rule_level `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) (hδ0 : 0 < δ)
+  Lemma fsum_rule_level `{lem : ExcludedMiddle} `{ua : Univalence} (hK : 0 < K) (δ : R) (hδ0 : 0 < δ)
     : fsum (fun _ : DecRule (A := A) * {x : X & A x} => 2 * exp (- rule_level δ)) = δ / 2.
   Proof.
     assert (hx : 0 < 4 * K / δ).
@@ -238,7 +236,7 @@ End RuleLevel.
 
 (** At [δ = 4K] the rules' level is [ln 1 = 0]. *)
 Example rule_level_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+    {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
   (hK : 0 < INR (fcard (DecRule (A := A) * {x : X & A x})))
   : rule_level (A := A) (4 * INR (fcard (DecRule (A := A) * {x : X & A x}))) = 0.
 Proof.

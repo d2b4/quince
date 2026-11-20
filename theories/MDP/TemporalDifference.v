@@ -78,7 +78,7 @@ End Iterates.
 
 Section Value.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (σ : forall s, A s) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
   Local Notation inh1 := (fun _ : X => tr tt : merely Unit).

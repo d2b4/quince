@@ -236,7 +236,7 @@ End Weighted.
 (** * 4. Examples *)
 
 (** With weights [1] and [2], [max(|1 · 1|, |2 · (-1)|) = 2]. *)
-Example wmax_abs_two `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example wmax_abs_two `{lem : ExcludedMiddle} `{ua : Univalence}
   : wmax_abs 2 (fun i => match i with inl _ => 1 | inr _ => 1 + 1 end)
       (fun i => match i with inl _ => 1 | inr _ => - (1 : R) end) = 1 + 1.
 Proof.

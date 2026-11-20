@@ -109,7 +109,7 @@ Section HardBound.
       least [1 - δ] under every model, [0 < δ ≤ 1/2], draws
       [T ≥ N ln (N/(16δ)) / (2048 ε² u³)] times in all. *)
   Theorem hard_theorem3 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
       (hr1 : p0 + α ≤ 1) (t : S * Ac -> nat) (f : pair_hist t -> S * Ac -> R) (δ : R)
     (hδ0 : 0 < δ) (hδ1 : δ ≤ / 2) (hN : 0 < INR (fcard (S * Ac)))
     (hδ : forall m : S * Ac -> Bool,

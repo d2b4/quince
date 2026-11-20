@@ -123,7 +123,6 @@ Section QValues.
 
   (** * 3. The optimal Q-function *)
 
-  Context `{Funext}.
 
   Local Notation V := (opt_value inh t reward γ hγ0 hγ1).
 
@@ -212,7 +211,7 @@ Qed.
 
 (** The same process: the optimal Q-function is that Q-value too. *)
 Example opt_q_constant `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+    (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : opt_q (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ hγ0 hγ1 (tt; tt) * (1 - γ) = r.
 Proof.

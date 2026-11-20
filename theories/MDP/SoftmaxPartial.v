@@ -66,7 +66,7 @@ Qed.
 
 Section Partials.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, DecidablePaths (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, DecidablePaths (A s)}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (θ : forall s, A s -> R)
@@ -79,7 +79,7 @@ Section Partials.
   Local Notation Dθ := (disc_expect (pol_kernel t acts pol) γ hγ0 hγ1 pol_rule).
 
   (** The direction of the single score [θ(x, σ x)]. *)
-  Definition score_coord (x : X) : forall y, A y -> R
+  Definition score_coord `{Funext} (x : X) : forall y, A y -> R
     := fun y a => if dec_paths x y then (if dec_paths (σ y) a then 1 else 0) else 0.
 
   (** The value of the scores [θ'] from [μ]. *)
@@ -149,19 +149,19 @@ End Partials.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, DecidablePaths (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, DecidablePaths (A s)}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (θ : forall s, A s -> R) (σ : DecRule (A := A)).
 
   (** The coordinate direction of [x] is 1 at [(x, σ x)] and 0 off [x]. *)
-  Example score_coord_own (x : X) : score_coord σ x x (σ x) = 1.
+  Example score_coord_own `{Funext} (x : X) : score_coord σ x x (σ x) = 1.
   Proof.
     unfold score_coord. destruct (dec_paths x x) as [q | q]; [| destruct (q idpath)].
     destruct (dec_paths (σ x) (σ x)) as [r | r]; [reflexivity | destruct (r idpath)].
   Qed.
 
-  Example score_coord_off (x y : X) (a : A y) (n : x <> y) : score_coord σ x y a = 0.
+  Example score_coord_off `{Funext} (x y : X) (a : A y) (n : x <> y) : score_coord σ x y a = 0.
   Proof. unfold score_coord. destruct (dec_paths x y) as [q | q]; [destruct (n q) | reflexivity]. Qed.
 
   (** With no start weight there is no value and no gradient. *)

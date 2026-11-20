@@ -139,7 +139,6 @@ Section TDMean.
     rewrite e. linarith.
   Qed.
 
-  Context `{Funext}.
 
   Theorem td_fixed_unique `{lem : ExcludedMiddle} `{ua : Univalence}
       (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ < 1)

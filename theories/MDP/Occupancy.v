@@ -37,7 +37,7 @@ Local Open Scope hierarchy_scope.
 
 Section Occupancy.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
   (** The discounted occupancy [d^σ_ρ(x)] of [x] under [σ] from [ρ]. *)
@@ -98,7 +98,7 @@ End Occupancy.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule (A := A)).
 
   (** From the start weights 0 nothing is occupied. *)

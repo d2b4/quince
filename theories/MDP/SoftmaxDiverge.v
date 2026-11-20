@@ -45,7 +45,7 @@ Proof. linarith. Qed.
 
 Section Tends.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
     (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
     (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
@@ -93,7 +93,7 @@ End Tends.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
     (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
     (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)

@@ -44,7 +44,7 @@ Local Open Scope hierarchy_scope.
 
 Section Compare.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
   Local Notation ltv σ := (ltv t reward σ γ hγ0 hγ1).
@@ -106,7 +106,7 @@ End Compare.
 (** * 4. Examples *)
 
 Example one_action_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+    (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : ltv (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) (fun _ => tt)
       γ hγ0 hγ1
     = opt_value (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)

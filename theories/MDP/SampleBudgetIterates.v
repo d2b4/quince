@@ -44,7 +44,7 @@ Local Open Scope hierarchy_scope.
 
 Section Iterates.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
@@ -211,7 +211,7 @@ End PluginIterates.
 
 (** No iterations leave the zero function. *)
 Example value_iterate_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+    {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (s : X)
   : value_iterate inh t reward γ 0 s = 0.
@@ -219,7 +219,7 @@ Proof. reflexivity. Qed.
 
 (** One iteration is the best expected one-step reward. *)
 Example value_iterate_one `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+    {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (s : X)
   : value_iterate inh t reward γ 1 s = bellman_max_op inh t reward γ (fun _ => 0) s.
