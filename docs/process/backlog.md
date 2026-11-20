@@ -178,6 +178,22 @@ folds it removes the line.
   Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
   sampling with a `log n` factor. Row (b), the far target over it,
   waits for it.
+- 2026-11-20: Dependence on initial data (g3b4c), section 23, is blocked,
+  and with it (g3b4) and section 24's Vector fields (d). The hint's route
+  globalizes the local flow with `PicardBox.box_field` and applies
+  `UniformDerivAlong.differentiable_dependence_continuous`, but that theorem
+  (like `LinearizeAlong.differentiable_dependence_deriv`) asks `f t`
+  differentiable at every `z`, with `IsContinuousDeriv` on all of `R × Rⁿ`,
+  and `box_field` composes with `ball_retract`, which is not differentiable
+  on the sphere `‖y − x₀‖ = δ`. Two routes, each more than one batch: (1)
+  versions of `LinearizeAlong`, `DependenceRemainder` and
+  `UniformDerivAlong` whose derivative hypotheses hold only in a tube about
+  the curve `φ x₀` and whose solutions start only near `x₀`, as Teschl's
+  proof uses them (pp. 46–47); (2) a smooth cutoff `χ f`, `χ = 1` near the
+  box, from `Differential/SmoothBump`, with the product rule in `x` and a
+  global Lipschitz bound from its compact support. The (g3b4) hint's step 3
+  says this; a row for whichever route is chosen, in section 23 before
+  (g3b4), would unblock it.
 - 2026-11-20: The divergence theorem, section 24, is blocked. Its row
   needs the Hodge star or a unit normal (Sjamaar, sections 2.4 and 8.3,
   per the hint), which no row holds and no candidate in

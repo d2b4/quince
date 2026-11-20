@@ -3736,7 +3736,11 @@ Teschl. F2 is stated on closed `I`, `B`, with `I` chosen so that `φ` exists on
    (`CkOnCompose.isckmapon_continuous`), `IsLocallyLipschitzField` by F3
    (`C1On.deriv_of_isckmapon` and `MeanValueIneq.lipschitz_near`), and
    `D_x f` jointly continuous (the rows of the derivative's matrix).
-3. (g3b4c) The derivative in `x` at each point of `I × I × B`: globalize the
+3. (g3b4c) The derivative in `x` at each point of `I × I × B`. Blocked as
+   written (backlog, 2026-11-20): `box_field` is not differentiable in `x` on
+   the sphere where `ball_retract` starts to act, and the theorem below asks
+   for a derivative at every `z`; the backlog line names two routes. As first
+   planned: globalize the
    local flow with (g2a2)'s `box_field`, so that
    `UniformDerivAlong.differentiable_dependence_continuous` applies (it
    discharges the uniform hypothesis, the bound and the continuity of
