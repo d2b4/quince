@@ -1130,9 +1130,13 @@ repository; the hint says which have a proof that compiled and which are
 
 ## Finitely presented algebras
 
-Ready after "Presented commutative rings". Every statement of this row
-is proved in a scratch file except `rpres_sum_base_equiv` and
-`isalgebra_ringhom`, which are `Admitted`.
+Landed 2026-11-19 as one batch, not the two sub-nodes the "Split"
+below proposes: C1 in `Algebra/RingPresentationSum.v`, C2 in
+`Algebra/RingPresentationBase.v`, C3 to C5 in
+`Algebra/FinitelyPresented.v`. `rpres_sum_base_equiv` and
+`isalgebra_ringhom`, `Admitted` in the scratch files, are proved; added
+are `isfinitelypresented_equiv` and `isfinitelypresented_self`
+(Mathlib's `equiv` and `self`) and `rpres_base_sol_equiv`.
 
 **Statements.**
 
