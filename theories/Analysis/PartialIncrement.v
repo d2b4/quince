@@ -30,7 +30,7 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
+From Quince.Analysis Require Import FunctionLimits Derivatives ExtremeValue MeanValue
   DirectionalDerivative Gradient.
 From Quince.Numbers Require Import Linarith.
 

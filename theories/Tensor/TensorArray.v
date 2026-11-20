@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid
+From Quince.Hierarchy Require Import List FinSets Operations Notations
   Ring CRingNormal CRingTactic.
 From Quince.Algebra Require Import Module ModuleHom Bilinear FreeModule Matrix
   MatrixTranspose.

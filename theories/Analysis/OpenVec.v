@@ -14,7 +14,7 @@
 
 From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.

@@ -23,8 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  AlgebraStructures.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Algebra Require Import GroupHom Subgroup SubgroupGenerated SymmetricGroup.
 
 (** * 1. Transpositions with the last place *)

@@ -120,39 +120,3 @@ backlog, and until then this gap is blocked.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S16-13: `Tensor/TensorArray` imports `Hierarchy/Monoid`, which it does not use.**
-- The file compiles without it, and `Print` of its declarations under
-  `Set Printing All` names no constant of the module (the method in the
-  backlog's line of 2026-11-20 on unused imports).
-- 152 files import `TensorArray`.
-- *Fix:* Waits: `Tensor/TensorArray`. Drop the import.
-
-**S16-14: `Tensor/IteratedPartials` imports `Hierarchy/Orders`, which it does not use.**
-- The file compiles without it, and `Print` of its declarations under
-  `Set Printing All` names no constant of the module (the method in the
-  backlog's line of 2026-11-20 on unused imports).
-- 122 files import `IteratedPartials`.
-- *Fix:* Waits: `Tensor/IteratedPartials`. Drop the import.
-
-**S16-15: `Analysis/OpenVec` imports `Hierarchy/Orders`, which it does not use.**
-- The file compiles without it, and `Print` of its declarations under
-  `Set Printing All` names no constant of the module (the method in the
-  backlog's line of 2026-11-20 on unused imports).
-- Section 16's row (b′) names the file; 178 files import it.
-- *Fix:* Waits: `Analysis/OpenVec`. Drop the import.
-
-**S16-16: `Analysis/PartialIncrement` imports `Analysis/Continuity`, which it does not use.**
-- The file compiles without it, and `Print` of its declarations under
-  `Set Printing All` names no constant of the module (the method in the
-  backlog's line of 2026-11-20 on unused imports).
-- Section 16's row (b′) names the file (`rpartial_local`); 203 files
-  import it.
-- *Fix:* Waits: `Analysis/PartialIncrement`. Drop the import.
-
-**S16-17: `Algebra/Transpositions` imports `Hierarchy/Operations`, `Monoid` and `AlgebraStructures`, which it does not use.**
-- The file compiles without them, and `Print` of its declarations under
-  `Set Printing All` names no constant of the three (the method in the
-  backlog's line of 2026-11-20 on unused imports).
-- Section 16's row The top exterior power (a) names the file; 106 files
-  import it.
-- *Fix:* Waits: `Algebra/Transpositions`. Drop the three imports.

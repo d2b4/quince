@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders.
+  Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives FrechetDerivative PartialIncrement.
