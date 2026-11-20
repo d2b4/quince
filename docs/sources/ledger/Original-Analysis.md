@@ -582,6 +582,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BoundedMultilinearComplete.v` | original over `Functional/BoundedMultilinearSpace`, `BoundedLinearComplete`; Wang 1.2, p. 3 [172] |
 | `theories/Functional/BoundedMultilinearCurry.v` | original over `Functional/BoundedMultilinearSpace`, `BoundedLinearSpace`, `Tensor/MultilinearExpand`; Wang 1.2, Exercise 4, p. 3 [173] |
 | `theories/Differential/DerivTower.v` | original over `Functional/BoundedMultilinearCurry`, `Differential/FDerivChain`; Wang 2.3, p. 7 [174] |
+| `theories/Differential/Schwarz.v` | original over `Differential/DerivTower`, `MeanValueCurve`, `MeanValueIneq`; Wang 2.3.1, p. 7 [175] |
 
 Notes:
 
@@ -759,3 +760,4 @@ Notes:
 172. (C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan University, dated 2012-04-26, 1.2, pp. 2–3, rendered 2026-11-20: a `k`-linear map continuous exactly when `f(x₁, …, x_k) ≤ C |x₁| ⋯ |x_k|` (written there without the norm on the left), its norm defined as for linear maps, `L(E₁, …, E_k; G)` a normed space, Banach when `G` is. Not in Wang: one space `E` for every argument; the norm as the supremum of ratios at a positive product, as `op_norm`; continuity not proved.)
 173. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 1.2, p. 3, rendered 2026-11-20: the natural bijective linear map `L(E₁, L(E₂, …, E_k; G)) → L(E₁, …, E_k; G)`, `f_φ(x₁, …, x_k) = φ(x₁)(x₂, …, x_k)`, and Exercise 4, that it is a norm preserving isomorphism. Not in Wang: the last argument curried, not the first; one space `E` for every argument.)
 174. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3, p. 7, rendered 2026-11-20: the second derivative as the derivative of `x ↦ f' (x)` into `L(E, L(E, F)) = L(E, E; F)`, for `f` in `C¹(U, F)`. Not in Wang: a tower of every order at once, with `f` total and only differentiable; `L(E, L^k)` identified with `L^(k+1)` by the last argument, where Wang uses the first; uniqueness and the towers of constants and bounded linear maps.)
+175. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.1, p. 7, rendered 2026-11-20: for `f` in `C²(U, F)`, `f''(x)(h, k) = f''(x)(k, h)`, through the limit of the second difference over `ts`. Not in Wang: the proof by the mean value inequality, so that `f` need only be differentiable with `f'` differentiable at `x`; the exchange of the last two arguments of `D (k + 2) x` in a tower.)

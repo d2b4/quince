@@ -1289,6 +1289,20 @@ Schwarz on it swaps the last two arguments of `D (S (S k)) x`. In
 `Differential/` files, `k.+1` parses as a truncation index; write
 `S k`.
 
+**Landed (c2)** (2026-11-20), `Differential/Schwarz`. `schwarz_core`
+takes `f` with derivative `A y` at every `y`, and `B` bilinear with
+`‖A (x + k) h - A x h - B h k‖ ≤ ε ‖k‖ c ‖h‖` near `x`, and gives
+`B u v = B v u`, by step 3's route: `mvi_curve` along
+`s ↦ f (x + (v + s u)) - f (x + s u) - s B u v`, then scaling by
+`t = δ / (‖u‖ + ‖v‖ + 1)`. `derivtower_swap_last` applies it to
+`y ↦ D k y vs`; the uniform bound comes from `bml_le` on the remainder in
+`L (k + 1)`. Abelian-group identities in `F` are rewrites with
+`abgroup_minus_interchange`, `abgroup_inv_op` and `group_inv_op_cancel_r`
+(no tactic covers them); give `monoid_unit_r` and `group_inv_unit` their
+`unit` (and `A`, `inv`) explicitly, or the rewrite picks the wrong term.
+Step 4, symmetry under every permutation, is row (c2a); it needs a
+transposition of adjacent arguments on `Fin k -> E`.
+
 **Split.** (c1) bounded multilinear maps (section 27 (b)), towers,
 `derivtower_one`, `derivtower_shift`; (c2) Schwarz and the symmetry of
 order `k`; (c3) Taylor with the little-o remainder; (c4) the integral
