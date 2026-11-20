@@ -3090,7 +3090,7 @@ F1 was checked by hand at `p (n) = n`, `c = 2`: `n / 2ⁿ` is `0, 1/2,
 - `Analysis/ComplexCauchy`: `C_cv`. `Complex/CSeriesAlgebra`: `C_cv_plus`,
   `C_cv_scal`, `C_cv_ext`.
 - `Analysis/ComplexModulus`: `Cmod_mult`, `Cmod_inv`, `Cmod_C_of_R`.
-  `Analysis/ComplexSeries`: `Cmod_npow`, `Cnpow_neq_0`.
+  `Analysis/ComplexSeries`: `Cmod_npow`; `Hierarchy/DecField`: `npow_nonzero`.
 - `Algebra/Polynomial`: `poly`. `Algebra/PolyEval`: `leval`, `eval`.
   `Complex/CPolyBound`: `poly_dominant`, the model for L5.
 - `Analysis/ComplexExp`: `Cexp_term`, `Cexp_coef`, `Cexp_abs`.
@@ -3109,7 +3109,7 @@ present.
   `Algebra/` only, but L4's proof wants `C_cv_plus` and `C_cv_scal`,
   which are in `Complex/`. So L2–L7 go in `Complex/`; L1 is real and
   goes in `Analysis/`.
-- Division. `cⁿ ≠ 0` (`Cnpow_neq_0`, from `|c| > 1`) is needed to take
+- Division. `cⁿ ≠ 0` (`npow_nonzero`, from `|c| > 1`) is needed to take
   the modulus of the quotient with `Cmod_inv`.
 
 **Split.** One session.

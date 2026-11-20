@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Hierarchy Require Import Operations Notations DecField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
@@ -95,15 +95,6 @@ Qed.
 
 (** * 3. Termwise bounds *)
 
-Lemma pow_inv `{lem : ExcludedMiddle} `{ua : Univalence}
-  (r : R) (r0 : 0 < r) (k : nat) : pow (/ r) k = / pow r k.
-Proof.
-  induction k as [| k IH].
-  - rewrite !pow_0. cfield_paths.
-  - rewrite !pow_S, IH. pose proof (pow_lt r k r0) as pk.
-    cfield_paths; repeat split; apply Rlt_neq; assumption.
-Qed.
-
 Lemma coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
   (a : nat -> R) (r M : R) (r0 : 0 < r) (hM : forall n, Rabs (a n) * pow r n ≤ M)
   (k : nat) : Rabs (a k) ≤ M / pow r k.
@@ -131,6 +122,7 @@ Proof.
   pose proof (Rle_trans _ _ _ (Rabs_pos y) hy) as rho0.
   refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (pow_le rho k rho0)
             (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p1) (coef_bound a r M r0 hM (S k)))) _).
-  right. rewrite pow_mult_distrib, pow_inv, pow_S by exact r0.
+  right. rewrite pow_mult_distrib,
+    <- (decfield_inv_npow r (Rlt_neq _ r0) k : / pow r k = pow (/ r) k), pow_S.
   cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.

@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle Types.Universe.
-From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
+From Quince.Hierarchy Require Import List Notations Field DecField Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus ComplexSeries.
@@ -39,7 +39,7 @@ Proof.
                 (C_derivable_pt_lim_const c z0)) as D.
   pose proof (C_derivable_continuous _ _ _
                 (C_derivable_pt_lim_comp _ _ _ _ _ D (C_derivable_pt_lim_npow k (z0 - c)))) as K.
-  exact (C_limit_inv _ _ _ (Cnpow_neq_0 _ n (S k)) K).
+  exact (C_limit_inv _ _ _ (npow_nonzero _ n (S k)) K).
 Qed.
 
 Section Coefficient.
@@ -84,7 +84,7 @@ Section Coefficient.
     assert (B : forall t, 0 ≤ t -> t ≤ 2 * pi
       -> Cmod (f (Ccircle c r t) / npow (Ccircle c r t - c) (S k)) ≤ M * / pow r (S k)).
     { intros t t1 t2.
-      rewrite Cmod_mult, (Cmod_inv _ (Cnpow_neq_0 _ (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) (S k))),
+      rewrite Cmod_mult, (Cmod_inv _ (npow_nonzero _ (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) (S k))),
         Cmod_npow, (Ccircle_dist c r t hr0).
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ PS)) (hM t t1 t2)). }
     pose proof (Ccircle_integral_bound _ c r _ hr0 _ ha B) as K.

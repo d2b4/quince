@@ -245,7 +245,7 @@ Proof.
     pose proof (Cconj_neq_0 w hw) as hv.
     assert (hl : (1 + Ci * C_of_R t : C) <> 0).
     { intro z. apply R1_neq_R0. refine (_ @ ap Re z). cbn. cring_paths. }
-    pose proof (Cnpow_neq_0 _ hl (S (j + j))) as hg.
+    pose proof (npow_nonzero _ hl (S (j + j))) as hg.
     set (s := Re (Cconj w * g)).
     assert (es : Cconj w * g = C_of_R s) by (apply path_C; [reflexivity | exact ht]).
     assert (hs : s <> 0).

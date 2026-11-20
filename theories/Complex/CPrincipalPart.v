@@ -84,7 +84,7 @@ Section Principal.
     : C_derivable_pt_lim (fun w => / npow (w - p) k) z
         (- (npow_sub_deriv p k z / (npow (z - p) k * npow (z - p) k))).
   Proof.
-    exact (C_derivable_pt_lim_inv _ z _ (Cnpow_neq_0 _ (C_sub_neq z p n) k)
+    exact (C_derivable_pt_lim_inv _ z _ (npow_nonzero _ (C_sub_neq z p n) k)
              (C_derivable_npow_sub p k z)).
   Qed.
 
@@ -119,7 +119,7 @@ Section Principal.
     assert (nk : C_of_R (INR (S j)) <> 0).
     { intro e. assert (e' : INR (S j) = 0) by exact (ap Re e).
       pose proof (INR_S_pos j) as q. rewrite e' in q. exact (Rlt_irrefl _ q). }
-    exact (inv_npow_algebra _ _ _ nk nv (Cnpow_neq_0 _ nv j)).
+    exact (inv_npow_algebra _ _ _ nk nv (npow_nonzero _ nv j)).
   Qed.
 
   Lemma Cinv_npow_closed `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -195,7 +195,7 @@ Section Principal.
       pose proof (he z dz n) as E.
       rewrite (C_slope_off _ _ _ _ n) in E.
       pose proof (C_sub_neq z p n) as nv.
-      pose proof (Cnpow_neq_0 _ nv m) as nX.
+      pose proof (npow_nonzero _ nv m) as nX.
       cbn [npow] in E |- *.
       assert (e : (g z - g p) / (z - p) / npow (z - p) m
                   = (g z - g p) * / ((z - p) * npow (z - p) m)).

@@ -82,8 +82,8 @@ Section Analytic.
   Lemma Cinv_npow_S `{lem : ExcludedMiddle} `{ua : Univalence} (v : C) (n : nat) (hv : v <> 0)
     : / npow v n = v * / npow v (S n).
   Proof.
-    pose proof (Cnpow_neq_0 v hv n) as nV.
-    pose proof (Cnpow_neq_0 v hv (S n)) as nS.
+    pose proof (npow_nonzero v hv n) as nV.
+    pose proof (npow_nonzero v hv (S n)) as nS.
     pose proof (Cdiv_mult_cancel 1 _ nV) as A.
     pose proof (Cdiv_mult_cancel 1 _ nS) as B.
     change (npow v (S n)) with (v * npow v n) in *.
@@ -160,7 +160,7 @@ Section Analytic.
   Proof.
     pose proof (Rlt_le_incl _ _ hr) as hr0.
     pose proof (Ccircle_sub_neq c z r t hz) as nw.
-    pose proof (Cnpow_neq_0 _ (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) n) as nV.
+    pose proof (npow_nonzero _ (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) n) as nV.
     pose proof (Cmod_nonneg (z - c)) as Nu.
     assert (pd : 0 < r - Cmod (z - c)) by linarith.
     pose proof (Ccircle_away c z r _ t hr0 (Rle_refl _)) as A.

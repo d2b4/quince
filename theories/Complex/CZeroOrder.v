@@ -86,7 +86,7 @@ Section ZeroOrder.
       refine (Ccircle_integral_ext _ _ a s 0 (fun t => _)
                 (Ccircle_integral_disc g a _ s s0 sr
                    (fun w hw => (_; hg w (Cdisc_ball c a w R0 hw))))).
-      pose proof (Cnpow_neq_0 _ (C_sub_neq _ _ (Ccircle_center_neq a s t ps)) (S k)) as n.
+      pose proof (npow_nonzero _ (C_sub_neq _ _ (Ccircle_center_neq a s t ps)) (S k)) as n.
       rewrite (eg (Ccircle a s t)).
       transitivity ((npow (Ccircle a s t - a) (S k) * / npow (Ccircle a s t - a) (S k))
                     * g (Ccircle a s t)).
@@ -141,7 +141,7 @@ Section ZeroOrder.
     - assert (ng : g z <> 0).
       { intro e0. pose proof (A z n hz) as Q. rewrite e0, Cmod_0 in Q.
         pose proof (Rhalf_pos _ (Cmod_pos _ na)) as P. exact (Rlt_irrefl _ (Rlt_trans _ _ _ Q P)). }
-      pose proof (decfield_mult_nonzero _ _ (Cnpow_neq_0 _ (C_sub_neq _ _ n) k) ng) as M.
+      pose proof (decfield_mult_nonzero _ _ (npow_nonzero _ (C_sub_neq _ _ n) k) ng) as M.
       destruct (M ((eg z)^ @ e)).
   Qed.
 

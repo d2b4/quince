@@ -110,7 +110,7 @@ Tested by hand: at `n = 0` the value is `−1 / z²`, which is
   `- (l / (f z * f z))`; `C_derivable_pt_lim_inv_id`;
   `C_derivable_pt_lim_npow`, `(wⁿ⁺¹)' = (n + 1) zⁿ`;
   `C_derivable_pt_lim_div`.
-- `Analysis/ComplexSeries.v`: `Cnpow_neq_0`.
+- `Hierarchy/DecField.v`: `npow_nonzero`.
 - `Complex/CPrincipalPart.v`: `C_derivable_inv_npow_sub` already
   differentiates `1 / (w − p)ᵏ`, with the value left as
   `- (npow_sub_deriv p k z / (npow (z - p) k * npow (z - p) k))`, and

@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle Types.Universe.
-From Quince.Hierarchy Require Import List Notations Field Power CRingTactic.
+From Quince.Hierarchy Require Import List Notations Field DecField Power CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries ComplexPowerSeries.
@@ -114,7 +114,7 @@ Section Laurent.
                   / (npow (w - c) k * npow (w - c) k)).
   Proof.
     intros w hw.
-    exact (C_derivable_pt_lim_div _ _ w _ _ (Cnpow_neq_0 _ (Cannulus_sub_neq c w R1 R2 h0 hw) k)
+    exact (C_derivable_pt_lim_div _ _ w _ _ (npow_nonzero _ (Cannulus_sub_neq c w R1 R2 h0 hw) k)
              (hf w hw) (C_derivable_npow_sub c k w)).
   Qed.
 
