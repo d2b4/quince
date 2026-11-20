@@ -3199,6 +3199,17 @@ reflection of (g2a3)'s L28 (or a backward copy of `ivp_unique_lipschitz`).
 `T₀ < 1/L` and no integral: the box bound is `curve_norm_lipschitz`), L26–L27,
 and `picard_lindelof_teschl_back` for `[t₀ − T₀, t₀]`. All `Qed`.
 
+**Landed (g2a3), 2026-11-20.** `Differential/IntervalInduction`:
+`interval_induction` (least upper bound of the points up to which the
+property holds), `interval_induction_back` (by negating the line) and
+`zero_of_near`. `Differential/PicardLocal`: L28–L29 as `IsOpenRegion` and
+`IsLocallyLipschitzField`; `ivp_agree_near` (two solutions meeting at a
+point of `U` agree near it, through `box_field` and `ivp_unique_on`);
+`ivp_unique_local`, which needs only `X`'s graph in `U` (the plan's `gY` is
+dropped); `picard_lindelof_local` with `M = ‖f(t₀, x₀)‖ + 1` and
+`T₀ = min {ρ, ρ/M}`. The reflection lemmas L30–L33 were not written:
+`interval_induction_back` reflects the agreement set instead. All `Qed`.
+
 **Landed (g4), 2026-11-20.** `Differential/IvpTwoSided`: `reflect_field f t y
 = -f (-t) y` (reflection about `0`, not about `t₀` as L30 plans),
 `solves_ivp_on_forward` (restriction to `[t₀, b]`), `solves_ivp_reflect`
