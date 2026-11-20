@@ -2608,9 +2608,20 @@ steps of preconditioned gradient descent, for their parameterisation
 (8); its proof (their
 Subsection C.1) has not been read, and it is not part of this row.
 
-**Checked against.** von Oswald et al. pp. 3–4 and 13 (the LaTeX
-source and the PDF's text); the statements typechecked at `1d100d5`,
-with proofs `Admitted`.
+**Landed (2026-11-20).** `DeepLearning/InContextGD` follows the route
+with these departures. The weights are named `icl_key` and
+`icl_value`. `lsa_step` proves the step for every `P = c I`;
+`lsa_gd_step` takes `c = η/N` and states `ΔW` as `icl_delta`, which is
+`-η` times `icl_grad`, the gradient of `icl_loss` at `W₀`
+(`icl_loss_grad`, from `sq_loss_grad` summed by
+`array_grad_sum_range`). `icl_loss` is `(1/N) Σ ½ ‖·‖²`, the paper's
+`(1/2N) Σ ‖·‖²` with the half inside the sum. `fin_app_plus`,
+`fin_app_scalar` and `fin_app_zero` carry the vector operations
+through the blocks.
+
+**Checked against.** von Oswald et al. pp. 3–4 and 13 (rendered
+pages); the statements typechecked at `1d100d5`, with proofs
+`Admitted`, before the batch that proved them.
 
 ## In-context learning (b)
 

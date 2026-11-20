@@ -316,6 +316,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/CyclicForgetting.v` | original over `Learning/SequentialRegression` (`forgetting_le`) and `Topology/ProjectionProducts`; Evron et al., arXiv 2205.09588v2, Theorem 11's upper bound `T²/√k` (p. 10), proof in Appendix C.2.1 (p. 34) [247] |
 | `theories/DeepLearning/LinearAttention.v` | original over `Algebra/MatrixRing` and `Tensor/AffineLayer` (`affine_grad_weights`); Irie, Csordás and Schmidhuber, arXiv 2202.05798v2, Proposition 1 and Corollary 1 (p. 3); Wang, Shi and Fox, arXiv 2501.12352v3, (8) (p. 6), (26)-(29) (p. 12) [248] |
 | `theories/DeepLearning/TestTimeTraining.v` | original over `DeepLearning/LinearAttention`; Sun et al., arXiv 2407.04620v4, Theorem 1 (p. 10) and Equations 4-6 (pp. 6-7), read 2026-11-20; tokens numbered from 0 |
+| `theories/DeepLearning/InContextGD.v` | original over `DeepLearning/LinearAttention`; von Oswald et al., arXiv 2212.07677v2, (2)-(3) (p. 3), Proposition 1 (p. 4) and Appendix A.1, (6)-(8) (p. 13), read 2026-11-20; sums over `i < N`, the loss written `(1/N) Σ ½ ‖·‖²` |
 
 Notes:
 
