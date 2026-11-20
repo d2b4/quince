@@ -159,8 +159,8 @@ Section PluginQIterates.
   Proof.
     pose proof (Rlt_le_incl _ _ (budget_level_pos (pairs_pos inh s0) δ hδ0 hδ1)) as hL.
     refine (complement (budget_event (level δ)); (_, _, _)).
-    - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm
-                                   hYe ρ _ _ _ _)).
+    - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y ρ hYm
+                                   hYe _ _ _ _)).
     - exact (prob_good_budget P inh t reward γ hγ0 hγ1 n Y ρ hρ0 hYm hYi hYe hρ δ hδ0 hδ1 s0).
     - intros ω hω s a.
       pose proof (opt_q_close inh t (plugin n Y ω) reward γ hγ0 hγ1 ε ε

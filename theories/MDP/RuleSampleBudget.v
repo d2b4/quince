@@ -54,11 +54,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp QValues BellmanOptimal Opt
   PluginRuleLoss RuleBudgetParams.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The union of the two families *)
 
 #[local] Existing Instance OptimalSampleComplexity.finite_pairs.
@@ -68,21 +63,17 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Section RuleSampleBudget.
 
   Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+    (P : (Ω -> HProp) -> R).
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
-  Context (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 < ρ).
 
-  #[local] Instance finite_rules_budget : Finite (DecRule (A := A)) := finite_forall A.
+  #[local] Instance finite_rules_budget `{ua : Univalence} : Finite (DecRule (A := A)) := finite_forall A.
 
   Local Notation Vt := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation Q := (opt_q inh t reward γ hγ0 hγ1).
@@ -95,11 +86,11 @@ Section RuleSampleBudget.
 
   (** The two families: (b3a)'s at the level [ln(12M/δ)] and the rules'
       at [√(2L'/N)]. *)
-  Definition rule_budget_event (δ : R) : Ω -> HProp
+  Definition rule_budget_event `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) : Ω -> HProp
     := rule_loss_event inh t reward γ hγ0 hγ1 n Y ρ (var_slack γ n ρ (level δ)) (level δ)
          (sq_radius γ n ρ (level δ)) (dev_radius γ n ρ (level δ)) (sqrt (2 * rlevel δ / N)).
 
-  Lemma rules_pos (s0 : X) : 0 < INR (fcard (DecRule (A := A) * {x : X & A x})).
+  Lemma rules_pos `{lem : ExcludedMiddle} `{ua : Univalence} (s0 : X) : 0 < INR (fcard (DecRule (A := A) * {x : X & A x})).
   Proof.
     pose proof (inh s0) as a0.
     pose proof (greedy_merely inh t reward γ Vt) as g.
@@ -107,14 +98,25 @@ Section RuleSampleBudget.
     exact (INR_lt 0 _ (fcard_pos (σ, (s0; a0)))).
   Qed.
 
-  Lemma measurable_rule_budget_event (δ : R) : is_measurable (rule_budget_event δ).
+  Lemma measurable_rule_budget_event `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+    (hYe : forall s a (g : X -> R) k,
+             expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+    (δ : R) : is_measurable (rule_budget_event δ).
   Proof.
     exact (measurable_join _ _
-             (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm hYe ρ _ _ _ _)
+             (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y ρ hYm hYe _ _ _ _)
              (measurable_rules_bad_event P inh t reward γ hγ0 hγ1 n Y hYm hYe _)).
   Qed.
 
-  Theorem prob_rule_budget_event (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
+  Theorem prob_rule_budget_event `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+    (hYe : forall s a (g : X -> R) k,
+             expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+    (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+    (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
     : P (rule_budget_event δ) ≤ δ.
   Proof.
     assert (h2 : 0 < δ / 2) by exact (Rdiv_pos _ _ hδ0 Rlt_0_2).
@@ -122,7 +124,7 @@ Section RuleSampleBudget.
     pose proof (rule_level_pos (rules_pos s0) δ hδ0 hδ1) as hL'.
     refine (Rle_trans _ _ _
               (prob_join_le P _ _
-                 (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm hYe ρ _ _ _ _)
+                 (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y ρ hYm hYe _ _ _ _)
                  (measurable_rules_bad_event P inh t reward γ hγ0 hγ1 n Y hYm hYe _)) _).
     pose proof (prob_budget_event P inh t reward γ hγ0 hγ1 n Y ρ hρ0 hYm hYi hYe hρ
                   (δ / 2) h2 h2' s0) as h1.
@@ -137,12 +139,12 @@ Section RuleSampleBudget.
 
   Section OffEvent.
 
-    Context (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
-      (hN : β * β * β * level δ ≤ N) (hNr : 8 * (γ * γ) * (β * β) * rlevel δ ≤ N)
-      (ω : Ω) (hω : ~ rule_budget_event δ ω).
+    Context (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X) (ω : Ω).
 
     (** Lemma 14 at the parameters. *)
-    Theorem greedy_iterate_level (m : nat) (σ : DecRule)
+    Theorem greedy_iterate_level `{lem : ExcludedMiddle} `{ua : Univalence} (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (hN : β * β * β * level δ ≤ N) (hNr : 8 * (γ * γ) * (β * β) * rlevel δ ≤ N)
+      (hω : ~ rule_budget_event δ ω) (m : nat) (σ : DecRule)
       (gσ : IsGreedyQ (q_iterate inh (plugin n Y ω) reward γ m) σ)
       : sup_dist (Lt σ) Vt
         ≤ 4 * (10 * ρ * (β * sqrt β) * sqrt (level δ / N)) + 12 * (pow γ m * ρ * (β * β)).
@@ -164,9 +166,9 @@ Section RuleSampleBudget.
       assert (hω' : ~ rule_loss_event inh t reward γ hγ0 hγ1 n Y ρ (var_slack γ n ρ L) L
                       (sq_radius γ n ρ L) (dev_radius γ n ρ L) (sqrt (2 * L' / N)) ω)
         by exact hω.
-      pose proof (q_iterate_rule_loss inh t reward γ hγ0 hγ1 n Y ρ hρ0 hρ (var_slack γ n ρ L) L
+      pose proof (q_iterate_rule_loss inh t reward γ hγ0 hγ1 n Y ρ hρ0 (var_slack γ n ρ L) L
                     (sq_radius γ n ρ L) (dev_radius γ n ρ L) (sqrt (2 * L' / N))
-                    hr3 (Rlt_le_incl _ _ hL) hr2 (sqrt_pos _) hκ1 ω hω' m σ gσ) as h.
+                    hr3 (Rlt_le_incl _ _ hL) hr2 (sqrt_pos _) ω hρ hκ1 hω' m σ gσ) as h.
       set (g := 2 * (pow γ m * B) * / (1 - γ)) in h.
       assert (hg0 : 0 ≤ g).
       { unfold g. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ hb)].
@@ -198,7 +200,14 @@ Section RuleSampleBudget.
   (** Theorem 2: with probability at least [1 - δ], the values and the
       Q-values of every rule greedy for the [m]th plug-in iterate within
       [2ε] of the optimum. *)
-  Theorem greedy_iterate_budget (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
+  Theorem greedy_iterate_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+    (hYe : forall s a (g : X -> R) k,
+             expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+    (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+    (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
     (hN : β * β * β * level δ ≤ N) (hNr : 8 * (γ * γ) * (β * β) * rlevel δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε / 4 * (ε / 4) * N)
     : { E : Ω -> HProp & (is_measurable E * (1 - δ ≤ P E)
@@ -209,15 +218,15 @@ Section RuleSampleBudget.
               * (forall s a, Rabs (qvalue t reward γ hγ0 hγ1 σ s a - Q (s; a)) ≤ 2 * ε))%type }.
   Proof.
     refine (complement (rule_budget_event δ); (_, _, _)).
-    - exact (measurable_compl _ (measurable_rule_budget_event δ)).
-    - rewrite (prob_compl P _ (measurable_rule_budget_event δ)).
-      pose proof (prob_rule_budget_event δ hδ0 hδ1 s0). linarith.
+    - exact (measurable_compl _ (measurable_rule_budget_event hYm hYe δ)).
+    - rewrite (prob_compl P _ (measurable_rule_budget_event hYm hYe δ)).
+      pose proof (prob_rule_budget_event hYm hYi hYe hρ δ hδ0 hδ1 s0). linarith.
     - intros ω hω m σ gσ hm.
       assert (h2 : 0 < δ / 2) by exact (Rdiv_pos _ _ hδ0 Rlt_0_2).
       assert (hL : 0 ≤ level δ)
         by exact (Rlt_le_incl _ _ (budget_level_pos (pairs_pos inh s0) (δ / 2) h2
                                      (half_lt_one δ hδ1))).
-      pose proof (greedy_iterate_level δ hδ0 hδ1 s0 hN hNr ω hω m σ gσ) as h.
+      pose proof (greedy_iterate_level δ hδ0 hδ1 s0 ω hρ hN hNr hω m σ gσ) as h.
       pose proof (loss_radius_le γ n ρ hγ0 hγ1 hρ0 (level δ) ε hL hε hNε) as hr.
       assert (hd : sup_dist (Lt σ) Vt ≤ 2 * ε) by linarith.
       refine (hd, _). intros s a.
@@ -232,7 +241,14 @@ Section RuleSampleBudget.
   Qed.
 
   (** With the number of iterations: [m ≥ ln(12ρβ²/ε)/ln(1/γ)]. *)
-  Corollary greedy_iterate_budget_count (δ ε : R) (hγ : 0 < γ) (hδ0 : 0 < δ) (hδ1 : δ < 1)
+  Corollary greedy_iterate_budget_count `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+    (hYe : forall s a (g : X -> R) k,
+             expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+    (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+    (δ ε : R) (hγ : 0 < γ) (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hε : 0 < ε) (s0 : X)
     (hN : β * β * β * level δ ≤ N) (hNr : 8 * (γ * γ) * (β * β) * rlevel δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε / 4 * (ε / 4) * N)
@@ -243,7 +259,7 @@ Section RuleSampleBudget.
               (sup_dist (Lt σ) Vt ≤ 2 * ε)
               * (forall s a, Rabs (qvalue t reward γ hγ0 hγ1 σ s a - Q (s; a)) ≤ 2 * ε))%type }.
   Proof.
-    destruct (greedy_iterate_budget δ ε hδ0 hδ1 hε s0 hN hNr hNε) as [E [[mE pE] hE]].
+    destruct (greedy_iterate_budget hYm hYi hYe hρ δ ε hδ0 hδ1 hε s0 hN hNr hNε) as [E [[mE pE] hE]].
     refine (E; (mE, pE, _)). intros ω e m σ gσ hm.
     apply (hE ω e m σ gσ).
     assert (h1γ : 0 < 1 - γ) by linarith.
@@ -267,5 +283,3 @@ Section RuleSampleBudget.
   Qed.
 
 End RuleSampleBudget.
-
-End Classical.

@@ -82,8 +82,8 @@ Section OptimalSampleBudget.
     pose proof (pairs_pos s0) as hM.
     pose proof (budget_level_pos hM δ hδ0 hδ1) as hL.
     destruct (radii_nonneg γ n ρ hγ1 hρ0 _ (Rlt_le_incl _ _ hL)) as [[h1 h2] h3].
-    refine (Rle_trans _ _ _ (prob_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe
-                               ρ hρ0 hρ _ _ _ _ (var_slack_pos γ n ρ hγ1 hρ0 _ hL)
+    refine (Rle_trans _ _ _ (prob_opt_union_event P inh t reward γ hγ0 hγ1 n Y ρ hρ0 hYm hYi hYe
+                               hρ _ _ _ _ (var_slack_pos γ n ρ hγ1 hρ0 _ hL)
                                (Rlt_le_incl _ _ hL) h1 h2) _).
     rewrite (sq_exponent_radius γ n ρ hγ1 hρ0 _ (Rlt_le_incl _ _ hL)),
       (hoeffding_exponent_radius γ n ρ hγ1 hρ0 _ (Rlt_le_incl _ _ hL)), (fsum_level hM δ hδ0).
@@ -101,8 +101,8 @@ Section OptimalSampleBudget.
       (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
     : 1 - δ ≤ P (complement (budget_event (level δ))).
   Proof.
-    rewrite (prob_compl P _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm hYe
-                               ρ _ _ _ _)).
+    rewrite (prob_compl P _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y ρ hYm hYe
+                               _ _ _ _)).
     pose proof (prob_budget_event hYm hYi hYe hρ δ hδ0 hδ1 s0). linarith.
   Qed.
 
@@ -164,8 +164,8 @@ Section OptimalSampleBudget.
   Proof.
     pose proof (Rlt_le_incl _ _ (budget_level_pos (pairs_pos s0) δ hδ0 hδ1)) as hL.
     refine (complement (budget_event (level δ)); (_, _, _)).
-    - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm
-                                   hYe ρ _ _ _ _)).
+    - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y ρ hYm
+                                   hYe _ _ _ _)).
     - exact (prob_good_budget hYm hYi hYe hρ δ hδ0 hδ1 s0).
     - intros ω hω s. exact (plugin_opt_value_eps hρ _ ε hL hε hN hNε ω hω s).
   Qed.
