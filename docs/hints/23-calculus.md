@@ -3525,7 +3525,7 @@ this through (2.35) by hand.
   `Differential/PicardBounds.picard_int_riemann`;
   `Analysis/ParamContinuity.RiemannInt_abs_bound`.
 
-Missing: L0–L2.
+Missing: none (landed; see below).
 
 **Obstacles.**
 
@@ -3554,6 +3554,18 @@ Systems*, pp. 43–44, 48 (rendered pages). The Quince declarations named were
 found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
 with their proofs `Admitted` unless a proof is shown, in a scratch file
 outside the repository.
+
+**Landed (g3a2)** 2026-11-20: L0 in `Analysis/Gronwall` (`gronwall_affine_weighted`,
+`gronwall_affine`, example `gronwall_affine_zero`), L1–L2 in `Differential/PicardPerturb`
+(`perturb_dist_le`, `perturbation_dependence`, example
+`perturbation_dependence_same`). Departures: L1 is proved from
+`CurveNormBound.curve_increment_norm_le` on `X - Y`, whose derivative
+`f (s, X s) - g (s, Y s)` has norm at most `L ‖X s - Y s‖ + M`, so the constant is
+Teschl's `L`, not `n L`, and neither `sol_fixed` nor the continuity of `f`, `g` is
+used; the section takes neither `cf` nor `cg`. L0 is proved directly, from
+`e^{-β s} (α + β ∫ₐˢ ψ + γ (s - a) + γ/β)` decreasing, not by substitution into
+`gronwall`.
+
 
 ## Dependence on initial data (g3b3)
 
@@ -3684,9 +3696,8 @@ scratch file outside the repository.
 ## Dependence on initial data (g3b4)
 
 Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b2a)" note).
-Blocked on (g2a) ((g3b2b) and (g3b3) are present), as the row says, and also on (g3a2) and
-on Teschl's Theorem 2.9, which no row holds: the row's "needs" clause misses
-both. The split below carries Theorem 2.9 as the sub-node (g3b4a).
+Blocked on Teschl's Theorem 2.9, which no row holds ((g2a), (g3a2), (g3b2b) and
+(g3b3) are present): the row's "needs" clause misses it. The split below carries Theorem 2.9 as the sub-node (g3b4a).
 
 **Statements.**
 
@@ -3731,7 +3742,7 @@ Faults), and with Teschl's constants (no `n`, through (g2a1)'s L6).
    for `Ψ`; for `t < s` reflect time ((g2a3)'s L30).
 4. (g3b4d) `∂φ/∂x` jointly continuous: Teschl says only that it is `C⁰` "as
    the solution of the first variational equation"; (g3a2)'s
-   `perturbation_dependence`, applied to the variational equations at `x` and
+   `PicardPerturb.perturbation_dependence`, applied to the variational equations at `x` and
    `x'` (coefficients close by step 2 and F2), gives it.
 5. (g3b4e) Assemble: by F4, `φ(t, s, x)` is a coordinate of the autonomous
    flow at `(t - s, (x, s))`, so its partials in `s` come from those in the
@@ -3814,7 +3825,7 @@ Test of (2.44), by hand: on `R`, `f (x) = x` (`L = 1`), `φ (t, s, x) = x e^{t -
   `Analysis/OpenVec.IsOpenVec`, `Differential/MeanValueIneq.lipschitz_near`,
   `Differential/FDerivEuclid.fderiv_iff_deriv`.
 
-Missing: (g2a), (g3a2), and all of L1–L7.
+Missing: a row for Theorem 2.9, and all of L1–L7.
 
 **Obstacles.**
 
