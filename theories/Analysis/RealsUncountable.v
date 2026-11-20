@@ -9,7 +9,7 @@
     Combinatorics/Countable.
 
     Original: Cantor's nested-interval argument (his first proof of
-    1874), written for the axiomatic reals of Reals/Axioms and
+    1874), written for the reals of Reals/Axioms and
     Reals/Completeness, whose trichotomy decides which third to keep.
     agda-unimath set-theory.uncountable-sets gives the definition of an
     uncountable set used here.

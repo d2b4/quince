@@ -42,7 +42,7 @@ Coq-HoTT at `fd312335` and Rocq Stdlib 9.1.0, `Reals/Raxioms.v` (batch 115):
   under Univalence; section 2, Integers. Sort: dropped, a trivial restatement of `Algebra/Integers`' `equiv_integers` under univalence.
 - Stdlib `Raxioms.v`, `archimed`, line 364: an integer part `up r` with
   `IZR (up r) > r` and `IZR (up r) - r <= 1`, for every real; section 2,
-  Reals, axiomatic. Sort: row (Reals, axiomatic (b)) added.
+  Reals, axiomatic. Sort: row (Reals, axiomatic (b), now Reals (b)) added.
 
 The HoTT Book, first edition, sections 11.2 and 11.3 and the chapter 11
 exercises (batch 118):

@@ -15,9 +15,7 @@
     docs/hints/05-analysis.md, "The Gamma function (b4b)" (route A).
     Each statement takes [ExcludedMiddle] and
     [Univalence] itself, as the Dedekind-cut reals' structure needs
-    (owner, 2026-11-18: per theorem); under the axioms of Reals/Axioms,
-    excluded middle is unused, and [Univalence] serves only function
-    extensionality.
+    (owner, 2026-11-18: per theorem).
     Contents:
     1. The definitions
     2. Linearity

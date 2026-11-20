@@ -1,8 +1,8 @@
-(** Order reasoning utilities for the axiomatic reals.
+(** Order reasoning utilities for the reals.
 
-    Now that Rle is defined transparently as (Rlt x y) + (x = y),
-    all order lemmas are proved from the core axioms in Axioms.v.
-    No additional axioms needed.
+    [Rle] is defined transparently as (Rlt x y) + (x = y), so every
+    order lemma here is proved from the laws Axioms.v re-exports from
+    Reals/Dedekind.
 
     This file provides:
     - Non-zero from strict inequality; a path as an inequality

@@ -1,6 +1,5 @@
-(** Square roots in [C], by the explicit formula ([C_sqrt_exists]), with no
-    [ExcludedMiddle] while [R] is [Reals/Axioms]: the sign of [Im w] is decidable
-    there. On the cuts that decision, through [R_archimedean_field], takes
+(** Square roots in [C], by the explicit formula ([C_sqrt_exists]), deciding the
+    sign of [Im w]. On the cuts that decision, through [R_archimedean_field], takes
     [ExcludedMiddle].
 
     Original, following the formula the Kneser route in the concept map's hint

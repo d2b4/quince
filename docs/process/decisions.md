@@ -543,3 +543,20 @@ Relayed by another session on 2026-11-19, as the owner's decision replacing the 
 
 Recorded on 2026-11-19, in the batch of step (75) of the gap, which it
 redid before committing.
+
+
+## 2026-11-19 (night, later): the classical-block script is deleted
+
+Relayed by another session on 2026-11-19, as the owner's decision.
+
+1. **Delete `scripts/dissolve_classical.py`.** No `Section Classical`
+   is left (step (75), `dd6f5a09`), so it has no further use; git
+   history keeps it.
+2. **Remove its references** in `docs/concept-map.md` (the gap's
+   *State*) and `docs/process/pitfalls/builds.md`, keeping the pitfall
+   where it helps without the script.
+3. **Unchanged:** the rule for mechanical refactors of 2026-11-19
+   (evening). A later refactor commits its own script while it runs,
+   and deletes it when the refactor is done.
+
+Recorded on 2026-11-19, in the batch that fixes S2-19.

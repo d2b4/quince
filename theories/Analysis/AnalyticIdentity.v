@@ -23,8 +23,8 @@
     segment from [b] to [x] lies in [U]); the open subset is a diamond
     about [b]; the proof runs along one segment by the least upper
     bound, where both sources show that the set where all derivatives
-    vanish is open and closed. No excluded middle: the order of the
-    axiomatic reals is decidable ([Rlt_trichotomy]).
+    vanish is open and closed. The order of the reals is decided by
+    [Rlt_trichotomy], which on the cuts takes [ExcludedMiddle].
 
     Contents:
     1. Series whose coefficients vanish

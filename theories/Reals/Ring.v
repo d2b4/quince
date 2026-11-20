@@ -1,4 +1,4 @@
-(** Three facts about the axiomatic reals that the files proved with
+(** Three facts about the reals that the files proved with
     [cring_paths] and [cfield_paths] still name: paths in [R] are
     decidable, multiplication distributes on the right, and a non-zero
     real's inverse is a left inverse.

@@ -92,5 +92,5 @@ is written and when to add one.
   at the whole `Context` command, not at the binder; under
   `hierarchy_scope` almost any binder over `R` needs `lem` and `ua`
   (`0`, minus, `Rabs`, the order go through `R_structure`).
-  `scripts/dissolve_classical.py from-log` reads these and binds the
-  hypotheses in the section's `Context` (2026-11-19).
+  Bind the hypotheses the message names at the start of that
+  section's `Context` (2026-11-19).

@@ -7,7 +7,7 @@
     product, [ip u v ≤ ‖u‖ ‖v‖] (Cauchy-Schwarz with norms), and satisfies
     the triangle inequality, so also the norm of a finite sum is at most
     the sum of the norms. The square root is a section hypothesis, not an
-    axiom: the axiomatic reals get one from Analysis/Sqrt.v, a layer this
+    axiom: the reals get one from Analysis/Sqrt.v, a layer this
     one does not import. The Euclidean norm on [F]ⁿ is the instance at
     the dot product (EuclideanNorm), and a real inner product space's
     norm and metric are the instance at the reals' square root (section

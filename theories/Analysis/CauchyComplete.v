@@ -1,8 +1,7 @@
 (** Cauchy sequences of reals converge. The limit is the least upper
-    bound, given by the completeness axiom of Reals/Completeness, of the
+    bound, given by [completeness] of Reals/Completeness, of the
     reals that the sequence is eventually above; the Cauchy modulus
-    pins it within any distance of a term, so no choice or excluded
-    middle is used.
+    pins it within any distance of a term, so no choice is used.
 
     Original. The statements follow Rocq Stdlib's Rseries.v and
     Rcomplete.v in name ([Cauchy_crit], [R_complete]) with the

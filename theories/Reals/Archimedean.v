@@ -1,4 +1,4 @@
-(** The Archimedean property of the axiomatic reals in the forms the
+(** The Archimedean property of the reals in the forms the
     limits of Analysis/ use: [INR] is monotone and reflects the order,
     turns products and powers in [nat] into those in [R], the inverse
     reverses the order on positives, and for every positive [eps] the
@@ -6,8 +6,8 @@
 
     Original. The statements follow Rocq Stdlib's RIneq.v and
     Rlimit.v in name where a name exists there; nothing is copied,
-    the proofs are written against Axioms.v, whose [archimedes] is the
-    projection of the structure axiom.
+    the proofs are written against Axioms.v, whose [archimedes] is
+    Reals/Dedekind's, from the Archimedean property of the cuts.
 
     Contents:
     1. [INR] is monotone, reflects order, and keeps products and powers

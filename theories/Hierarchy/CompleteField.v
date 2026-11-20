@@ -1,11 +1,11 @@
 (** Complete ordered fields, and the record that bundles one with the
     non-strict order read from the strict order, as Reals/Axioms.v
-    defines it. The record [RealsModel] has one field for each axiom of
-    Reals/Axioms.v and Reals/Completeness.v: the carrier, the seven
-    operations and [Lt], and the structure axiom with completeness as
-    one class [IsCompleteField]. Reals/Model.v shows that the axioms
-    inhabit it; Numbers/CutsModel.v that the Dedekind cuts do, under
-    [ExcludedMiddle] and [Univalence].
+    defines it. The record [RealsModel] has one field for each name
+    Reals/Axioms.v and Reals/Completeness.v give: the carrier, the seven
+    operations and [Lt], and the structure with completeness as one
+    class [IsCompleteField]. Numbers/CutsModel.v shows that the Dedekind
+    cuts inhabit it, under [ExcludedMiddle] and [Univalence], and
+    Reals/Model.v that [R] does.
 
     An ordered field's [≤] agrees with "[<] or [=]", by trichotomy, so
     any complete field gives a [RealsModel]
@@ -146,7 +146,7 @@ Defined. (* data: an instance whose fields are computed with *)
 
 (** * 3. The record *)
 
-(** One field for each axiom of Reals/Axioms.v and Reals/Completeness.v,
+(** One field for each name of Reals/Axioms.v and Reals/Completeness.v,
     in their order; [≤] is [lt_or_eq], defined as there. *)
 Record RealsModel := {
   reals_carrier :> Type ;

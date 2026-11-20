@@ -1,5 +1,5 @@
 (** The derivative of a map [Rⁿ → Rᵐ] as a linear map. Vectors are
-    section 9's [fvec n] over the axiomatic reals. A linear map [L] is
+    section 9's [fvec n] over the reals. A linear map [L] is
     the derivative of [f] at [x] when the remainder
     [r h = f (x + h) - f x - L h] is small against [h]: for every
     positive [ε], merely some positive [d] has [|r h|² ≤ ε |h|²]

@@ -9,9 +9,8 @@
     gives a cut ([Q_cut]).
 
     The cuts live one universe above their predicates; no resizing is
-    used. They are a model of Reals/Axioms to be built in the rows of
-    concept-map section 2 that follow, not a replacement for it: R
-    itself stays an axiom, so nothing downstream changes. Neither the
+    used. Since 2026-11-18 they are [R], through
+    Reals/Dedekind. Neither the
     HoTT Book's Cauchy reals, a higher inductive-inductive type, nor a
     private inductive is used, and nothing is ported from UniMath.
 

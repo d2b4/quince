@@ -1,4 +1,4 @@
-(** Inequalities for the axiomatic reals: positivity of sums, products,
+(** Inequalities for the reals: positivity of sums, products,
     inverses and squares, cancellation of addition and multiplication,
     the sign of the naturals, opposites, two-sided addition and right
     multiplication, halves, and [x ≤ y] from [x ≤ y + ε] for every
@@ -6,7 +6,7 @@
 
     Original. The statements follow Rocq Stdlib's RIneq.v in name
     where a name exists there; the proofs are written against the
-    axioms of Axioms.v, with [cring_paths] for the algebra. A statement
+    laws Axioms.v re-exports, with [cring_paths] for the algebra. A statement
     that Hierarchy/OrderedRing, OrderedField or OrderedSquares proves
     for every ordered field is that lemma at [R] (since 2026-10-19).
 

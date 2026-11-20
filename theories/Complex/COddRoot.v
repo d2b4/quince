@@ -1,6 +1,5 @@
-(** Roots of odd degree in the reals, by the intermediate value theorem and with
-    no [ExcludedMiddle] while [R] is [Reals/Axioms], whose order is decidable (on the
-    cuts deciding it takes [ExcludedMiddle]): odd roots of a real number ([R_odd_root]) and a root of a
+(** Roots of odd degree in the reals, by the intermediate value theorem and the
+    decidable order of [R] (on the cuts deciding it takes [ExcludedMiddle]): odd roots of a real number ([R_odd_root]) and a root of a
     monic real polynomial of odd degree ([odd_degree_root]).
 
     Original. [odd_degree_root] is the step of the Kneser route in the concept

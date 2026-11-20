@@ -16,9 +16,7 @@
     with the remainder's bound [2 |h|² L] for its [|h|²] times a constant.
     Each statement but [C_remainder]'s takes [ExcludedMiddle] and
     [Univalence] itself, as the Dedekind-cut reals' structure needs
-    (owner, 2026-11-18: per theorem); under the axioms of Reals/Axioms,
-    excluded middle is unused, and [Univalence] serves only function
-    extensionality.
+    (owner, 2026-11-18: per theorem).
     Contents:
     1. The remainder of an improper integral
     2. The derivative

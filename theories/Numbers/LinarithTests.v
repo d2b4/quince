@@ -1,7 +1,7 @@
 (** Tests of [linarith]: lemmas of Reals/Order.v and
     Reals/Inequalities.v re-proved over any ordered field, each by one
     call of the tactic. The names are the Reals names with [R] for the
-    field dropped; the axiomatic reals are an instance, so each
+    field dropped; the reals are an instance, so each
     specialises to the lemma it re-proves. The layer table keeps
     [Numbers/] from importing [Reals/], so the statements are copied,
     not the lemmas.

@@ -56,7 +56,7 @@ From Quince.Numbers Require Import Rationals Cuts CutsOrder CutsOrderAlg CutsRin
 Local Open Scope hierarchy_scope.
 
 (** Every constant of this file is monomorphic, as the axioms of
-    Reals/Axioms are. A universe parameter of an operation would be
+    Reals/Axioms were. A universe parameter of an operation would be
     fixed by a section [Context] over [R] above [Set], where a lemma
     proved with the structure asks for [Set]. *)
 Local Unset Universe Polymorphism.
@@ -392,7 +392,7 @@ Defined. (* data: an instance whose fields are computed with *)
 #[export] Instance R_lt_irreflexive : Irreflexive (A := R) lt | 100
   := strict_order_irreflexive (IsStrictOrder := R_strict_order_cut).
 
-(** The reals as a semiring, as in Reals/Axioms. *)
+(** The reals as a semiring. *)
 #[export] Instance issemiring_R `{Univalence} : IsSemiRing R
   := issemiring_isring.
 #[export] Hint Cut [ _* semiring_plus_monoid issemiring_R ] : typeclass_instances.
@@ -519,8 +519,8 @@ Notation is_lub := (@is_lub_pred R R_le).
 #[universes(polymorphic)]
 Definition bound (E : R -> HProp) : Type := merely {m : R & is_upper_bound E m}.
 
-(** The tenth axiom of Reals/Completeness, a theorem here: the least
-    upper bound of [cuts_model]. Opaque, so that the universes of its
+(** Completeness, an axiom of Reals/Completeness until 2026-11-18, a
+    theorem here: the least upper bound of [cuts_model]. Opaque, so that the universes of its
     proof stay private: transparent, it took more than 300. *)
 #[universes(polymorphic)]
 Lemma completeness `{ExcludedMiddle} `{Univalence}

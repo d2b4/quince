@@ -1,11 +1,10 @@
-(** The first consequences of the axioms of Reals/Axioms, derived
-    rather than assumed: the right unit and inverse laws of addition
+(** The first consequences of the laws Reals/Axioms re-exports,
+    derived from them: the right unit and inverse laws of addition
     and the right unit law of multiplication; the non-strict order
     [Rle], defined as [(Rlt x y) + (x = y)], a proposition; and its
     reflexivity, antisymmetry and transitivity, its mixed transitivity
     with [Rlt], its decision against [Rlt], and its compatibility with
-    addition. Split from Reals/Axioms on 2026-10-23 (known defect
-    S2-11), so that file holds only what is assumed and projected.
+    addition.
 
     Contents:
     1. Derived ring properties

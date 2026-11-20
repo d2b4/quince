@@ -5,8 +5,8 @@
     moves the structure to "[<] or [=]", the order the record asks for,
     as [Rle] is defined. The field and the bound meet on one instance of
     [Cut] because [Int] and [Q] fix no universe but [Set] (their files
-    minimize to [Set]). Reals/Model.v gives the axioms as the other
-    inhabitant.
+    minimize to [Set]). Reals/Model.v gives [R], the cuts at
+    one universe instance, under its own names.
 
     Original. The HoTT Book (first edition, section 11.2) does not state
     this: its Theorem 11.2.8 (p. 381, proof omitted) has the cuts an
@@ -59,7 +59,7 @@ Section Model.
     := {| complete_field_archimedean := _ ;
           complete_field_lub := cut_completeness |}.
 
-  (** The cuts as a model of the axioms of R, over "[<] or [=]". *)
+  (** The cuts as a [RealsModel], over "[<] or [=]". *)
   Definition cuts_model : RealsModel
     := Build_RealsModel Cut _ _ _ _ _ _ _
          (@iscompletefield_lt_or_eq Cut _ _ _ _ _ _ _ _ iscompletefield_cut).

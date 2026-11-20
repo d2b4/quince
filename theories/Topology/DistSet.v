@@ -1,6 +1,6 @@
 (** The distance from a point to a subset of a metric space. For an
     inhabited [A], the distances [d x a], [a] in [A], have an infimum
-    [dist_set A ne x] ([dist_set_inf]), by the completeness axiom of
+    [dist_set A ne x] ([dist_set_inf]), by the completeness of
     [R] under excluded middle; it is at most [d x a] for each [a] in
     [A], approached from above, and 1-Lipschitz in [x]
     ([dist_set_lipschitz]), so continuous ([continuous_dist_set]). On a

@@ -1,5 +1,5 @@
 (** Open sets of [Rⁿ]. Vectors are section 9's [fvec n] over the
-    axiomatic reals. A set is open when each of its points is the
+    reals. A set is open when each of its points is the
     centre of a ball [|k|² < r] inside it, with the squared norm
     [|k|² = dot k k] used throughout [Analysis/], so that no square
     root is needed. Topology/EuclideanCompact proves these the open

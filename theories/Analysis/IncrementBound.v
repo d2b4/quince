@@ -10,9 +10,9 @@
     derivative gives the inequality on both sides of [b], so [b]
     satisfies it and, unless [b = c], so do points beyond [b], which
     contradicts its choice. Letting [ε] go to [0] gives the bound. The
-    least upper bound is the completeness axiom of Reals/Completeness,
+    least upper bound is [completeness] of Reals/Completeness,
     and the case splits are [Rle_lt_dec] and the definition of [≤] on
-    the axiomatic reals as [<] or [=]; the induction is that of
+    the reals as [<] or [=]; the induction is that of
     Differential/MeanValueCurve, on the line. Analysis/FTC proved the
     same two statements under [ExcludedMiddle], through the mean value
     theorem, until known defect S14-8 (2026-11-11) moved them here.

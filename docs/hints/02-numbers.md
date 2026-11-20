@@ -10,7 +10,7 @@ in the runner library's copy), and Rocq's standard library 9.1.0,
 `theories/Reals/Raxioms.v`, where "line N" is the first line of the
 declaration.
 
-## Reals, axiomatic (b)
+## Reals (b)
 
 Ready: the row needs `Reals/Axioms` and `Numbers/OfInt`, both present.
 
@@ -28,9 +28,9 @@ Ready: the row needs `Reals/Axioms` and `Numbers/OfInt`, both present.
 
 Departure: Quince states F1 over any Archimedean ordered field `A`
 (`IsArchimedeanField A`, Hierarchy/OrderedRing), with `Int` the
-kernel's integers and `of_int` (Numbers/OfInt) for `IZR`; the axiomatic
-`R` and the cuts (`Numbers/CutsField`'s `isarchimedeanfield_cut`) are
-instances. `up` is named `int_up`.
+kernel's integers and `of_int` (Numbers/OfInt) for `IZR`; `R` (the
+cuts, through `Numbers/CutsField`'s `isarchimedeanfield_cut`, under
+`ExcludedMiddle`) is an instance. `up` is named `int_up`.
 
 **Route.**
 

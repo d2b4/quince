@@ -121,8 +121,7 @@ paused after its piece 1, and `Rle` stays "`<` or `=`" (owner,
 2026-11-19). No file has a `Section Classical` block any more: each
 declaration outside an inner section binds `lem` and `ua` itself, and an
 inner section whose `Context` needs them binds them at the start of that
-`Context` (decision of 2026-11-19 (night); `scripts/dissolve_classical.py`
-did the last 21 files). The traps of that work are in the pitfalls, under
+`Context` (decision of 2026-11-19 (night)). The traps of that work are in the pitfalls, under
 instance search, notations, universes, unification and rewriting.
 
 *What is left.*
@@ -139,34 +138,6 @@ deleted.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S2-19: the reals described as axioms.** Since 2026-11-18 `R` is the
-Dedekind cuts of `Reals/Dedekind`, and `Reals/Axioms` and
-`Reals/Completeness` declare nothing.
-- *Map rows:* section 2's rows "Reals, axiomatic", "Reals, axiomatic
-  (b)", "Reals, constructed (e)", "Reals, constructed (f)" and "Ring and
-  field tactic bridge" still describe a structure axiom, an axiom of
-  completeness discharged "in the model", a record "inhabited by the
-  axioms", and Stdlib's `ring` through the allow-list. No row names
-  `Reals/Dedekind` or `Reals/Positivity`.
-- *Docstrings:* 21 files call `R` "the axiomatic reals" or cite "the
-  axioms of Reals/Axioms" (`grep -rlE 'axiomatic reals|axioms of
-  (Reals/)?Axioms' theories`): `Reals/` Archimedean, Dedekind, Derived,
-  Inequalities, Model, Order and Ring; `Hierarchy/` AlgebraStructures and
-  OrderedRing; `Numbers/LinarithTests`; `Analysis/` AnalyticIdentity,
-  FrechetDerivative, ImproperComplex, IncrementBound, IntermediateValue,
-  OpenVec, RealsUncountable and VectorBounds; `Complex/CImproperDerivative`;
-  `LinearAlgebra/` EuclideanNorm and InnerProductNorm.
-- *The model:* `Reals/Model`'s `R_model` is no longer "the axioms" as a
-  model. It is `cuts_model` (`Numbers/CutsModel`) at `R`, and nothing
-  imports the file. `Hierarchy/CompleteField`'s and
-  `Numbers/CutsModel`'s headers still call it the other inhabitant.
-- *Gain:* the map and the headers say what the files prove. Every file
-  over `R` builds on it, but the fix changes no statement.
-- *Fix (one batch):* reword the five rows, adding `Reals/Dedekind` and
-  `Reals/Positivity` to them. Reword the 21 headers and the two that
-  name `Reals/Model`, in headers and comments only. Delete
-  `Reals/Model` and its ledger row, or keep it reworded as `R`'s model.
 
 **S2-20: imports the files do not use.**
 - `Reals/Dedekind` imports `Hierarchy/OrderedField` and

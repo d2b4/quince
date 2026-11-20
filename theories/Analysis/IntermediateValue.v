@@ -3,8 +3,8 @@
     [a, b]. The point is the least upper bound of the points of [a, b]
     where [f] is at most the value; continuity there rules out both
     strict inequalities. Completeness gives the point itself, not a
-    mere existence, and no excluded middle is needed: the order of the
-    axiomatic reals is decidable.
+    mere existence, since the order of the reals is decidable
+    ([Rlt_trichotomy], which on the cuts takes [ExcludedMiddle]).
 
     Original; the supremum argument is the textbook proof, written
     fresh against Reals/Completeness. Rocq Stdlib's Rsqrt_def ([IVT],

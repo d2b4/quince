@@ -12,7 +12,7 @@
     product, [dot u v ≤ norm u · norm v], and satisfies the triangle
     inequality: it is InnerProductNorm's [ip_norm] at the dot product,
     whose facts these are. The square root is a section hypothesis, not
-    an axiom: the axiomatic reals get one from Analysis/Sqrt.v, a layer
+    an axiom: the reals get one from Analysis/Sqrt.v, a layer
     this one does not import. Until 2026-10-22 this section proved them
     itself, as Topology/InnerNorm did over the reals.
 

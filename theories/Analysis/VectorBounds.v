@@ -1,5 +1,5 @@
 (** Bounds on squared Euclidean norms in [R]ⁿ. Vectors are section 9's
-    [fvec n] over the axiomatic reals and the squared norm of [v] is
+    [fvec n] over the reals and the squared norm of [v] is
     section 11's [dot v v], so no square root is needed.
     [|u + v|² ≤ 2 |u|² + 2 |v|²], from
     [|u + v|² + |u - v|² = 2 |u|² + 2 |v|²]; a coordinate is bounded by

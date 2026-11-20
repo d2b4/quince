@@ -1,7 +1,7 @@
 (** Ordered rings, strictly ordered rings, ordered fields and
     Archimedean fields as property classes over the ring operations,
-    [Le] and [Lt]. The axiomatic reals of Reals/Axioms.v are the
-    instance; this file has no example of its own, since no finite
+    [Le] and [Lt]. The reals of Reals/Axioms.v, the Dedekind cuts,
+    are the instance; this file has no example of its own, since no finite
     type carries an ordered ring.
 
     Re-proved from Coq-HoTT Classes.interfaces.orders (SemiRingOrder,

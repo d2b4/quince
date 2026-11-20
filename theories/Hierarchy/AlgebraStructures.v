@@ -6,7 +6,7 @@
     instances. The records add no field the classes lack.
 
     Mechanical from the predicates of this directory; no upstream. The
-    axiomatic reals of Reals/Axioms are an [ArchimedeanField]; that
+    reals of Reals/Axioms are an [ArchimedeanField]; that
     record value lives above this layer.
 
     Contents:
