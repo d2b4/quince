@@ -650,3 +650,8 @@ maintain status columns. Pitfalls met while proving are in
   `cipher_cross_lt` and `cipher_cross_diag`, but `CipherCross` imports `CipherMask`
   (for `vec_one` and `digit_cross_lt`), which uses `cipher_mul_digits`; moving it means
   reordering those imports.
+- 2026-11-19: Complexity's Cook-Levin row (section 18) is blocked: it
+  needs a Turing machine model and a compiler from functions to L-terms,
+  which no map row defines (rows (b3) of "A reasonable machine model"
+  ask for the same machine model). Add those as rows before the
+  Cook-Levin row is planned.

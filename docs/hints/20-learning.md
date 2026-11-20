@@ -2046,6 +2046,15 @@ shown, in a scratch file outside the repository.
 
 ## Online convex optimisation (a)
 
+Present since 2026-11-19 as `Learning/OnlineGradientDescent`. The file
+states everything in a real inner product space `V` with `ip`
+(`IsInnerProduct V ip`), not `fvec n` with `dot`; `R`ⁿ is the instance
+`isinnerproduct_dot`. `C`, `cC`, `proj` and `hproj` are section
+variables, so outside the section the lemmas take them first. It adds
+`ogd_regret_sharp`, Theorem 2.13 times `2η` with its last term:
+`2η Σ (ℓ_t(x_t) - ℓ_t(u)) + ‖x_T - u‖² ≤ ‖x_1 - u‖² + η² Σ ‖g_t‖²`.
+The plan below is the route record.
+
 **Statements.** Orabona, *Online Learning: A Modern Introduction Using
 Convex Optimization*, arXiv 1912.13213v10 (2026); pages are the printed
 ones, twelve less than the PDF's:
@@ -2246,8 +2255,9 @@ End OSD.
 
 **Already in Quince.**
 
-- Online convex optimisation (a), when present: `nearest_dist_le`,
-  `ogd`, `ogd_one_step`.
+- Online convex optimisation (a), `Learning/OnlineGradientDescent`:
+  `nearest_dist_le`, `ogd`, `ogd_one_step`, over any inner product
+  space; `osd` can take the same section variables and `ip`.
 - `Optimization/GradientDescentLinear.IsStronglyConvexVec`: the same
   inequality for a gradient map on all of `fvec n`; by Remark 4.9 it
   cannot hold together with bounded gradients there, so `hsub` takes it
@@ -2257,8 +2267,7 @@ End OSD.
 
 **Obstacles.**
 
-- Needs (a). If (a) lands with `ogd` for a constant step only, `osd`
-  generalises it; `osd` at a constant step is `ogd` by induction.
+- (a) has `ogd` for a constant step only, so `osd` generalises it; `osd` at a constant step is `ogd` by induction.
 - Steps given as `fun s => / sum_range mu (S s)` and as
   `fun s => / (INR (S s) * mu)` are different terms, so the corollary
   rewrites one into the other under `osd`.
