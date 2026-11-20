@@ -50,7 +50,11 @@ stating, in this order:
 
 The header and the file's ledger row say where the file came from, and
 must agree. What a row holds, and which ledger file it goes in, is in
-the index [`docs/sources/ledger.md`](../sources/ledger.md).
+the index [`docs/sources/ledger.md`](../sources/ledger.md). `scripts/check_standards.py` checks that every file has a row and
+every row names a file. A ported file's License line must name the
+notice of its row's source, and an original file's must say MIT and
+name no notice. An original row must sit in the file the index lists
+for its directory.
 
 `scripts/check_standards.py` checks items 3 and 4: the header has a
 line `Layer: <Dir>`, naming the file's subdirectory of `theories/` (any

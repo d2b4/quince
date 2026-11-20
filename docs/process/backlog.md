@@ -17,6 +17,26 @@ wait. The answer arrives relayed and is recorded by
 [decisions.md](decisions.md), "When a decision arrives"; the batch that
 folds it removes the line.
 
+- 2026-11-20: "The source ledger generated from the headers" (concept
+  map, open foundation gaps) waits on the owner. The trial found 3,331
+  files under `theories/`, all of them in a ledger row. A header has no
+  place for a row's upstream line count, port kind or pinned commit,
+  nor for its note: about 1.6 MB of text across 3,325 rows, a median
+  of 527 characters a file, much of it repeating the header's prose. A
+  check now in `scripts/check_standards.py` compares the ledger with
+  the tree and the headers, so a rename fails `make verify` until its
+  row's path is edited. Options: (a) stop at the check: no header
+  changes, and a rename costs that one-line ledger edit; (b) add a
+  short provenance line (source, module, commit, upstream lines, kind)
+  to each of the 3,331 headers and generate the ledger's tables from
+  them, leaving the notes in the ledger keyed by file: one full rebuild
+  (about 20 minutes), and a rename still moves a note's key; (c) as
+  (b), and also move each note into its header: header text grows by
+  about 1.6 MB, and the per-source files keep only URL, licence, route
+  and commit. (b) and (c) are mechanical changes of more than twenty
+  files that alter only source text (`entry/mechanical-change.md`,
+  guard rails 1 and 3), so they need the owner's go-ahead with this
+  file count.
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an

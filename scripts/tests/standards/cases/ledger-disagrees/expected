@@ -1,0 +1,9 @@
+standards: docs/sources/ledger.md lists ledger/Original-Other.md, which does not exist
+standards: docs/sources/ledger/FormalML.md:6 names theories/Analysis/Gone.v, which does not exist
+standards: docs/sources/ledger/Original-Base.md:5 theories/Numbers/Good.v is original, and docs/sources/ledger.md lists Numbers under Original-Other
+standards: docs/sources/ledger/Original-Base.md:6 theories/StatsBook/Bayes.v is original, and docs/sources/ledger.md lists StatsBook under no file
+standards: docs/sources/ledger/Original-Base.md:6 theories/StatsBook/Bayes.v is original, but its License line does not say MIT without a notice
+standards: docs/sources/ledger/StatProofBook.md:5 theories/StatsBook/Bayes.v's License line does not name docs/sources/licenses/StatProofBook
+standards: docs/sources/ledger/Stray.md is not listed in docs/sources/ledger.md
+standards: theories/Topology/Space.v has no row in docs/sources/ledger/ (docs/sources/ledger.md says which file)
+exit 1
