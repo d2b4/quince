@@ -653,3 +653,10 @@ maintain status columns. Pitfalls met while proving are in
   which no map row defines (rows (b3) of "A reasonable machine model"
   ask for the same machine model). Add those as rows before the
   Cook-Levin row is planned.
+- 2026-11-20: unused imports (the class of S22-9) have no check. The
+  S22-9 fix swept every importer of `Reals/MinMax` (a scratch compile
+  without it, for each of the 21 whose code names no `MinMax` constant;
+  `R_meet` and `R_join` are its only `Meet R`/`Join R` instances and no
+  file re-exports it), but other modules' importers were not swept. A
+  script that drops each import in turn from a scratch copy and compiles
+  it would find the rest; it costs one compile per import line entry.

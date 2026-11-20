@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Clamp.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity.
 From Quince.Measure Require Import IndicatorReal Borel.

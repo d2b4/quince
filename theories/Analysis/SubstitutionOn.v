@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Clamp.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Clamp.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValue Integral.
 From Quince.Analysis Require Import Primitive FTC ImproperShift.
 Local Open Scope hierarchy_scope.

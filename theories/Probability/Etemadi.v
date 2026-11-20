@@ -20,7 +20,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Order Inequalities Abs MinMax Parts.
+From Quince.Reals Require Import Axioms Order Inequalities Abs Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal

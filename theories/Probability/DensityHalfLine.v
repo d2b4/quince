@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity Integral

@@ -16,7 +16,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigDerivative CosZero
   ExtremeValue IntermediateValue Pi Tan TrigBounds.

@@ -19,7 +19,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle MinMax.
+From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal

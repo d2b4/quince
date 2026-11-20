@@ -102,23 +102,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S22-9: imports the files do not use.**
-- `Probability/CentralLimitWeak`, `DeltaMethod`, `DensityUnitInterval`,
-  `SlutskyLaw` and `Statistics/DominatedFactor` import `Reals/MinMax`;
-  `Probability/DensityHalfLine` imports `Reals/MinMax` and `Reals/Abs`;
-  `Probability/HalfLineCdf` imports `Reals/Abs`; `Statistics/TiltedMean`
-  imports `Reals/MinMax` and `Reals/Dist`; `Statistics/NeymanPearsonSize`
-  imports `Reals/Dist`; `Statistics/MLENormal` and `TruncationBound`
-  import `Reals/AbsTriangle`; `Analysis/CosPi`,
-  `Statistics/CharFnPolynomial` and `HellySelection` import
-  `Reals/Inequalities`.
-- Each file compiles with that import removed, its declarations printed
-  with `Set Printing All` (proof bodies included) name no constant of
-  the module, and its text uses none of the module's names. Several
-  `MinMax` imports are left from before the S2-21 split moved clamping
-  to `Reals/Clamp`.
-- Nothing builds on the imports; the fix gains files that name only what
-  they use (decisions, item 8 of 2026-11-18 (late)).
-- *Fix (one batch):* drop the imports, and add them to any file further
-  up that relied on them; the build is the check. The same check over
-  the other importers of `Reals/MinMax` may find more of the class.
+None open.
