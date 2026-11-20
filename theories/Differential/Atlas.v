@@ -39,15 +39,11 @@ From Quince.Differential Require Import CkOn SmoothOn Chart.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Atlases *)
 
 (** Charts [(Ucᵢ, φᵢ, ψᵢ, Vcᵢ)] covering [M], with smooth transitions. *)
-Class IsSmoothAtlas {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+Class IsSmoothAtlas `{lem : ExcludedMiddle} `{ua : Univalence}
+  {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
   (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) := {
   atlas_chart : forall i, IsChart (Uc i) (phi i) (psi i) (Vc i) ;
@@ -62,7 +58,8 @@ Class IsSecondCountable (M : Type) `{Open M}
        & ((forall k, is_open (B k)) * (forall U, is_open U -> @is_open M (open_base B) U))%type}.
 
 (** Smoothness on an open set holds on its open subsets. *)
-Lemma issmoothon_subset {n : nat} (U V : fvec (R := R) n -> HProp) (sVU : subset V U)
+Lemma issmoothon_subset `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
+  (U V : fvec (R := R) n -> HProp) (sVU : subset V U)
   (f : fvec (R := R) n -> R) (hf : IsSmoothOn U f) : IsSmoothOn V f.
 Proof.
   strip_truncations. destruct hf as [P hP]. apply tr. exists P. intro K.
@@ -78,31 +75,42 @@ Section Smooth.
 
   Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   (** [f] is smooth through every chart. *)
-  Definition IsSmoothFunction (f : M -> R) : Type
+  Definition IsSmoothFunction `{lem : ExcludedMiddle} `{ua : Univalence} (f : M -> R) : Type
     := forall i, IsSmoothOn (Vc i) (fun y => f (psi i y)).
 
-  Definition smooth_function : Type := {f : M -> R & IsSmoothFunction f}.
+  Definition smooth_function `{lem : ExcludedMiddle} `{ua : Univalence}
+    : Type := {f : M -> R & IsSmoothFunction f}.
 
-  Lemma atlas_open_cod (i : I) : IsOpenVec (Vc i).
+  Lemma atlas_open_cod `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{A : !IsSmoothAtlas Uc phi psi Vc}
+    (i : I) : IsOpenVec (Vc i).
   Proof. exact (chart_open_cod (IsChart := atlas_chart i)). Qed.
 
-  Lemma issmoothfunction_const (c : R) : IsSmoothFunction (fun _ => c).
+  Lemma issmoothfunction_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{A : !IsSmoothAtlas Uc phi psi Vc}
+    (c : R) : IsSmoothFunction (fun _ => c).
   Proof. intro i. exact (issmoothon_const (Vc i) (atlas_open_cod i) c). Qed.
 
-  Lemma issmoothfunction_plus (f g : M -> R) (hf : IsSmoothFunction f) (hg : IsSmoothFunction g)
+  Lemma issmoothfunction_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{A : !IsSmoothAtlas Uc phi psi Vc}
+    (f g : M -> R) (hf : IsSmoothFunction f) (hg : IsSmoothFunction g)
     : IsSmoothFunction (fun x => f x + g x).
   Proof. intro i. exact (issmoothon_plus (Vc i) (atlas_open_cod i) _ _ (hf i) (hg i)). Qed.
 
-  Lemma issmoothfunction_mult (f g : M -> R) (hf : IsSmoothFunction f) (hg : IsSmoothFunction g)
+  Lemma issmoothfunction_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{A : !IsSmoothAtlas Uc phi psi Vc}
+    (f g : M -> R) (hf : IsSmoothFunction f) (hg : IsSmoothFunction g)
     : IsSmoothFunction (fun x => f x * g x).
   Proof. intro i. exact (issmoothon_mult (Vc i) (atlas_open_cod i) _ _ (hf i) (hg i)). Qed.
 
   (** Read through chart [j] on the domain of the transition from [i],
       a smooth function is [f ∘ ψⱼ] after the transition, and smooth. *)
-  Lemma issmoothfunction_transition (f : M -> R) (hf : IsSmoothFunction f) (i j : I)
+  Lemma issmoothfunction_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{A : !IsSmoothAtlas Uc phi psi Vc}
+    (f : M -> R) (hf : IsSmoothFunction f) (i j : I)
     : IsSmoothOn (Vc i ⊓ preimage (psi i) (Uc j)) (fun y => f (psi j (phi j (psi i y)))).
   Proof.
     refine (issmoothon_compose _ (chart_transition_open (Uc i) (Uc j) (phi i) (phi j) (psi i) (psi j)
@@ -113,7 +121,9 @@ Section Smooth.
                                (Vc i) (Vc j) (ci := atlas_chart i) (cj := atlas_chart j) y hy)).
   Qed.
 
-  Lemma transition_read (f : M -> R) (i j : I) (y : fvec (R := R) n)
+  Lemma transition_read `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{A : !IsSmoothAtlas Uc phi psi Vc}
+    (f : M -> R) (i j : I) (y : fvec (R := R) n)
     (hy : (Vc i ⊓ preimage (psi i) (Uc j)) y)
     : f (psi j (phi j (psi i y))) = f (psi i y).
   Proof. exact (ap f (chart_left (IsChart := atlas_chart j) (psi i y) (snd hy))). Qed.
@@ -123,8 +133,8 @@ End Smooth.
 (** * 3. Examples *)
 
 (** [Rⁿ] with the single identity chart. *)
-Definition issmoothatlas_id `{Funext} (n : nat)
-  : @IsSmoothAtlas (fvec (R := R) n) (open_fvec n) n Unit (fun _ _ => Build_HProp Unit)
+Definition issmoothatlas_id `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+  : @IsSmoothAtlas _ _ (fvec (R := R) n) (open_fvec n) n Unit (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit).
 Proof.
   snapply Build_IsSmoothAtlas.
@@ -135,12 +145,14 @@ Proof.
 Qed.
 
 (** A coordinate is a smooth function on [Rⁿ]. *)
-Example issmoothfunction_coord `{Funext} (n : nat) (k : Fin n)
+Example issmoothfunction_coord `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+  (n : nat) (k : Fin n)
   : @IsSmoothFunction (fvec (R := R) n) n Unit (fun _ => idmap) (fun _ _ => Build_HProp Unit)
-      (fun x => x k)
+      _ _ (fun x => x k)
   := fun _ => issmoothon_coord _ isopenvec_full k.
 
-Example issmoothfunction_at {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
+Example issmoothfunction_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) (f : M -> R)
   : IsSmoothFunction psi Vc f = forall i, IsSmoothOn (Vc i) (fun y => f (psi i y))
   := idpath.
@@ -151,4 +163,3 @@ Example issecondcountable_at (M : Type) `{Open M}
         & ((forall k, is_open (B k)) * (forall U, is_open U -> @is_open M (open_base B) U))%type}
   := idpath.
 
-End Classical.

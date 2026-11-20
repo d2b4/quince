@@ -43,14 +43,10 @@ From Quince.Topology Require Import Space Filter FilterConstructions Metric Metr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Hilbert spaces *)
 
-Class IsHilbert (V : Type) `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) := {
+Class IsHilbert `{lem : ExcludedMiddle} `{ua : Univalence}
+    (V : Type) `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) := {
   hilbert_inner :: IsInnerProduct V ip ;
   hilbert_complete :: IsComplete (inner_dist ip) }.
 
@@ -62,14 +58,17 @@ Section Rn.
 
   #[local] Existing Instance isinnerproduct_dot.
 
-  Example inner_norm_dot (v : fvec n) : inner_norm dot v = norm sqrt v := idpath.
+  Example inner_norm_dot `{lem : ExcludedMiddle} `{ua : Univalence} (v : fvec n)
+    : inner_norm dot v = norm sqrt v := idpath.
 
   (** * 3. Coordinates and the norm *)
 
-  Lemma norm_fbasis_dot (i : Fin n) : inner_norm dot (fbasis n i) = 1.
+  Lemma norm_fbasis_dot `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin n)
+    : inner_norm dot (fbasis n i) = 1.
   Proof. exact (norm_fbasis sqrt sqrt_pos sqrt_sqrt i). Qed.
 
-  Lemma coord_le_norm (v : fvec n) (i : Fin n) : Rabs (v i) ≤ inner_norm dot v.
+  Lemma coord_le_norm `{lem : ExcludedMiddle} `{ua : Univalence} (v : fvec n) (i : Fin n)
+    : Rabs (v i) ≤ inner_norm dot v.
   Proof.
     refine (Rle_rewrite_l (ap Rabs (dot_fbasis_r v i))
               (Rle_trans _ _ _ (inner_abs_le_norm dot v (fbasis n i)) _)).
@@ -77,7 +76,8 @@ Section Rn.
     cring_paths.
   Qed.
 
-  Lemma norm_le_sum_coord (v : fvec n) : inner_norm dot v ≤ sum_fin n (fun i => Rabs (v i)).
+  Lemma norm_le_sum_coord `{lem : ExcludedMiddle} `{ua : Univalence} (v : fvec n)
+    : inner_norm dot v ≤ sum_fin n (fun i => Rabs (v i)).
   Proof.
     refine (Rle_rewrite_l (ap (inner_norm dot) (fvec_decompose n v))^
               (Rle_trans _ _ _ (inner_norm_sum_fin dot n _) (Rle_rewrite_r _ (Rle_refl _)))).
@@ -87,14 +87,15 @@ Section Rn.
 
   (** * 4. [R]ⁿ is complete *)
 
-  Lemma iscauchy_coord (u : nat -> fvec n) (c : IsCauchy (inner_dist dot) u) (i : Fin n)
+  Lemma iscauchy_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : nat -> fvec n) (c : IsCauchy (inner_dist dot) u) (i : Fin n)
     : IsCauchy Rdist (fun m => u m i).
   Proof.
     intros e p. pose proof (c e p) as h. strip_truncations. destruct h as [N h].
     exact (tr (N; fun k m hk hm => Rle_lt_trans _ _ _ (coord_le_norm (u k - u m) i) (h k m hk hm))).
   Qed.
 
-  Global Instance iscomplete_dot : IsComplete (inner_dist (dot (n := n))).
+  Global Instance iscomplete_dot `{lem : ExcludedMiddle} `{ua : Univalence} : IsComplete (inner_dist (dot (n := n))).
   Proof.
     intros u c.
     pose (l := fun i => lim_complete Rdist (fun m => u m i) (iscauchy_coord u c i)).
@@ -118,10 +119,11 @@ Section Rn.
     cring_paths.
   Qed.
 
-  Global Instance ishilbert_dot : IsHilbert (fvec (R := R) n) dot := {}.
+  Global Instance ishilbert_dot `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsHilbert (fvec (R := R) n) dot := {}.
 
 End Rn.
 
-Example ishilbert_plane `{Funext} : IsHilbert (fvec (R := R) 2) dot := _.
+Example ishilbert_plane `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+  : IsHilbert (fvec (R := R) 2) dot := _.
 
-End Classical.

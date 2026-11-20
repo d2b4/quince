@@ -32,11 +32,6 @@ From Quince.Measure Require Import SigmaAlgebra.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Disjoint sequences and finite measures *)
 
 (** A sequence of subsets is disjoint when a point in two of its terms
@@ -44,7 +39,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Definition Disjoint {X : Type} (U : nat -> X -> HProp) : Type
   := forall (m n : nat) (x : X), U m x -> U n x -> m = n.
 
-Class IsFiniteMeasure {X : Type} `{Measurable X} (mu : (X -> HProp) -> R) := {
+Class IsFiniteMeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X} (mu : (X -> HProp) -> R) := {
   measure_nonneg : forall U, is_measurable U -> 0 ≤ mu U ;
   measure_bot : mu ⊥ = 0 ;
   measure_sigma_additive : forall U : nat -> X -> HProp,
@@ -64,11 +60,11 @@ Example disjoint_at {X : Type} (U : nat -> X -> HProp)
 
 Section Additivity.
 
-  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}.
+  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R).
 
   (** * 2. Extensionality *)
 
-  Lemma measure_ext (U V : X -> HProp) (p : subset U V) (q : subset V U)
+  Lemma measure_ext `{ua : Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
     : mu U = mu V.
   Proof. exact (ap mu (path_subset U V p q)). Qed.
 
@@ -87,7 +83,8 @@ Section Examples.
 
   Context {X : Type} `{Measurable X}.
 
-  Definition isfinitemeasure_zero : IsFiniteMeasure (fun _ : X -> HProp => 0).
+  Definition isfinitemeasure_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsFiniteMeasure (fun _ : X -> HProp => 0).
   Proof.
     snapply Build_IsFiniteMeasure.
     - intros. exact (Rle_refl 0).
@@ -96,7 +93,8 @@ Section Examples.
       intro n. refine (_ @ (sum_cte 0 n)^). cring_paths.
   Qed.
 
-  Definition isfinitemeasure_plus (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
+  Definition isfinitemeasure_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+    (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
     `{!IsFiniteMeasure nu}
     : IsFiniteMeasure (fun U => mu U + nu U).
   Proof.
@@ -107,7 +105,7 @@ Section Examples.
       exact (CV_plus _ _ _ _ (measure_sigma_additive U mU dU) (measure_sigma_additive U mU dU)).
   Qed.
 
-  Definition isfinitemeasure_scal (c : R) (pc : 0 ≤ c) (mu : (X -> HProp) -> R)
+  Definition isfinitemeasure_scal `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (pc : 0 ≤ c) (mu : (X -> HProp) -> R)
     `{!IsFiniteMeasure mu}
     : IsFiniteMeasure (fun U => c * mu U).
   Proof.
@@ -119,7 +117,7 @@ Section Examples.
   Qed.
 
   (** Restriction to a measurable subset [W]: [U ↦ mu (U ⊓ W)]. *)
-  Definition isfinitemeasure_restrict `{!IsSigmaAlgebra X}
+  Definition isfinitemeasure_restrict `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsSigmaAlgebra X}
     (W : X -> HProp) (mW : is_measurable W) (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
     : IsFiniteMeasure (fun U => mu (U ⊓ W)).
   Proof.
@@ -137,4 +135,3 @@ End Examples.
 Example finite_measure_zero_at {X : Type} (U : X -> HProp)
   : (fun _ : X -> HProp => 0 : R) U = 0 := idpath.
 
-End Classical.
