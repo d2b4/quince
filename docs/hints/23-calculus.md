@@ -1501,6 +1501,18 @@ Theorem faa_di_bruno (f : E -> F) (g : F -> G) (n : nat)
 the Stirling recurrence; (d2) the formula in `Differential/`. Two
 batches.
 
+**Landed (d1).** `Combinatorics/SetPartition` has `SetPart`,
+`sp_block_of`, `sp_blocks`, `setparts`, `stirling2` and the lemmas
+above. It departs from the proposal: no `fin_enum`, since
+`Hierarchy/ListPairs.fin_list (S j) idmap` is the same list, and the
+second half of `setparts` is `list_map (sp_ins p) (fin_list j.+1
+idmap)` rather than `fin_list j.+1 (sp_ins p)`, so that the
+no-duplicates lemma applies directly. Each element's block is
+`sp_block_of p i`, and `sp_block_of_inlist` with `inlist_sp_blocks`
+says that membership of `sp_blocks p b` is exactly that. For (d2),
+`setparts (S m) (S j)` unfolds by `refine`, not `cbn`, which
+also unfolds `fin_list`.
+
 **Checked against.** Hardy (2006), arXiv source, the introduction,
 Propositions 1–2 (section 2) and the proof of Proposition 1 (section 3); the Banach-space restatement and the
 inductive encoding are this hint's; the statements typechecked at
