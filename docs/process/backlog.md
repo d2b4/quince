@@ -4,6 +4,20 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-11-19: `Measure/CaratheodoryMeasure` keeps its `Section Classical`
+  (step (64) of the gap "The Dedekind cuts as the reals" left it out).
+  Dissolving it, by moving only `` `{!IsOuterMeasure nu} `` onto the
+  declarations or by moving the whole `Context` of the section
+  `CaratheodoryTheorem` so that every `About` reads as before, compiles
+  the file and its importers up to `Fourier/PlancherelL2`, which then
+  fails at `fourier_l2_map` (line 249) on `l1_l2_dense`: "Cannot enforce
+  PlancherelL2.15319 = PlancherelL2.14761". The constraints of
+  `ismeasure_caratheodory` printed with `Set Printing Universes` are the
+  same up to renaming, except that the level of `ennreal` that the
+  section bound now prints as the global `Dedekind.Rle.u0` and one unused
+  level goes. Next to try: compare `LebesgueBorel`'s `lebesgue` and
+  `PlancherelL2`'s `L1L2` and `l1_l2_dense` before and after, or lower
+  the levels at line 249 as the file's other uses of `cl ch` do.
 - 2026-11-18: `Analysis/Sequences.nat_add_1` and
   `Algebra/CauchyTuples.nat_add_one_r` state the same `n + 1 = S n`
   (`Core.nat_add n 1 = n.+1`), found while fixing S9-15; for the next

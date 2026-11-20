@@ -45,15 +45,10 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedArith Measu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section CompletionUnique.
 
   Context {X : Type} {HM : Measurable X}
-    `{!@IsSigmaAlgebra X HM} (mu : (X -> HProp) -> ennreal) `{!IsMeasure (X := X) (H := HM) mu}.
+    `{!@IsSigmaAlgebra X HM} (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Null and subnull sets, and Tao's form of the completion *)
 
@@ -64,13 +59,15 @@ Section CompletionUnique.
   Definition IsSubnull (E : X -> HProp) : Type
     := merely {N : X -> HProp & (IsNull N * subset E N)%type}.
 
-  Example isnull_bot : IsNull ⊥ := (measurable_bot, emeasure_bot).
+  Example isnull_bot `{ua : Univalence} `{!IsMeasure (X := X) (H := HM) mu}
+    : IsNull ⊥ := (measurable_bot, emeasure_bot).
 
-  Example issubnull_bot : IsSubnull ⊥ := tr (⊥; (isnull_bot, subset_refl ⊥)).
+  Example issubnull_bot `{ua : Univalence} `{!IsMeasure (X := X) (H := HM) mu}
+    : IsSubnull ⊥ := tr (⊥; (isnull_bot, subset_refl ⊥)).
 
   (** Off a null set [N], [E] agrees with [F] exactly when their symmetric
       difference lies in [N]. *)
-  Lemma agree_off_iff (E F N : X -> HProp)
+  Lemma agree_off_iff `{lem : ExcludedMiddle} `{ua : Univalence} (E F N : X -> HProp)
     : (forall x, ~ N x -> (E x <-> F x))
       <-> subset (fun x => Build_HProp (E x * ~ F x)%type ⊔ Build_HProp (F x * ~ E x)%type) N.
   Proof.
@@ -87,7 +84,7 @@ Section CompletionUnique.
   Qed.
 
   (** Tao's form: [E] differs from a measurable set by a subnull set. *)
-  Theorem measurable_completion_iff (E : X -> HProp)
+  Theorem measurable_completion_iff `{lem : ExcludedMiddle} `{ua : Univalence} (E : X -> HProp)
     : measurable_completion mu E
       <-> merely {F : X -> HProp & (is_measurable F
            * IsSubnull (fun x => Build_HProp (E x * ~ F x)%type ⊔ Build_HProp (F x * ~ E x)%type))%type}.
@@ -105,7 +102,8 @@ Section CompletionUnique.
 
   (** Every subset of a set of completed measure [0] is measurable for the
       completion, of completed measure [0]. *)
-  Theorem completion_complete (E N : X -> HProp) (mN : measurable_completion mu N)
+  Theorem completion_complete `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure (X := X) (H := HM) mu}
+    (E N : X -> HProp) (mN : measurable_completion mu N)
     (zN : completion_measure mu N = 0) (s : subset E N)
     : (measurable_completion mu E * (completion_measure mu E = 0))%type.
   Proof.
@@ -144,7 +142,8 @@ Section CompletionUnique.
 
   (** * 4. The completion is a complete refinement *)
 
-  Theorem completion_isrefinement
+  Theorem completion_isrefinement `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{!IsMeasure (X := X) (H := HM) mu}
     : IsRefinement (measurable_completion mu) (completion_measure mu).
   Proof.
     split.
@@ -152,7 +151,8 @@ Section CompletionUnique.
     - exact (completion_measure_measurable mu).
   Qed.
 
-  Theorem completion_iscomplete
+  Theorem completion_iscomplete `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{!IsMeasure (X := X) (H := HM) mu}
     : IsCompleteMeasure (measurable_completion mu) (completion_measure mu).
   Proof. intros E N mN zN s. exact (fst (completion_complete E N mN zN s)). Qed.
 
@@ -160,7 +160,8 @@ Section CompletionUnique.
 
   (** A set of the completion splits as a measurable set and a subset of a
       null set. *)
-  Lemma completion_split (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
+  Lemma completion_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
     : E = inner_rep mu E F a ⊔ (E ⊓ ae_null a).
   Proof.
     apply path_subset.
@@ -174,7 +175,8 @@ Section CompletionUnique.
 
   (** Tao's Exercise 1.4.26: the completion lies inside every complete
       refinement, whose measure is the completed one there. *)
-  Theorem completion_coarsest (M' : (X -> HProp) -> Type) `{!@IsSigmaAlgebra X M'}
+  Theorem completion_coarsest `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure (X := X) (H := HM) mu}
+    (M' : (X -> HProp) -> Type) `{!@IsSigmaAlgebra X M'}
     (nu : (X -> HProp) -> ennreal) `{!IsMeasure (X := X) (H := M') nu}
     (r : IsRefinement M' nu) (c : IsCompleteMeasure M' nu)
     (E : X -> HProp) (mE : measurable_completion mu E)
@@ -202,7 +204,8 @@ Section CompletionUnique.
 
   (** The completion is unique: a complete refinement inside the completion
       is the completion, in its sets and its measure. *)
-  Theorem completion_unique (M' : (X -> HProp) -> Type) `{!@IsSigmaAlgebra X M'}
+  Theorem completion_unique `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure (X := X) (H := HM) mu}
+    (M' : (X -> HProp) -> Type) `{!@IsSigmaAlgebra X M'}
     (nu : (X -> HProp) -> ennreal) `{!IsMeasure (X := X) (H := M') nu}
     (r : IsRefinement M' nu) (c : IsCompleteMeasure M' nu)
     (sub : forall E, M' E -> measurable_completion mu E)
@@ -215,5 +218,3 @@ Section CompletionUnique.
   Qed.
 
 End CompletionUnique.
-
-End Classical.

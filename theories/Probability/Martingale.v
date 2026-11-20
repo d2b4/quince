@@ -51,94 +51,99 @@ From Quince.Probability Require Import Filtration.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Martingale.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
+    (mu : (X -> HProp) -> ennreal)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
 
   (** * 1. Processes and martingales *)
 
-  Definition sint (A : X -> HProp) (f : X -> R) : R := integral mu (fun x => f x * rind A x).
+  Definition sint `{lem : ExcludedMiddle} `{ua : Univalence}
+    (A : X -> HProp) (f : X -> R) : R := integral mu (fun x => f x * rind A x).
 
-  Example sint_at (A : X -> HProp) (f : X -> R)
+  Example sint_at `{lem : ExcludedMiddle} `{ua : Univalence} (A : X -> HProp) (f : X -> R)
     : sint A f = integral mu (fun x => f x * rind A x) := idpath.
 
-  Lemma sint_top (f : X -> R) : sint ⊤ f = integral mu f.
+  Lemma sint_top `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) : sint ⊤ f = integral mu f.
   Proof.
     unfold sint. apply ap. apply path_forall. intros x. rewrite rind_top. cring_paths.
   Qed.
 
-  Lemma sint_neg (A : X -> HProp) (f : X -> R) : sint A (fun x => - f x) = - sint A f.
+  Lemma sint_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (A : X -> HProp) (f : X -> R) : sint A (fun x => - f x) = - sint A f.
   Proof.
     unfold sint. rewrite <- integral_opp. apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
-  Class IsProcess (Y : nat -> X -> R) := {
+  Class IsProcess `{lem : ExcludedMiddle} `{ua : Univalence} (Y : nat -> X -> R) := {
     process_adapted : IsAdapted F Y ;
     process_integrable :: forall n, IsIntegrable mu (Y n) }.
 
-  Global Instance isprocess_const (c : R) (hc : IsIntegrable mu (fun _ => c))
+  Global Instance isprocess_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) (hc : IsIntegrable mu (fun _ => c))
     : IsProcess (fun _ _ => c)
     := {| process_adapted := isadapted_const F c ; process_integrable := fun _ => hc |}.
 
-  Global Instance isprocess_neg (Y : nat -> X -> R) `{!IsProcess Y}
+  Global Instance isprocess_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsProcess Y}
     : IsProcess (fun n x => - Y n x).
   Proof.
     constructor; [| exact _].
     intros n. exact (measurable_real_opp (H := F n) (IsMeasurableMap0 := process_adapted n) (Y n)).
   Qed.
 
-  Class IsSubMartingale (Y : nat -> X -> R) := {
+  Class IsSubMartingale `{lem : ExcludedMiddle} `{ua : Univalence} (Y : nat -> X -> R) := {
     submartingale_process :: IsProcess Y ;
     submartingale_step : forall n A, F n A -> sint A (Y n) ≤ sint A (Y (S n)) }.
 
-  Class IsSuperMartingale (Y : nat -> X -> R) := {
+  Class IsSuperMartingale `{lem : ExcludedMiddle} `{ua : Univalence} (Y : nat -> X -> R) := {
     supermartingale_process :: IsProcess Y ;
     supermartingale_step : forall n A, F n A -> sint A (Y (S n)) ≤ sint A (Y n) }.
 
-  Class IsMartingale (Y : nat -> X -> R) := {
+  Class IsMartingale `{lem : ExcludedMiddle} `{ua : Univalence} (Y : nat -> X -> R) := {
     martingale_process :: IsProcess Y ;
     martingale_step : forall n A, F n A -> sint A (Y (S n)) = sint A (Y n) }.
 
-  Example ismartingale_const (c : R) (hc : IsIntegrable mu (fun _ => c))
+  Example ismartingale_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) (hc : IsIntegrable mu (fun _ => c))
     : IsMartingale (fun _ _ => c)
     := {| martingale_process := isprocess_const c hc ; martingale_step := fun _ _ _ => idpath |}.
 
-  Global Instance issubmartingale_martingale (Y : nat -> X -> R) `{!IsMartingale Y}
+  Global Instance issubmartingale_martingale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsMartingale Y}
     : IsSubMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite (martingale_step n A a). exact (Rle_refl _).
   Qed.
 
-  Global Instance issupermartingale_martingale (Y : nat -> X -> R) `{!IsMartingale Y}
+  Global Instance issupermartingale_martingale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsMartingale Y}
     : IsSuperMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite (martingale_step n A a). exact (Rle_refl _).
   Qed.
 
-  Theorem ismartingale_sub_super (Y : nat -> X -> R) `{!IsSubMartingale Y}
+  Theorem ismartingale_sub_super `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsSubMartingale Y}
     `{!IsSuperMartingale Y} : IsMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a.
     exact (Rle_antisym _ _ (supermartingale_step n A a) (submartingale_step n A a)).
   Qed.
 
-  Global Instance issupermartingale_neg (Y : nat -> X -> R) `{!IsSubMartingale Y}
+  Global Instance issupermartingale_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsSubMartingale Y}
     : IsSuperMartingale (fun n x => - Y n x).
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite !sint_neg.
     pose proof (submartingale_step n A a). linarith.
   Qed.
 
-  Global Instance issubmartingale_neg (Y : nat -> X -> R) `{!IsSuperMartingale Y}
+  Global Instance issubmartingale_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsSuperMartingale Y}
     : IsSubMartingale (fun n x => - Y n x).
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite !sint_neg.
@@ -147,27 +152,31 @@ Section Martingale.
 
   (** * 2. Several steps, and the expectations *)
 
-  Theorem submartingale_le (Y : nat -> X -> R) `{!IsSubMartingale Y} (m n : nat)
+  Theorem submartingale_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsSubMartingale Y} (m n : nat)
     (h : (m <= n)%nat) (A : X -> HProp) (a : F m A) : sint A (Y m) ≤ sint A (Y n).
   Proof.
     induction h as [| n h IH]; [exact (Rle_refl _) |].
     exact (Rle_trans _ _ _ IH (submartingale_step n A (filtration_le F m n h A a))).
   Qed.
 
-  Theorem martingale_eq (Y : nat -> X -> R) `{!IsMartingale Y} (m n : nat)
+  Theorem martingale_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsMartingale Y} (m n : nat)
     (h : (m <= n)%nat) (A : X -> HProp) (a : F m A) : sint A (Y n) = sint A (Y m).
   Proof.
     induction h as [| n h IH]; [reflexivity |].
     exact (martingale_step n A (filtration_le F m n h A a) @ IH).
   Qed.
 
-  Corollary submartingale_integral_le (Y : nat -> X -> R) `{!IsSubMartingale Y} (m n : nat)
+  Corollary submartingale_integral_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsSubMartingale Y} (m n : nat)
     (h : (m <= n)%nat) : integral mu (Y m) ≤ integral mu (Y n).
   Proof.
     rewrite <- !sint_top. exact (submartingale_le Y m n h ⊤ (measurable_top (H := F m))).
   Qed.
 
-  Corollary martingale_integral (Y : nat -> X -> R) `{!IsMartingale Y} (n : nat)
+  Corollary martingale_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Y : nat -> X -> R) `{!IsMartingale Y} (n : nat)
     : integral mu (Y n) = integral mu (Y 0%nat).
   Proof.
     rewrite <- !sint_top. exact (martingale_eq Y 0%nat n (leq_zero_l n) ⊤ (measurable_top (H := F 0%nat))).
@@ -177,15 +186,17 @@ Section Martingale.
 
   Context `{HasTrChoice 0 nat} (hfin : forall U, mu U <> infty).
 
-  Definition l1c (f : X -> R) `{!IsIntegrable mu f} : Lp mu 1
+  Definition l1c `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsIntegrable mu f} : Lp mu 1
     := lp_class mu 1 (Build_LpFun mu 1 f (islp_one_of_integrable mu f)).
 
-  Example l1c_at (f : X -> R) `{!IsIntegrable mu f}
+  Example l1c_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) `{!IsIntegrable mu f}
     : l1c f = lp_class mu 1 (Build_LpFun mu 1 f (islp_one_of_integrable mu f)) := idpath.
 
   Local Notation EF n := (cond_exp1 mu hfin (F n) (filtration_sigma n) (filtration_sub n)).
 
-  Theorem martingale_cond_exp1 (Y : nat -> X -> R) `{!IsMartingale Y} (n : nat)
+  Theorem martingale_cond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (Y : nat -> X -> R) `{!IsMartingale Y} (n : nat)
     : EF n (l1c (Y (S n))) = l1c (Y n).
   Proof.
     apply cond_exp1_unique. split.
@@ -193,7 +204,8 @@ Section Martingale.
     - intros A a. exact (martingale_step n A a)^.
   Qed.
 
-  Theorem ismartingale_of_cond_exp1 (Y : nat -> X -> R) `{!IsProcess Y}
+  Theorem ismartingale_of_cond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (Y : nat -> X -> R) `{!IsProcess Y}
     (h : forall n, EF n (l1c (Y (S n))) = l1c (Y n)) : IsMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a.
@@ -202,7 +214,8 @@ Section Martingale.
     rewrite (h n) in q. exact q^.
   Qed.
 
-  Theorem submartingale_cond_exp1 (Y : nat -> X -> R) `{!IsSubMartingale Y} (n : nat)
+  Theorem submartingale_cond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (Y : nat -> X -> R) `{!IsSubMartingale Y} (n : nat)
     : l1_nonneg mu (lp_plus mu 1 (Rle_refl 1) (EF n (l1c (Y (S n)))) (lp_neg mu 1 (l1c (Y n)))).
   Proof.
     pose proof (cond_exp1_spec mu hfin (F n) (filtration_sigma n) (filtration_sub n)
@@ -226,4 +239,8 @@ Section Martingale.
 
 End Martingale.
 
-End Classical.
+Arguments Build_IsProcess {X H} mu F {lem ua} Y process_adapted process_integrable.
+Arguments Build_IsSubMartingale {X H} mu F {lem ua} Y submartingale_process submartingale_step.
+Arguments Build_IsSuperMartingale {X H} mu F {lem ua} Y supermartingale_process
+  supermartingale_step.
+Arguments Build_IsMartingale {X H} mu F {lem ua} Y martingale_process martingale_step.

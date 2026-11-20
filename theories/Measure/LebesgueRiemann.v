@@ -37,11 +37,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLeng
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -51,17 +46,18 @@ Section LebesgueRiemann.
 
   (** * 1. Pieces of a measurable function bounded on bounded intervals *)
 
-  Definition locally_bounded (f : R -> R) : Type
+  Definition locally_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) : Type
     := forall a c, a ≤ c -> merely {B : R & forall x, a ≤ x -> x ≤ c -> Rabs (f x) ≤ B}.
 
-  Example locally_bounded_at (f : R -> R)
+  Example locally_bounded_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R)
     : locally_bounded f
       = forall a c, a ≤ c -> merely {B : R & forall x, a ≤ x -> x ≤ c -> Rabs (f x) ≤ B}
     := idpath.
 
   (** A Riemann integrable function is bounded, by a lower and an upper
       sum. *)
-  Lemma riemann_bounded (f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
+  Lemma riemann_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
     : merely {B : R & forall x, a ≤ x -> x ≤ b -> Rabs (f x) ≤ B}.
   Proof.
     pose proof (pr 1 Rlt_0_1) as w. strip_truncations. destruct w as [s [S [[hs hS] _]]].
@@ -71,19 +67,22 @@ Section LebesgueRiemann.
     - pose proof (hM x p q). pose proof (Rmax_r (- m) M). linarith.
   Qed.
 
-  Corollary locally_bounded_riemann (f : R -> R)
+  Corollary locally_bounded_riemann `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R)
     (h : forall a b, a ≤ b -> Riemann_integrable f a b)
     : locally_bounded f.
   Proof. intros a c p. exact (riemann_bounded f a c (h a c p)). Qed.
 
-  Context (f : R -> R) `{!IsMeasurableMap f} (hb : locally_bounded f).
+  Context (f : R -> R).
 
   (** [f] on [[a, c)], and [0] elsewhere. *)
-  Definition piece (a c : R) (x : R) : R := rind (ico a c) x * f x.
+  Definition piece `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a c : R) (x : R) : R := rind (ico a c) x * f x.
 
-  Example piece_at (a c x : R) : piece a c x = rind (ico a c) x * f x := idpath.
+  Example piece_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a c x : R) : piece a c x = rind (ico a c) x * f x := idpath.
 
-  Lemma integrable_piece (a c : R) : IsIntegrable lebesgue (piece a c).
+  Lemma integrable_piece `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasurableMap f}
+    (hb : locally_bounded f) (a c : R) : IsIntegrable lebesgue (piece a c).
   Proof.
     pose proof (measurable_rind (ico a c) (measurable_ico a c)).
     split; [unfold piece; exact _ |].
@@ -100,20 +99,24 @@ Section LebesgueRiemann.
       intros x [lx ux]. exact (Empty_rec (Rlt_not_le _ _ (Rle_lt_trans _ _ _ lx ux) (Rlt_le_incl _ _ l))).
   Qed.
 
-  #[local] Existing Instance integrable_piece.
+  #[local] Hint Extern 1 (IsIntegrable _ (piece _ _)) =>
+    (eapply integrable_piece; eassumption) : typeclass_instances.
 
-  Lemma integral_ext (g h : R -> R) (e : forall x, g x = h x)
+  Lemma integral_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g h : R -> R) (e : forall x, g x = h x)
     : integral lebesgue g = integral lebesgue h.
   Proof. exact (ap (integral lebesgue) (path_forall _ _ e)). Qed.
 
-  Lemma integral_piece_split (a c b : R) (p : a ≤ c) (q : c ≤ b)
+  Lemma integral_piece_split `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasurableMap f}
+    (hb : locally_bounded f) (a c b : R) (p : a ≤ c) (q : c ≤ b)
     : integral lebesgue (piece a b) = integral lebesgue (piece a c) + integral lebesgue (piece c b).
   Proof.
     rewrite <- (integral_plus lebesgue (piece a c) (piece c b)). apply integral_ext. intros x.
     unfold piece. rewrite (rind_ico_split a c b x p q). cring_paths.
   Qed.
 
-  Lemma integral_piece_degenerate (a : R) : integral lebesgue (piece a a) = 0.
+  Lemma integral_piece_degenerate `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : R) : integral lebesgue (piece a a) = 0.
   Proof.
     pose proof (measurable_rind (ico a a) (measurable_ico a a)).
     rewrite (integral_ext _ (fun x => 0 * rind (ico a a) x)).
@@ -123,7 +126,7 @@ Section LebesgueRiemann.
   Qed.
 
   (** The integral of [m] on [[a, c)]. *)
-  Lemma integral_const_piece (m a c : R) (p : a ≤ c)
+  Lemma integral_const_piece `{lem : ExcludedMiddle} `{ua : Univalence} (m a c : R) (p : a ≤ c)
     : integral lebesgue (fun x => m * rind (ico a c) x) = m * (c - a).
   Proof.
     pose proof (measurable_rind (ico a c) (measurable_ico a c)).
@@ -134,7 +137,8 @@ Section LebesgueRiemann.
 
   (** * 2. Darboux sums and the Lebesgue integral *)
 
-  Lemma lower_le_lebesgue (a b s : R) (hs : lower_sum f a b s)
+  Lemma lower_le_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasurableMap f}
+    (hb : locally_bounded f) (a b s : R) (hs : lower_sum f a b s)
     : s ≤ integral lebesgue (piece a b).
   Proof.
     induction hs as [a | a c b m s hac hm hs IH].
@@ -143,7 +147,7 @@ Section LebesgueRiemann.
       pose proof (measurable_rind (ico a c) (measurable_ico a c)).
       pose proof (integrable_rind lebesgue (ico a c) (measurable_ico a c)
                     (lebesgue_ico_finite a c)).
-      rewrite (integral_piece_split a c b hac hcb), <- (integral_const_piece m a c hac).
+      rewrite (integral_piece_split hb a c b hac hcb), <- (integral_const_piece m a c hac).
       assert (l : integral lebesgue (fun x => m * rind (ico a c) x)
                   ≤ integral lebesgue (piece a c)).
       { refine (integral_mono lebesgue _ _ _). intros x. unfold piece.
@@ -155,7 +159,8 @@ Section LebesgueRiemann.
       linarith.
   Qed.
 
-  Lemma lebesgue_le_upper (a b S : R) (hS : upper_sum f a b S)
+  Lemma lebesgue_le_upper `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasurableMap f}
+    (hb : locally_bounded f) (a b S : R) (hS : upper_sum f a b S)
     : integral lebesgue (piece a b) ≤ S.
   Proof.
     induction hS as [a | a c b M S hac hM hS IH].
@@ -164,7 +169,7 @@ Section LebesgueRiemann.
       pose proof (measurable_rind (ico a c) (measurable_ico a c)).
       pose proof (integrable_rind lebesgue (ico a c) (measurable_ico a c)
                     (lebesgue_ico_finite a c)).
-      rewrite (integral_piece_split a c b hac hcb), <- (integral_const_piece M a c hac).
+      rewrite (integral_piece_split hb a c b hac hcb), <- (integral_const_piece M a c hac).
       assert (l : integral lebesgue (piece a c)
                   ≤ integral lebesgue (fun x => M * rind (ico a c) x)).
       { refine (integral_mono lebesgue _ _ _). intros x. unfold piece.
@@ -176,17 +181,19 @@ Section LebesgueRiemann.
       linarith.
   Qed.
 
-  Theorem lebesgue_riemann (a b : R) (pr : Riemann_integrable f a b)
+  Theorem lebesgue_riemann `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasurableMap f}
+    (hb : locally_bounded f) (a b : R) (pr : Riemann_integrable f a b)
     : RiemannInt f a b pr = integral lebesgue (piece a b).
   Proof.
     apply RiemannInt_unique. split.
-    - exact (lower_le_lebesgue a b).
-    - exact (lebesgue_le_upper a b).
+    - exact (lower_le_lebesgue hb a b).
+    - exact (lebesgue_le_upper hb a b).
   Qed.
 
   (** * 3. Closed intervals *)
 
-  Theorem lebesgue_riemann_closed (a b : R) (hab : a ≤ b)
+  Theorem lebesgue_riemann_closed `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasurableMap f}
+    (hb : locally_bounded f) (a b : R) (hab : a ≤ b)
     : integral lebesgue (fun x => rind (closed_interval a b) x * f x)
       = integral lebesgue (piece a b).
   Proof.
@@ -222,5 +229,3 @@ Section LebesgueRiemann.
   Qed.
 
 End LebesgueRiemann.
-
-End Classical.

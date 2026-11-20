@@ -200,3 +200,11 @@ is written and when to add one.
   `Probability/QuotientDensity` then failed with "Unable to unify
   lintegral@{...}" at `l1_l2_dense` and `swap_quotient`; run the full
   build before landing (2026-11-19).
+- Removing only the classical block can break a file downstream too,
+  when a section `Context` binder whose type names `ennreal` moves onto
+  the declarations: outside the section the level the section bound is
+  minimized to the global `Dedekind.Rle.u0`. `Measure/CaratheodoryMeasure`
+  compiled so, and `Fourier/PlancherelL2` then failed at `l1_l2_dense`
+  with "Cannot enforce" (backlog, 2026-11-19). Build the importers of
+  `LebesgueBorel` (or run the full build) before landing such a file
+  (2026-11-19).
