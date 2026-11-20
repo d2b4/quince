@@ -480,6 +480,13 @@ nothing was typechecked.
 
 ## Polynomials over a commutative ring (c)
 
+Landed on 2026-11-19 as `Algebra/MPoly.v` and `Algebra/MPolyMap.v`, as
+written below, with `mpoly_map_const` added and Examples at `n = 0`
+(`mpoly_eval_zero`, `mpoly_map_zero`, `mpoly_rename_zero`): at `n = 1`
+`mpoly_map` is not `peval (const o phi) var` by `idpath`, since the
+instance argument of `peval` differs. `MPolyMap` imports
+`Spaces.Int` for the name `Int`.
+
 Ready. It needs only the parent row's `Algebra/Polynomial.v`,
 `PolyRing.v` and `PolyEval.v`. Every statement of this row is proved in
 the scratch files, about 230 lines in all.

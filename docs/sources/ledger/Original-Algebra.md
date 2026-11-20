@@ -270,6 +270,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/PartialFractionsUnique.v` | original over `PartialFractions`, `PolyDivision` and `PolyRoots` [152] |
 | `theories/Algebra/PartialFractionsRingHom.v` | original over `PartialFractionsDef` and `RingHom`; statement from Mathlib [153] |
 | `theories/Algebra/PartialFractionsEval.v` | original over `PartialFractionsRingHom`, `PartialFractionsUnique`, `PolyDivision` and `PolyEval` [153] |
+| `theories/Algebra/MPoly.v` | original over `Algebra/Polynomial`, `PolyRing` and `PolyEval`; polynomials in `n` variables as iterated one-variable polynomials, with constants, variables, evaluation along a ring homomorphism and its uniqueness (the iterate of `peval_unique`); statement shapes from Mathlib at `56a00585`, `MvPolynomial/Eval.lean` (`eval₂Hom`, line 158; `eval₂Hom_C`, `eval₂Hom_X'`) and `Basic.lean` (`ringHom_ext`, line 390), for `Fin n` variables; Cherubini, Coquand and Hutzler, arXiv 2307.00073v2, Definition 1.3.9, p. 6 |
+| `theories/Algebra/MPolyMap.v` | original over `Algebra/MPoly` and `IntInitial`; evaluation at its own data, naturality, change of coefficients and renaming as evaluations, and homomorphisms out of the integers' polynomials fixed by the variables; statement shapes from Mathlib at `56a00585`, `MvPolynomial/Eval.lean` (`eval₂_comp_left`, `eval₂_eta`, `map`, `eval₂_map`) and `Rename.lean` (`rename`, `eval₂_rename`) |
 
 Notes:
 
