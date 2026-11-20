@@ -5,8 +5,8 @@
     Polyak-Łojasiewicz inequality at the level [f⋆] when
     [μ (f x - f⋆) ≤ |g x|² / 2]. Strong convexity gives the PL inequality
     at the value of every point, by Young's inequality. The rates
-    themselves, for every step [0 ≤ γ ≤ 1/L] and at the step [1/L], are
-    in Optimization/GradientDescentLinearStep.
+    themselves are in Optimization/GradientDescentLinearStep, for every
+    step [0 ≤ γ ≤ 1/L], and GradientDescentLinearInv, at the step [1/L].
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
     (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Lemma 2.18

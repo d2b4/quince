@@ -102,16 +102,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S14-13: `Optimization/GradientDescentLinearStep` over the line guideline, two subjects.**
-- 346 lines (guideline 250). Its sections 1-4 are row (b2), the rates for
-  any step `0 < γ ≤ 1/L`; section 5 (`gds_iter_inv` to
-  `gd_linear_distance`, about 85 lines) is row (b), their instances at
-  `γ = 1/L`, added by S14-10's fix.
-- No file imports it; the fix gains a file per row.
-- *Fix (one batch):* move section 5, with the Example `gds_step_inv`, to
-  a new file for row (b) (with its header, ledger row and the row's
-  Sources cell), importing `GradientDescentLinearStep`.
-
 **S14-14: imports the files do not use.**
 - `Optimization/LPStacked` and `StochasticSets` import `Numbers/Linarith`
   and call no `linarith`; `Analysis/RobbinsSiegmundPath` imports
