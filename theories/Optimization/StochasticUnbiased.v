@@ -46,11 +46,6 @@ From Quince.Optimization Require Import StochasticGradient.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Conditional unbiasedness *)
@@ -58,7 +53,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Section Conditional.
 
   Context {Om : Type} `{IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (P : (Om -> HProp) -> R)
     {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
     (X G : nat -> Om -> fvec (R := R) n)
     (F : nat -> (Om -> HProp) -> Type) `{!IsFiltration F}.
@@ -69,7 +64,7 @@ Section Conditional.
   (** The iterate and its gradient are known at time [t]; the stochastic
       gradient is a random variable whose conditional expectation given
       [F t] is the gradient at the iterate. *)
-  Class IsConditionallyUnbiased := {
+  Class IsConditionallyUnbiased `{lem : ExcludedMiddle} `{ua : Univalence} := {
     sgd_adapted_iter : forall t i, @IsMeasurableMap Om R (F t) _ (fun w => X t w i) ;
     sgd_adapted_grad : forall t i, @IsMeasurableMap Om R (F t) _ (fun w => g (X t w) i) ;
     sgd_measurable_sample : forall t i, IsMeasurableMap (fun w => G t w i) ;
@@ -77,10 +72,8 @@ Section Conditional.
       expectation P (fun w => G t w i * rind A w)
       = expectation P (fun w => g (X t w) i * rind A w) }.
 
-  Context `{!IsConditionallyUnbiased}.
-
   (** A coordinate of a vector-valued map whose squared norm is integrable. *)
-  Lemma integrable_coord (V : Om -> fvec (R := R) n) (i : Fin n) `{!IsMeasurableMap (fun w => V w i)}
+  Lemma integrable_coord `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} (V : Om -> fvec (R := R) n) (i : Fin n) `{!IsMeasurableMap (fun w => V w i)}
     (hV : IsIntegrable mu (fun w => dot (V w) (V w)))
     : IsIntegrable mu (fun w => V w i).
   Proof.
@@ -92,7 +85,7 @@ Section Conditional.
   Qed.
 
   (** The product of two coordinates of maps whose squared norms are integrable. *)
-  Lemma integrable_coord_mult (U V : Om -> fvec (R := R) n) (i : Fin n)
+  Lemma integrable_coord_mult `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} (U V : Om -> fvec (R := R) n) (i : Fin n)
     `{!IsMeasurableMap (fun w => U w i)} `{!IsMeasurableMap (fun w => V w i)}
     (hU : IsIntegrable mu (fun w => dot (U w) (U w)))
     (hV : IsIntegrable mu (fun w => dot (V w) (V w)))
@@ -105,16 +98,16 @@ Section Conditional.
     rewrite (Rabs_pos_eq (dot (U w) (U w) + dot (V w) (V w))) by linarith. linarith.
   Qed.
 
-  Local Instance measurable_grad_coord (t : nat) (i : Fin n)
+  Local Instance measurable_grad_coord `{lem : ExcludedMiddle} `{ua : Univalence} {H1 : IsConditionallyUnbiased} (t : nat) (i : Fin n)
     : IsMeasurableMap (fun w => g (X t w) i)
     := measurable_of_filtration F t _ (sgd_adapted_grad t i).
 
-  Local Instance measurable_noise_coord (t : nat) (i : Fin n)
+  Local Instance measurable_noise_coord `{lem : ExcludedMiddle} `{ua : Univalence} {H1 : IsConditionallyUnbiased} (t : nat) (i : Fin n)
     : IsMeasurableMap (fun w => N t w i).
   Proof. pose proof (sgd_measurable_sample t i). exact (measurable_real_plus _ _). Qed.
 
   (** Each coordinate of the noise has integral zero over the sets of [F t]. *)
-  Lemma noise_coord_sets (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))
+  Lemma noise_coord_sets `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} {H1 : IsConditionallyUnbiased} (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))
     (hg : IsIntegrable mu (fun w => dot (g (X t w)) (g (X t w))))
     (i : Fin n) (A : Om -> HProp) (fA : F t A)
     : integral mu (fun w => N t w i * rind A w) = 0.
@@ -141,7 +134,7 @@ Section Conditional.
   (** The noise is orthogonal in expectation to every map whose
       coordinates are [F t]-measurable and whose squared norm is
       integrable. *)
-  Theorem noise_orthogonal (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))
+  Theorem noise_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} {H1 : IsConditionallyUnbiased} (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))
     (hg : IsIntegrable mu (fun w => dot (g (X t w)) (g (X t w))))
     (V : Om -> fvec (R := R) n) (mV : forall i, @IsMeasurableMap Om R (F t) _ (fun w => V w i))
     (hV : IsIntegrable mu (fun w => dot (V w) (V w)))
@@ -158,14 +151,14 @@ Section Conditional.
   Qed.
 
   (** For instance, to a constant vector. *)
-  Example noise_orthogonal_const (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))
+  Example noise_orthogonal_const `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} {H1 : IsConditionallyUnbiased} (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))
     (hg : IsIntegrable mu (fun w => dot (g (X t w)) (g (X t w)))) (c : fvec (R := R) n)
     : expectation P (fun w => dot (N t w) c) = 0
     := noise_orthogonal t hn hg (fun _ => c)
          (fun i => @measurable_real_const Om (F t) (filtration_sigma t) _ _ (c i)) (integrable_const P _).
 
   (** Conditional unbiasedness gives the unbiasedness of the rates. *)
-  Theorem sgd_unbiased_of_conditional
+  Theorem sgd_unbiased_of_conditional `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} {H1 : IsConditionallyUnbiased}
     (hd : forall t, IsIntegrable mu (fun w => dot (X t w - xs) (X t w - xs)))
     (hg : forall t, IsIntegrable mu (fun w => dot (g (X t w)) (g (X t w))))
     (hn : forall t, IsIntegrable mu (fun w => dot (N t w) (N t w)))
@@ -179,7 +172,7 @@ Section Conditional.
   Qed.
 
   (** In particular under the moment assumptions of the rates. *)
-  Corollary sgd_unbiased_of_integrable (f : fvec (R := R) n -> R) `{!IsSGDIntegrable P g xs X G f}
+  Corollary sgd_unbiased_of_integrable `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} {H1 : IsConditionallyUnbiased} (f : fvec (R := R) n -> R) `{!IsSGDIntegrable P g xs X G f}
     : IsUnbiasedSGD P g xs X G.
   Proof.
     refine (sgd_unbiased_of_conditional _ _ _); intros t; exact _.
@@ -187,4 +180,11 @@ Section Conditional.
 
 End Conditional.
 
-End Classical.
+(** Closing the section put [lem] and [ua] explicit in the constructor
+    and the eliminators; they stay implicit, as before. *)
+Arguments Build_IsConditionallyUnbiased {Om H} P {n} g X G F {lem ua}
+  sgd_adapted_iter sgd_adapted_grad sgd_measurable_sample sgd_cond_unbiased.
+Arguments IsConditionallyUnbiased_rect {Om H} P {n} g X G F {lem ua} P f i.
+Arguments IsConditionallyUnbiased_ind {Om H} P {n} g X G F {lem ua} P f i.
+Arguments IsConditionallyUnbiased_rec {Om H} P {n} g X G F {lem ua} P f i.
+Arguments IsConditionallyUnbiased_sind {Om H} P {n} g X G F {lem ua} P f i.

@@ -70,6 +70,12 @@ is written and when to add one.
   implicit `lem ua` the same way, which `Search _ inside` shows but no
   build catches: give each `Arguments LpFun_rect {X H} mu p {lem ua} P f l.`
   after `End` as well (Measure/LpSpace, 2026-11-19).
+  A `Class` does the same (Optimization/StochasticUnbiased, 2026-11-19);
+  its projections keep `lem ua` implicit. When the eliminator's motive
+  has the name of a section variable (both `P`), `Arguments` takes the
+  name twice, as `About` prints it. An anonymous `Context` instance that
+  `About` names `H1` keeps that name when bound on each declaration as
+  `{H1 : IsConditionallyUnbiased}`.
 - `srefine` leaving goals for `Univalence` or `PropResizing` ahead of
   upstream's bullets, in a port that splits an upstream section over several
   files: the section's `Context` classes become implicit arguments of the
