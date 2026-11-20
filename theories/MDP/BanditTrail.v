@@ -37,11 +37,6 @@ Local Open Scope list_scope.
 
 #[local] Set Default Proof Using "All".
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The arms below [ρ] fade *)
 
 Section Trail.
@@ -66,8 +61,7 @@ Section Trail.
 
   Section Stall.
 
-    Context (ρ : R) (hρ : ρ < r astar) (hV : forall t, V t ≤ ρ) (t0 : nat) (ε : R)
-      (hε : 0 < ε) (hε1 : ε ≤ 1) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0).
+    Context (ρ : R) (hρ : ρ < r astar) (t0 : nat) (ε : R) (hε : 0 < ε) (hε1 : ε ≤ 1).
 
     Local Notation lo a := (match Rle_lt_dec ρ (r a) with inl _ => 0 | inr _ => 1 end).
     Local Notation pL t := (list_sum (list_map (fun a => lo a * p t a) l)).
@@ -75,26 +69,30 @@ Section Trail.
     Local Notation Δ := (r astar - ρ).
     Local Notation X t := (list_sum (list_map (fun a => lo a * exp (th t a - th t astar) * p t a) l)).
     Local Notation κ := (η * ε * Δ / 3).
-    Local Notation lo_cases
+    Local Notation lo_cases hV hlo
       := (BanditPotential.lo_cases l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
-    Local Notation gap_le_pL
+    Local Notation gap_le_pL hV hlo
       := (BanditPotential.gap_le_pL l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
-    Local Notation Ψ_nonneg
+    Local Notation Ψ_nonneg hV hlo
       := (BanditPotential.Ψ_nonneg l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
-    Local Notation Ψ_step
+    Local Notation Ψ_step hV hlo
       := (BanditPotential.Ψ_step l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
-    Local Notation X_lower
+    Local Notation X_lower hV hlo
       := (BanditPotential.X_lower l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
 
-    Lemma κ_pos : 0 < κ.
+    Lemma κ_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+      : 0 < κ.
     Proof.
       apply Rmult_lt_0_compat; [| apply Rinv_pos; pose proof Rlt_0_2; pose proof Rlt_0_1; linarith].
       apply Rmult_lt_0_compat; [exact (Rmult_lt_0_compat _ _ hη0 hε) | linarith].
     Qed.
 
-    Lemma Ψ_step_K (k : nat) : K * Ψ (S (k + t0)) + κ * pL (k + t0) ≤ K * Ψ (k + t0).
+    Lemma Ψ_step_K `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (k : nat) : K * Ψ (S (k + t0)) + κ * pL (k + t0) ≤ K * Ψ (k + t0).
     Proof.
-      pose proof (Ψ_step k) as h1. pose proof (X_lower (k + t0)) as h2.
+      pose proof (Ψ_step hV hlo k) as h1. pose proof (X_lower hV hlo (k + t0)) as h2.
       pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) h1) as h3.
       assert (c0 : 0 ≤ η * ε / 3).
       { apply Rmult_le_pos; [exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ hη0) (Rlt_le_incl _ _ hε)) |].
@@ -110,14 +108,16 @@ Section Trail.
     Qed.
 
     (** The [π_t(L)] after [t₀] are summable. *)
-    Lemma pL_sum (N : nat) : κ * sum_range (fun k => pL (k + t0)%nat) N ≤ K * Ψ t0.
+    Lemma pL_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (N : nat) : κ * sum_range (fun k => pL (k + t0)%nat) N ≤ K * Ψ t0.
     Proof.
       assert (h : K * Ψ (N + t0)%nat + κ * sum_range (fun k => pL (k + t0)%nat) N ≤ K * Ψ t0).
       { induction N as [| N IH].
         - change (K * Ψ t0 + κ * 0 ≤ K * Ψ t0). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
         - change (K * Ψ (S (N + t0)) + κ * (sum_range (fun k => pL (k + t0)%nat) N + pL (N + t0)%nat)
                   ≤ K * Ψ t0).
-          pose proof (Ψ_step_K N) as k.
+          pose proof (Ψ_step_K hV hlo N) as k.
           assert (e : K * Ψ (S (N + t0)) + κ * (sum_range (fun k => pL (k + t0)%nat) N + pL (N + t0)%nat)
                       = (K * Ψ (S (N + t0)) + κ * pL (N + t0)%nat)
                         + κ * sum_range (fun k => pL (k + t0)%nat) N) by cring_paths.
@@ -125,19 +125,21 @@ Section Trail.
           set (a1 := K * Ψ (S (N + t0)) + κ * pL (N + t0)%nat) in *.
           set (a2 := K * Ψ (N + t0)%nat) in *. set (a3 := κ * sum_range (fun k => pL (k + t0)%nat) N) in *.
           clearbody a1 a2 a3. linarith. }
-      pose proof (Rmult_le_pos _ _ (INR_nonneg (length l)) (Ψ_nonneg (N + t0)%nat)). linarith.
+      pose proof (Rmult_le_pos _ _ (INR_nonneg (length l)) (Ψ_nonneg hV hlo (N + t0)%nat)). linarith.
     Qed.
 
     (** * 2. Arms at [ρ] trail [a⋆] by a bounded amount *)
 
-    Lemma diff_step (t : nat) (a : B) (i : InList a l) (ha : r a ≤ ρ)
+    Lemma diff_step `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (t : nat) (a : B) (i : InList a l) (ha : r a ≤ ρ)
       : th (S t) a - th (S t) astar ≤ th t a - th t astar + η * pL t.
     Proof.
       rewrite !iter_succ.
       pose proof (bandit_pi_nonneg l ne (th t) a) as pa0.
       pose proof (bandit_pi_le_one l ne (th t) a i) as pa1.
       pose proof (bandit_pi_nonneg l ne (th t) astar) as ps0.
-      pose proof (hV t) as h2. pose proof (gap_le_pL t) as h3.
+      pose proof (hV t) as h2. pose proof (gap_le_pL hV hlo t) as h3.
       assert (d1 : p t a * (r a - V t) ≤ ρ - V t).
       { pose proof (Rmult_le_compat_l _ _ _ pa0 (ltac:(linarith) : r a - V t ≤ ρ - V t)) as k1.
         pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ ρ - V t) pa1) as k2.
@@ -156,7 +158,9 @@ Section Trail.
     Local Notation M := (list_sum (list_map (fun b => Rabs (th t0 b - th t0 astar)) l)
                          + η * (K * Ψ t0 / κ)).
 
-    Lemma diff_bound (k : nat) (a : B) (i : InList a l) (ha : r a ≤ ρ)
+    Lemma diff_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (k : nat) (a : B) (i : InList a l) (ha : r a ≤ ρ)
       : th (k + t0) a - th (k + t0) astar ≤ M.
     Proof.
       assert (h : th (k + t0) a - th (k + t0) astar
@@ -167,12 +171,12 @@ Section Trail.
         - change (th (S (k + t0)) a - th (S (k + t0)) astar
                   ≤ th t0 a - th t0 astar
                     + η * (sum_range (fun j => pL (j + t0)%nat) k + pL (k + t0)%nat)).
-          pose proof (diff_step (k + t0) a i ha) as d.
+          pose proof (diff_step hV hlo (k + t0) a i ha) as d.
           assert (e : η * (sum_range (fun j => pL (j + t0)%nat) k + pL (k + t0)%nat)
                       = η * sum_range (fun j => pL (j + t0)%nat) k + η * pL (k + t0)%nat)
             by cring_paths.
           rewrite e. linarith. }
-      pose proof (pL_sum k) as s. pose proof κ_pos as hk.
+      pose proof (pL_sum hV hlo k) as s. pose proof (κ_pos hV hlo) as hk.
       assert (s' : sum_range (fun j => pL (j + t0)%nat) k ≤ K * Ψ t0 / κ).
       { apply (Rmult_le_reg_l κ _ _ hk). refine (Rle_rewrite_r _ s).
         cfield_paths.
@@ -185,7 +189,9 @@ Section Trail.
       linarith.
     Qed.
 
-    Lemma margin_hi : {δ : R & ((0 < δ) * (forall a, InList a l -> ρ < r a -> δ ≤ r a - ρ))%type}.
+    Lemma margin_hi `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+      : {δ : R & ((0 < δ) * (forall a, InList a l -> ρ < r a -> δ ≤ r a - ρ))%type}.
     Proof.
       destruct (list_pos_lower l (fun a => match Rle_lt_dec (r a) ρ with
                                            | inl _ => 1 | inr _ => r a - ρ end)) as [δ [hδ hb]].
@@ -197,5 +203,3 @@ Section Trail.
   End Stall.
 
 End Trail.
-
-End Classical.

@@ -88,8 +88,8 @@ Section Eventually.
                                            | inl _ => 1 | inr _ => V t0 - r a end)) as [ε0 [hε0 hεb]].
       { intros a i. destruct (Rle_lt_dec (r b0) (r a)) as [k | k]; [exact Rlt_0_1 |].
         pose proof (h0 a i k). linarith. }
-      refine (stall_absurd l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (r b0) hb0 hV0 t0 (Rmin ε0 1)
-                (Rmin_pos _ _ hε0 Rlt_0_1) (Rmin_r _ _) _).
+      refine (stall_absurd l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (r b0) hb0 t0 (Rmin ε0 1)
+                (Rmin_pos _ _ hε0 Rlt_0_1) (Rmin_r _ _) hV0 _).
       intros a i q. pose proof (hεb a i) as k. pose proof (Rmin_l ε0 1) as k'.
       destruct (Rle_lt_dec (r b0) (r a)) as [k'' | k'']; [destruct (Rlt_not_le _ _ q k'') |].
       linarith.

@@ -41,11 +41,6 @@ Local Open Scope list_scope.
 
 #[local] Set Default Proof Using "All".
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Every weight is controlled by [π_t(L)] and [G_t] *)
 
 Section Absurd.
@@ -70,8 +65,7 @@ Section Absurd.
 
   Section Stall.
 
-    Context (ρ : R) (hρ : ρ < r astar) (hV : forall t, V t ≤ ρ) (t0 : nat) (ε : R)
-      (hε : 0 < ε) (hε1 : ε ≤ 1) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0).
+    Context (ρ : R) (hρ : ρ < r astar) (t0 : nat) (ε : R) (hε : 0 < ε) (hε1 : ε ≤ 1).
 
     Local Notation lo a := (match Rle_lt_dec ρ (r a) with inl _ => 0 | inr _ => 1 end).
     Local Notation pL t := (list_sum (list_map (fun a => lo a * p t a) l)).
@@ -80,24 +74,27 @@ Section Absurd.
     Local Notation κ := (η * ε * Δ / 3).
     Local Notation M := (list_sum (list_map (fun b => Rabs (th t0 b - th t0 astar)) l)
                          + η * (K * Ψ t0 / κ)).
-    Local Notation lo_cases
+    Local Notation lo_cases hV hlo
       := (BanditPotential.lo_cases l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
-    Local Notation κ_pos
-      := (BanditTrail.κ_pos l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
-    Local Notation pL_sum
-      := (BanditTrail.pL_sum l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
-    Local Notation diff_bound
-      := (BanditTrail.diff_bound l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
-    Local Notation margin_hi
-      := (BanditTrail.margin_hi l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+    Local Notation κ_pos hV hlo
+      := (BanditTrail.κ_pos l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
+    Local Notation pL_sum hV hlo
+      := (BanditTrail.pL_sum l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
+    Local Notation diff_bound hV hlo
+      := (BanditTrail.diff_bound l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
+    Local Notation margin_hi hV hlo
+      := (BanditTrail.margin_hi l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
 
     Section Margin.
 
-    Context (δ : R) (hδ : 0 < δ) (hδb : forall a, InList a l -> ρ < r a -> δ ≤ r a - ρ).
+    Context (δ : R) (hδ : 0 < δ).
 
     Local Notation C := (/ (δ * δ) + exp M * exp M * / (Δ * Δ)).
 
-    Lemma sq_bound (k : nat) (a : B) (i : InList a l)
+    Lemma sq_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (hδb : forall a, InList a l -> ρ < r a -> δ ≤ r a - ρ)
+        (k : nat) (a : B) (i : InList a l)
       : p (k + t0) a * p (k + t0) a ≤ lo a * p (k + t0) a + C * G (k + t0).
     Proof.
       assert (hG : 0 ≤ G (k + t0)) by exact (G_nonneg _).
@@ -117,14 +114,14 @@ Section Absurd.
       pose proof (Rmult_le_pos _ _ hδ2 hG) as c1. pose proof (Rmult_le_pos _ _ hΔ2 hG) as c2.
       assert (gsq : forall b, InList b l -> g (k + t0) b * g (k + t0) b ≤ G (k + t0)).
       { intros b j. exact (list_sum_map_inlist_le (fun b => g (k + t0) b * g (k + t0) b) l (fun b _ => Rle_0_sqr _) b j). }
-      destruct (lo_cases a) as [[e q] | [e q]]; rewrite e.
+      destruct (lo_cases hV hlo a) as [[e q] | [e q]]; rewrite e.
       2: { pose proof (Rmult_le_compat_r _ _ _ pa0 pa1) as h. clear eC.
            set (P := p (k + t0) a) in *. set (G1 := / (δ * δ) * G (k + t0)) in *.
            set (G2 := (exp M * exp M) / (Δ * Δ) * G (k + t0)) in *.
            clearbody P G1 G2. clear - lem ua h c1 c2. linarith. }
       destruct (Rle_lt_dec (r a) ρ) as [q' | q'].
       - (* reward [ρ]: within a factor [e^M] of [a⋆] *)
-        pose proof (diff_bound k a i q') as db.
+        pose proof (diff_bound hV hlo k a i q') as db.
         pose proof (bandit_pi_ratio l (th (k + t0)) a astar) as ra.
         pose proof (bandit_pi_nonneg l ne (th (k + t0)) astar) as ps0.
         assert (h1 : p (k + t0) a ≤ exp M * p (k + t0) astar).
@@ -168,11 +165,14 @@ Section Absurd.
     (** * 2. The stall is absurd *)
 
     (** So [1 = (Σ_a π_t(a))² ≤ |l| Σ_a π_t(a)² ≤ |l| π_t(L) + |l|² C G_t]. *)
-    Lemma one_le (k : nat) : 1 ≤ K * pL (k + t0) + K * K * C * G (k + t0).
+    Lemma one_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (hδb : forall a, InList a l -> ρ < r a -> δ ≤ r a - ρ)
+        (k : nat) : 1 ≤ K * pL (k + t0) + K * K * C * G (k + t0).
     Proof.
       pose proof (list_sum_sq_le l (p (k + t0))) as cs.
       rewrite (bandit_pi_sum l ne) in cs. rewrite Rmult_1_l in cs.
-      pose proof (list_sum_map_le _ _ l (sq_bound k)) as sb.
+      pose proof (list_sum_map_le _ _ l (sq_bound hV hlo hδb k)) as sb.
       rewrite list_sum_map_plus, list_sum_map_const, <- INR_of_nat in sb.
       pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) sb) as k1.
       assert (e : K * (pL (k + t0) + K * (C * G (k + t0)))
@@ -180,7 +180,10 @@ Section Absurd.
       rewrite e in k1. exact (Rle_trans _ _ _ cs k1).
     Qed.
 
-    Lemma stall_sum (N : nat)
+    Lemma stall_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (hδb : forall a, InList a l -> ρ < r a -> δ ≤ r a - ρ)
+        (N : nat)
       : INR N ≤ K * sum_range (fun k => pL (k + t0)%nat) N
                 + K * K * C * sum_range (fun k => G (k + t0)%nat) N.
     Proof.
@@ -188,7 +191,7 @@ Section Absurd.
       - change (0 ≤ K * 0 + K * K * C * 0). refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
       - change (1 + INR N ≤ K * (sum_range (fun k => pL (k + t0)%nat) N + pL (N + t0)%nat)
                             + K * K * C * (sum_range (fun k => G (k + t0)%nat) N + G (N + t0)%nat)).
-        pose proof (one_le N) as h.
+        pose proof (one_le hV hlo hδb N) as h.
         set (S1 := sum_range (fun k => pL (k + t0)%nat) N) in *.
         set (S2 := sum_range (fun k => G (k + t0)%nat) N) in *.
         set (P1 := pL (N + t0)%nat) in *. set (G1 := G (N + t0)%nat) in *.
@@ -203,24 +206,26 @@ Section Absurd.
 
     (** The stall is absurd: the left side of [stall_sum] is unbounded,
         the right side bounded. *)
-    Theorem stall_absurd : Empty.
+    Theorem stall_absurd `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+      : Empty.
     Proof.
-      destruct margin_hi as [δ [hδ hδb]].
+      destruct (margin_hi hV hlo) as [δ [hδ hδb]].
       assert (hΔ : 0 < Δ) by (pose proof hρ; linarith).
       assert (hC : 0 ≤ / (δ * δ) + exp M * exp M * / (Δ * Δ)).
       { pose proof (Rinv_pos _ (Rmult_lt_0_compat _ _ hδ hδ)) as k1.
         pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (exp_pos M) (exp_pos M)))
                       (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ hΔ hΔ)))) as k2.
         set (z := exp M * exp M * / (Δ * Δ)) in *. clearbody z. clear - lem ua k1 k2. linarith. }
-      pose proof κ_pos as hk. pose proof coef_pos as hc.
+      pose proof (κ_pos hV hlo) as hk. pose proof coef_pos as hc.
       pose proof (INR_nonneg (length l)) as hK.
       pose proof (archimedes (K * (K * Ψ t0 / κ)
                               + K * K * (/ (δ * δ) + exp M * exp M * / (Δ * Δ)) * / ascent_coef η))
         as m.
       strip_truncations. destruct m as [N hN].
-      pose proof (stall_sum δ hδ hδb N) as h1.
+      pose proof (stall_sum δ hδ hV hlo hδb N) as h1.
       set (C0 := / (δ * δ) + exp M * exp M * / (Δ * Δ)) in *.
-      pose proof (pL_sum N) as h2. pose proof (grad_sum t0 N) as h3.
+      pose proof (pL_sum hV hlo N) as h2. pose proof (grad_sum t0 N) as h3.
       set (S1 := sum_range (fun k => pL (k + t0)%nat) N) in *.
       set (S2 := sum_range (fun k => G (k + t0)%nat) N) in *.
       assert (h2' : S1 ≤ K * Ψ t0 / κ).
@@ -242,5 +247,3 @@ Section Absurd.
   End Stall.
 
 End Absurd.
-
-End Classical.
