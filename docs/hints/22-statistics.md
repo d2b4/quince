@@ -2363,8 +2363,8 @@ Theorem cramer_rao (T : X -> R) `{!IsMeasurableMap T} (th e : R)
 - `derivable_integral` is a measure-theory lemma used by three nodes
   here (this one, Lévy (a), maximum likelihood (b)); put it in
   `Measure/` in this node's first batch.
-- `score` divides by `p`; positivity keeps `/` honest, but `field_paths`
-  needs the side condition in its own normal form (`pitfalls.md`,
+- `score` divides by `p`; positivity keeps `/` honest, but `cfield_paths`
+  leaves the side condition in its own order and form (`pitfalls.md`,
   ring_paths and field_paths).
 - Integrability of `T * score * p` comes from Hölder; state it as a
   derived instance, not a hypothesis, where possible.

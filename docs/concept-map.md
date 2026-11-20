@@ -102,4 +102,44 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S22-8: one lemma proved twice.**
+- `Statistics/BetaBinomial.pos_plus_INR` and
+  `Statistics/GammaPoisson.pos_plus_INR'` are the same statement,
+  `0 < a + INR k` for `0 < a`, with the same proof.
+- Nothing outside the two files uses either; the fix gains one name for
+  one fact, next to `INR_nonneg`, which proves it.
+- *Fix (one batch):* keep one copy, in `Reals/Inequalities` beside
+  `INR_nonneg` (both files import it), named by the naming standard;
+  point both files at it and delete the other.
+
+**S22-9: imports the files do not use.**
+- `Probability/CentralLimitWeak`, `DeltaMethod`, `DensityUnitInterval`,
+  `SlutskyLaw` and `Statistics/DominatedFactor` import `Reals/MinMax`;
+  `Probability/DensityHalfLine` imports `Reals/MinMax` and `Reals/Abs`;
+  `Probability/HalfLineCdf` imports `Reals/Abs`; `Statistics/TiltedMean`
+  imports `Reals/MinMax` and `Reals/Dist`; `Statistics/NeymanPearsonSize`
+  imports `Reals/Dist`; `Statistics/MLENormal` and `TruncationBound`
+  import `Reals/AbsTriangle`; `Analysis/CosPi`,
+  `Statistics/CharFnPolynomial` and `HellySelection` import
+  `Reals/Inequalities`.
+- Each file compiles with that import removed, its declarations printed
+  with `Set Printing All` (proof bodies included) name no constant of
+  the module, and its text uses none of the module's names. Several
+  `MinMax` imports are left from before the S2-21 split moved clamping
+  to `Reals/Clamp`.
+- Nothing builds on the imports; the fix gains files that name only what
+  they use (decisions, item 8 of 2026-11-18 (late)).
+- *Fix (one batch):* drop the imports, and add them to any file further
+  up that relied on them; the build is the check. The same check over
+  the other importers of `Reals/MinMax` may find more of the class.
+
+**S22-10: a backlog line half stale.**
+- The backlog line of 2026-11-02 on
+  `Statistics/MLENormal.mle_asymptotic_normal` also says `MLENormal` and
+  `ScoreNormal` cite Balakrishnan's 36-705 Lecture 19 without re-reading
+  it. Both headers now cite Theorem 19.1 with its page (p. 19-3; 19-4
+  for the proof), and ledger note 176 records the notes rendered on
+  2026-11-07; the 2026-11-19 audit read p. 19-3 again.
+- *Fix (one batch, with any other):* delete that sentence; the line's
+  first part, deriving `E_θ₀ ℓ'' = - I` and dropping the hypothesis,
+  stays open.
