@@ -127,10 +127,14 @@ instance search, notations, universes, unification and rewriting.
 
 *What is left.*
 
-1. The map rows that note "no `ExcludedMiddle`" outside section 25
-   (`grep -rn 'no .ExcludedMiddle.' docs/concept-map/`), each checked
-   against its theorems' bindings on the cuts and reworded where a
-   decision in `R` makes it false, as S25-7's fix did for section 25.
+1. The same note outside the map: the lines of `docs/hints/`, of the
+   ledger files under `docs/sources/ledger/` and of file headers under
+   `theories/` that say a result over `R` takes no `ExcludedMiddle`
+   or holds while `R` is `Reals/Axioms` (`grep -rnE
+   '(no|without) .ExcludedMiddle|while .R. is'` over those three
+   places), each checked
+   against its theorems' bindings on the cuts and reworded where it is
+   false, as the map rows were on 2026-11-19.
 
 *Done when* it is: then this entry and the gap's sentence in
 item 3 of [selecting-sources.md](process/selecting-sources.md) are
