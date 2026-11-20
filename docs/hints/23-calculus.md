@@ -1303,6 +1303,16 @@ takes `f` with derivative `A y` at every `y`, and `B` bilinear with
 Step 4, symmetry under every permutation, is row (c2a); it needs a
 transposition of adjacent arguments on `Fin k -> E`.
 
+**Landed (c2a)** (2026-11-20), `Differential/DerivTowerSymmetric`.
+`derivtower_perm` states symmetry as `D k x (vs ∘ σ) = D k x vs` for
+every `σ : perm (Fin k)` (`Algebra/SymmetricGroup`), not through
+`swap_at`, which stays on `fvec n` in `Tensor/ArrayForm`: the proof
+decomposes `σ` by `Hierarchy/FinEquiv.fin_equiv_hfiber` into a
+permutation fixing the last place (equal maps `y ↦ D k y ·` have equal
+derivatives, `fderiv_unique`) and a transposition with the last place,
+which is the last-two exchange conjugated by `swap (inl a) (inl fin_last)`
+(`swap_through`, from `Algebra/SymmetricGroup.swap_conj`; `Algebra/Transpositions.perm_extend_swap`).
+
 **Split.** (c1) bounded multilinear maps (section 27 (b)), towers,
 `derivtower_one`, `derivtower_shift`; (c2) Schwarz and the symmetry of
 order `k`; (c3) Taylor with the little-o remainder; (c4) the integral
