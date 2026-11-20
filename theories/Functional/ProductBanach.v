@@ -5,7 +5,7 @@
     (Differential/ImplicitFunction) applies the inverse function theorem
     on [E * F].
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; step 7 of the mean value hint in docs/hints/23-calculus.md.
 

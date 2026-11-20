@@ -464,7 +464,8 @@ Theorem inverse_function_rn
 
 **Obstacles.**
 
-- No `ExcludedMiddle` should be needed. Step 1 refutes `c < 1` through
+- On the axioms no `ExcludedMiddle` was needed (on the cuts the
+  decidable order takes it). Step 1 refutes `c < 1` through
   decidable order, and the contraction needs only completeness and
   `Funext`. If the continuous induction needs a case split on a
   non-order proposition, take `ExcludedMiddle` as a section hypothesis
@@ -840,7 +841,7 @@ continuity of the derivative, and every `Cᵖ` statement.
 
 **Obstacles.**
 
-- No `ExcludedMiddle`, no choice; `Funext` and completeness of `E`
+- `ExcludedMiddle` (on the cuts), no choice; `Funext` and completeness of `E`
   through (b2)'s closed ball.
 - With `hC : IsInverseOp nE nF C B'` in context, instance search for
   `IsModuleHom C` can run to the memory cap; `pose proof (fst (fst hC))`
@@ -1023,8 +1024,8 @@ Quince lacks every part: `implicit_function` proves no continuity of `g`
 
 **Obstacles.**
 
-- No `ExcludedMiddle`, no choice. R2's case split is on order
-  (`Rle_lt_dec`), not on `h x = g x`.
+- No choice. R2's case split is on order
+  (`Rle_lt_dec`, under `ExcludedMiddle` on the cuts), not on `h x = g x`.
 - On `E × F`, `IsMetric (norm_dist (prod_norm nE nF))` by search can run
   without end; give it as a local instance (`pitfalls.md`, Instance
   search: searches that do not end, entry of 2026-11-07).
@@ -2108,7 +2109,7 @@ the finite part: the infimum by `fun_inf` on `{x : V & F x finite}`, the
 minimising sequence by countable choice, the limit by `weak_compact` (or
 `weak_compact_hilbert` after (e1a)). `real_lt_xreal t a` is decidable by
 cases and `Rle_lt_dec`, so the lower semicontinuity can be applied
-without excluded middle. L1 ties the definitions to (e2)'s.
+with no case on excluded middle beyond `Rle_lt_dec`'s. L1 ties the definitions to (e2)'s.
 
 **Typechecked statements.**
 
@@ -2336,7 +2337,7 @@ Theorem inverse_deriv
   Its properties come from `.2` and uniqueness, which suffices.
 - `IsBanach` must expose `IsComplete (norm_dist nE)` for instance
   search (it does in the proposed shape: `banach_complete ::`).
-- No `ExcludedMiddle`.
+- `ExcludedMiddle` on the cuts only.
 - Order: the inverse function row needs `invertible_open` for the
   derivative of the inverse at points other than the centre. The map
   lists this row after it; build this row first (the inverse function
@@ -2393,7 +2394,7 @@ name, one statement).
 2. (R2) F1 from `Functional/Neumann`: `neumann_inv` for `A = mult_left (− a)`
    and `k = ‖a‖` at `y = 1` gives `b` with `(1 + a) b = 1`
    (`neumann_inv_left`); for `mult_right (− a)`, `b'` with
-   `b' (1 + a) = 1`; then `b' = b' (1 + a) b = b`. No `ExcludedMiddle`.
+   `b' (1 + a) = 1`; then `b' = b' (1 + a) b = b`.
 3. (R3) F2: `z = x (1 + x⁻¹ (z − x))`, and
    `‖x⁻¹ (z − x)‖ ≤ ‖x⁻¹‖ ‖z − x‖ < 1` for `‖z − x‖ < 1 / (‖x⁻¹‖ + 1)`.
 4. (R4) F3: `z⁻¹ − x⁻¹ + x⁻¹ h x⁻¹ = x⁻¹ h x⁻¹ h z⁻¹` for `z = x + h`, and
@@ -2443,7 +2444,7 @@ hence `balg_units_open`.
 `Algebra/AlgebraOver.v`: `IsAlgebra`; `Functional/Normed.v`:
 `IsBanachModule`, `IsAbsValue`; `Differential/FDeriv.v`: `HasFDerivAt`.
 
-**Obstacles.** No `ExcludedMiddle`, no choice. `balg_invertible` is a
+**Obstacles.** No choice; `ExcludedMiddle` on the cuts. `balg_invertible` is a
 proposition (inverses are unique), as section 27's hint says; the
 inverse is data from `neumann_inv`. Section 27's class is over any `K`
 with an absolute value; F3 needs `K = R`.

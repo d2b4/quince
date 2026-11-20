@@ -2,8 +2,8 @@
     type is a function [nu] from all its subsets to [[0, ∞]], explicit
     as a measure is, which is [0] on the empty subset, monotone, and
     countably subadditive: [nu] of a union is at most every bound of the
-    partial sums of the [nu] of its terms, a form that needs no [esum]
-    and so no excluded middle. Under Univalence it is finitely
+    partial sums of the [nu] of its terms, a form that needs no [esum].
+    Under Univalence it is finitely
     subadditive.
 
     A subset [E] is Carathéodory measurable when it splits every subset

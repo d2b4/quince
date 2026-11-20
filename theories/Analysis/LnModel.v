@@ -8,7 +8,7 @@
     [0], by the decidable order. Strict monotonicity makes [exps]
     injective, so [lns (exps x) = x]. The record [LnModel] over an
     [ExpModel] lists the axioms; [ln_series_model] inhabits it over
-    [exp_series_model]. No excluded middle is used.
+    [exp_series_model], under [ExcludedMiddle].
 
     Original; Rocq Stdlib's Rpower.v gave the statement list only.
 

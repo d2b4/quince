@@ -27,7 +27,7 @@
     [√G], whose coordinates are the listed actions, counted once per
     listing. The first theorem needs neither [μ > 0], nor distributions,
     nor the coefficient itself; the second needs [μ > 0] (the paper's
-    assumption 2) but not distributions. No [ExcludedMiddle]. No new
+    assumption 2) but not distributions. Both take [ExcludedMiddle]. No new
     definitions, so no examples.
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the

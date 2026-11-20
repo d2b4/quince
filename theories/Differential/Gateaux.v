@@ -9,7 +9,7 @@
     [deriv_local_min]; so a Fréchet derivative is zero at a local extremum of [J]
     ([fderiv_local_min], [fderiv_local_max]).
 
-    No excluded middle and no choice are used. [Funext] enters only through [gateaux_unique],
+    The results take [ExcludedMiddle] but no choice. [Funext] enters only through [gateaux_unique],
     whose conclusion is an equality of functions.
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's

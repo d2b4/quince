@@ -4,8 +4,8 @@
     [Cexp 0 = 1]. Since the powers of [Ci] run through [1, i, -1, -i],
     whose parts are the signs [cos_sign] and [sin_sign] of the series
     of [cos] and [sin], Euler's formula
-    [Cexp (Ci t) = cos t + Ci sin t] holds termwise in the parts, with
-    no excluded middle. With [cos π = -1] and [sin π = 0] from Tan,
+    [Cexp (Ci t) = cos t + Ci sin t] holds termwise in the parts, under
+    [ExcludedMiddle]. With [cos π = -1] and [sin π = 0] from Tan,
     under excluded middle as there, [Cexp (Ci π) = -1].
 
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First

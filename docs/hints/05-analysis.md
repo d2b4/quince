@@ -967,8 +967,8 @@ data, radius `(r − κ) / (n + 1)`), `real_analytic_at_sum`,
 (route step 3 for `φ`, with zeros on `[0, ε)`),
 `analytic_identity_segment` (H4 with the segment hypothesis) and
 `analytic_identity_convex`; `RealAnalytic` gained `line_radius` and
-`sum_fin_abs_scal_le`. No `ExcludedMiddle`: `Rlt_trichotomy` decides
-the order; `Funext` is a hypothesis.
+`sum_fin_abs_scal_le`. `Rlt_trichotomy` decides the order, under
+`ExcludedMiddle` on the cuts; `Funext` is a hypothesis.
 
 **Faults in the source.** None found. Gantumur's Definition 12 asks
 only that the series (24) converge in a neighbourhood of `c`; that it
@@ -3374,7 +3374,7 @@ asymptotics" row can use L2.
 
 **Obstacles.**
 
-- No `ExcludedMiddle` anywhere in this row. `is_radius` is proved from
+- `ExcludedMiddle` only through the cuts' `Rle_lt_dec`. `is_radius` is proved from
   above and below by `Rle_lt_dec` and contradiction, never by
   approaching a supremum. L13 gives convergence inside without the
   `ExcludedMiddle` that `C_radius_inside_at` takes, because the root

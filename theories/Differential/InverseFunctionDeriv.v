@@ -12,7 +12,7 @@
     bound turns that into [2 K ε ‖k‖], so [B] is the derivative of [g] at
     [f x₀] ([inverse_function_deriv]).
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), 3.2, p. 11, read in the author's PDF on 2026-11-07, the case

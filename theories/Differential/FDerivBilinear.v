@@ -9,7 +9,7 @@
     product space. Multiplication on [R] is the example: [y ↦ y * y] has the
     derivative [v ↦ x * v + v * x] ([fderiv_square]).
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), 2.1.2, p. 5, for the statement, there

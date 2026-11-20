@@ -16,7 +16,7 @@
     ([ZeroDir]), by the first-order condition
     ([max_margin_first_order]) ([dual_pos_alternative]). The two
     exclude each other ([pos_dual_not_zero_dir]). So the alternative
-    decides eq. 60's [S_m] without excluded middle
+    decides eq. 60's [S_m]
     (DeepLearning/MaxMarginStage).
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,

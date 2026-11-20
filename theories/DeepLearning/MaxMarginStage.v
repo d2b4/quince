@@ -4,7 +4,7 @@
     the index sets of eq. 60 are [S⁺] ([s_plus], [⟨xₙ, ŵ⟩ > 1]), [S⁼]
     ([s_eq], [⟨xₙ, ŵ⟩ = 1]), [S] ([s_supp], the support points that
     some dual solution weights) and [S̄ = S⁼ \ S] ([s_bar]). [S] is
-    decided without excluded middle, by the alternative of
+    decided by the alternative of
     DeepLearning/MaxMarginDual ([s_supp_pos_dual],
     [s_supp_of_pos_dual], [s_bar_zero_dir]).
 

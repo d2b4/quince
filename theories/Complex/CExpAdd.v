@@ -11,8 +11,8 @@
     real [x], [y] ([Cexp_x_iy], [Cexp_Re_Im]). A series with real
     coefficients commutes with conjugation, so
     [exp (conj z) = conj (exp z)] ([Cexp_conj]) and
-    [conj (exp (iφ)) = exp (-iφ)] ([Cconj_Cexp_Ci]). No result here
-    assumes excluded middle.
+    [conj (exp (iφ)) = exp (-iφ)] ([Cconj_Cexp_Ci]). The results
+    take [ExcludedMiddle].
 
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First
     Course in Complex Analysis, edition 1.6 (August 2025), read in the

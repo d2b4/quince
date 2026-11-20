@@ -306,7 +306,8 @@ Bolzano-Weierstrass (b) in section 5 (absent, with a hint) proposes
 first, add `IsLimsup u (limsup u hb)` as a bridge rather than a second
 definition.
 
-**Obstacles.** No excluded middle: every step is an eventual bound.
+**Obstacles.** No excluded middle beyond the cuts' (every step is an
+eventual bound).
 Under `nat_scope`, `*` in `{x : A & P * Q}` is the product of numbers
 (`pitfalls.md`, Notations); write `prod` as above.
 

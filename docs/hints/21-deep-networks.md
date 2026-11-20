@@ -1300,7 +1300,7 @@ paper's notation.
    pattern), hence the same `IsURad`. `l1_hull` is symmetric
    (`sym_set_l1_hull`, negate the weights).
 3. F1: `sym V ⊆ sym(conv V) ⊆ l1_hull 1 V`; `urad_mono` twice and F2.
-4. F3: decide `c` by `Reals/Derived.Rle_lt_dec` (no excluded middle).
+4. F3: decide `c` by `Reals/Derived.Rle_lt_dec` (under `ExcludedMiddle`).
    For `c ≠ 0`, `sym(cV) = sym(|c| V)` as sets, then
    `RademacherSetOps.urad_scale` with `|c| > 0`; for `c = 0` the set is
    `{0}` and both sides are `0`.
@@ -1627,7 +1627,8 @@ Cauchy-Schwarz over `sum_fin` for `‖Σᵢ cᵢ xᵢ‖² ≤ (Σᵢ cᵢ²)(Σ
 square with no `Rabs`. The Cauchy-Schwarz is `sum_scalar_sq_le`, for
 the vector `fun j => Σᵢ cᵢ * X i j`: coordinate `j` is `dot c` of the
 column, and `FiniteSum.sum_fin_swap` exchanges the sums. `data_sq`
-(under `Funext` only) and `emp_grad_sub` need no excluded middle;
+(under `Funext` only) needs no excluded middle, but on the cuts
+`data_sq_nonneg` and `emp_grad_sub` do;
 `emp_grad_lipschitz` and `emp_loss_smooth` (constant `data_sq / 4`)
 do. The numeral `4` unfolds to `(1 + 1) * (1 + 1)` in `field_paths`
 side goals; `0 < 4` closes by `pose proof Rlt_0_1; linarith`.

@@ -21,7 +21,7 @@
     derivative. [fderiv_iff_deriv] turns [g]'s Fréchet derivative into
     section 5's.
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; J. Lebl, *Basic Analysis II*, version 6.3 (2026-05-15),
     Theorem 8.5.6, p. 55, for the statement, there with [f] continuously

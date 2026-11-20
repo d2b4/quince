@@ -1,8 +1,8 @@
 (** The number [π] as [4 ∫₀¹ 1 / (1 + x²)]. The integrand is
     Lipschitz on [0, 1] with constant [2], since
     [1 / (1 + y²) - 1 / (1 + z²) = (z - y) (z + y) / ((1 + y²) (1 + z²))],
-    so it is integrable there without excluded middle and [π] is a
-    plain constant. On [0, 1] the integrand lies between [1 / 2] and
+    so it is integrable there and [π] is a constant, under
+    [ExcludedMiddle]. On [0, 1] the integrand lies between [1 / 2] and
     [1], so [2 ≤ π ≤ 4].
 
     Original; the definition of [π] through the integral of the

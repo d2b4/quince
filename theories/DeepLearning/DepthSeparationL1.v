@@ -8,7 +8,7 @@
     on each, the network is affine and [Δᵏ⁺¹] a tent of height [1]
     (DeepLearning/Triangle's [tri_cell]), and DeepLearning/CellIntegral
     gives [2ᵏ⁻¹ · 2⁻ᵏ/32 = 1/64]. The integrand is piecewise linear, so
-    integrable without excluded middle
+    integrable
     ([depth_separation_integrable], by DeepLearning/PwlIntegral).
 
     Original, following Telgarsky, *Deep learning theory lecture

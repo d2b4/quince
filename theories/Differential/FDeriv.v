@@ -11,7 +11,7 @@
     bounded linear maps, sums and scalar multiples are differentiable.
     FDerivChain has continuity and the chain rule.
 
-    No excluded middle and no choice are used. [Funext] enters only through
+    The results take [ExcludedMiddle] but no choice. [Funext] enters only through
     [fderiv_unique], whose conclusion is an equality of functions.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan

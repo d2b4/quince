@@ -9,8 +9,8 @@
     [f y ≤ f x + ⟨g x, y - x⟩ + L/2 |y - x|²] follows: along the
     segment from [x] to [y] the gap between [f] and the quadratic has a
     non-positive derivative, so it does not increase, by
-    Analysis/IncrementBound's [increment_le_const], with no excluded
-    middle since S14-8 (2026-11-11).
+    Analysis/IncrementBound's [increment_le_const], under
+    [ExcludedMiddle].
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
     (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Lemma 2.25

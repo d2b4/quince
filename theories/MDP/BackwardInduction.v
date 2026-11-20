@@ -23,7 +23,7 @@
     Analysis/FiniteArgmax's [amax], so upstream's splitting of a maximum
     over a product of lists is replaced by the bound and its attainment
     for the recursively defined [opt_fin]; the optimal list merely
-    exists. No [ExcludedMiddle].
+    exists. The theorems take [ExcludedMiddle].
 
     Contents:
     1. Lists of rules of a given length

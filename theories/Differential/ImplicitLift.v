@@ -8,7 +8,7 @@
     [(u, z) ↦ (u, C (z - D (u, 0)))] ([lift_inverse_left],
     [lift_inverse_right]): Lebl's "complete the basis" for the linear case.
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), 3.3, p. 11, the lift of its proof, read

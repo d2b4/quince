@@ -4,7 +4,7 @@
     its upper and lower sums together, so [f] is Darboux integrable on
     [a, b]. A function that is Lipschitz on [a, b] has a modulus
     [eps / (L + 1)], so it is integrable there; this lets constants
-    such as [π] be defined as integrals without excluded middle.
+    such as [π] be defined as integrals.
 
     Original; the argument is that of [continuity_implies_RiemannInt]
     in Analysis/IntegralContinuous with the modulus supplied.

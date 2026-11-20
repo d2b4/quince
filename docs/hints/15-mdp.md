@@ -633,7 +633,8 @@ Theorem return_var_limit (s : X)                                         (* lemm
 - `ltv` takes the bound proofs as arguments: use the lemma terms
   `Rle_0_sqr γ` and `disc_sq_lt_1 γ hγ0 hγ1` everywhere, so that
   statements match syntactically.
-- No `ExcludedMiddle` or choice is needed in either part.
+- No choice is needed in either part; on the cuts both take
+  `ExcludedMiddle`.
 - Numerals: `2 * γ` is fine; nothing above `4` occurs.
 
 **Split.** (a) one batch: `MDP/TotalVariance`, steps 1–6, the

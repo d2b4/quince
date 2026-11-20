@@ -8,7 +8,7 @@
     principle applies to maps of the ball into itself, as the inverse
     function theorem needs.
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; the hint docs/hints/23-calculus.md (step 4 of "The mean
     value inequality") for the statement, Topology/ClosedLimit's

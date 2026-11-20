@@ -6,7 +6,7 @@
     differentiable ([strict_of_deriv]), by MeanValueIneq's
     [lipschitz_near] on the smaller of the two balls.
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; Mathlib's [HasStrictFDerivAt] for the notion, and C.-L. Wang,
     *Banach Calculus*, lecture notes, National Taiwan University (dated

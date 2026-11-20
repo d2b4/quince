@@ -7,7 +7,7 @@
     [x^(2j) / (2j)! (1 + x / (2j + 1))], each non-negative and the first
     equal to [1 + x]; for [x < -1], [1 + x] is negative. The record
     [ExpModel] lists the axioms field by field; [exp_series_model]
-    inhabits it. No excluded middle is used.
+    inhabits it, under [ExcludedMiddle].
 
     Original; Rocq Stdlib's Exp_prop.v gave the statement list only.
     Since 2026-10-21 Analysis/Exp defines [exp] as this model's

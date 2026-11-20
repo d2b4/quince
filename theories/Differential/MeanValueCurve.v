@@ -10,7 +10,7 @@
     upper bound ([below_lub]). The derivative at [c] extends it to [c] and
     a little past it ([curve_increment]), so [c] cannot stop short of [1]
     ([mvi_curve_eps]). Each case split is on the order of two reals
-    ([Rle_lt_dec]), so no excluded middle is used, and no choice: the least
+    ([Rle_lt_dec]), under [ExcludedMiddle], and no choice is used: the least
     upper bound is data ([Reals/Completeness.completeness]).
 
     Original; a weaker form of C.-L. Wang's mean value theorem, *Banach

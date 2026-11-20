@@ -14,7 +14,7 @@
     of the local inverse at [(x, f (a, b))]. Its derivative is the chain
     rule through [x ↦ (x, f (a, b))].
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), 3.3, p. 11, read in the author's PDF on 2026-11-07, and

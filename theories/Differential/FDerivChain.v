@@ -9,7 +9,7 @@
     near [x] have the same derivative there ([fderiv_local]), which lets a
     total map stand for a map on a ball.
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), section 2.1, p. 4, and 2.1.4, p. 5, for

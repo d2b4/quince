@@ -8,7 +8,7 @@
     [k]-Lipschitz there ([lipschitz_near]), the estimate the inverse
     function theorem's contraction needs.
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; the statements are C.-L. Wang's, *Banach Calculus*, lecture
     notes, National Taiwan University (dated 2012-04-26), 2.2.3, p. 7, and

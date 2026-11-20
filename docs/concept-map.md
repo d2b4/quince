@@ -102,23 +102,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S14-12: "no excluded middle" where the files bind `lem`.**
-- Section 14's rows Gradient descent (a) ("no excluded middle since
-  S14-8"), (b2) ("no excluded middle") and Stochastic gradient descent
-  (a1) ("`StochasticStep` not since S14-8") say their files take no
-  `ExcludedMiddle`; on the Dedekind cuts every theorem of
-  `Optimization/Smooth`, `GradientDescent`, `GradientDescentLinearStep`
-  and `StochasticStep` binds `{lem : ExcludedMiddle}`.
-  `GradientDescent`'s header says the same, and so do ledger notes 8, 9,
-  11 and 112 of `docs/sources/ledger/Original-Optimization.md`. The
-  map-row batch of the Dedekind-cuts gap (`36fb94f3`) matched only the
-  words "no `ExcludedMiddle`".
-- Nothing builds on the claim; the fix gains rows, a header and notes
-  that say what the files take.
-- *Fix (one batch):* reword the three rows to "under `ExcludedMiddle`"
-  (counting each row's length), the header sentence and the four notes;
-  check each against the bindings of the declarations it names.
-
 **S14-13: `Optimization/GradientDescentLinearStep` over the line guideline, two subjects.**
 - 346 lines (guideline 250). Its sections 1-4 are row (b2), the rates for
   any step `0 < γ ≤ 1/L`; section 5 (`gds_iter_inv` to

@@ -14,7 +14,7 @@
     bounded ([isboundedlinear_hom]), and a squared distance below [d] is a
     distance below [√d].
 
-    No excluded middle and no choice are used.
+    The results take [ExcludedMiddle] but no choice.
 
     Original; J. Lebl, *Basic Analysis II*, version 6.3 (2026-05-15),
     Theorem 8.5.1, p. 51, for the statement, there with [f] continuously

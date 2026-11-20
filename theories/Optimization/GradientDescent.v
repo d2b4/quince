@@ -16,8 +16,7 @@
     minimiser of [f], here step [1/L] and any point [xs]. Nesterov,
     *Lectures on Convex Optimization* (2018), Theorem 2.1.14, is
     cited for the same result and was not read: the book is closed.
-    No excluded middle since S14-8 (2026-11-11), when the descent
-    lemma's increment bound became Analysis/IncrementBound's.
+    Every result takes [ExcludedMiddle].
 
     Contents:
     1. The step and its iterates

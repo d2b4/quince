@@ -13,7 +13,7 @@
     of radius [r] cover [K], and the least radius of a finite subcover
     is a Lebesgue number, by the triangle inequality. Lebl proves the
     lemma instead for sequentially compact [K], by contradiction; this
-    route takes no choice and no excluded middle. Heine-Cantor is
+    route takes no choice. Heine-Cantor is
     Lebl's proof, with the Lebesgue number of the cover by the sets
     where [f] is within [e / 2] of its value at a point.
 

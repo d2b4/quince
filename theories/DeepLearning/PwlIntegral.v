@@ -1,7 +1,7 @@
 (** Piecewise-linear functions are Riemann integrable. With no knot
     inside, a function piecewise linear on [[a, b]] is affine there, so
     Lipschitz ([affine_integrable]); otherwise split at a knot inside
-    and drop the others ([pwl_integrable]). No excluded middle is used.
+    and drop the others ([pwl_integrable]).
     [|f|] is piecewise linear when [f] is, as [2 relu f - f]
     ([pwl_abs]), and so is every iterate [Δᵏ] of the triangle map
     ([tri_iter_pwl]).

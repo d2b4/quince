@@ -13,7 +13,7 @@
     solution in the ball ([ift_inverse_spec], [inverse_function]).
     InverseFunctionDeriv bounds its increments and differentiates it.
 
-    No excluded middle and no choice are used: the fixed point is data
+    The results take [ExcludedMiddle] but no choice: the fixed point is data
     (Topology/Contraction's [banach_fixed_point]), and the inverse is
     defined on all of [F] by deciding [‖y - f x₀‖ ≤ s] ([Rle_lt_dec]).
 

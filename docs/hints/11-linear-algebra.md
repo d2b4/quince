@@ -927,7 +927,8 @@ Corollary spectral_eigenbasis {n : nat} (A : matrix (R := R) n n) (hA : matrix_s
 
 - Constructivity. The eigenvalue comes from `completeness` (the tenth
   axiom of `R`) and from elimination over `R`, whose decision comes
-  from trichotomy. No `ExcludedMiddle`, choice or compactness. The
+  from trichotomy, under `ExcludedMiddle` on the cuts. No choice or
+  compactness. The
   compactness route would need `ExcludedMiddle` twice:
   `EuclideanCompact.heine_borel_euclid` is under it, and Quince has no
   extreme value theorem on a compact set, only boundedness
