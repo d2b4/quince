@@ -3148,7 +3148,12 @@ Quince lacks the following:
 
 **Split.**
 
-- (a): L1–L6, following 3.4, pp. 22–23. Ready now.
+- (a): L1–L6, following 3.4, pp. 22–23. Landed 2026-11-20 in
+  `Differential/LieBracket`, with helpers `vector_field_lin`,
+  `vector_field_sub`, `vector_field_leibniz` (a field on a smooth function
+  equal pointwise to a combination or product, whatever its smoothness
+  proof) and `vector_field_leibniz2`; L2's zero Example closes by
+  `cring_paths`, and `vector_field_bracket_self` is added.
 - (b): L7–L9 and L12, following 3.5–3.6, p. 23.
 - (c): L10–L11, following 3.7, pp. 24–25. Needs section 23's (g4); the
   backward half of a flow uses (b)'s reversal.

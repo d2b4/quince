@@ -178,6 +178,12 @@ folds it removes the line.
   Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
   sampling with a `log n` factor. Row (b), the far target over it,
   waits for it.
+- 2026-11-20: The divergence theorem, section 24, is blocked. Its row
+  needs the Hodge star or a unit normal (Sjamaar, sections 2.4 and 8.3,
+  per the hint), which no row holds and no candidate in
+  `docs/sources/citation-sweep/24-manifolds.md` supplies. A row for the
+  Hodge star on forms on `R`ⁿ, in section 24 before the divergence
+  theorem, would unblock it.
 - 2026-11-20: Bayesian inference (c), section 22 (Doob's theorem), is
   blocked, and (d) with it. Miller, arXiv 1801.03122v1, proves Theorem 2.2
   through measurable recovery of `θ` (Theorem 4.1, p. 7, PDF text), which

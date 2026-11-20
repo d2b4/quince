@@ -38,7 +38,7 @@
 | HoTT.Classes.implementations.natpair_integers (`Z_ring`, `Z_zero_product`) and Classes.theory.integers (`int_integral_domain`) | `theories/Numbers/Int.v` | 1299 | reproved (on the kernel's `Spaces.Int`, not a quotient of pairs; the zero-product law by signs) |
 | HoTT.Classes.implementations.natpair_integers (the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | reproved [17] |
 | HoTT.Classes.implementations.field_of_fractions [18] | `theories/Numbers/Rationals.v` | 560 | reproved [19] |
-| HoTT.Classes.implementations.field_of_fractions (module Frac ring laws, FracField `F_ring`) | `theories/Numbers/RationalsRing.v` | 560 | reproved (each law one `int_ring` call after quotient induction into an hProp; no Funext) |
+| HoTT.Classes.implementations.field_of_fractions (module Frac ring laws, FracField `F_ring`) | `theories/Numbers/RationalsRing.v` | 560 | reproved (each law one `cring_paths` call after quotient induction into an hProp; no Funext) |
 | HoTT.Classes.implementations.field_of_fractions (FracField) | `theories/Numbers/RationalsField.v` | 560 | reproved [20] |
 | HoTT.Sets.Ordinals (Accessible, WellFounded, irreflexive_ordinal_relation) | `theories/OrderTheory/WellFounded.v` | 840 | reproved [21] |
 | HoTT.Sets.Ordinals [22] | `theories/OrderTheory/Ordinal.v` | 840 | reproved [23] |

@@ -551,6 +551,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/PicardGlobal.v` | original over `Differential/PicardBounds`, `Topology/ContractionIter`, `Analysis/PowerIncrement`; Teschl, Corollary 2.6, p. 41 [143] |
 | `theories/Differential/IvpTwoSided.v` | original over `Differential/PicardDependence`, `PicardGlobal`; Teschl, Theorem 2.8, (2.40), p. 43 [144] |
 | `theories/Differential/Flow.v` | original over `Differential/PicardGlobal`, `IvpTwoSided`; Teschl, section 6.2, (6.8)–(6.11), pp. 189–190 [145] |
+| `theories/Differential/LieBracket.v` | original over `Differential/VectorField`, `Atlas`, `Tangent`; Michor (2008), author's PDF, 3.4 and its Theorem, pp. 22–23 [146] |
 
 Notes:
 
@@ -699,3 +700,4 @@ Notes:
 143. (Teschl, author's preliminary version, section 2.3, Theorem 2.5's estimate (2.29), p. 40, its proof, p. 41, and Corollary 2.6, p. 41, all rendered 2026-11-20. Constant `L` on `[a, b] × Rⁿ` in place of `L(t)` with `∫ L < ∞`; (2.29) with `n L` for `L`, the factor of the coordinatewise integral; the interval `[a, b]` holds `t₀` anywhere, so the solution runs before and after `t₀`, which Teschl's corollary states forward and Theorem 2.5 says holds analogously for `t < t₀`. Weissinger's Theorem 2.4 (p. 39) is replaced by Problem 2.10 (p. 42), as `Topology/ContractionIter` proves it. Uniqueness is not restated: `PicardDependence.ivp_unique_lipschitz` covers the forward part.)
 144. (Teschl, author's preliminary version, section 2.4, Theorem 2.8, (2.40), p. 43, rendered 2026-11-20: the case `f = g`, `x₀ = y₀`, for `f` Lipschitz on all of `[a, b] × Rⁿ`, with uniqueness on both sides of `t₀` and no exponential bound; the part before `t₀` by reflecting time, as Teschl's remark after Theorem 6.1, p. 190, replaces `f` by `-f`.)
 145. (Teschl, author's preliminary version, section 6.2, (6.8)–(6.11) and Theorem 6.1, p. 189, and the remark after it, p. 190, rendered 2026-11-20. `M = Rⁿ` and `f` Lipschitz on all of it, in place of `f ∈ Cᵏ(M, Rⁿ)`, `k ≥ 1` (p. 188), so `I_x = R` and `W = R × Rⁿ`; the openness of `W` and the smoothness of `Φ` are not proved.)
+146. (Michor, *Topics in Differential Geometry* (2008), author's PDF, 3.4, pp. 22–23, rendered 2026-11-20. The bracket on Quince's vector fields, which are derivations of the smooth functions (`VectorField`, Michor's 3.3); the Theorem's four properties as stated, `−[Y, X]` as `vector_field_neg`, `(Y f) X` as `vector_field_mult`. The chart formula of 3.4 is not proved.)
