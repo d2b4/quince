@@ -3186,6 +3186,21 @@ For (g4): a field Lipschitz on `R × Rⁿ` has solutions on every `[-T, T]` by
 `t₀` as well; `ivp_unique_lipschitz` is forward only, so (g4) needs the
 reflection of (g2a3)'s L28 (or a backward copy of `ivp_unique_lipschitz`).
 
+**Landed (g4), 2026-11-20.** `Differential/IvpTwoSided`: `reflect_field f t y
+= -f (-t) y` (reflection about `0`, not about `t₀` as L30 plans),
+`solves_ivp_on_forward` (restriction to `[t₀, b]`), `solves_ivp_reflect`
+(`s ↦ X (-s)` solves `PicardBounds.solves_ivp` for `reflect_field f` on
+`[-t₀, -a]`), and `ivp_unique_on`: two `solves_ivp_on` solutions through
+`(t₀, x₀)` agree on all of `[a, b]` when `f` is Lipschitz there.
+`Differential/Flow`: for `f : V → V` `L`-Lipschitz, `flow_on T` from
+`picard_global` on `[-T, T]`, `flow t x := flow_on (|t| + 1) x t`, and
+`flow_deriv`, `flow_zero`, `flow_unique`, `flow_group` (Teschl's (6.11) as
+`flow (t + s) x = flow t (flow s x)`), `flow_inverse`; all `Qed`. The flow
+is opaque (it reads `picard_global`, a `Qed`), so the Example
+`flow_constant_field` is proved through `flow_unique`. Not done: the
+openness of `W` and the smoothness of `Φ` in Theorem 6.1, which need
+(g3b4) and a locally Lipschitz field.
+
 **Faults in the source.**
 
 - (2.31), p. 41: `T₀ = min(T, M/δ)` should read `T₀ = min(T, δ/M)`. With `M`
