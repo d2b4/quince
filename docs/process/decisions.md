@@ -560,3 +560,29 @@ Relayed by another session on 2026-11-19, as the owner's decision.
    and deletes it when the refactor is done.
 
 Recorded on 2026-11-19, in the batch that fixes S2-19.
+
+## 2026-11-20: merge the revised guidelines on branch `guidelines`
+
+Relayed by the monitoring session as an owner decision of 2026-11-20:
+"merge the revised guidelines on branch `guidelines` (`origin/guidelines`,
+commit `bd9d50ae` on main's `09d8ce30`) as your next batch, after the
+batch in progress lands." The branch is one commit revising the
+development documents and agent guidelines; its message records the
+owner's answers to the open questions, which are owner decisions of
+2026-11-20 (among them: `decisions.md` becomes open-only, and an owner's
+message is recorded first, committed alone as `Decision:`). The budget
+rule for refactors was dropped and is not in it.
+
+Steps asked: merge `origin/guidelines` into `main`; where it conflicts
+with anything main recorded after `09d8ce30`, keep main's decision or
+rule and fold it in under the new structure, dropping neither side; run
+`make verify` and push; delete the remote branch `guidelines`; from the
+next batch on, start from the reading order in `AGENTS.md`. If a
+conflict cannot be resolved without dropping a decision, or the checks
+fail for a reason in the merge, abort the merge, push nothing of it, and
+write one backlog line under the owner's questions saying what blocked
+it.
+
+Conflicts with the repository: main recorded after `09d8ce30` only
+`3e8e9345` (S15-18 in `Analysis/`), which edits the concept map's S15-18
+entry and a pitfall; a trial merge applied without textual conflict.
