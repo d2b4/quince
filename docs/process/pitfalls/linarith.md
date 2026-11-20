@@ -70,3 +70,10 @@ is written and when to add one.
   `Set Printing All` shows the type arguments. Close the step with
   `exact`/`refine` on the lemma, which unifies up to conversion, as
   `LipschitzC1.rows_bounded_near` does (2026-11-20).
+- **`linarith` hangs, or a build is killed for memory, on a hypothesis
+  with `of_Q q` for a variable `q`.** `linarith` reads `of_Q c` as the
+  rational constant `c` and computes with it, so an opaque `q` runs
+  away; even `of_Q q < x + y ⊢ of_Q q - y < x` timed out, and the file's
+  build was killed. Generalize first: `revert l; generalize (of_Q (F :=
+  F) q); intros a l; linarith`, as `Numbers/ArchimedeanRationals`'
+  `of_Q_lt_plus_iff` does (2026-11-20).
