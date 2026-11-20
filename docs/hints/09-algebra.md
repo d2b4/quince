@@ -1845,7 +1845,11 @@ presented ring's generators. W7's truncated constants landed
 `nat`, so the shifts `S a + p = S (a + p)` hold by conversion; every
 computation is `sum_fin_delta` (a sum against a delta picks out one
 value), and associativity needed no induction on `m`. The point in the
-presented ring is `rpres_trunc_spec`, `X^(i+1)`. (2) W5, W6 and the
+presented ring is `rpres_trunc_spec`, `X^(i+1)`. W8 landed 2026-11-19
+as row (c) in `Algebra/WeilStability.v`, with the statements above; the
+points are carried by `weil_spec_map` (a ring homomorphism takes a
+point to a point) and `weil_spec_ext`, and the sum's maps are
+`rpres_copair` one way and `weil_rec` over `rpres_inl` the other. (2) W5, W6 and the
 truncated polynomials: proposed `Algebra/WeilPresentation.v`; Kock
 p. 63, Myers p. 31. (3) W8, after "Finitely presented algebras": Kock
 p. 62 and III.1, p. 131.
