@@ -16,13 +16,12 @@ each declaration there is universe-free at `Set` (`Numbers/Int`,
 a tactic uses it. Minimization does not lower a `Type` written
 in a declared type, so such a file writes `Type0` there (`int_pos`,
 `Frac`, `Q`), and names `Set` explicitly where a universe survives in
-a body (until 2026-11-17, Stdlib's `Add Ring Q_ring :
-Q_ring_theory@{Set Set Set}`).
+a body.
 Minimization fixes a class instance at `Set`, and a structure record
 such as `IsAbGroup` is not cumulative, so an instance needed in every
 universe names its own: `isabgroup_plus_int@{u}` in `Numbers/Int`, for
 `Algebra/AbIntHom`'s `ab_int@{u}`, without which `Ext(Z, A)` is defined
-only for `A` in `Set` (found 2026-10-22).
+only for `A` in `Set`.
 
 **One namespace.** The logical root is `Quince`: the `rocq.theory`
 named `Quince` in `theories/dune`, with `(include_subdirs qualified)`.
@@ -42,16 +41,15 @@ build single files with `dune build theories/<path>.vo`.
 never Stdlib's `eq`, and no proof goes through a `Prop`-valued
 relation: `cring_paths` and `cfield_paths` (`Hierarchy/CRingTactic`,
 `Hierarchy/CFieldTactic`) prove ring and field identities as paths, for
-any commutative ring or decidable field. Until 2026-11-17 the bridge
-for Stdlib's `ring` and `field` was `Req` in `theories/Reals/Ring.v`.
+any commutative ring or decidable field.
 
 **No fixed universe in a generic section.** A monomorphic section's
 universe bounds every type its lemmas are used at, so a generic section
-stays polymorphic (`Numbers/OfQ`'s `FractionIdentities`); Stdlib's `Add
-Ring` and `Add Field`, used until 2026-11-17, worked only in a
-monomorphic one. A concrete type the library means to be one type, such
-as the axiom `R`, is declared `Monomorphic`: a polymorphic axiom is a
-different type at each universe.
+stays polymorphic, and proves a generic identity with `cring_paths` or
+by hand as a chain of the hierarchy's laws (`Numbers/OfQ`'s
+`FractionIdentities`; owner, 2026-10-21). A concrete type the library
+means to be one type, such as `R`, is declared monomorphic: a
+polymorphic one is a different type at each universe.
 
 **A hypothesis that names a large polymorphic definition belongs to
 the theorem, not the section.** Every Quince declaration is universe
@@ -64,7 +62,7 @@ statement that names it elaborates its own; relating the two, by
 `MDP/LinearTDChainShift` one `set` took 149 seconds and in
 `LinearTDChainConverge` one `pose proof` took 120; with the hypothesis
 `hβ` made the theorem's first argument, each file builds in a few
-seconds (2026-10-21, defect S6-15). Inside a proof, name such a term
+seconds. Inside a proof, name such a term
 once (`set (b := β k) in *` at the start) and give later facts its
 name by ascription (`pose proof (lemma ... : ... b ...)`). To find a
 slow sentence, compile a copy outside the tree with `rocq compile

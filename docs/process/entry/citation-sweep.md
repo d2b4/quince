@@ -1,22 +1,16 @@
 # Entry: the candidates' sort
 
 The citation sweep checked each file's formal statements against the
-numbered results its header, docstring and ledger row cite. It ran from
-2026-11-07 to 2026-11-13; every file has a verdict, and its record is
-the index [citation-sweep.md](../../sources/citation-sweep.md) and the
-commit log. What remains of it is the unsorted candidates in the
-"Candidates" sections of the files under
-[citation-sweep/](../../sources/citation-sweep/), results near a cited
+numbered results its header, docstring and ledger row cite. Every file
+has a verdict; its record is the index
+[citation-sweep.md](../../sources/citation-sweep.md) and the commit
+log. What remains of it is the unsorted candidates in the "Candidates"
+sections of the files under
+[citation-sweep/](../../sources/citation-sweep/): results near a cited
 one that the sweep read and the library may lack.
 
-By the owner's decision of 2026-11-13 they are sorted on demand, not on
-a schedule (item 0 of [selecting-sources.md](../selecting-sources.md)):
-
-- when a chosen row is blocked on a prerequisite the map lacks, look
-  for it among the candidates and add it as a row; this is part of the
-  blocked row's batch;
-- when selection reaches a section's marked rows and none is left to
-  take, sort that section's candidates, as a batch of its own.
+They are sorted on demand, in the two cases that "Candidates are sorted
+on demand" in [selecting-sources.md](../selecting-sources.md) gives.
 
 The steps common to every batch are in the [README](README.md).
 

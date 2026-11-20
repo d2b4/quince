@@ -1,35 +1,42 @@
 # Reviewing the library
 
-Defects are fixed before new nodes, but fixing them does not find them.
+Defects are fixed before new rows, but fixing them does not find them.
 A review reads one section of the library that has already landed and
 records what it finds as known defects, so the
-[selection order](selecting-sources.md) takes them next.
+[selection order](selecting-sources.md) takes them next. Every file
+added on top of a defect makes it costlier to fix, so the process looks
+for defects on a schedule.
 
 ## When a review is due
 
 A review is due when five qualifying commits have landed on `main`
-since the last commit whose subject begins `Review:`. A commit
-qualifies unless it is a `Review:` commit or a known-defect fix, whose
-subject cites a defect ID (or, before 2026-10-20, the words "known
-defect"). A commit that changes no file under `theories/`, such as a
-"Concept map: hints" commit, does not qualify either (settled
-2026-11-17): a review reads landed library files, and such a commit
-lands none. After a review that found nothing, the next one waits for ten
-qualifying commits instead of five. `git log --format=%s` answers it,
-so nothing records the count. A review is not due while the concept
-map's "Known defects" list has three or more open items: those are
-fixed first.
+since the last commit whose subject begins `Review:`, with these
+limits:
 
-At most one batch in six is a review.
+- **Which commits qualify.** A commit qualifies unless it is a
+  `Review:` commit, a known-defect fix (its subject cites a defect ID),
+  or a commit that changes no file under `theories/`. A review reads
+  landed library files, and those commits land none. Without this rule
+  reviews and their fixes would feed each other and nothing new would
+  land (owner, 2026-10-20). The commits of one mechanical change
+  ([entry/mechanical-change.md](entry/mechanical-change.md)) count as
+  one, so that its batches do not bring reviews of files it did not
+  change (owner, 2026-11-20).
+- **After a review that found nothing,** the next one waits for ten
+  qualifying commits.
+- **Not while three or more known defects are open:** those are fixed
+  first. An entry marked `Waits:` is not counted ("Cosmetic findings"
+  below).
+- **At most one batch in six is a review.**
+
+`git log --format=%s` answers all of it, so nothing records the count.
 
 ## The audit
 
-By the owner's decision of 2026-11-07, relayed by another session, every
-review batch also audits one file against its source, to estimate the
-rate of errors the regular process leaves undetected. When reviews are
-held back (three or more open defects, or ten commits after an empty
-review), one file is still audited per five qualifying commits, in
-whichever batch comes next.
+Every review batch also audits one file against its source, to
+estimate the rate of errors the regular process leaves undetected
+(owner, 2026-11-07). When reviews are held back, one file is still
+audited per five qualifying commits, in whichever batch comes next.
 
 - **Which file.** The candidates are the files under `theories/` that
   cite a source and whose map section has had at least one `Review:`
@@ -49,50 +56,51 @@ whichever batch comes next.
   [audit-log.md](../sources/audit-log.md): date, hash and count, file,
   source and locator read, verdict (no error, or the error's kind), and
   whether the file had been through the citation sweep.
-- **The estimate.** The review's commit message gives the running
-  totals: audits `n`, errors `k`, the rate `k/n` with a 95% Wilson
-  interval, and the same for swept and unswept files apart. The auditor
-  is the same kind of session as the author, so the rate is a lower
-  bound.
+- **The estimate.** The commit message gives the running totals: audits
+  `n`, errors `k`, the rate `k/n` with a 95% Wilson interval, and the
+  same for swept and unswept files apart. The auditor is the same kind
+  of session as the author, so the rate is a lower bound.
 
 ## What one review covers
 
 One section of the [concept map](../concept-map.md): the one whose last
 `Review: section N` commit is oldest. A section never reviewed counts as
 oldest, and ties go in map order. Section 0, the kernel, is not
-reviewed, nor is a section none of whose rows is present (so far
-skipped in practice, as the 2026-10-21 review of section 10 did;
-written here 2026-10-22).
-
-## How to look
+reviewed, nor is a section none of whose rows is present.
 
 Every review also reads the map's "Open foundation gaps" and "Known
 defects", whichever section it covers: those shared entries belong to no
-section (owner, 2026-11-19, [decisions.md](decisions.md)).
+section, so no review would otherwise read them (owner, 2026-11-19).
 
-Start from cheap signals, then read only what they point at:
+Every review also consolidates one pitfalls file ("Consolidating
+pitfalls" below).
+
+## How to look
+
+Start from cheap signals, then read only what they point at. List a
+module's statements instead of reading it, as for any batch.
 
 - the standards script's line-count warnings for the section's files;
 - a declaration name, or a statement of the same shape, in two files;
 - declarations that nothing else in `theories/` uses;
 - proofs much longer than their neighbours;
-- section hypotheses (`ExcludedMiddle`, choice, `Funext`,
-  `Univalence`) that a later file might make unnecessary;
+- hypotheses (`ExcludedMiddle`, choice, `Funext`, `Univalence`) that a
+  later file might make unnecessary, or that are bound more widely than
+  [proofs.md](../standards/proofs.md) allows;
 - a docstring or ledger row that cites a numbered result while the
   statement carries hypotheses the result does not have (a `Context` of
   assumed solutions, bounds or approximations is the usual sign): read
   the result in the source and compare;
 - backlog lines that name the section;
 - a map row over about 500 characters;
-- an import of a section's file that the file compiles without (a finding
-  only if nothing in the file uses it, item 8 of the decisions of
-  2026-11-18 (late)): remove it
-  from a scratch copy and compile that against the built tree, starting
-  with the files many others load. Compiling is not enough: an import
-  can supply an instance the statements elaborate with, so compare their
-  printed form too (pitfalls, "Instance search: missing or wrong instances").
-
-List a module's statements instead of reading it, as for any batch.
+- an import of a section's file that the file compiles without. Remove
+  it from a scratch copy and compile that against the built tree,
+  starting with the files many others load. Compiling is not enough: an
+  import can supply an instance the statements elaborate with, so
+  compare their printed form too (pitfalls, "Instance search: missing
+  or wrong instances"). It is a finding only if nothing in the file
+  uses the import
+  ([imports-and-layers.md](../standards/imports-and-layers.md)).
 
 ## What counts as a finding
 
@@ -102,14 +110,11 @@ List a module's statements instead of reading it, as for any batch.
   covers, or several lemmas that one general statement would give as
   instances.
 - A hypothesis that a file now present makes removable.
-- A workaround the backlog marks as removable once something lands,
-  such as the hand-written inequality chains that `linarith` replaced
-  in `Analysis/`.
+- A workaround the backlog marks as removable once something lands.
 - Names or a file split that break the standards; a file over the line
   guideline that splits by subject.
-- An import the file does not use
-  ([imports-and-layers.md](../standards/imports-and-layers.md)); the fix
-  also adds the import to any file further up that relied on it.
+- An import nothing in the file uses; the fix also adds the import to
+  any file further up that relied on it.
 - A citation that overstates: a statement that proves part, a special
   case or one step of the numbered result its docstring, header or ledger
   row cites, without saying which
@@ -117,44 +122,57 @@ List a module's statements instead of reading it, as for any batch.
 - A map row whose state or Sources cell no longer matches its files; a
   backlog line that is stale.
 - An entry under the map's "Open foundation gaps" or "Known defects"
-  that records past steps, counts of work done or dated progress, rather
-  than its goal, its current state and what is left. The fix rewrites
+  that records past steps, counts of work done or dated progress,
+  and not its goal, its current state and what is left. The fix rewrites
   the entry to that state in one batch; the history stays in the commit
   messages and moves to no other file, and a pitfall a later session
-  needs goes to the pitfalls or standards file where it applies.
+  needs goes to the pitfalls or standards file where it applies. No
+  script check enforces this; it stays a review rule (owner,
+  2026-11-19).
 
-A style preference that gains nothing is not a finding. Neither is a
-stale derivable reference (which files import a file, where else its
-content lives, a hand-kept count): the review deletes it in its own
-batch, and a review whose only finding was that counts as empty (owner,
-2026-11-19, [decisions.md](decisions.md)).
+Not findings:
+
+- A style preference that gains nothing.
+- A stale derivable reference (which files import a file, where else
+  its content lives, a hand-kept count). The review deletes it in its
+  own batch, and a review whose only finding was that counts as empty
+  (owner, 2026-11-19). One in a widely imported `.v` file is left for
+  the next batch that edits the file, since deleting it costs the
+  rebuild that "Cosmetic findings" below exists to avoid (owner,
+  2026-11-20).
 
 ## What a review produces
 
-A review edits no `.v` file, except to delete a stale derivable
-reference from a comment (owner, 2026-11-19). Each finding becomes an entry under "Known
-defects" in the concept map, headed by its ID, saying what is wrong, the files involved,
-what fixing it gains, what builds on it (so the cost of waiting is
-visible), and a fix sized to one batch. A fix that moves a
-declaration or adds an import stays inside the layer table of
-[imports-and-layers.md](../standards/imports-and-layers.md): S3-7's
-fix, importing `Combinatorics/Cantor` into `OrderTheory/`, could not be
-taken as written (2026-10-23). The commit's subject is
-`Review: section N (<title>)`, and its body lists the findings, or says
-nothing was found. A review that finds nothing still counts as the
-section's review; it edits no file but the pitfalls section it
-consolidates, leaves the map alone, and still commits, so that `git log`
-alone records it.
+- **No `.v` edit,** except to delete a stale derivable reference from a
+  comment in a file that is not widely imported (owner, 2026-11-19). A
+  fix is a batch of its own, with a plan and a commit that cites the
+  defect, so a `Review:` commit stays a record of what was found.
+- **One entry per finding under "Known defects"** in the concept map,
+  headed by its ID, saying what is wrong, the files involved, what
+  fixing it gains, what builds on it (so the cost of waiting is
+  visible), and a fix sized to one batch. A fix that moves a
+  declaration or adds an import stays inside the layer table of
+  [imports-and-layers.md](../standards/imports-and-layers.md); a fix
+  that cannot be taken as written wastes the batch that selects it.
+  A cosmetic finding in a widely imported file is filed as waiting
+  ("Cosmetic findings" below).
+- **A commit** with the subject `Review: section N (<title>)`. Its body
+  lists the findings, or says nothing was found, and has the line
+  `Pitfalls consolidated: <heading>`.
+
+A review that finds nothing still counts as the section's review. It
+leaves the map alone and still commits, so that `git log` alone records
+it.
 
 ## Consolidating pitfalls
 
-Each review also consolidates one section of the
-[pitfalls](pitfalls.md), one file under `pitfalls/`, named by the
-heading the index gives it: the one consolidated longest ago. Its commit message records it on a line of its own, `Pitfalls
-consolidated: <heading>`, so `git log --format=%B | grep '^Pitfalls
-consolidated:'` answers which is next. The commit that first consolidated
-the file says `all sections`; ties go in file order, and a heading split
-off later counts from its parent's date.
+Each review consolidates one file under [pitfalls/](pitfalls.md), named
+by the heading the index gives it: the one consolidated longest ago.
+`git log --format=%B | grep '^Pitfalls consolidated:'` answers which is
+next. The commit that first consolidated the pitfalls says `all
+sections`; ties go in file order, and a heading split off later counts
+from its parent's date. Nothing else removes entries, and without this
+the pitfalls grew to seven bullets on one tactic (owner, 2026-11-05).
 
 - Merge entries that describe the same trap into one entry per trap.
 - Start each entry with what a session would search for: the tactic or
@@ -162,19 +180,18 @@ off later counts from its parent's date.
   time the trap was met.
 - Drop tails that name the file where a trap was first met, unless the
   fix depends on that file.
-- Remove entries for tool problems that no longer occur.
-- Split a section over about 300 lines by subject into files of their
+- Remove entries for tool problems that no longer occur, and entries
+  that a standard or a script check now prevents.
+- Move an entry that holds for the whole library, whatever the tool,
+  into the standard where it applies, as a rule with its reason.
+- Split a file over about 300 lines by subject into files of their
   own, each with a row in the index, keeping its name as the prefix of
-  the new headings, since hints cite sections by name. When
-  a hint cites an entry by date or section, keep the citation true.
+  the new headings, since hints cite sections by name. When a hint
+  cites an entry by date or section, keep the citation true.
 
 Whether two entries describe the same trap takes judgment, so no script
-checks it. The file reached 2,162 lines and 331 entries by 2026-11-05,
-with seven bullets on `strip_truncations`, because nothing removed
-entries; consolidating it once and then at each review was the owner's
-request of that day. Between reviews, the index asks a session to
-search before adding. The sections became files on 2026-11-11, when a
-heading's history moved with it.
+checks it. The consolidated file should come out shorter; if it does
+not, say why in the commit message.
 
 ## Defect IDs
 
@@ -182,45 +199,67 @@ Each finding gets an ID when it is recorded and keeps it until it is
 fixed: `S` and the section number, a hyphen, and the next number in
 that section's sequence, which runs on across reviews and is never
 reused or renumbered. `S15-3` is the third finding recorded for section
-15. The first section 2 review's three findings were `S2-1` to `S2-3`
-and the second's `S2-4` to `S2-6`; the sequence of a section whose
-earlier findings carried no ID starts after the count its review
-commits give. A commit that fixes a defect cites the ID in its subject,
-as `(fixes S2-5)`.
+15. Stable IDs let a fix cite its defect in its subject, as
+`(fixes S2-5)`, after the list above it has changed.
+
 Take the next number from every ID `git log` mentions,
 `git log --format=%B | grep -o 'S15-[0-9]*'`: the review commit that
 records a finding names its ID, so the log has every ID used, while the
 map keeps only open ones. Search the whole log, not the section's own
 commits: a section's ID may be given by another section's review, and a
-fix's subject may not cite it (S15-11 came from the section 9 review, so
-the fifth section 15 review's findings, first numbered S15-11 and
-S15-12, became S15-12 and S15-13; 2026-10-29).
+fix's subject may not cite it.
 
 ## Fixing a finding
 
-Findings are coherence defects, so the selection order takes them
-first, one defect class per batch. A fix batch fixes every instance of
-its class across the whole library, not only the reviewed section's: a
-duplicated lemma found in one section is merged wherever a copy lives.
+Findings are known defects, so the selection order takes them before
+new work, one defect class per batch. A fix batch fixes every instance
+of its class across the whole library, not only the reviewed section's:
+a duplicated lemma found in one section is merged wherever a copy
+lives. A class with many instances that one rewrite fixes is a
+[mechanical change](entry/mechanical-change.md).
+
 "Known defects" lists open defects only: the commit that fixes one
-deletes its entry and records the fix in its message. A refactor keeps every statement it does not mean
-to change: compare the declaration lines of the changed files before
-and after, keep `Print Assumptions` of the main theorems the same or
-smaller, and name in the commit message the statements that changed and
-why. Dune rebuilds whatever depends on the change, so a passing `make
-verify` means the rest still builds.
+deletes its entry and records the fix in its message.
 
-## Why
+A refactor keeps every statement it does not mean to change: compare
+the declaration lines of the changed files before and after, keep
+`Print Assumptions` of the main theorems the same or smaller, and name
+in the commit message the statements that changed and why. Dune
+rebuilds whatever depends on the change, so a passing `make verify`
+means the rest still builds.
 
-Until 2026-10-19 defects entered the map only when a batch happened to
-trip over one, as the broken table rows did. Every file added on top of
-a defect makes it costlier to fix, so the process now looks for them on
-a schedule. Adopted on 2026-10-19 at Dan Blick's request.
+## Cosmetic findings
 
-On 2026-10-20, again at Dan Blick's request, fix commits stopped
-counting toward the next review, fixes became library-wide and defects
-got stable IDs. Since the first review on 2026-10-19 there had been 18
-reviews, 58 known-defect fixes and only 35 other commits; in four of
-the intervals between reviews nothing new landed; and six commits were
-each titled "known defect 1 of the section 15 review", the list having
-been renumbered after each fix.
+A cosmetic finding in a widely imported file is not fixed in a batch of
+its own (owner, 2026-11-19 (night)). The two numbers below, 100
+importers and three entries counted across files, are the owner's
+(2026-11-20).
+
+- **Cosmetic:** an unused import, the wording of a comment or a
+  docstring, or anything else that changes no statement and no proof's
+  behaviour.
+- **Widely imported:** more than 100 files import the file, directly or
+  through other files. `python3 scripts/importers.py theories/<path>.v`
+  prints the count from dune's dependency file, so the tree must be
+  built.
+- **Why.** Dune rebuilds every importer of a changed file. The fix of
+  S2-20 dropped three unused imports, a 30-second edit, and rebuilt the
+  1,435 importers of `Reals/Dedekind`: `scripts/verify.py` reached its
+  570 s timeout and the rerun took 6.5 minutes more. The batch took 17
+  minutes and changed no statement; the owner's words were "near 17
+  minutes between commits to do almost nothing". That is 960 s over
+  1,435 files, about two thirds of a second an importer, so past 100
+  importers the rebuild alone takes over a minute.
+- **Filing.** The entry under "Known defects" starts its fix with
+  `Waits:` and the file, as in "Waits: `Reals/Dedekind`". A finding the
+  session meets outside a review is filed the same way.
+- **Selection** passes over a waiting entry until three wait, on
+  whichever files. A waiting entry is not counted among the three open
+  defects that hold back a review ("When a review is due"): two that
+  wait for months would otherwise let a single other defect hold
+  reviews back (owner, 2026-11-20).
+- **The fix** goes in with the next batch that changes the file for
+  another reason; `grep -n 'Waits:' docs/concept-map.md` lists what
+  waits. That batch deletes the entry and cites its ID in the message.
+- **Three waiting entries** are fixed together in one defect-fix
+  batch, with one `make verify` run.

@@ -28,10 +28,10 @@ decide which node comes next.
   Typechecking does not make a statement true: an over-general one can be
   false, as two of section 27's were over arbitrary scalars. Test a general
   statement against a small case before proving it.
-  A section's binders never include `` `{ExcludedMiddle} ``, nor
-  `` `{Univalence} `` beside it: each declaration that uses them binds
-  them itself ([proofs standard](../standards/proofs.md), "never bound
-  across a whole file"). A hint names the section's other binders only.
+  `` `{ExcludedMiddle} `` and `` `{Univalence} `` are bound as the
+  [proofs standard](../standards/proofs.md), "What a theorem may
+  assume", says: on the declaration, or at the start of the inner
+  section's `Context` that needs them, never across a file.
 - **Already in Quince**: declarations to use instead of proving copies,
   found by `grep` and `Search`.
 - **Obstacles**: classical steps and where `ExcludedMiddle` enters,
