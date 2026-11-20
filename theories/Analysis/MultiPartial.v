@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum Archimedean.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSeries Derivatives
@@ -168,7 +168,7 @@ Section Partial.
     (x : fvec n) (hx : sum_fin n (fun j => Rabs (x j)) < r)
     : rpartial f x i (g x).
   Proof.
-    pose proof (sum_fin_nonneg_R n (fun j => Rabs (x j)) (fun j => Rabs_pos _)) as s0.
+    pose proof (sum_fin_nonneg n (fun j => Rabs (x j)) (fun j => Rabs_pos _)) as s0.
     set (sigma := sum_fin n (fun j => Rabs (x j))) in *.
     set (delta := (r - sigma) / (1 + 1 + 1)).
     assert (d0 : 0 < delta).
@@ -222,7 +222,7 @@ Section Partial.
           refine (Rle_trans _ _ _
                     (mhom_abs_bound (mps_deriv n i a) rho K rho0 hD m (mline x i y)) _).
           apply Rmult_le_compat_l; [exact K0 |]. apply pow_incr.
-          { apply Rmult_le_pos; [apply sum_fin_nonneg_R; intros; apply Rabs_pos
+          { apply Rmult_le_pos; [apply sum_fin_nonneg; intros; apply Rabs_pos
                                 | apply Rlt_le_incl, Rinv_pos, rho0]. }
           apply Rmult_le_compat_r; [apply Rlt_le_incl, Rinv_pos, rho0 | exact (hline y h1 h2)]. }
         { intros y h1 h2. apply infinite_sum_cons0. apply hg.

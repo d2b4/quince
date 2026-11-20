@@ -38,8 +38,8 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations FinSets.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow MinMax.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow MinMax Laws.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Hierarchy Require Import CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series MultiIndex MultiPowerSeries MultiPower
@@ -48,30 +48,11 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Finite sums of absolute values *)
 
-Lemma sum_fin_le_R `{lem : ExcludedMiddle} `{ua : Univalence}
-  (n : nat) (x z : Fin n -> R) (h : forall i, x i ≤ z i)
-  : sum_fin n x ≤ sum_fin n z.
-Proof.
-  induction n as [| n IH].
-  - change (0 ≤ 0). linarith.
-  - change (sum_fin n (fun i => x (inl i)) + x (inr tt)
-            ≤ sum_fin n (fun i => z (inl i)) + z (inr tt)).
-    pose proof (IH (fun i => x (inl i)) (fun i => z (inl i)) (fun i => h _)).
-    pose proof (h (inr tt)). linarith.
-Qed.
-
-Lemma sum_fin_const_R `{ua : Univalence} (n : nat) (s : R) : sum_fin n (fun _ => s) = INR n * s.
-Proof.
-  induction n as [| n IH].
-  - change (0 = 0 * s). cring_paths.
-  - change (sum_fin n (fun _ => s) + s = (1 + INR n) * s). rewrite IH. cring_paths.
-Qed.
-
 Lemma sum_fin_abs_plus_le `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x z : Fin n -> R)
   : sum_fin n (fun i => Rabs (x i + z i))
     ≤ sum_fin n (fun i => Rabs (x i)) + sum_fin n (fun i => Rabs (z i)).
 Proof.
-  rewrite <- sum_fin_plus_R. apply sum_fin_le_R. intro i. apply Rabs_triang.
+  rewrite <- sum_fin_plus. apply sum_fin_le. intro i. apply Rabs_triang.
 Qed.
 
 Lemma sum_fin_abs_shift_le `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -79,7 +60,7 @@ Lemma sum_fin_abs_shift_le `{lem : ExcludedMiddle} `{ua : Univalence}
   : sum_fin n (fun i => Rabs (Rabs (x i) + z i))
     ≤ sum_fin n (fun i => Rabs (x i)) + sum_fin n z.
 Proof.
-  rewrite <- sum_fin_plus_R. apply sum_fin_le_R. intro i.
+  rewrite <- sum_fin_plus. apply sum_fin_le. intro i.
   rewrite Rabs_right.
   - apply Rle_refl.
   - pose proof (Rabs_pos (x i)). pose proof (hz i). linarith.
@@ -179,7 +160,7 @@ Proof.
   exists b, s. refine (hs, _, _).
   - assert (hs0 : 0 ≤ s) by linarith.
     pose proof (sum_fin_abs_shift_le n p (fun _ => s) (fun _ => hs0)) as h1.
-    rewrite sum_fin_const_R in h1.
+    rewrite sum_fin_const, <- INR_of_nat in h1.
     change (sum_fin n (fun i => Rabs (p i))) with k in h1. clearbody k s.
     assert (hyr : sum_fin n (fun i => Rabs (Rabs (p i) + s)) < r) by linarith.
     refine (tr (_; _)). intro β.
@@ -262,7 +243,7 @@ Lemma sum_fin_abs_scal_le `{lem : ExcludedMiddle} `{ua : Univalence}
   (n : nat) (t : R) (x : Fin n -> R)
   : sum_fin n (fun i => Rabs (t * x i)) ≤ Rabs t * sum_fin n (fun i => Rabs (x i)).
 Proof.
-  rewrite <- sum_fin_scal_R. apply sum_fin_le_R. intro i. rewrite Rabs_mult. apply Rle_refl.
+  rewrite sum_fin_mult_l. apply sum_fin_le. intro i. rewrite Rabs_mult. apply Rle_refl.
 Qed.
 
 (** For [|t| < r / (S + 1)] with [S ≥ 0], [|t| S < r]: the radius of
@@ -305,7 +286,7 @@ Theorem real_analytic_at_line `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof.
   strip_truncations. destruct hf as [a [r e]].
   destruct (line_radius r (sum_fin n (fun i => Rabs (x i))) (fst (fst e))
-              (sum_fin_nonneg_R n _ (fun i => Rabs_pos (x i)))) as [s [hs hst]].
+              (sum_fin_nonneg n _ (fun i => Rabs_pos (x i)))) as [s [hs hst]].
   refine (tr ((fun d => mhom a d x); (s; (hs, _)))).
   intros t ht. exact (expansion_at_line f p a r e x t (hst t ht)).
 Qed.

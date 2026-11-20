@@ -20,10 +20,9 @@
     sum by degree and the diamond are the hint's, not the notes').
 
     Contents:
-    1. Finite sums over the variables
-    2. The parts of each degree
-    3. Convergence on the diamond
-    4. Linearity
+    1. The parts of each degree
+    2. Convergence on the diamond
+    3. Linearity
 
     Layer: Analysis.
 
@@ -32,40 +31,18 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Hierarchy Require Import CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSeries
   MultiIndex Multinomial.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Finite sums over the variables *)
-
-Lemma sum_fin_scal_R `{ua : Univalence} (n : nat) (c : R) (x : Fin n -> R)
-  : sum_fin n (fun i => c * x i) = c * sum_fin n x.
-Proof.
-  induction n as [| n IH].
-  - change (0 = c * 0). cring_paths.
-  - change (sum_fin n (fun i => c * x (inl i)) + c * x (inr tt)
-            = c * (sum_fin n (fun i => x (inl i)) + x (inr tt))).
-    rewrite IH. cring_paths.
-Qed.
-
-Lemma sum_fin_nonneg_R `{lem : ExcludedMiddle} `{ua : Univalence}
-    (n : nat) (x : Fin n -> R) (h : forall i, 0 ≤ x i)
-  : 0 ≤ sum_fin n x.
-Proof.
-  induction n as [| n IH].
-  - change (0 ≤ 0). linarith.
-  - change (0 ≤ sum_fin n (fun i => x (inl i)) + x (inr tt)).
-    pose proof (IH (fun i => x (inl i)) (fun i => h _)). pose proof (h (inr tt)). linarith.
-Qed.
-
 Section MultiPowerSeries.
 
   Context {n : nat}.
 
-  (** * 2. The parts of each degree *)
+  (** * 1. The parts of each degree *)
 
   Definition mhom (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R) : R
     := msum n d (fun α => a α * mpow x α).
@@ -103,7 +80,7 @@ Section MultiPowerSeries.
     rewrite mpow_scal, hα. cring_paths.
   Qed.
 
-  (** * 3. Convergence on the diamond *)
+  (** * 2. Convergence on the diamond *)
 
   Lemma mhom_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
       (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
@@ -133,7 +110,7 @@ Section MultiPowerSeries.
     - rewrite msum_scal. apply Rmult_le_compat_l; [exact M0 |].
       refine (Rle_trans _ _ _ (msum_mpow_le _ _ _ _) _).
       + intros i. apply Rmult_le_pos; [apply Rlt_le_incl, Rinv_pos, hr | apply Rabs_pos].
-      + rewrite sum_fin_scal_R.
+      + rewrite <- sum_fin_mult_l.
         apply (transport (fun t => pow t d ≤ _) (Rmult_comm _ _)). exact (Rle_refl _).
   Qed.
 
@@ -147,7 +124,7 @@ Section MultiPowerSeries.
   Proof.
     set (q := sum_fin n (fun i => Rabs (x i)) / r).
     assert (q0 : 0 ≤ q).
-    { apply Rmult_le_pos; [apply sum_fin_nonneg_R; intros i; apply Rabs_pos
+    { apply Rmult_le_pos; [apply sum_fin_nonneg; intros i; apply Rabs_pos
                           | apply Rlt_le_incl, Rinv_pos, hr]. }
     assert (q1 : q < 1).
     { assert (rn : r <> 0). { intros e. rewrite e in hr. linarith. }
@@ -183,7 +160,7 @@ Section MultiPowerSeries.
     strip_truncations. destruct hb as [M hM]. exact (tr (mps_cv a r M hr hM x hx)).
   Qed.
 
-  (** * 4. Linearity *)
+  (** * 3. Linearity *)
 
   Lemma mhom_plus `{ua : Univalence} (a b : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
     : mhom (fun α => a α + b α) d x = mhom a d x + mhom b d x.

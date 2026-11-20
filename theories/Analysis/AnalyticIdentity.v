@@ -38,7 +38,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations FinSets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow MinMax Completeness.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Hierarchy Require Import CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series LimitOrder MultiPowerSeries PsIdentity RealAnalytic.
@@ -194,7 +194,7 @@ Proof.
     { apply path_forall. intro i. unfold y. cring_paths. }
     exact (transport (fun v => infinite_sum _ (f v)) e (hc t ht)).
   - destruct (line_radius ρ (sum_fin n (fun i => Rabs (y i))) hρ
-                (sum_fin_nonneg_R n _ (fun i => Rabs_pos (y i)))) as [ε [hε hεt]].
+                (sum_fin_nonneg n _ (fun i => Rabs_pos (y i)))) as [ε [hε hεt]].
     refine (tr (ε; (hε, _))). intros t ht0 ht.
     apply hz.
     pose proof (sum_fin_abs_scal_le n t y).

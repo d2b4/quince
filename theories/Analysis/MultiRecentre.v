@@ -29,7 +29,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
-From Quince.Combinatorics Require Import ListSum BinomialCoefficient.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing BinomialCoefficient.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Hierarchy Require Import CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Linarith.
@@ -75,17 +75,6 @@ Lemma mbinom_abs `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof.
   unfold mbinom. rewrite !Rabs_mult, !mpow_abs, (Rabs_right _ (mchoose_nonneg α β)).
   reflexivity.
-Qed.
-
-Lemma sum_fin_plus_R `{ua : Univalence} (n : nat) (x z : Fin n -> R)
-  : sum_fin n (fun i => x i + z i) = sum_fin n x + sum_fin n z.
-Proof.
-  induction n as [| n IH].
-  - change (0 = 0 + 0). cring_paths.
-  - change (sum_fin n (fun i => x (inl i) + z (inl i)) + (x (inr tt) + z (inr tt))
-            = sum_fin n (fun i => x (inl i)) + x (inr tt)
-              + (sum_fin n (fun i => z (inl i)) + z (inr tt))).
-    rewrite IH. cring_paths.
 Qed.
 
 Section Recentre.
@@ -138,7 +127,7 @@ Section Recentre.
   Proof.
     set (κ := sum_fin n (fun i => Rabs (c i))) in *.
     set (N1 := sum_fin n (fun _ : Fin n => 1)).
-    assert (N0 : 0 ≤ N1) by (apply sum_fin_nonneg_R; intros; exact (Rlt_le_incl _ _ Rlt_0_1)).
+    assert (N0 : 0 ≤ N1) by (apply sum_fin_nonneg; intros; exact (Rlt_le_incl _ _ Rlt_0_1)).
     assert (N1n : N1 + 1 <> 0) by (intros e; linarith).
     set (s := (r - κ) / (2 * (N1 + 1))).
     assert (s0 : 0 < s).
@@ -147,7 +136,7 @@ Section Recentre.
       by (unfold s; cfield_paths; split; [intros e; pose proof Rlt_0_2; linarith | exact N1n]).
     assert (hyr : sum_fin n (fun i => Rabs (Rabs (c i) + s)) < r).
     { rewrite (sum_fin_ext n _ (fun i => Rabs (c i) + s * 1)).
-      - rewrite sum_fin_plus_R, sum_fin_scal_R. change (κ + s * N1 < r).
+      - rewrite sum_fin_plus, <- sum_fin_mult_l. change (κ + s * N1 < r).
         linarith.
       - intros i. rewrite (Rabs_right _ (Rplus_le_0_compat _ _ (Rabs_pos _) (Rlt_le_incl _ _ s0))).
         cring_paths. }

@@ -41,7 +41,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedM
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum Dist.
 From Quince.Hierarchy Require Import CRingTactic CFieldTactic.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series MultiIndex MultiPowerSeries PsIdentity.
 Local Open Scope hierarchy_scope.
@@ -140,14 +140,14 @@ Theorem mps_identity `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof.
   refine (mhom_zero_coef n a (mdeg α) (fun x => _) α idpath).
   set (L := sum_fin n (fun i => Rabs (x i))).
-  assert (L0 : 0 ≤ L) by (apply sum_fin_nonneg_R; intros i; apply Rabs_pos).
+  assert (L0 : 0 ≤ L) by (apply sum_fin_nonneg; intros i; apply Rabs_pos).
   assert (L1 : 0 < L + 1) by linarith.
   assert (r0 : 0 < s / (L + 1)) by exact (Rmult_lt_0_compat _ _ hs (Rinv_pos _ L1)).
   refine (ps_identity (fun d => mhom a d x) (s / (L + 1)) r0 (fun t ht => _) (mdeg α)).
   assert (ef : (fun i => Rabs (t * x i)) = (fun i => Rabs t * Rabs (x i)))
     by (apply path_forall; intros i; apply Rabs_mult).
   assert (hin : sum_fin n (fun i => Rabs (t * x i)) < s).
-  { rewrite ef, sum_fin_scal_R. fold L.
+  { rewrite ef, <- sum_fin_mult_l. fold L.
     pose proof (Rmult_le_compat_r _ _ _ L0 (Rlt_le_incl _ _ ht)) as K.
     assert (e : s - s / (L + 1) * L = s / (L + 1))
       by (cfield_paths; exact (Rlt_neq _ L1)).
