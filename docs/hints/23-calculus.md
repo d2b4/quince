@@ -850,7 +850,7 @@ continuity of the derivative, and every `Cᵖ` statement.
 - `InverseFunction`'s lemmas take section variables in an order that
   depends on which they use; check with `About` (the "Landed (b2)" note).
 - F5 (`Cᵖ`) is blocked on the higher-derivatives row, which needs
-  section 27's normed spaces (b1), present, and (b2), absent.
+  section 27's normed spaces (b1) and (b2), both present.
 
 **Split.**
 

@@ -1163,8 +1163,15 @@ the proposal above:
   as a bounded multilinear one; `ml_prod nE vs` is `1 * nE (vs (inr tt))`
   by `change`.
 
-For (b2): `ml_curry` and `ml_uncurry` as proposed above, over
-`BoundedMultilinear K nE nF k`.
+**Landed (b2), 2026-11-20.** `Functional/BoundedMultilinearCurry`, as
+proposed above, with the multilinearity from `Tensor/MultilinearExpand`
+(`ismultilinear_fin_snoc_init`, `ismodulehom_fin_snoc_last`,
+`ismultilinear_of_fin_snoc`); `ml_prod nE (fin_snoc vs x)` is
+`ml_prod nE vs * nE x` by `change`. Bundled: `bml_curry_bl` into
+`BoundedLinear K nE (bml_norm nE nF)`, `equiv_bml_curry`,
+`ismodulehom_bml_curry_bl`, `bl_norm_bml_curry`. In
+`path_bounded_linear abs nE nF A B h`, give `A` and `B`: with `_` the
+coercion `bl_map ?A x` does not unify.
 
 ## Hahn–Banach (a)
 
