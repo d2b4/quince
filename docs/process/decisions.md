@@ -122,8 +122,20 @@ Possible conflicts, for the batch that folds it:
 - Item 3's "no `About` constraint that the owner did not ask for"
   against S15-18's entry in the concept map and "Fixing a finding" in
   `reviewing.md`, which ask that `About` before and after differ only
-  by the dropped binder; whether the owner asked for those is to be
-  checked in the history.
+  by the dropped binder. Settled by the next entry.
+
+### 2026-11-20 (morning, second): what item 3 bars
+
+Relayed by the same session, answering the conflict above; the
+owner's text:
+
+> Comparing `About` before and after is allowed as a cheap scripted
+> check that a change is only what it says. What item 3 bars is
+> requiring other `About` differences, such as argument order or
+> implicit status, to be avoided or reworked.
+>
+> S15-18 keeps its comparison and treats an order-only difference as a
+> pass. Word item 3 of the guard rails that way in the fixes batch.
 - Arrived while the first S15-18 batch under the mechanical-change
   rule was being built (`Topology/`, `Measure/`, `Tensor/`,
   `Learning/`, after a count over all 177 remaining files); that batch
