@@ -37,20 +37,16 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSup Extende
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Outer measures *)
 
-Class IsOuterMeasure {X : Type} (nu : (X -> HProp) -> ennreal) := {
+Class IsOuterMeasure `{ua : Univalence} {X : Type} (nu : (X -> HProp) -> ennreal) := {
   outer_bot : nu ⊥ = 0 ;
   outer_mono : forall A B : X -> HProp, subset A B -> nu A ≤ nu B ;
   outer_sigma_subadditive : forall (U : nat -> X -> HProp) (t : ennreal),
     (forall n, sum_range (fun k => nu (U k)) n ≤ t) -> nu (sup U) ≤ t }.
 
-Global Instance isoutermeasure_zero {X : Type} : IsOuterMeasure (fun _ : X -> HProp => 0 : ennreal).
+Global Instance isoutermeasure_zero `{ua : Univalence} {X : Type}
+  : IsOuterMeasure (fun _ : X -> HProp => 0 : ennreal).
 Proof.
   snapply Build_IsOuterMeasure.
   - reflexivity.
@@ -63,11 +59,13 @@ Example outer_zero_at {X : Type} (A : X -> HProp)
 
 Section Outer.
 
-  Context {X : Type} (nu : (X -> HProp) -> ennreal) `{!IsOuterMeasure nu}.
+  Context {X : Type} (nu : (X -> HProp) -> ennreal).
 
   (** * 2. Finite subadditivity *)
 
-  Theorem outer_join_le (A B : X -> HProp) : nu (A ⊔ B) ≤ nu A + nu B.
+  Theorem outer_join_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (A B : X -> HProp) : nu (A ⊔ B) ≤ nu A + nu B.
   Proof.
     assert (z : forall k, (2 <= k)%nat -> nu (seq_two A B k) = 0).
     { intros [| [| k]] p; [destruct (not_lt_zero_r _ p) | destruct (not_lt_zero_r _ (leq_pred' p))
@@ -77,21 +75,25 @@ Section Outer.
     exact (transport (fun w => w + nu B ≤ _) (ennreal_plus_zero_l _)^ (reflexivity _)).
   Qed.
 
-  Corollary outer_le_join (A B C : X -> HProp) (p : subset A (B ⊔ C))
+  Corollary outer_le_join `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (A B C : X -> HProp) (p : subset A (B ⊔ C))
     : nu A ≤ nu B + nu C.
   Proof. exact (transitivity (outer_mono _ _ p) (outer_join_le B C)). Qed.
 
   (** * 3. Carathéodory measurability *)
 
-  Definition caratheodory `{Funext} : Measurable X
+  Definition caratheodory `{ua : Univalence} `{Funext} : Measurable X
     := fun E => forall A : X -> HProp, nu A = nu (A ⊓ E) + nu (A ⊓ complement E).
 
-  Example caratheodory_at `{Funext} (E : X -> HProp)
+  Example caratheodory_at `{ua : Univalence} `{Funext} (E : X -> HProp)
     : caratheodory E = forall A : X -> HProp, nu A = nu (A ⊓ E) + nu (A ⊓ complement E)
     := idpath.
 
 
-  Lemma outer_split_le (A E : X -> HProp) : nu A ≤ nu (A ⊓ E) + nu (A ⊓ complement E).
+  Lemma outer_split_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (A E : X -> HProp) : nu A ≤ nu (A ⊓ E) + nu (A ⊓ complement E).
   Proof.
     apply outer_le_join. intros x a. destruct (LEM (E x) _) as [e | ne].
     - exact (tr (inl (a, e))).
@@ -99,12 +101,16 @@ Section Outer.
   Qed.
 
   (** The reverse inequality is enough. *)
-  Lemma caratheodory_of_ge (E : X -> HProp)
+  Lemma caratheodory_of_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (E : X -> HProp)
     (h : forall A, nu (A ⊓ E) + nu (A ⊓ complement E) ≤ nu A)
     : caratheodory E.
   Proof. intro A. exact (antisymmetry (≤) _ _ (outer_split_le A E) (h A)). Qed.
 
-  Theorem caratheodory_null (E : X -> HProp) (z : nu E = 0) : caratheodory E.
+  Theorem caratheodory_null `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (E : X -> HProp) (z : nu E = 0) : caratheodory E.
   Proof.
     apply caratheodory_of_ge. intro A.
     assert (e : nu (A ⊓ E) = 0).
@@ -112,15 +118,19 @@ Section Outer.
     rewrite e, ennreal_plus_zero_l. apply outer_mono. intros x [a _]. exact a.
   Qed.
 
-  Corollary caratheodory_bot : caratheodory ⊥.
+  Corollary caratheodory_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    : caratheodory ⊥.
   Proof. exact (caratheodory_null ⊥ outer_bot). Qed.
 
   (** * 4. Complements, unions and meets *)
 
-  Lemma outer_ext (U V : X -> HProp) (p : subset U V) (q : subset V U) : nu U = nu V.
+  Lemma outer_ext `{ua : Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
+    : nu U = nu V.
   Proof. exact (ap nu (path_subset U V p q)). Qed.
 
-  Theorem caratheodory_complement_of (E V : X -> HProp) (mE : caratheodory E)
+  Theorem caratheodory_complement_of `{lem : ExcludedMiddle} `{ua : Univalence}
+    (E V : X -> HProp) (mE : caratheodory E)
     (hV : forall x, V x <-> ~ E x)
     : caratheodory V.
   Proof.
@@ -132,7 +142,9 @@ Section Outer.
         destruct (nv (snd (hV x) ne)).
   Qed.
 
-  Theorem caratheodory_join (E F : X -> HProp) (mE : caratheodory E) (mF : caratheodory F)
+  Theorem caratheodory_join `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (E F : X -> HProp) (mE : caratheodory E) (mF : caratheodory F)
     : caratheodory (E ⊔ F).
   Proof.
     apply caratheodory_of_ge. intro A.
@@ -147,7 +159,9 @@ Section Outer.
         destruct w as [e | f]; [exact (ne e) | exact (nf f)].
   Qed.
 
-  Corollary caratheodory_meet (E F : X -> HProp) (mE : caratheodory E) (mF : caratheodory F)
+  Corollary caratheodory_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsOuterMeasure0 : !IsOuterMeasure nu}
+    (E F : X -> HProp) (mE : caratheodory E) (mF : caratheodory F)
     : caratheodory (E ⊓ F).
   Proof.
     pose (cE := caratheodory_complement_of E (complement E) mE (fun x => (idmap, idmap))).
@@ -160,4 +174,3 @@ Section Outer.
 
 End Outer.
 
-End Classical.

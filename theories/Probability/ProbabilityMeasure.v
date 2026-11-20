@@ -32,38 +32,41 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Probability measures and probability spaces *)
 
-Class IsProbabilityMeasure {X : Type} `{Measurable X} (P : (X -> HProp) -> R) := {
+Class IsProbabilityMeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{Measurable X} (P : (X -> HProp) -> R) := {
   probability_finite :: IsFiniteMeasure P ;
   probability_top : P ⊤ = 1 }.
 
-Record ProbabilitySpace := {
+Record ProbabilitySpace `{lem : ExcludedMiddle} `{ua : Univalence} := {
   pspace_carrier :> Type ;
   pspace_measurable :: Measurable pspace_carrier ;
   pspace_is_sigma_algebra :: IsSigmaAlgebra pspace_carrier ;
   pspace_prob : (pspace_carrier -> HProp) -> R ;
   pspace_is_probability :: IsProbabilityMeasure pspace_prob }.
 
+Arguments Build_ProbabilitySpace {lem ua} _ _ _ _ _.
+
 (** * 2. Elementary laws *)
 
 Section Laws.
 
-  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
-  Lemma probability_nonneg (U : X -> HProp) (mU : is_measurable U) : 0 ≤ P U.
+  Lemma probability_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (U : X -> HProp) (mU : is_measurable U) : 0 ≤ P U.
   Proof. exact (measure_nonneg U mU). Qed.
 
-  Lemma prob_le_one (U : X -> HProp) (mU : is_measurable U) : P U ≤ 1.
+  Lemma prob_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (U : X -> HProp) (mU : is_measurable U) : P U ≤ 1.
   Proof. exact (Rle_rewrite_r probability_top (measure_le_top P U mU)). Qed.
 
-  Theorem prob_compl (U : X -> HProp) (mU : is_measurable U) : P (complement U) = 1 - P U.
+  Theorem prob_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (U : X -> HProp) (mU : is_measurable U) : P (complement U) = 1 - P U.
   Proof.
     assert (e : P ⊤ = P U + P (complement U)).
     { refine (measure_ext P _ _ _ _ @ measure_join P U _ mU (measurable_compl U mU) _).
@@ -75,12 +78,16 @@ Section Laws.
     rewrite probability_top in e. rewrite e. cring_paths.
   Qed.
 
-  Corollary prob_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Corollary prob_join_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : P (U ⊔ V) ≤ P U + P V.
   Proof. exact (measure_join_le P U V mU mV). Qed.
 
   (** A space carrying a probability measure is merely inhabited. *)
-  Lemma probability_merely : merely X.
+  Lemma probability_merely `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    : merely X.
   Proof.
     destruct (LEM (merely X) _) as [i | ni]; [exact i |].
     assert (e : (⊤ : X -> HProp) = ⊥).
@@ -93,13 +100,16 @@ End Laws.
 
 (** * 3. Normalising a finite measure *)
 
-Definition normalize {X : Type} (mu : (X -> HProp) -> R) : (X -> HProp) -> R
+Definition normalize `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
+  (mu : (X -> HProp) -> R) : (X -> HProp) -> R
   := fun U => / mu ⊤ * mu U.
 
-Example normalize_at {X : Type} (mu : (X -> HProp) -> R) (U : X -> HProp)
+Example normalize_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
+  (mu : (X -> HProp) -> R) (U : X -> HProp)
   : normalize mu U = / mu ⊤ * mu U := idpath.
 
-Definition isprobabilitymeasure_normalize {X : Type} `{Measurable X}
+Definition isprobabilitymeasure_normalize `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} (p : 0 < mu ⊤)
   : IsProbabilityMeasure (normalize mu).
 Proof.
@@ -114,23 +124,24 @@ Section Dirac.
 
   Context {X : Type} (x0 : X).
 
-  Definition dirac (U : X -> HProp) : R
+  Definition dirac `{lem : ExcludedMiddle} (U : X -> HProp) : R
     := match LEM (U x0) _ with inl _ => 1 | inr _ => 0 end.
 
-  Lemma dirac_in (U : X -> HProp) (u : U x0) : dirac U = 1.
+  Lemma dirac_in `{lem : ExcludedMiddle} (U : X -> HProp) (u : U x0) : dirac U = 1.
   Proof. unfold dirac. destruct (LEM (U x0) _) as [_|nu]; [reflexivity | destruct (nu u)]. Qed.
 
-  Lemma dirac_out (U : X -> HProp) (nu : ~ U x0) : dirac U = 0.
+  Lemma dirac_out `{lem : ExcludedMiddle} (U : X -> HProp) (nu : ~ U x0) : dirac U = 0.
   Proof. unfold dirac. destruct (LEM (U x0) _) as [u|_]; [destruct (nu u) | reflexivity]. Qed.
 
-  Lemma dirac_nonneg (U : X -> HProp) : 0 ≤ dirac U.
+  Lemma dirac_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (U : X -> HProp) : 0 ≤ dirac U.
   Proof.
     unfold dirac. destruct (LEM (U x0) _).
     - exact (Rlt_le_incl _ _ Rlt_0_1).
     - exact (Rle_refl 0).
   Qed.
 
-  Lemma dirac_sum_before (U : nat -> X -> HProp) (dU : Disjoint U) (k : nat) (u : U k x0)
+  Lemma dirac_sum_before `{lem : ExcludedMiddle} `{ua : Univalence}
+    (U : nat -> X -> HProp) (dU : Disjoint U) (k : nat) (u : U k x0)
     (n : nat) (p : (n < k)%nat)
     : sum_f_R0 (fun i => dirac (U i)) n = 0.
   Proof.
@@ -142,7 +153,8 @@ Section Dirac.
       intro v. destruct (dU (S n) k x0 v u). exact (lt_irrefl _ p).
   Qed.
 
-  Lemma dirac_sum_after (U : nat -> X -> HProp) (dU : Disjoint U) (k : nat) (u : U k x0)
+  Lemma dirac_sum_after `{lem : ExcludedMiddle} `{ua : Univalence}
+    (U : nat -> X -> HProp) (dU : Disjoint U) (k : nat) (u : U k x0)
     (j : nat)
     : sum_f_R0 (fun i => dirac (U i)) (j + k) = 1.
   Proof.
@@ -159,7 +171,8 @@ Section Dirac.
       exact (leq_succ (leq_add_l k j)).
   Qed.
 
-  Global Instance isprobabilitymeasure_dirac `{Funext} `{Measurable X} : IsProbabilityMeasure dirac.
+  Global Instance isprobabilitymeasure_dirac `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} `{Measurable X} : IsProbabilityMeasure dirac.
   Proof.
     snapply Build_IsProbabilityMeasure; [snapply Build_IsFiniteMeasure |].
     - intros U _. exact (dirac_nonneg U).
@@ -178,11 +191,11 @@ Section Dirac.
     - exact (dirac_in ⊤ tt).
   Qed.
 
-  Example dirac_at (U : X -> HProp)
+  Example dirac_at `{lem : ExcludedMiddle} (U : X -> HProp)
     : dirac U = match LEM (U x0) _ with inl _ => 1 | inr _ => 0 end := idpath.
 
 End Dirac.
 
-Example prob_top_at (S : ProbabilitySpace) : pspace_prob S ⊤ = 1 := probability_top.
+Example prob_top_at `{lem : ExcludedMiddle} `{ua : Univalence} (S : ProbabilitySpace)
+  : pspace_prob S ⊤ = 1 := probability_top.
 
-End Classical.

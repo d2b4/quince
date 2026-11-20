@@ -35,35 +35,36 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Measures *)
 
-Class IsMeasure {X : Type} `{Measurable X} (mu : (X -> HProp) -> ennreal) := {
+Class IsMeasure `{ua : Univalence} {X : Type} `{Measurable X} (mu : (X -> HProp) -> ennreal) := {
   emeasure_bot : mu ⊥ = 0 ;
   emeasure_sigma_additive : forall U : nat -> X -> HProp,
     (forall n, is_measurable (U n)) -> Disjoint U ->
     is_sup (sum_range (fun n => mu (U n))) (mu (sup U)) }.
 
+Arguments Build_IsMeasure {ua} _ _ _ _ _.
+
 Section Additivity.
 
-  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
-  Lemma emeasure_sigma_esum `{Funext} (U : nat -> X -> HProp)
+  Lemma emeasure_sigma_esum `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{Funext}
+    (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (d : Disjoint U)
     : mu (sup U) = esum (fun n => mu (U n)).
   Proof. exact (sup_seq_of_is_sup _ _ (emeasure_sigma_additive U mU d))^. Qed.
 
   (** * 2. Finite additivity *)
 
-  Lemma emeasure_ext (U V : X -> HProp) (p : subset U V) (q : subset V U)
+  Lemma emeasure_ext `{ua : Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
     : mu U = mu V.
   Proof. exact (ap mu (path_subset U V p q)). Qed.
 
-  Theorem emeasure_join (U V : X -> HProp) (mU : is_measurable U)
+  Theorem emeasure_join `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (U V : X -> HProp) (mU : is_measurable U)
     (mV : is_measurable V) (d : forall x, U x -> V x -> Empty)
     : mu (U ⊔ V) = mu U + mu V.
   Proof.
@@ -80,7 +81,9 @@ Section Additivity.
   (** * 3. Splitting, monotonicity and subadditivity *)
 
 
-  Lemma emeasure_split (T B : X -> HProp) (mT : is_measurable T) (mB : is_measurable B)
+  Lemma emeasure_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (T B : X -> HProp) (mT : is_measurable T) (mB : is_measurable B)
     : mu T = mu (T ⊓ B) + mu (T ⊓ complement B).
   Proof.
     refine (_ @ emeasure_join (T ⊓ B) _ (measurable_meet _ _ mT mB)
@@ -90,7 +93,9 @@ Section Additivity.
     - intros x w. strip_truncations. destruct w as [w | w]; exact (fst w).
   Qed.
 
-  Lemma emeasure_diff (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Lemma emeasure_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu V = mu U + mu (V ⊓ complement U).
   Proof.
@@ -100,14 +105,18 @@ Section Additivity.
     - intros x u. exact (p x u, u).
   Qed.
 
-  Theorem emeasure_mono (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Theorem emeasure_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu U ≤ mu V.
   Proof.
     rewrite (emeasure_diff U V mU mV p). exact (ennreal_le_plus_r _ _).
   Qed.
 
-  Theorem emeasure_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Theorem emeasure_join_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu}
+    (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : mu (U ⊔ V) ≤ mu U + mu V.
   Proof.
     rewrite (emeasure_diff U (U ⊔ V) mU (measurable_join _ _ mU mV) (fun x u => tr (inl u))).
@@ -122,7 +131,7 @@ End Additivity.
 
 (** A definition, not an instance, as [FiniteMeasure]'s
     [isfinitemeasure_zero]. *)
-Definition ismeasure_zero {X : Type} `{Measurable X}
+Definition ismeasure_zero `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   : IsMeasure (fun _ : X -> HProp => 0 : ennreal).
 Proof.
   snapply Build_IsMeasure; [reflexivity |].
@@ -136,7 +145,8 @@ Example emeasure_zero_at {X : Type} (U : X -> HProp)
 (** A finite measure is a measure, its values read in [[0, ∞]]; off the
     measurable subsets, where a finite measure may be negative, the
     values are cut off at [0]. *)
-Global Instance ismeasure_of_finite {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+Global Instance ismeasure_of_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
   `{!IsFiniteMeasure mu}
   : IsMeasure (fun U => of_real (mu U)).
 Proof.
@@ -147,18 +157,20 @@ Proof.
              (measure_sigma_additive U mU dU)).
 Qed.
 
-Example of_finite_at {X : Type} (mu : (X -> HProp) -> R) (U : X -> HProp)
+Example of_finite_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} (mu : (X -> HProp) -> R) (U : X -> HProp)
   : (fun U => of_real (mu U)) U = of_real (mu U) := idpath.
 
 (** A measure on a σ-algebra is a measure on any smaller one. *)
-Definition ismeasure_sub {X : Type} (M M' : Measurable X) (mu : (X -> HProp) -> ennreal)
+Definition ismeasure_sub `{ua : Univalence} {X : Type} (M M' : Measurable X)
+  (mu : (X -> HProp) -> ennreal)
   (h : forall U, M' U -> M U) (m : IsMeasure (X := X) (H := M) mu)
   : IsMeasure (X := X) (H := M') mu
-  := Build_IsMeasure X M' mu (@emeasure_bot X M mu m)
-       (fun U mU d => @emeasure_sigma_additive X M mu m U (fun n => h _ (mU n)) d).
+  := Build_IsMeasure X M' mu (@emeasure_bot _ X M mu m)
+       (fun U mU d => @emeasure_sigma_additive _ X M mu m U (fun n => h _ (mU n)) d).
 
-Example ismeasure_sub_bot {X : Type} (M M' : Measurable X) (mu : (X -> HProp) -> ennreal)
+Example ismeasure_sub_bot `{ua : Univalence} {X : Type} (M M' : Measurable X)
+  (mu : (X -> HProp) -> ennreal)
   (h : forall U, M' U -> M U) (m : IsMeasure (X := X) (H := M) mu)
-  : @emeasure_bot X M' mu (ismeasure_sub M M' mu h m) = @emeasure_bot X M mu m := idpath.
+  : @emeasure_bot _ X M' mu (ismeasure_sub M M' mu h m) = @emeasure_bot _ X M mu m := idpath.
 
-End Classical.

@@ -135,7 +135,7 @@ Section ProductUnique.
                   (fun U mU d => emeasure_sigma_additive U (fun n => Msub _ (mU n)) d)).
     assert (frho : forall U, M U -> rho U <> infty).
     { intros U mU.
-      refine (finite_le _ _ (@emeasure_mono _ _ (X * Y) M sM rho irho U ⊤ mU
+      refine (finite_le _ _ (@emeasure_mono (X * Y) M sM rho _ _ irho U ⊤ mU
                                (@measurable_top _ M sM) (fun _ _ => tt)) _).
       rewrite htop. exact (mult_ne_infty _ _ (hmu _ measurable_top) (hnu _ measurable_top)). }
     assert (fprod : forall U, M U -> prod_measure mu nu U <> infty)

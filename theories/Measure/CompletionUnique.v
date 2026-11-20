@@ -189,7 +189,7 @@ Section CompletionUnique.
     assert (mEN : M' (E ⊓ N)) by exact (c _ N (fst r N mN) zN' (subset_meet_r E N)).
     assert (zEN : nu (E ⊓ N) = 0).
     { apply le_zero_eq. rewrite <- zN'.
-      exact (@emeasure_mono _ _ X M' _ nu _ _ _ mEN (fst r N mN) (subset_meet_r E N)). }
+      exact (@emeasure_mono X M' _ nu _ _ _ _ _ mEN (fst r N mN) (subset_meet_r E N)). }
     rewrite (completion_measure_eq mu E F mF a).
     rewrite (completion_split E F a).
     split.
