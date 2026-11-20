@@ -140,5 +140,56 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S2-19: the reals described as axioms.** Since 2026-11-18 `R` is the
+Dedekind cuts of `Reals/Dedekind`, and `Reals/Axioms` and
+`Reals/Completeness` declare nothing.
+- *Map rows:* section 2's rows "Reals, axiomatic", "Reals, axiomatic
+  (b)", "Reals, constructed (e)", "Reals, constructed (f)" and "Ring and
+  field tactic bridge" still describe a structure axiom, an axiom of
+  completeness discharged "in the model", a record "inhabited by the
+  axioms", and Stdlib's `ring` through the allow-list. No row names
+  `Reals/Dedekind` or `Reals/Positivity`.
+- *Docstrings:* 21 files call `R` "the axiomatic reals" or cite "the
+  axioms of Reals/Axioms" (`grep -rlE 'axiomatic reals|axioms of
+  (Reals/)?Axioms' theories`): `Reals/` Archimedean, Dedekind, Derived,
+  Inequalities, Model, Order and Ring; `Hierarchy/` AlgebraStructures and
+  OrderedRing; `Numbers/LinarithTests`; `Analysis/` AnalyticIdentity,
+  FrechetDerivative, ImproperComplex, IncrementBound, IntermediateValue,
+  OpenVec, RealsUncountable and VectorBounds; `Complex/CImproperDerivative`;
+  `LinearAlgebra/` EuclideanNorm and InnerProductNorm.
+- *The model:* `Reals/Model`'s `R_model` is no longer "the axioms" as a
+  model. It is `cuts_model` (`Numbers/CutsModel`) at `R`, and nothing
+  imports the file. `Hierarchy/CompleteField`'s and
+  `Numbers/CutsModel`'s headers still call it the other inhabitant.
+- *Gain:* the map and the headers say what the files prove. Every file
+  over `R` builds on it, but the fix changes no statement.
+- *Fix (one batch):* reword the five rows, adding `Reals/Dedekind` and
+  `Reals/Positivity` to them. Reword the 21 headers and the two that
+  name `Reals/Model`, in headers and comments only. Delete
+  `Reals/Model` and its ledger row, or keep it reworded as `R`'s model.
+
+**S2-20: imports the files do not use.**
+- `Reals/Dedekind` imports `Hierarchy/OrderedField` and
+  `Numbers/CutsField`; `Reals/Positivity` imports `Hierarchy/OrderedRing`.
+- Each file compiles with that import removed, and its printed terms
+  (`Set Printing All`) name no constant of the module.
+- *Fix (one batch):* drop the three imports, and add them to any file
+  further up that relied on them; the build is the check.
+
+**S2-21: two `Reals/` files over the line guideline that split by
+subject.**
+- `Reals/Dedekind` has 562 lines in four sections: the type and its
+  operations (lines 64–277), the structure's parts and the `Hint Cut`
+  list (278–402), the laws of `Raxioms.v` (403–505) and completeness
+  (506–562).
+- `Reals/MinMax` has 299 lines; its sections 6 and 7, on clamping to an
+  interval (lines 203–283), are a subject of their own.
+- *Gain:* files a session can read by subject. Every file over `R`
+  loads `Reals/Dedekind`, through `Reals/Axioms`.
+- *Fix (one batch):* split `Reals/Dedekind` by its sections, with
+  `Reals/Axioms` and `Reals/Completeness` re-exporting the parts. For
+  example, completeness could go into `Reals/Completeness` if no file
+  that imports only `Reals/Axioms` uses it. Move clamping out of
+  `Reals/MinMax` into a file of its own, imported by the files that use
+  `clamp`.
 
