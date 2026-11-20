@@ -28,9 +28,9 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Orders
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
+From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative Gradient
   LineDerivative.
-From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
+From Quince.Analysis Require Import ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
 

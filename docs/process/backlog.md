@@ -654,3 +654,7 @@ maintain status columns. Pitfalls met while proving are in
   file re-exports it), but other modules' importers were not swept. A
   script that drops each import in turn from a scratch copy and compiles
   it would find the rest; it costs one compile per import line entry.
+  S14-14's fix (2026-11-20) dropped 17 more, in section 14. A cheap
+  first target: 573 of the 956 files importing `Reals/Order` name none
+  of its four declarations (`Rlt_neq`, `Rlt_neq_neg`, `Rle_of_eq`,
+  `R_decpaths`), and it declares no instance, notation or hint.

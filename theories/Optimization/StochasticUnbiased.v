@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Order Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule PairSums.
 From Quince.LinearAlgebra Require Import DotProduct.

@@ -26,7 +26,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   Monoid Group HPropLattice Subsets CRingTactic.
-From Quince.Reals Require Import Axioms Order Inequalities.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose
   Convex.

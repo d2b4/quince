@@ -25,12 +25,12 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient VectorBounds.
-From Quince.Optimization Require Import ConvexVec Smooth.
+From Quince.Analysis Require Import FrechetDerivative Gradient.
+From Quince.Optimization Require Import Smooth.
 
 Local Open Scope hierarchy_scope.
 

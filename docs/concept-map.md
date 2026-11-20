@@ -102,23 +102,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S14-14: imports the files do not use.**
-- `Optimization/LPStacked` and `StochasticSets` import `Numbers/Linarith`
-  and call no `linarith`; `Analysis/RobbinsSiegmundPath` imports
-  `Reals/Sum`; `Optimization/GradientDescentLinear` imports
-  `Analysis/VectorBounds`, `Analysis/Derivatives`, `Reals/Pow` and
-  `Optimization/ConvexVec`; `LPDuality` imports `LinearAlgebra/BlockVector`
-  and `Optimization/LinearCone`; `SecondDerivative` imports
-  `Analysis/Continuity` and `Analysis/ExtremeValue`; `ConvexVec` imports
-  `Analysis/ConvexSet` and `Analysis/Derivatives`; `GradientDescent`
-  imports `Analysis/Derivatives`; `LeastSquaresConvex` and
-  `StochasticUnbiased` import `Reals/Inequalities`.
-- Each file compiles with that import removed, alone, against the built
-  tree; its text names none of the module's declarations (as `Search _
-  inside` lists them), and none of these modules declares an instance,
-  notation, hint or coercion or re-exports another.
-- Nothing builds on the imports; the fix gains files that name only what
-  they use (decisions, item 8 of 2026-11-18 (late)).
-- *Fix (one batch):* drop the imports, and add them to any file further
-  up that relied on them (`GradientDescentLinearStep` imports
-  `GradientDescentLinear`); the build is the check.
+None open.

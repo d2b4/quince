@@ -35,7 +35,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
+From Quince.Analysis Require Import FunctionLimits Derivatives MeanValue
   Exp ExpDerivative.
 From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 

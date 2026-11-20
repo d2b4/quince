@@ -37,7 +37,6 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
-From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal MeasurableConst Integrable

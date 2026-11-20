@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness Sum.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder MonotoneConvergence
   ProductDivergent.
 From Quince.Numbers Require Import Linarith.

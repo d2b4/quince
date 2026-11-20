@@ -23,7 +23,6 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations
   Orders Monoid Ring Field DecField OrderedRing OrderedField CRingTactic.
-From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
   MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct BlockVector.
