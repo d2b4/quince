@@ -63,14 +63,14 @@ Section NoGain.
   Theorem lead_sum_falls `{lem : ExcludedMiddle} `{ua : Univalence}
       (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
       (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
-      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T)
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x ap hμ1 hη1 T)
     : merely {K : nat & forall k, (K <= k)%nat
                          -> list_sum (list_map (fun b => w b * th (S k) x b) (acts x))
                             ≤ list_sum (list_map (fun b => w b * th k x b) (acts x))}.
   Proof.
-    refine (Trunc_functor (-1) _ (rest_sum_nonneg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
-        hη0 hη1 θ1
-                                    x hμ ap ip hp T hT)).
+    refine (Trunc_functor (-1) _ (rest_sum_nonneg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η
+        hη0 θ1
+                                    x hμ ap ip T hμ1 hη1 hp hT)).
     intros [K hK]. exists K. intros k hk.
     set (Sr := list_sum (list_map (fun b => (1 - w b) * (p k x b * (Q k x b - V k x))) (acts x))).
     assert (e1 : list_sum (list_map (fun b => w b * th (S k) x b) (acts x))
@@ -96,7 +96,7 @@ Section NoGain.
   Theorem no_gain `{lem : ExcludedMiddle} `{ua : Univalence}
       (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
       (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
-      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T) : Empty.
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x ap hμ1 hη1 T) : Empty.
   Proof.
     pose proof (lead_sum_falls hμ1 hη1 hp hT) as hf. strip_truncations. destruct hf as [K1 hf].
     set (u := fun k => list_sum (list_map (fun b => w b * th k x b) (acts x))).
@@ -126,7 +126,7 @@ Section Nonpositive.
     : (Al hμ1 hη1) x a ≤ 0.
   Proof.
     destruct (Rle_lt_dec ((Al hμ1 hη1) x a) 0) as [h | hp]; [exact h |].
-    pose proof (lead_time t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a hp) as hT.
+    pose proof (lead_time t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x a hμ1 hη1 hp) as hT.
     refine (Empty_rec _). strip_truncations. destruct hT as [T hT].
     exact (no_gain t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ a i T hμ1 hη1 hp
              hT).

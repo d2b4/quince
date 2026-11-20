@@ -60,3 +60,10 @@ is written and when to add one.
   does not need makes the lemma take that `Let`'s section variables, and
   callers break (StatsBook/Anova2Means, BetaMome, SlrOlsvar, 2026-11-19,
   step (48) of the gap "The Dedekind cuts as the reals").
+- A lemma whose `About` binds a section hypothesis its proof never names,
+  such as SoftmaxRestTerms.n_pos (`0 < n`) binding `hμ` and `hp`: the
+  proof term `linarith` builds names every order hypothesis in the
+  context, so the section gave the lemma each of them. When such a
+  hypothesis leaves a `Context`, bind it on the lemma as well, or the
+  lemma loses a binder its callers pass (2026-11-19, step (69) of the
+  gap "The Dedekind cuts as the reals").

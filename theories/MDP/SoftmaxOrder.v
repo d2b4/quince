@@ -41,13 +41,8 @@ From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxScores SoftmaxTrail.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A sign fact of products, which [linarith] does not prove. *)
-Lemma mult_nonneg_nonpos (u v : R) (hu : 0 ≤ u) (hv : v ≤ 0) : u * v ≤ 0.
+Lemma mult_nonneg_nonpos `{ua : Univalence} (u v : R) (hu : 0 ≤ u) (hv : v ≤ 0) : u * v ≤ 0.
 Proof.
   pose proof (Rmult_le_compat_l _ _ _ hu hv) as h.
   refine (Rle_rewrite_r _ h). cring_paths.
@@ -60,8 +55,7 @@ Section Order.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (ap : A x).
+    (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (ap : A x).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
@@ -69,16 +63,17 @@ Section Order.
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Al hμ1 hη1 := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** The property of a lead time [T]. *)
-  Definition IsLeadTime (T : nat) : Type
+  Definition IsLeadTime `{lem : ExcludedMiddle} `{ua : Univalence} (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (T : nat) : Type
     := forall k, (T <= k)%nat
-                 -> (0 < Q k x ap - V k x) * (forall a, Al x a ≤ 0 -> Q k x a < Q k x ap).
+                 -> (0 < Q k x ap - V k x) * (forall a, Al hμ1 hη1 x a ≤ 0 -> Q k x a < Q k x ap).
 
   (** * 1. The lead time *)
 
-  Theorem lead_time (hp : 0 < Al x ap) : merely {T : nat & IsLeadTime T}.
+  Theorem lead_time `{lem : ExcludedMiddle} `{ua : Univalence} (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+    (hp : 0 < Al hμ1 hη1 x ap) : merely {T : nat & IsLeadTime hμ1 hη1 T}.
   Proof.
     pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x
         ap hp)
@@ -97,9 +92,11 @@ Section Order.
 
   (** * 2. The lead is kept (lemma C.8) *)
 
-  Context (T : nat) (hT : IsLeadTime T).
+  Context (T : nat).
 
-  Lemma grad_le_lead (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al x a ≤ 0)
+  Lemma grad_le_lead `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hT : IsLeadTime hμ1 hη1 T)
+    (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al hμ1 hη1 x a ≤ 0)
     (h : p k x a ≤ p k x ap) : g k x a ≤ g k x ap.
   Proof.
     destruct (hT k hk) as [h0 h1]. pose proof (h1 a ha) as hq.
@@ -114,33 +111,39 @@ Section Order.
       apply Rmult_le_compat_l; [exact pp |]. linarith.
   Qed.
 
-  Lemma lead_step (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al x a ≤ 0)
+  Lemma lead_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hT : IsLeadTime hμ1 hη1 T)
+    (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al hμ1 hη1 x a ≤ 0)
     (h : th k x a ≤ th k x ap) : th (S k) x a ≤ th (S k) x ap.
   Proof.
     rewrite !(iter_succ t reward acts ne γ hγ0 hγ1 μ η θ1 k x).
-    pose proof (grad_le_lead k hk a ha (weight_mono t reward acts ne γ hγ0 hγ1 μ η θ1 x ap k a h))
+    pose proof (grad_le_lead hμ1 hη1 hT k hk a ha (weight_mono t reward acts ne γ hγ0 hγ1 μ η θ1 x ap k a h))
       as hg.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hη0) hg).
     linarith.
   Qed.
 
-  Theorem lead_kept (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al x a ≤ 0)
+  Theorem lead_kept `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hT : IsLeadTime hμ1 hη1 T)
+    (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al hμ1 hη1 x a ≤ 0)
     (h : th k x a ≤ th k x ap) (j : nat) (hj : (k <= j)%nat) : th j x a ≤ th j x ap.
   Proof.
     induction hj as [| j hj IH]; [exact h |].
-    exact (lead_step j (leq_trans hk hj) a ha IH).
+    exact (lead_step hμ1 hη1 hT j (leq_trans hk hj) a ha IH).
   Qed.
 
   (** * 3. Weights eventually below that of [ap] (lemma C.10) *)
 
-  Theorem weight_below_lead (a : A x) (ha : Al x a ≤ 0)
+  Theorem weight_below_lead `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hT : IsLeadTime hμ1 hη1 T)
+    (a : A x) (ha : Al hμ1 hη1 x a ≤ 0)
     (hn : ~ (forall k, (T <= k)%nat -> th k x ap < th k x a))
     : merely {K : nat & forall j, (K <= j)%nat -> p j x a ≤ p j x ap}.
   Proof.
     destruct (LEM (merely {k : nat & ((T <= k)%nat * (th k x a ≤ th k x ap))%type}) _)
       as [y | no].
     - strip_truncations. destruct y as [k [hk h]]. apply tr. exists k. intros j hj.
-      exact (weight_mono t reward acts ne γ hγ0 hγ1 μ η θ1 x ap j a (lead_kept k hk a ha h j hj)).
+      exact (weight_mono t reward acts ne γ hγ0 hγ1 μ η θ1 x ap j a (lead_kept hμ1 hη1 hT k hk a ha h j hj)).
     - refine (Empty_rec (hn _)). intros k hk.
       destruct (Rle_lt_dec (th k x a) (th k x ap)) as [h | h]; [| exact h].
       destruct (no (tr (k; (hk, h)))).
@@ -157,12 +160,12 @@ Section Examples.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (ap : A x)
-    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
+    (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (ap : A x) (T : nat).
 
   (** A lead time's advantage of [ap] is positive at the time itself. *)
-  Example lead_time_adv
+  Example lead_time_adv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+    (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x ap hμ1 hη1 T)
     : 0 < pol_q t reward acts
             (softmax acts ne (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 T))
             γ hγ0 hγ1 x ap
@@ -171,5 +174,3 @@ Section Examples.
   Proof. exact (fst (hT T (leq_refl T))). Qed.
 
 End Examples.
-
-End Classical.

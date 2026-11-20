@@ -86,7 +86,7 @@ Section Lead.
   Lemma rest_vanish `{lem : ExcludedMiddle} `{ua : Univalence}
       (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
       (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
-      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T)
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x ap hμ1 hη1 T)
       (a : A x) (i : InList a (acts x))
     : Un_cv (fun k => (1 - lead_ind a) * p k x a) 0.
   Proof.
@@ -95,8 +95,8 @@ Section Lead.
     destruct (Rle_lt_dec ((Al hμ1 hη1) x a) 0) as [ha | ha].
     - (** Below [ap]'s weight, which tends to 0. *)
       intros eps heps.
-      pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
-          ap T hT a
+      pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x
+          ap T hμ1 hη1 hT a
                     ha hn) as hK.
       pose proof (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x hμ ap ip
                     (Rlt_neq _ hp) eps heps) as hN.
@@ -118,7 +118,7 @@ Section Lead.
   Theorem lead_share_lim `{lem : ExcludedMiddle} `{ua : Univalence}
       (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
       (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
-      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T)
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x ap hμ1 hη1 T)
     : Un_cv (fun k => list_sum (list_map (fun b => lead_ind b * p k x b) (acts x))) 1.
   Proof.
     pose proof (CV_list_sum (acts x) _ (fun _ => 0) (rest_vanish hμ1 hη1 hp hT)) as hs.
@@ -138,7 +138,7 @@ Section Lead.
   Theorem lead_scores_unbounded `{lem : ExcludedMiddle} `{ua : Univalence}
       (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
       (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
-      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T) (M : R)
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x ap hμ1 hη1 T) (M : R)
     : merely {K : nat & forall k, (K <= k)%nat
                          -> M < list_sum (list_map (fun b => lead_ind b * th k x b) (acts x))}.
   Proof.
