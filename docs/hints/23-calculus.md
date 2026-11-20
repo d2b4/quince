@@ -1513,6 +1513,28 @@ says that membership of `sp_blocks p b` is exactly that. For (d2),
 `setparts (S m) (S j)` unfolds by `refine`, not `cbn`, which
 also unfolds `fin_list`.
 
+**Landed (d2a), split 2026-11-20.** (d2) became (d2a), the
+one-variable formula, Hardy's equation (10) (section 4.3, p. 8), and
+(d2b), the Banach-space form above. `Differential/FaaDiBrunoReal` has
+`fdb_term` (Hardy's term: `Dg j (Df 0 t)` times `prod_fin` of
+`Df (length (sp_blocks p b)) t`), `fdb_level`, `fdb_real` (a
+`sum_range` over the block counts `0..n`), `fdb_term_deriv` (the
+derivative of a term is the `sp_new` term plus the `sum_fin` of the
+`sp_ins` terms) and `faa_di_bruno_real`. The product rule over `Fin j`
+is `Differential/FormSums.derivable_pt_lim_prod_fin`, whose `update`
+matches `sp_blocks (sp_ins p b)` after `destruct (dec (c = b))`.
+`setpart_le`, `length_sp_blocks_le` and `setparts_nil_lt` went into
+`Combinatorics/SetPartition`. The block-count shift (the `sp_ins`
+sums run over `j` on one side and `j + 1` on the other) closes because
+the level `0` sum is empty (`sum_fin 0`) and `setparts n (n + 1)` is
+`nil`. In this file `k.+1` inside a `fun` or a `change` parses as a
+`trunc_index`: write `S k`. For (d2b) the missing tool is the product
+rule for a bounded multilinear map of differentiable arguments in
+operator norm, `x ↦ Q x (P₁ x, …, Pⱼ x)` with `Q` into `L^j(F, G)`
+and `P_b` into `L^{m_b}(E, F)`; `Differential/FDerivBilinear` has the
+bilinear case; an untried route is to build the term's map from
+bilinear ones, applying `Q` to one block at a time through `bml_curry`.
+
 **Checked against.** Hardy (2006), arXiv source, the introduction,
 Propositions 1–2 (section 2) and the proof of Proposition 1 (section 3); the Banach-space restatement and the
 inductive encoding are this hint's; the statements typechecked at

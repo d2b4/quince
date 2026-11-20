@@ -6,7 +6,9 @@
     elements ([sp_blocks]) are read off, and an element lies in exactly
     the block [sp_block_of] names, every block nonempty. [setparts n k]
     lists every [SetPart n k] once, and its length is the Stirling
-    number of the second kind [stirling2 n k], by its recurrence. That
+    number of the second kind [stirling2 n k], by its recurrence. A
+    partition has no more blocks than elements, a block no more
+    elements than the set, and [setparts n k] is empty for [n < k]. That
     each partition of [Fin n] has exactly one [SetPart], Hardy's
     "clearly contains all partitions", is not proved here.
 
@@ -253,4 +255,40 @@ Proof.
   rewrite length_list_map, (length_concat_map_const _ j.+1%nat), IH, IH.
   - cbn. apply ap. apply nat_mul_comm.
   - intro p. rewrite length_list_map. apply length_fin_list.
+Qed.
+
+(** A partition has no more blocks than elements. *)
+Lemma setpart_le {n k : nat} (p : SetPart n k) : (k <= n)%nat.
+Proof.
+  induction p as [| n k q IH | n k q IH b].
+  - exact (leq_refl 0%nat).
+  - exact (leq_succ IH).
+  - exact (leq_succ_r IH).
+Qed.
+
+(** No block has more elements than the set. *)
+Lemma length_sp_blocks_le {n k : nat} (p : SetPart n k) (b : Fin k)
+  : (length (sp_blocks p b) <= n)%nat.
+Proof.
+  induction p as [| n k q IH | n k q IH c].
+  - destruct b.
+  - destruct b as [b | []]; cbn [sp_blocks].
+    + rewrite length_list_map. exact (leq_succ_r (IH b)).
+    + exact (leq_succ (leq_zero_l n)).
+  - cbn [sp_blocks]. destruct (dec (b = c)) as [_ | _]; cbn [length].
+    + rewrite length_list_map. exact (leq_succ (IH b)).
+    + rewrite length_list_map. exact (leq_succ_r (IH b)).
+Qed.
+
+(** There is no partition into more blocks than elements. *)
+Lemma setparts_nil_lt (n k : nat) (h : (n < k)%nat) : setparts n k = nil.
+Proof.
+  revert k h. induction n as [| m IH]; intros [| j] h.
+  - destruct (not_lt_zero_r 0%nat h).
+  - reflexivity.
+  - destruct (not_lt_zero_r _ h).
+  - change (list_map sp_new (setparts m j)
+            ++ list_concat (list_map (fun p => list_map (sp_ins p) (fin_list j.+1 idmap))
+                                     (setparts m j.+1)) = nil).
+    rewrite (IH j (leq_pred' h)), (IH j.+1%nat (leq_succ_r (leq_pred' h))). reflexivity.
 Qed.
