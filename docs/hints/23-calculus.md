@@ -46,7 +46,7 @@ Section HilbertNormed.
 End HilbertNormed.
 Global Instance isnormed_Rabs : IsNormed R Rabs.
 
-(* proposed for section 27's normed spaces (b) *)
+(* landed over any K in section 27's normed spaces (b1), Functional/BoundedMultilinear *)
 Class IsBoundedMultilinear {E F : Type} `{Plus E, Scalar R E} `{Plus F, Scalar R F}
   (nE : E -> R) (nF : F -> R) {k : nat} (Q : (Fin k -> E) -> F) := {
   bml_multilinear :: IsMultilinear (R := R) (M := fun _ => E) Q ;
@@ -850,7 +850,7 @@ continuity of the derivative, and every `Cᵖ` statement.
 - `InverseFunction`'s lemmas take section variables in an order that
   depends on which they use; check with `About` (the "Landed (b2)" note).
 - F5 (`Cᵖ`) is blocked on the higher-derivatives row, which needs
-  section 27's normed spaces (b); both are absent.
+  section 27's normed spaces (b1), present, and (b2), absent.
 
 **Split.**
 

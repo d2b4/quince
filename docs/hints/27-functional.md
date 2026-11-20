@@ -1141,6 +1141,31 @@ prerequisite for its higher derivatives; (b3) and (b4) are one batch.
 and 32–33 (text, and p. 33 rendered); step 4 is this hint's suggestion;
 Dieudonné not read; the statements typechecked at `05b6a89`.
 
+**Landed (b1), 2026-11-20.** `Functional/BoundedMultilinear`,
+`BoundedMultilinearSpace`, `BoundedMultilinearComplete`. Departures from
+the proposal above:
+
+- `ml_set` is not the unit ball: it is `0` and the ratios
+  `nF (Q vs) / ml_prod nE vs` at a positive product, as `op_set` is, since
+  the unit-ball supremum is not the least bound over any `K` (OperatorNorm's
+  header). `ml_prod nE vs` is `prod_fin k (fun i => nE (vs i))`.
+- `ml_norm_le` at a product `0` uses the defining bound `c * 0`, so no
+  argument is shown to be `0` and no zero-product lemma is needed.
+- Multilinearity of a sum: the goal is a β-redex
+  `(fun vs => Q vs + P vs) (update vs i _)`, where `rewrite
+  multilinear_plus` finds no subterm (pitfalls, `tactics-rewriting.md`);
+  `ap011 plus` of the two laws works. For limits, `rewrite` with the law
+  fully applied and its type ascribed works.
+- Argument orders: `bml_le abs nE nF k Q vs`, but
+  `bml_norm_nonneg nE nF k Q` and `bml_norm_least nE nF k Q` (no `abs`);
+  `BoundedLinearComplete.norm_dist_zero abs nF x`.
+- On `Fin 1`, `isboundedmultilinear_fin_one` reads a bounded linear map
+  as a bounded multilinear one; `ml_prod nE vs` is `1 * nE (vs (inr tt))`
+  by `change`.
+
+For (b2): `ml_curry` and `ml_uncurry` as proposed above, over
+`BoundedMultilinear K nE nF k`.
+
 ## Hahn–Banach (a)
 
 **Statements.**
