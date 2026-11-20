@@ -64,7 +64,7 @@ Local Open Scope hierarchy_scope.
 
 Section QuadSystem.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d).
 
   (** [Σₙ βₙ ⟨xₙ, w⟩ xₙ]. *)
   Definition quad_comb (beta : Fin N -> R) (w : fvec (R := R) d) : fvec (R := R) d
@@ -163,7 +163,7 @@ End QuadSystem.
 
 Section Lemma18.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d)
     (Q : fvec (R := R) d -> fvec (R := R) d)
     (hQs : forall u v, dot (Q u) v = dot u (Q v))
     (hQi : forall u, Q (Q u) = Q u)

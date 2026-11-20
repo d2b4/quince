@@ -141,3 +141,10 @@ themselves. The other instance traps are in
   after it that Rocq named automatically (`H0`, `H1`, ...) shift down by
   one. Rename the caller's `(H0 := ...)` to the name the error lists, as
   `Differential/HalfBoundary`'s `boundary_point_model` did (2026-11-20).
+- No error, but a statement that took `Funext` now takes `Univalence`,
+  after removing `` `{Funext} `` from a `Context` that also binds
+  `` `{ua : Univalence} `` (S15-18): a declaration that used only
+  `Funext` now draws it from the section's `ua`. The build cannot see
+  it; compare which declarations' `About` names `Univalence` before and
+  after, and give each such one its own `` `{Funext} ``, as
+  `DeepLearning/LinearAttention`'s `array_of_matrix_outer` (2026-11-20).

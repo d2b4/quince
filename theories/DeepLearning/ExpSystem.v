@@ -52,7 +52,7 @@ Local Open Scope hierarchy_scope.
 
 Section ExpSystem.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d).
 
   (** [Σₙ aₙ xₙ] is [fvec_rec N X a]; its [j]-th coordinate is
       [Σₙ aₙ xₙⱼ]. *)
@@ -161,7 +161,7 @@ End ExpSystem.
 (** * 3. Examples *)
 
 Example exp_comb_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+    {d N : nat} (X : Fin N -> fvec (R := R) d)
   (beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_comb X beta w j = sum_fin N (fun i => beta i * exp (- dot (X i) w) * X i j)
   := fvec_rec_coord X _ j.

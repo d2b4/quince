@@ -40,7 +40,7 @@ Local Open Scope hierarchy_scope.
 
 Section MaxMargin.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d).
 
   Definition margin_set `{ua : Univalence} (w : fvec (R := R) d) : HProp
     := Build_HProp (forall i, 1 ≤ dot (X i) w).

@@ -47,7 +47,7 @@ Local Open Scope hierarchy_scope.
 
 Section Potential.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d)
     (alpha beta : Fin N -> R).
 
   Definition exp_pot `{lem : ExcludedMiddle} `{ua : Univalence} (w : fvec (R := R) d) : R
@@ -146,14 +146,14 @@ Qed.
 (** * 3. Examples *)
 
 Example exp_pot_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+    {d N : nat} (X : Fin N -> fvec (R := R) d)
   (alpha beta : Fin N -> R) (w : fvec (R := R) d)
   : exp_pot X alpha beta w
     = sum_fin N (fun i => beta i * exp (- dot (X i) w) + alpha i * dot (X i) w)
   := idpath.
 
 Example exp_pot_grad_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+    {d N : nat} (X : Fin N -> fvec (R := R) d)
   (alpha beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_pot_grad X alpha beta w j
     = sum_fin N (fun i => (alpha i - beta i * exp (- dot (X i) w)) * X i j)

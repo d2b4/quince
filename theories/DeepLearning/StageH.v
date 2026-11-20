@@ -132,7 +132,7 @@ Qed.
 
 Section HComb.
 
-  Context `{Funext} {d : nat}.
+  Context {d : nat}.
 
   #[local] Existing Instance isinnerproduct_dot.
 
@@ -310,7 +310,7 @@ Qed.
 
 Section Stages.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance isinnerproduct_dot.
@@ -387,7 +387,7 @@ Example psi_exponent_one `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section HExamples.
 
-  Context `{Funext} {d : nat}.
+  Context {d : nat}.
 
   Example h_comb_one `{lem : ExcludedMiddle} `{ua : Univalence}
       (w0 : fvec (R := R) d) (w : nat -> fvec (R := R) d) (t : R)

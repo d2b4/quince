@@ -51,7 +51,7 @@ Local Open Scope hierarchy_scope.
 
 Section Large.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat).
 
@@ -316,7 +316,7 @@ End Large.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [Bₙ] at stage [0] is [|xₙᵀw̃|]. *)

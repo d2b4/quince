@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 
 Section Reindex.
 
-  Context `{Funext} {K N : nat} (idx : Fin K -> Fin N)
+  Context {K N : nat} (idx : Fin K -> Fin N)
     (inj : forall k k', idx k = idx k' -> k = k') (S : Fin K -> Bool).
 
   (** The indices of [Fin N] hit by [idx] on [S], as [MaxMarginStep.lift_supp] has them. *)
@@ -92,7 +92,7 @@ End Reindex.
 
 Section Decomp.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance R_decpaths.

@@ -165,7 +165,7 @@ Qed.
     network of depth [k + 2] and width [3] is at [L¹] distance at least
     [1/64] on [[0, 1]] from every network of width at most [w] and
     depth at most [L + 1]. With [w = 3] it needs [k ≥ 2L + 2]. *)
-Corollary depth_separation_l1_net `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (w L k : nat)
+Corollary depth_separation_l1_net `{lem : ExcludedMiddle} `{ua : Univalence} (w L k : nat)
   (hk : (nat_mul (nat_pow (S w) L) 4 <= nat_pow 2 k)%nat)
   : {M : ffnet 1 1 & ((ffnet_depth M = S (S k)) * ffnet_width_le M 3
       * forall N : ffnet 1 1, ffnet_width_le N w -> (ffnet_depth N <= S L)%nat

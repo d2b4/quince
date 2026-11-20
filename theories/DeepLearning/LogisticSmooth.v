@@ -104,7 +104,7 @@ End Lipschitz.
     [⟨c, (xᵢ j)ᵢ⟩], so Cauchy-Schwarz in [R]ᴺ bounds its square, and
     the bounds sum over [j] to [Σᵢ ‖xᵢ‖²] after exchanging the sums. *)
 Lemma sum_scalar_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d N : nat} (c : Fin N -> R) (X : Fin N -> fvec (R := R) d)
+    {d N : nat} (c : Fin N -> R) (X : Fin N -> fvec (R := R) d)
   : dot (fun j => sum_fin N (fun i => c i * X i j)) (fun j => sum_fin N (fun i => c i * X i j))
     ≤ sum_fin N (fun i => c i * c i) * sum_fin N (fun i => dot (X i) (X i)).
 Proof.
@@ -118,7 +118,7 @@ Qed.
 
 Section Smoothness.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d).
 
   (** [Σᵢ ‖xᵢ‖²], four times the smoothness constant. *)
   Definition data_sq : R := sum_fin N (fun i => dot (X i) (X i)).

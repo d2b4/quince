@@ -49,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section Risk.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d).
 
   (** [L(w) = Σᵢ ℓ(⟨xᵢ, w⟩)], the labels folded into the points. *)
   Definition loss_risk (l : R -> R) (w : fvec (R := R) d) : R

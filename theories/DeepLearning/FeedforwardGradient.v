@@ -89,8 +89,6 @@ Proof. exact (ffnet_vexpr_on_eval p N vx_input x). Qed.
 
 Section Gradients.
 
-  Context `{Funext}.
-
   (** The backward pass through a network fed by [u] is [u]'s backward
       pass at the network's own. *)
   Lemma ffnet_vexpr_on_backward `{lem : ExcludedMiddle} `{ua : Univalence}

@@ -63,7 +63,7 @@ Qed.
 
 Section Increment.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat) (h0 : 0 < L).
 
@@ -158,7 +158,7 @@ End Increment.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** With no stages, [Σ_m ‖ŵ_m‖] is the empty sum. *)

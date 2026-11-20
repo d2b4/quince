@@ -165,7 +165,7 @@ Proof. apply Rlt_le_incl, Rinv_pos. pose proof Rlt_0_1. linarith. Qed.
 
 Section Lemma1.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R) (h0 : 0 < L) (w0 : fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R) (h0 : 0 < L) (w0 : fvec (R := R) d).
 
   Local Notation wt t := (gd_iter L (emp_grad X) w0 t).
 
@@ -215,7 +215,7 @@ End Lemma1.
 
 Section Theorem9.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R) (w0 wh wt : fvec (R := R) d)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R) (w0 wh wt : fvec (R := R) d)
     (supp : Fin N -> Bool) (alpha : Fin N -> R) (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
     (h0 : 0 < L).
 
@@ -273,7 +273,7 @@ Qed.
 
 Section Theorem3.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin (S N) -> fvec (R := R) d)
+  Context `{HasTrChoice 0 nat} {d N : nat} (X : Fin (S N) -> fvec (R := R) d)
     (sep : IsSeparable X) (L : R) (hL0 : 0 < L) (w0 : fvec (R := R) d).
 
   Local Notation w t := (gd_iter L (emp_grad X) w0 t).

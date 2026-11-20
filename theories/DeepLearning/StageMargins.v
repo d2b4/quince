@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 
 Section Margins.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   #[local] Existing Instance R_decpaths.
@@ -305,7 +305,7 @@ End Margins.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** Stage [0] lists every point, by the identity. *)

@@ -291,7 +291,7 @@ Proof.
 Qed.
 
 (** [Δᵏ] is a network of depth [k + 1] with hidden layers of width [3]. *)
-Theorem tri_iter_net `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (k : nat)
+Theorem tri_iter_net `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
   : {N : ffnet 1 1 & ((ffnet_depth N = S k) * ffnet_width_le N 3
                       * forall x, net1 N x = tri_iter k x)%type}.
 Proof.

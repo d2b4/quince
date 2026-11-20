@@ -44,7 +44,7 @@ Local Open Scope hierarchy_scope.
 
 Section Stages.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d).
 
   (** * 1. The stages *)
@@ -147,7 +147,7 @@ End Stages.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   Example st_K_stage0 `{lem : ExcludedMiddle} `{ua : Univalence}

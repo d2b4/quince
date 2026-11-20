@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 
 Section Blocks.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   #[local] Existing Instance R_decpaths.
@@ -231,7 +231,7 @@ End Blocks.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   #[local] Existing Instance R_decpaths.

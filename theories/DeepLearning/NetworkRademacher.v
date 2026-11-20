@@ -67,7 +67,7 @@ Fixpoint layer_class `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section NetworkRademacher.
 
-  Context `{Funext} {d n : nat} (X : Fin n -> Fin d -> R).
+  Context {d n : nat} (X : Fin n -> Fin d -> R).
 
   (** The values of the functions of [C] on the sample. *)
   Definition restrict_sample (C : ((Fin d -> R) -> R) -> HProp) : (Fin n -> R) -> HProp
@@ -243,7 +243,7 @@ Example layer_class_empty `{lem : ExcludedMiddle} `{ua : Univalence}
   := tr (0%nat; ((fun _ => 0); ((fun _ _ => 0); ((hB, fun j : Fin 0 => Empty_rec j), idpath)))).
 
 Example restrict_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (X : Fin 3 -> Fin 2 -> R) (sigma : R -> R) (B : R)
+    (X : Fin 3 -> Fin 2 -> R) (sigma : R -> R) (B : R)
   : restrict_sample X (layer_class sigma B 0) (fun i => X i (inr tt))
   := tr ((fun x => x (inr tt)); (tr (inr tt; idpath), idpath)).
 

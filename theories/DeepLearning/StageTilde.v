@@ -53,7 +53,7 @@ Local Open Scope hierarchy_scope.
 
 Section Tilde.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) {K : nat} (idx : Fin K -> Fin N)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) {K : nat} (idx : Fin K -> Fin N)
     (T : Fin N -> Bool) (wh : fvec (R := R) d).
 
   #[local] Existing Instance R_decpaths.
@@ -209,7 +209,7 @@ End Tilde.
 
 Section Examples.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) {K : nat} (idx : Fin K -> Fin N)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) {K : nat} (idx : Fin K -> Fin N)
     (T : Fin N -> Bool) (wh : fvec (R := R) d).
 
   #[local] Existing Instance R_decpaths.

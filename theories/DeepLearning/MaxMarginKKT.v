@@ -63,7 +63,7 @@ Qed.
 
 Section KKT.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
 
   (** * 1. The first-order condition *)
 
@@ -198,7 +198,7 @@ End KKT.
 
 Section Examples.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
 
   #[local] Existing Instance R_decpaths.
 

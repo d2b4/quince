@@ -51,7 +51,7 @@ Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
 Section Attention.
-  Context `{Funext} `{ua : Univalence}.
+  Context `{ua : Univalence}.
 
   (** * 1. Linear attention and outer products *)
 
@@ -156,7 +156,7 @@ Section Attention.
   (** * 3. The squared loss and the delta rule *)
 
   (** The outer product as an array is [Tensor/TensorArray]'s [array_outer]. *)
-  Lemma array_of_matrix_outer {m n : nat} (a : fvec (R := R) m) (b : fvec (R := R) n)
+  Lemma array_of_matrix_outer `{Funext} {m n : nat} (a : fvec (R := R) m) (b : fvec (R := R) n)
     : array_of_matrix (outer a b) = array_outer (array_of_fvec a) (array_of_fvec b).
   Proof. apply path_forall; intros [i [j []]]. exact (array_outer_fvec a b i j)^. Qed.
 

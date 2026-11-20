@@ -46,7 +46,7 @@ Local Open Scope hierarchy_scope.
 
 Section Residual.
 
-  Context `{Funext} {d : nat}.
+  Context {d : nat}.
 
   (** [‖b‖² = ‖b - a‖² + 2 ⟨b - a, a⟩ + ‖a‖²]: eq. 30. *)
   Lemma dot_sq_step `{ua : Univalence} (a b : fvec (R := R) d)

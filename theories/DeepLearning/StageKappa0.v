@@ -67,7 +67,7 @@ Qed.
 
 Section Kappa0.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
+  Context `{HasTrChoice 0 nat} {d N : nat} (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
     (eta : R) (heta : 0 < eta) (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat) (h0 : 0 < L)
     (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v)
     (t0 : nat).
@@ -205,7 +205,7 @@ End Kappa0.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [κ₁]'s bound is [0 / a + 0]. *)

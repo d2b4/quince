@@ -64,7 +64,7 @@ Local Open Scope hierarchy_scope.
 
 Section Existence.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d)
     (alpha beta : Fin N -> R) (ha : forall i, 0 < alpha i) (hb : forall i, 0 < beta i).
 
   #[local] Instance open_E `{lem : ExcludedMiddle} `{ua : Univalence}

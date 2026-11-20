@@ -51,7 +51,7 @@ Local Open Scope hierarchy_scope.
 
 Section Checks.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
     (beta : Fin N -> R) (hb : forall i, 0 < beta i).
 
@@ -238,7 +238,7 @@ End Checks.
 
 Section Eq65.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance R_decpaths.
@@ -289,7 +289,7 @@ End Eq65.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   #[local] Existing Instance R_decpaths.

@@ -54,7 +54,7 @@ Local Open Scope hierarchy_scope.
 
 Section Network.
 
-  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
+  Context {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
     (X : Fin n -> fvec (R := R) (wd O)).
 
   (** The outputs of hidden layer [k] on the sample: layer [0] is the
@@ -98,7 +98,7 @@ End Network.
 
 Section Hidden.
 
-  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
+  Context {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
     (X : Fin n -> fvec (R := R) (wd O)) (hM : forall j, 0 ≤ Mf j).
 
   Local Notation hid := (hidden_class sigma Mf wd X).
@@ -151,7 +151,7 @@ Qed.
 
 Section Peel.
 
-  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
+  Context {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
     (X : Fin n -> fvec (R := R) (wd O)) (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
     (hM : forall j, 0 ≤ Mf j).
 
@@ -216,7 +216,7 @@ End Peel.
 
 Section Main.
 
-  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
+  Context {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
     (X : Fin n -> fvec (R := R) (wd O)) (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
     (hM : forall j, 0 ≤ Mf j).
 

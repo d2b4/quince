@@ -51,7 +51,7 @@ Local Open Scope hierarchy_scope.
 
 Section Pick.
 
-  Context `{Funext} {n d : nat} (sigma : R -> R)
+  Context {n d : nat} (sigma : R -> R)
     (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
     (v : Fin n -> fvec (R := R) d) (s : Fin n -> Bool).
 
@@ -177,7 +177,7 @@ End Pick.
 
 Section Peel.
 
-  Context `{Funext} {n d h : nat}.
+  Context {n d h : nat}.
 
   Local Notation nrm := (inner_norm (dot (n := d))).
 

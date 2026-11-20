@@ -41,7 +41,7 @@ Local Open Scope hierarchy_scope.
 
 Section VectorRad.
 
-  Context `{Funext} {n d : nat}.
+  Context {n d : nat}.
 
   Local Notation nrm := (inner_norm (dot (n := d))).
   Local Notation sp := (signed_point n d).
@@ -142,7 +142,7 @@ End VectorRad.
 
 Section Layer.
 
-  Context `{Funext} {n d h : nat}.
+  Context {n d h : nat}.
 
   Local Notation nrm := (inner_norm (dot (n := d))).
 

@@ -77,7 +77,7 @@ Proof. exact (exp_sum_range _ n)^. Qed.
 
 Section Plus.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat).
 
@@ -246,7 +246,7 @@ Example shift_nu_zero (th c : R) : (shift_nu 0 th c 0, shift_nu 0 th c 2) = (th,
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** At the first stage, [ν_0 = θₙ = xₙᵀŵ_0]. *)

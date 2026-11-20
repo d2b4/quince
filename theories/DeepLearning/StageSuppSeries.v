@@ -67,7 +67,7 @@ Proof. rewrite <- sum_range_mult_l. exact (Rmult_le_compat_l _ _ _ hc h). Qed.
 
 Section Series.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat) (mup mum : R) (hmup : 0 < mup) (hmum : 0 < mum).
 
@@ -284,7 +284,7 @@ End Series.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [Sₙ = 0]. *)

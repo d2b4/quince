@@ -103,7 +103,7 @@ Qed.
 
 (** [⟨v, Σ_{l<n} f l⟩ = Σ_{l<n} ⟨v, f l⟩]. *)
 Lemma dot_sum_range `{ua : Univalence}
-    `{Funext} {d : nat} (v : fvec (R := R) d) (f : nat -> fvec (R := R) d)
+    {d : nat} (v : fvec (R := R) d) (f : nat -> fvec (R := R) d)
   (n : nat) : dot v (sum_range f n) = sum_range (fun l => dot v (f l)) n.
 Proof.
   induction n as [|n IH].
@@ -113,7 +113,7 @@ Proof.
 Qed.
 
 Lemma dot_h_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d : nat} (v : fvec (R := R) d) (m : nat)
+    {d : nat} (v : fvec (R := R) d) (m : nat)
   (w : nat -> fvec (R := R) d) (t : R) (n : nat)
   : dot v (h_sum m n w t) = sum_range (fun j => h_coef m j t * dot v (w j)) n.
 Proof.
@@ -126,7 +126,7 @@ Qed.
 
 Section QPoint.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat).
 
@@ -303,7 +303,7 @@ End QPoint.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With one stage, the first stage's [sₙ] is the empty sum. *)

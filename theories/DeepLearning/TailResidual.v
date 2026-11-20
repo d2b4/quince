@@ -71,7 +71,7 @@ Example kkt_mult_at {N : nat} (supp : Fin N -> Bool) (alpha : Fin N -> R) (i : F
 
 Section Descent.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d)
     (l dl : R -> R) (beta L : R) (w0 wh wt : fvec (R := R) d) (supp : Fin N -> Bool)
     (alpha : Fin N -> R) (mup mum up um : R).
 

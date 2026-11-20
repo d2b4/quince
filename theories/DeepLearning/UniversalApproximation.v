@@ -103,7 +103,7 @@ Qed.
 
 Section Box.
 
-  Context `{Funext} {d : nat} (lo hi : fvec (R := R) d).
+  Context {d : nat} (lo hi : fvec (R := R) d).
 
   #[local] Existing Instance open_box.
 

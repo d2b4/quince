@@ -62,7 +62,7 @@ Local Open Scope hierarchy_scope.
 
 Section VecSum.
 
-  Context `{Funext} {d : nat}.
+  Context {d : nat}.
 
   #[local] Existing Instance isinnerproduct_dot.
 
@@ -114,7 +114,7 @@ End VecSum.
 
 Section Frame.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat).
 
@@ -305,7 +305,7 @@ End Frame.
 
 Section Examples.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance isinnerproduct_dot.

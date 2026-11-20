@@ -68,7 +68,7 @@ Definition loss_residual `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Loss.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (dl : R -> R) (L : R)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (dl : R -> R) (L : R)
     (w0 wh wt : fvec (R := R) d).
 
   Local Notation w := (gd_iter L (loss_grad X dl) w0).
@@ -246,7 +246,7 @@ End Loss.
 
 Section Points.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (dl : R -> R) (L : R)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (dl : R -> R) (L : R)
     (w0 wh wt : fvec (R := R) d) (beta : Fin N -> R).
 
   Local Notation w := (gd_iter L (loss_grad X dl) w0).

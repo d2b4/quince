@@ -51,7 +51,7 @@ Local Open Scope hierarchy_scope.
 
 Section Stage.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
 
   #[local] Existing Instance R_decpaths.
 
@@ -257,7 +257,7 @@ End Stage.
 
 Section Examples.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
 
   #[local] Existing Instance R_decpaths.
 

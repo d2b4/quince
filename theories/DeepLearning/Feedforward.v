@@ -190,8 +190,6 @@ Qed.
 
 Section Networks.
 
-  Context `{Funext}.
-
   Lemma ffnet_pre_eval `{ua : Univalence} (sigma : R -> R) {n k m : nat} (W1 : matrix (R := R) k n)
     (b1 : fvec (R := R) k) (N2 : ffnet k m) (x : fvec (R := R) n)
     : ffnet_eval sigma (ffnet_pre W1 b1 N2) x = ffnet_eval sigma N2 (affine W1 b1 x).
@@ -274,7 +272,7 @@ Example relu_id_out_at (n : nat) (i k : Fin n)
 Proof. unfold relu_id_out. rewrite fin_app_l, fin_app_r. reflexivity. Qed.
 
 Theorem relu_identity_layer `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (x : fvec (R := R) n)
+    {n : nat} (x : fvec (R := R) n)
   : matrix_apply (relu_id_out n) (act_vec relu (matrix_apply (relu_id_in n) x)) = x.
 Proof.
   apply path_forall; intro i. unfold matrix_apply. rewrite sum_fin_split.

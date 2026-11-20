@@ -45,19 +45,19 @@ Local Open Scope hierarchy_scope.
 
 (** [C = Σᵢ 1/⟨xᵢ, w*⟩] for a separator [w*]. *)
 Definition sep_const `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+    {d N : nat} (X : Fin N -> fvec (R := R) d)
   (sep : IsSeparable X) : R
   := sum_fin N (fun i => / dot (X i) sep.1).
 
 Example sep_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+    {d N : nat} (X : Fin N -> fvec (R := R) d)
   (ws : fvec (R := R) d) (hws : forall i, 0 < dot (X i) ws)
   : sep_const X (ws; hws) = sum_fin N (fun i => / dot (X i) ws)
   := idpath.
 
 Section Lemma1.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (l dl : R -> R) (beta : R) (hb : 0 ≤ beta)
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d) (l dl : R -> R) (beta : R) (hb : 0 ≤ beta)
     (hpos : forall u, 0 < l u) (hneg : forall u, dl u < 0)
     (hlim : forall eps, 0 < eps -> merely {M : R & l M < eps})
     (hsup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}})

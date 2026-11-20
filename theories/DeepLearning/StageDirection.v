@@ -49,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section Theorem3Direction.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin (S N) -> fvec (R := R) d)
+  Context `{HasTrChoice 0 nat} {d N : nat} (X : Fin (S N) -> fvec (R := R) d)
     (sep : IsSeparable X) (eta : R) (heta : 0 < eta) (M mup mum delta : R) (hmup : 0 < mup)
     (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta) (dl : R -> R) (up um : R)
     (hneg : forall u, dl u < 0) (hupM : up ≤ M) (humM : um ≤ M)

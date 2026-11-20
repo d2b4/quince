@@ -95,7 +95,7 @@ Qed.
 
 Section Risk.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+  Context {d N : nat} (X : Fin N -> fvec (R := R) d).
 
   (** The points [X i] carry their labels: [X i = yᵢ xᵢ]. *)
   Definition emp_loss `{lem : ExcludedMiddle} `{ua : Univalence}

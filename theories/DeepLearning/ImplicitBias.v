@@ -91,7 +91,7 @@ Qed.
 
 Section Unit.
 
-  Context `{Funext} {d : nat}.
+  Context {d : nat}.
 
   Local Notation nrm := (inner_norm (dot (n := d))).
 

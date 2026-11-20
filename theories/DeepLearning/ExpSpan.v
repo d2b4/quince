@@ -45,7 +45,7 @@ Local Open Scope list_scope.
 (** * 1. Finite sums of continuous functions *)
 
 Lemma continuous_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (n : nat)
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (n : nat)
   (h : Fin n -> X -> R) (ch : forall i, @IsContinuous X R (open_metric dX) open_R (h i))
   : @IsContinuous X R (open_metric dX) open_R (fun x => sum_fin n (fun i => h i x)).
 Proof.
@@ -60,7 +60,7 @@ Qed.
 
 Section Box.
 
-  Context `{Funext} {d : nat} (lo hi : fvec (R := R) d).
+  Context {d : nat} (lo hi : fvec (R := R) d).
 
   Definition box_space `{ua : Univalence} : Type := {x : fvec (R := R) d & vec_box lo hi x}.
 
