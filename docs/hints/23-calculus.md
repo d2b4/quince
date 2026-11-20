@@ -1271,6 +1271,24 @@ Theorem taylor_integral (f : E -> R) (D : forall k : nat, E -> (Fin k -> E) -> R
   `Rfact_pos`-style lemmas, which should be checked to exist in
   `TaylorPoly` before writing one.
 
+**Landed (c1)** (2026-11-20), `Differential/DerivTower`. The tower is
+`D : forall k, E -> BoundedMultilinear R nE nF k`, with `HasFDerivAt`
+into section 27's normed space of `k`-linear maps and derivative
+`bml_curry (D (S k) x)`, not step 1's unfolded `HasFDerivML`;
+`fderiv_bml_apply` gives the derivative at fixed arguments, and
+`bml0_eval`, `bml_norm_fin_zero` read `L 0` as `F`. Correction to the
+lemmas above: `derivtower_shift` as written is false without symmetry.
+`y ↦ D 1 y (fun _ => v₀)` has second derivative
+`D 2 y (fin_snoc (fun _ => v₀) h)`, with `v₀` first, while the shifted
+family puts `v₀` last. It was not landed. For (c2), restrict to fixed
+first arguments instead: for `vs : Fin k -> E`, the family
+`y ↦ D k y vs`, `y ↦ D (S k) y (fin_snoc vs ·)`,
+`y ↦ D (S (S k)) y (fin_snoc (fin_snoc vs ·) ·)` is a tower of order 2
+of `y ↦ D k y vs` (by `fderiv_bml_apply` and the evaluation map), and
+Schwarz on it swaps the last two arguments of `D (S (S k)) x`. In
+`Differential/` files, `k.+1` parses as a truncation index; write
+`S k`.
+
 **Split.** (c1) bounded multilinear maps (section 27 (b)), towers,
 `derivtower_one`, `derivtower_shift`; (c2) Schwarz and the symmetry of
 order `k`; (c3) Taylor with the little-o remainder; (c4) the integral
