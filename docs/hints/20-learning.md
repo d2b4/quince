@@ -2800,6 +2800,22 @@ projections (`LinearAlgebra/ProjectionProducts`), then
 lower bound and its dimension-dependent bound (Lemma 23), and the random
 orderings of section 6 would be later rows.
 
+**Landed (2026-11-20), (a).** `Learning/SequentialRegression` follows
+route (a) with these differences:
+
+- `solutions` is named `solution_set`, because
+  `LinearAlgebra/Solutions.solutions` (the Σ-type) has the name.
+- The fit is unique by `nearest_unique` over `solution_set_convex`.
+- `proj_neg` and `proj_chain_neg` (`P_m (-u) = -P_m u`) carry the sign
+  of (7) into `forgetting_eq`.
+- `forgetting_two` is the case `k = 2`.
+- `fvec`'s `IsInnerProduct` needs `#[local] Existing Instance
+  isinnerproduct_dot`, and `nearest_subspace_iff` needs `(V := fvec
+  (R := R) d)`.
+- Vector identities are proved pointwise: `path_forall`, then `change`
+  to the coordinates, then `cring_paths`. `cring_paths` fails on `fvec`
+  terms that are not unfolded.
+
 **Checked against.** Evron et al., arXiv 2205.09588v2, pp. 3–7, 10,
 20–21, 26–27 and 33–38 (text extracted from the PDF); the arithmetic of
 (b) step 6 computed here; the statements typechecked at `25c3dc2`,
