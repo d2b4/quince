@@ -49,11 +49,6 @@ From Quince.Optimization Require Import ConvexVec Smooth GradientDescentLinear S
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of the squared distance *)
@@ -63,7 +58,7 @@ Section Measurability.
   Context {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}.
 
   (** The squared norm of a map with measurable coordinates. *)
-  Lemma measurable_dot_self {n : nat} (Y : Om -> fvec (R := R) n)
+  Lemma measurable_dot_self `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (Y : Om -> fvec (R := R) n)
     (hY : forall i, IsMeasurableMap (fun w => Y w i))
     : IsMeasurableMap (fun w => dot (Y w) (Y w)).
   Proof.
@@ -79,34 +74,36 @@ End Measurability.
 Section StochasticSets.
 
   Context {Om : Type} `{IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (P : (Om -> HProp) -> R)
     {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
     (X G : nat -> Om -> fvec (R := R) n)
-    (F : nat -> (Om -> HProp) -> Type) `{!IsFiltration F}
-    `{!IsConditionallyUnbiased P g X G F}.
+    (F : nat -> (Om -> HProp) -> Type) `{!IsFiltration F}.
 
   Local Notation pm := (pmeasure P).
   Local Notation N := (sgd_noise g X G).
   Local Notation D t := (fun w => dot (X t w - xs) (X t w - xs)).
 
   (** [X t - xs] and [|X t - xs|²] are known at time [t]. *)
-  Lemma measurable_iter_sub (t : nat) (i : Fin n)
+  Lemma measurable_iter_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{!IsConditionallyUnbiased P g X G F} (t : nat) (i : Fin n)
     : @IsMeasurableMap Om R (F t) _ (fun w => (X t w - xs) i).
   Proof.
     exact (@measurable_real_plus Om (F t) (filtration_sigma t) _ _ _ _ (sgd_adapted_iter P g X G F t i)
              (@measurable_real_const Om (F t) (filtration_sigma t) _ _ _)).
   Qed.
 
-  Lemma measurable_dist (t : nat) : @IsMeasurableMap Om R (F t) _ (D t).
+  Lemma measurable_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{!IsConditionallyUnbiased P g X G F} (t : nat) : @IsMeasurableMap Om R (F t) _ (D t).
   Proof.
-    exact (@measurable_dot_self Om (F t) (filtration_sigma t) n (fun w => X t w - xs)
+    exact (@measurable_dot_self Om (F t) (filtration_sigma t) _ _ n (fun w => X t w - xs)
              (measurable_iter_sub t)).
   Qed.
 
   (** The noise is orthogonal on every set of [F t] to every map whose
       coordinates are [F t]-measurable and whose squared norm is
       integrable. *)
-  Lemma noise_orthogonal_sets (t : nat) (hn : IsIntegrable pm (fun w => dot (N t w) (N t w)))
+  Lemma noise_orthogonal_sets `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P}
+    `{!IsConditionallyUnbiased P g X G F} (t : nat) (hn : IsIntegrable pm (fun w => dot (N t w) (N t w)))
     (hg : IsIntegrable pm (fun w => dot (g (X t w)) (g (X t w))))
     (Y : Om -> fvec (R := R) n) (mY : forall i, @IsMeasurableMap Om R (F t) _ (fun w => Y w i))
     (hY : IsIntegrable pm (fun w => dot (Y w) (Y w))) (A : Om -> HProp) (a : F t A)
@@ -129,7 +126,8 @@ Section StochasticSets.
 
   (** On every set of [F t] the squared distance after the step is the
       part in the gradient plus [γ t²] times the part in the noise. *)
-  Theorem sgd_step_sets (f : fvec (R := R) n -> R) `{!IsSGDIntegrable P g xs X G f}
+  Theorem sgd_step_sets `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P}
+    `{!IsConditionallyUnbiased P g X G F} (f : fvec (R := R) n -> R) `{!IsSGDIntegrable P g xs X G f}
     (t : nat) (A : Om -> HProp) (a : F t A)
     : sint pm A (D (S t))
       = sint pm A (fun w => dot (X t w - xs) (X t w - xs)
@@ -165,7 +163,7 @@ Section StochasticSets.
     cring_paths.
   Qed.
 
-  Lemma sint_const (A : Om -> HProp) (mA : is_measurable A) (c : R)
+  Lemma sint_const `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} (A : Om -> HProp) (mA : is_measurable A) (c : R)
     : sint pm A (fun _ => c) = c * P A.
   Proof.
     pose proof (measurable_rind A mA).
@@ -173,7 +171,7 @@ Section StochasticSets.
     rewrite expectation_scal, (expectation_rind P A mA); [reflexivity | exact _ ..].
   Qed.
 
-  Lemma sint_mono (A : Om -> HProp) (mA : is_measurable A) (u v : Om -> R)
+  Lemma sint_mono `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P} (A : Om -> HProp) (mA : is_measurable A) (u v : Om -> R)
     `{!IsIntegrable pm u} `{!IsIntegrable pm v} (h : forall w, u w ≤ v w)
     : sint pm A u ≤ sint pm A v.
   Proof.
@@ -181,13 +179,15 @@ Section StochasticSets.
     exact (integral_mono pm _ _ (fun w => Rmult_le_compat_r _ _ _ (rind_nonneg A w) (h w))).
   Qed.
 
-  Context (sigma2 : R)
-    (hvar : forall t A, F t A -> sint pm A (fun w => dot (N t w) (N t w)) ≤ sigma2 * P A).
+  Context (sigma2 : R).
 
   (** For [f] [L]-smooth and convex with minimiser [xs] and
       [0 ≤ 2 γ t L ≤ 1],
       [E (|X (t+1) - xs|² | F t) ≤ |X t - xs|² - γ t (f (X t) - f xs) + γ t² σ²]. *)
-  Theorem sgd_step_sets_convex (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem sgd_step_sets_convex `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P}
+    `{!IsConditionallyUnbiased P g X G F}
+    (hvar : forall t A, F t A -> sint pm A (fun w => dot (N t w) (N t w)) ≤ sigma2 * P A)
+    (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     `{!IsSGDIntegrable P g xs X G f} (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g)
     (hmin : forall y, f xs ≤ f y) (t : nat) (hg0 : 0 ≤ gam t) (hgL : gam t * (L + L) ≤ 1)
     (A : Om -> HProp) (a : F t A)
@@ -210,7 +210,10 @@ Section StochasticSets.
 
   (** For [f] also [μ]-strongly convex and [0 ≤ γ t L ≤ 1],
       [E (|X (t+1) - xs|² | F t) ≤ |X t - xs|² - γ t μ |X t - xs|² + γ t² σ²]. *)
-  Theorem sgd_step_sets_strongly_convex (L mu : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem sgd_step_sets_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsProbabilityMeasure P}
+    `{!IsConditionallyUnbiased P g X G F}
+    (hvar : forall t A, F t A -> sint pm A (fun w => dot (N t w) (N t w)) ≤ sigma2 * P A)
+    (L mu : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     `{!IsSGDIntegrable P g xs X G f} (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g)
     (hmin : forall y, f xs ≤ f y) (t : nat) (hg0 : 0 ≤ gam t) (hgL : gam t * L ≤ 1)
     (A : Om -> HProp) (a : F t A)
@@ -233,5 +236,3 @@ Section StochasticSets.
   Qed.
 
 End StochasticSets.
-
-End Classical.
