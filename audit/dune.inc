@@ -464,6 +464,27 @@
    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l AssumptionsProbability.v))))
 
 (rule
+ (targets AssumptionsReals.v AssumptionsReals.deps)
+ (deps
+  %{workspace_root}/scripts/check_assumptions.py
+  %{workspace_root}/scripts/importers.py
+  %{workspace_root}/theories/.Quince.theory.d
+  (glob_files_rec %{workspace_root}/theories/Reals/*.v))
+ (action
+  (run python3 %{workspace_root}/scripts/check_assumptions.py --generate %{workspace_root}/theories Reals)))
+
+(rule
+ (target AssumptionsReals.out)
+ (deps
+  AssumptionsReals.v
+  %{read-lines:AssumptionsReals.deps})
+ (locks audit)
+ (action
+  (with-stdout-to
+   %{target}
+   (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l AssumptionsReals.v))))
+
+(rule
  (targets AssumptionsStatistics.v AssumptionsStatistics.deps)
  (deps
   %{workspace_root}/scripts/check_assumptions.py
