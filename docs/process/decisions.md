@@ -62,4 +62,153 @@ the rule file states only the rule now in force.
 
 ## Arrived, not yet folded
 
-(none)
+### 2026-11-20: seven changes to the vision
+
+Relayed by another session on 2026-11-20. The owner asks for changes 0
+to 6 below to `docs/vision.md`, as given, from a review of the 2026
+literature on AI and formal mathematics; the reasons and citations are
+in the owner's own note, outside the repository. Each "Current" passage
+matches `docs/vision.md` at `f72154cc`; wording may adapt only where the
+vision has moved since. They are made in one batch after the batch in
+progress lands: documents only, with no `.v` file and no build. Change 7
+of the note, a test of breadth in the audit, waits until the audit's
+run-time gap lands and is not made now. The vision says nothing about
+opening the repository; the owner has not decided that. No session gets
+a new step or record from these changes. If a change conflicts with the
+repository or with a decision that still stands, that change is left,
+with the reason in the commit message and one line under "Questions for
+the owner" in the backlog.
+
+Conflicts found on recording: none. `docs/vision.md` has changed since
+`f72154cc` only in `776475f7`, and the five "Current" passages are
+still there. One to settle when folding: the gap "the audit's run time"
+was closed at `29ebc503`, before this decision, so change 7's condition
+may already hold; the relay says not to make it now, so it waits for
+the owner.
+
+The changes, as relayed:
+
+#### Change 0: the kernel's claim
+
+Current (opening, third paragraph):
+
+> Agents write more than
+> anyone could review by hand, but Rocq checks every proof and rejects a
+> wrong one whoever wrote it, which is what makes it reasonable to let
+> agents work unattended.
+
+Proposed:
+
+> Agents write more than
+> anyone could review by hand, but Rocq checks every proof and, short of
+> a bug in Rocq itself, rejects a wrong one whoever wrote it, which is
+> what makes it reasonable to let agents work unattended.
+
+#### Change 1: definitions among the open questions
+
+Current (same paragraph):
+
+> The harder questions are the ones Rocq cannot
+> answer: whether a statement is the theorem it claims to be, and whether
+> the definitions written in one session fit those written in the last.
+
+Proposed:
+
+> The harder questions are the ones Rocq cannot
+> answer: whether a definition defines what its name says, whether a
+> statement is the theorem it claims to be, and whether the definitions
+> written in one session fit those written in the last.
+
+#### Change 2: what a reader must read
+
+Add after the opening's last paragraph ("The library is meant to be
+used, …"):
+
+> A reader should not have to read a proof to trust it. To trust a
+> theorem, a reader reads its statement, the definitions the statement
+> names, and the assumptions it carries; Rocq checks the rest. The
+> library keeps that part short and close to its source, because the
+> scarce resource in checking is a person's attention, not machine
+> time.
+
+#### Change 3: Quince beside Lean
+
+Add after the paragraph in "One broad library" that ends "a theorem
+about one would not apply to the others":
+
+> Most formal mathematics now lives in Lean, around Mathlib, and so do
+> the libraries other agents are building, which extend Mathlib and
+> defer to its design. Quince makes the same choice of one curated
+> hierarchy in a different foundation, for the reasons under "Built on
+> foundations". The cost is that Lean's tools and libraries do not carry
+> over, and Quince's results do not reach Mathlib's users.
+
+#### Change 4: what Quince adds, and credit
+
+Current (start of "Drawn from the literature"):
+
+> The mathematics in Quince is known mathematics, and Quince claims no
+> result as new. What it adds is the formal proof.
+
+Proposed:
+
+> The mathematics in Quince is known mathematics, and Quince claims no
+> result as new. What it adds is a checked proof, on one hierarchy, that
+> later work can use. A file is written here, following its source; when
+> the proof follows an earlier formalization's route, the file names
+> that work too. A claim that a result had no earlier formal proof is a
+> search result, and it gives the date of the search.
+
+#### Change 5: definitions in the main risk
+
+Current ("Drawn from the literature", third paragraph, end):
+
+> An agent
+> that is stuck can add a hypothesis, drop a case or use a narrower
+> definition, prove the weaker statement, and cite the full theorem, and
+> Rocq will accept it. This is the main risk in a library that machines
+> grow.
+
+Proposed:
+
+> An agent
+> that is stuck can add a hypothesis, drop a case or use a narrower
+> definition, prove the weaker statement, and cite the full theorem, and
+> Rocq will accept it. An agent can also define a structure that differs
+> from the standard one, and every theorem that names it inherits the
+> difference. These are the main risks in a library that machines grow,
+> and the second is the costlier, because one wrong definition spreads
+> to every file built on it.
+
+#### Change 6: what agent review can claim, and the open question
+
+Current (end of "Written by agents"):
+
+> Quince asks a harder question: whether one
+> library can hold together across many independent sessions. The reviews
+> and audits are how the test is kept honest, and a defect that a review
+> finds counts as progress.
+
+Proposed:
+
+> Agents have since produced checked proofs at far larger scale in
+> Lean. What is still open is whether such work can be read, navigated
+> and built on, and Quince asks it as a question about one library:
+> whether it can hold together across many independent sessions. The
+> reviews and audits are how the test is kept honest, and a defect that
+> a review finds counts as progress. They are agents' work, not peer
+> review; until people outside the project read and use the library,
+> Quince claims what Rocq checks and what its audits find, and no more.
+
+### 2026-11-20: `StatsBook/` joins the import-layer check
+
+Relayed by another session on 2026-11-20, answering the backlog
+question from `f72154cc` on `StatsBook/` and the import-layer script:
+"No reason for the exception was ever recorded, and `StatsBook/`'s
+imports fit its row today, so the exception is a gap. `StatsBook/`
+joins the script's `LAYER_IMPORTS` check. Do it in your next batch,
+together with the vision changes if that fits, and remove the backlog
+question."
+
+Conflicts found on recording: none; the backlog line of 2026-11-20 under
+"Questions for the owner" is the question it answers.
