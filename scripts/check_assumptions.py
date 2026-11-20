@@ -26,6 +26,22 @@ base does, so its diff is the one to review. Each run prints, without
 recording it, how many theorems rest on each axiom group and how many
 on none.
 
+The same summary splits the theorems resting on univalence into those
+over the reals, whose type names the reals `R` of Reals/Dedekind.v, and
+the rest, and counts the theorems whose type binds a choice class:
+`HasOChoice` of Hierarchy/Projective.v (`HasTrChoice n` is
+`HasOChoice (Tr n)`) or `HasDependentChoice` of
+Hierarchy/DependentChoice.v (owner, 2026-11-20, step 3 of the reals
+decision; a report, with no failure condition). `Print Assumptions`
+sees neither, since a class bound as a hypothesis is no axiom, so each
+audit file ends with a `Search` for each of the three names inside each
+of its modules, after a `Locate` of an unknown name whose reply marks
+where each search's results begin. `Search` matches the elaborated
+type, so a class a section's `Context` binds counts, and a name hidden
+by notation or an implicit argument counts as well. A shard that does
+not load a name's file searches nothing for it, since none of its
+theorems can name it.
+
 It also fails a theorem that takes excluded middle without using it:
 one whose assumptions name `ExcludedMiddle.ExcludedMiddle` (the class,
 bound as a hypothesis) but not `ExcludedMiddle.LEM` (the axiom an
@@ -79,9 +95,25 @@ GROUPS = [
                   "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue"]),
 ]
 
+# The searches each audit file ends with, per module: the word the
+# summary counts under, the file that declares the name (a search runs
+# only where the shard loads it), and the name.
+SEARCHES = [
+    ("reals", "Reals/Dedekind", "Quince.Reals.Dedekind.R"),
+    ("choice", "Hierarchy/Projective", "Quince.Hierarchy.Projective.HasOChoice"),
+    ("choice", "Hierarchy/DependentChoice",
+     "Quince.Hierarchy.DependentChoice.HasDependentChoice"),
+]
+# `Locate` of a name nothing declares replies with this line, which
+# marks the start of each search's results.
+SEARCH_MARKER = "quince_audit_search"
+MARKER_LINE = f"No object of basename {SEARCH_MARKER}"
+SEARCH_LINE_RE = re.compile(r"^([^\s:]+):")
+
 AUDIT_HEADER = """\
 (** One shard of the assumption audit: one [Print Assumptions] for every
-    [Theorem] of one directory of [theories/], in file order. Generated
+    [Theorem] of one directory of [theories/], in file order, then the
+    searches for the reals and the choice classes. Generated
     in the build by [scripts/check_assumptions.py --generate]; never
     committed. *)
 """
@@ -138,11 +170,20 @@ def theorems_of(theories, sub=None):
     return sorted(found)
 
 
-def audit_text(modules):
+def audit_text(modules, loaded=frozenset()):
+    """The audit file for the (module, theorem names) pairs, given the
+    files (as paths from theories/, without `.v`) that loading them
+    loads."""
     parts = [AUDIT_HEADER]
     for module, names in modules:
         parts.append(f"\nFrom Quince Require {module}.\n")
         parts.extend(f"Print Assumptions Quince.{module}.{n}.\n" for n in names)
+    parts.append("\n")
+    for module, _ in modules:
+        for _, path, name in SEARCHES:
+            parts.append(f"Locate {SEARCH_MARKER}.\n")
+            if path in loaded:
+                parts.append(f"Search {name} inside Quince.{module}.\n")
     return "".join(parts)
 
 
@@ -156,10 +197,10 @@ def shards(modules):
     return list(groups.items())
 
 
-def required_vo(theory_deps, modules):
-    """The `.vo` files, as paths from audit/, that loading the modules
-    reads from theories/: their own and every one they require, directly
-    or not, sorted."""
+def required(theory_deps, modules):
+    """The files, as paths from theories/ without `.v`, that loading the
+    modules loads: their own and every one they require, directly or
+    not."""
     direct = importers.parse_deps(theory_deps)
     found = {m.replace(".", "/") for m in modules}
     todo = list(found)
@@ -168,7 +209,13 @@ def required_vo(theory_deps, modules):
             if dep not in found:
                 found.add(dep)
                 todo.append(dep)
-    return [f"../theories/{p}.vo" for p in sorted(found)]
+    return found
+
+
+def required_vo(theory_deps, modules):
+    """The `.vo` files, as paths from audit/, that loading the modules
+    reads from theories/, sorted."""
+    return [f"../theories/{p}.vo" for p in sorted(required(theory_deps, modules))]
 
 
 def out_path(key):
@@ -209,14 +256,54 @@ def parse_output(text):
     """The assumption sets printed by successive Print Assumptions
     commands."""
     blocks = []
+    searching = False
     for line in text.splitlines():
         if line in ("Closed under the global context", "Axioms:"):
             blocks.append(set())
-        elif blocks:
+            searching = False
+        elif line == MARKER_LINE:
+            searching = True
+        elif blocks and not searching:
             m = AXIOM_LINE_RE.match(line)
             if m:
                 blocks[-1].add(m.group(1))
     return blocks
+
+
+def parse_searches(text):
+    """The names each search found, one set per marker, in order, as
+    Search prints them: qualified only as far as needed."""
+    found = []
+    for line in text.splitlines():
+        if line == MARKER_LINE:
+            found.append(set())
+        elif found:
+            m = SEARCH_LINE_RE.match(line)
+            if m:
+                found[-1].add(m.group(1))
+    return found
+
+
+def names_match(printed, full):
+    """Whether a name as Search prints it is the end of a full name."""
+    p = printed.split(".")
+    return full.split(".")[-len(p):] == p
+
+
+def search_hits(modules, found):
+    """{word: the full names of the theorems some search under the word
+    found}, from the searches' results in the order audit_text emits
+    them."""
+    hits = {word: set() for word, _, _ in SEARCHES}
+    results = iter(found)
+    for module, names in modules:
+        for word, _, _ in SEARCHES:
+            printed = next(results)
+            for n in names:
+                full = f"Quince.{module}.{n}"
+                if any(names_match(p, full) for p in printed):
+                    hits[word].add(full)
+    return hits
 
 
 def read_allowed(root):
@@ -264,18 +351,30 @@ def check_lem(theorems, blocks, exceptions):
     return failures
 
 
-def summary(blocks):
+def summary(blocks, reals):
     """Lines counting the theorems that rest on some member of each
-    group, on each name in no group, and on nothing."""
+    group, on each name in no group, and on nothing; univalence's count
+    split by whether the theorem is over the reals (reals, a boolean per
+    block)."""
     counts = {}
     grouped = set()
+    univalence_reals = 0
     for word, members in GROUPS:
-        counts[word] = sum(1 for b in blocks if b & set(members))
+        resting = [b & set(members) != set() for b in blocks]
+        counts[word] = sum(resting)
+        if word == "univalence":
+            univalence_reals = sum(1 for u, r in zip(resting, reals) if u and r)
         grouped |= set(members)
     for b in blocks:
         for name in b - grouped:
             counts[name] = counts.get(name, 0) + 1
-    lines = [f"  {w}: {n}" for w, n in counts.items() if n]
+    lines = []
+    for w, n in counts.items():
+        if n and w == "univalence":
+            lines.append(f"  {w}: {n} ({univalence_reals} over the reals, "
+                         f"{n - univalence_reals} the rest)")
+        elif n:
+            lines.append(f"  {w}: {n}")
     lines.append(f"  none: {sum(1 for b in blocks if not b)}")
     return lines
 
@@ -329,10 +428,12 @@ def main(argv):
     if argv[:1] == ["--generate"]:
         theories, key = argv[1], argv[2]
         modules = theorems_of(theories, key)
-        with open(f"Assumptions{key}.v", "w", encoding="utf-8") as h:
-            h.write(audit_text(modules))
         with open(os.path.join(theories, os.path.basename(importers.DEPS_FILE)), encoding="utf-8") as h:
-            vo = required_vo(h.read(), [m for m, _ in modules])
+            deps = h.read()
+        loaded = required(deps, [m for m, _ in modules])
+        with open(f"Assumptions{key}.v", "w", encoding="utf-8") as h:
+            h.write(audit_text(modules, loaded))
+        vo = required_vo(deps, [m for m, _ in modules])
         with open(f"Assumptions{key}.deps", "w", encoding="utf-8") as h:
             h.write("".join(f"{v}\n" for v in vo))
         return 0
@@ -351,13 +452,21 @@ def main(argv):
     if failures:
         return 1
     theorems = [f"Quince.{m}.{n}" for m, names in modules for n in names]
-    blocks = parse_output(build_output(root, keys))
+    output = build_output(root, keys)
+    blocks = parse_output(output)
     if len(blocks) != len(theorems):
         print(f"assumptions: the audit outputs have {len(blocks)} results for "
               f"{len(theorems)} theorems", file=sys.stderr)
         return 1
+    found = parse_searches(output)
+    if len(found) != len(modules) * len(SEARCHES):
+        print(f"assumptions: the audit outputs have {len(found)} search results for "
+              f"{len(modules) * len(SEARCHES)} searches", file=sys.stderr)
+        return 1
+    hits = search_hits(modules, found)
     print("assumptions: theorems resting on each axiom group")
-    print("\n".join(summary(blocks)))
+    print("\n".join(summary(blocks, [t in hits["reals"] for t in theorems])))
+    print(f"  choice bound in the type (HasOChoice, HasDependentChoice): {len(hits['choice'])}")
     failures = check(theorems, blocks, read_allowed(root))
     exceptions, exception_failures = read_lem_exceptions(root)
     failures += exception_failures + check_lem(theorems, blocks, exceptions)

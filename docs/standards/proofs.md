@@ -200,4 +200,8 @@ a definition that uses excluded middle, since `Print Assumptions`
 follows the proof, not the statement. A headline result is stated as a
 `Theorem` (or `Corollary` or `Proposition`) so the audit covers it; a
 `Lemma` is not audited. Each run also prints how many
-theorems rest on each axiom group and how many on none.
+theorems rest on each axiom group and how many on none, splits the
+`univalence` count into theorems over the reals (whose type names `R`)
+and the rest, and counts the theorems whose type binds a choice class
+(`HasOChoice`, which `HasTrChoice` is, or `HasDependentChoice`). These
+counts are a report, not a goal (owner, 2026-11-20).

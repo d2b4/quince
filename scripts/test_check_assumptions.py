@@ -59,6 +59,26 @@ ExcludedMiddle.ExcludedMiddle : Type
 Closed under the global context
 """
 
+# Two modules' searches, three each, in the order audit_text emits
+# them, after one Print Assumptions: the reals found in A.M, choice in
+# A.M only through a name of a nested module, dependent choice in A.N;
+# a warning and a type's second line are not results.
+SEARCH_OUTPUT = """\
+Closed under the global context
+No object of basename quince_audit_search
+M.t: forall x : Dedekind.R, x = x
+  continued : Dedekind.R
+M.helper: Dedekind.R
+No object of basename quince_audit_search
+M.Inner.u: forall _ : HasOChoice (Tr 0) nat, Unit
+No object of basename quince_audit_search
+Warning: something
+No object of basename quince_audit_search
+No object of basename quince_audit_search
+No object of basename quince_audit_search
+N.v: forall _ : HasDependentChoice nat, Unit
+"""
+
 LEM_EXCEPTIONS = """\
 # a comment
 Quince.A.unused_listed its statement names a classical definition
@@ -79,8 +99,31 @@ def cases():
                                               "ExcludedMiddle.ExcludedMiddle", "Overture.isequiv_apD10"}),
            ["assumptions: A.v rests on Foo.stuck_lemma, which audit/allowed-axioms.txt does not allow"])
     yield ("a summary counts groups, other names and closed theorems",
-           c.summary(blocks),
-           ["  funext: 1", "  univalence: 1", "  lem: 2", "  Foo.stuck_lemma: 1", "  none: 1"])
+           c.summary(blocks, [False, True, False]),
+           ["  funext: 1", "  univalence: 1 (1 over the reals, 0 the rest)", "  lem: 2",
+            "  Foo.stuck_lemma: 1", "  none: 1"])
+    yield ("univalence over the reals counts only theorems resting on it",
+           c.summary(blocks, [True, False, True])[1],
+           "  univalence: 1 (0 over the reals, 1 the rest)")
+    yield ("a marker ends the last block, and the results after it are no axioms",
+           c.parse_output(SEARCH_OUTPUT), [set()])
+    found = c.parse_searches(SEARCH_OUTPUT)
+    yield ("one result set per marker", len(found), 6)
+    yield ("a search's results are the names it prints, first lines only",
+           found[0], {"M.t", "M.helper"})
+    yield ("a printed name matches a full name it ends",
+           [c.names_match("M.t", "Quince.A.M.t"), c.names_match("t", "Quince.A.M.t"),
+            c.names_match("Inner.t", "Quince.A.M.t"), c.names_match("M.t", "Quince.A.MM.t")],
+           [True, True, False, False])
+    yield ("each search counts the theorems of its own module",
+           c.search_hits([("A.M", ["t", "u"]), ("A.N", ["v"])], found),
+           {"reals": {"Quince.A.M.t"}, "choice": {"Quince.A.N.v"}})
+    loaded = c.audit_text([("A.M", ["t"])], {"A/M", "Reals/Dedekind"})
+    yield ("each module has a marker per search, and a search where its file is loaded",
+           [line for line in loaded.splitlines() if line.startswith(("Locate", "Search"))],
+           ["Locate quince_audit_search.",
+            "Search Quince.Reals.Dedekind.R inside Quince.A.M.",
+            "Locate quince_audit_search.", "Locate quince_audit_search."])
     yield ("the audit file requires each module once",
            c.audit_text([("A.B", ["t", "u"])]).count("From Quince Require A.B."), 1)
     lem_blocks = c.parse_output(LEM_OUTPUT)
