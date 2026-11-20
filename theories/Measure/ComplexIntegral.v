@@ -25,26 +25,22 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section ComplexIntegral.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Integrable complex functions *)
 
-  Class IsCIntegrable (g : X -> C) : Type := {
+  Class IsCIntegrable `{lem : ExcludedMiddle} `{ua : Univalence} (g : X -> C) : Type := {
     cintegrable_re :: IsIntegrable mu (fun x => Re (g x)) ;
     cintegrable_im :: IsIntegrable mu (fun x => Im (g x)) }.
 
-  Global Instance cintegrable_plus (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
+  Global Instance cintegrable_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
     : IsCIntegrable (fun x => g x + h x).
   Proof.
     split.
@@ -52,7 +48,8 @@ Section ComplexIntegral.
     - exact (integrable_plus mu (fun x => Im (g x)) (fun x => Im (h x))).
   Qed.
 
-  Global Instance cintegrable_scal (c : C) (g : X -> C) `{!IsCIntegrable g}
+  Global Instance cintegrable_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (c : C) (g : X -> C) `{!IsCIntegrable g}
     : IsCIntegrable (fun x => c * g x).
   Proof.
     pose proof (integrable_scal mu (Re c) (fun x => Re (g x))) as a.
@@ -66,13 +63,15 @@ Section ComplexIntegral.
     - exact (integrable_plus mu _ _ (IsIntegrable0 := b) (IsIntegrable1 := e)).
   Qed.
 
-  Global Instance cintegrable_of_R (f : X -> R) `{!IsIntegrable mu f}
+  Global Instance cintegrable_of_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsIntegrable mu f}
     : IsCIntegrable (fun x => C_of_R (f x)).
   Proof.
     split; [exact _ | exact (integrable_zero mu)].
   Qed.
 
-  Global Instance cintegrable_neg (g : X -> C) `{!IsCIntegrable g}
+  Global Instance cintegrable_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : X -> C) `{!IsCIntegrable g}
     : IsCIntegrable (fun x => - g x).
   Proof.
     split.
@@ -82,10 +81,11 @@ Section ComplexIntegral.
 
   (** * 2. The integral *)
 
-  Definition Cintegral (g : X -> C) : C
+  Definition Cintegral `{lem : ExcludedMiddle} `{ua : Univalence} (g : X -> C) : C
     := Build_C (integral mu (fun x => Re (g x))) (integral mu (fun x => Im (g x))).
 
-  Lemma Cintegral_plus (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
+  Lemma Cintegral_plus `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
     : Cintegral (fun x => g x + h x) = Cintegral g + Cintegral h.
   Proof.
     apply path_C.
@@ -93,7 +93,8 @@ Section ComplexIntegral.
     - exact (integral_plus mu (fun x => Im (g x)) (fun x => Im (h x))).
   Qed.
 
-  Lemma Cintegral_scal (c : C) (g : X -> C) `{!IsCIntegrable g}
+  Lemma Cintegral_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (c : C) (g : X -> C) `{!IsCIntegrable g}
     : Cintegral (fun x => c * g x) = c * Cintegral g.
   Proof.
     pose proof (integrable_scal mu (Re c) (fun x => Re (g x))) as a.
@@ -114,7 +115,8 @@ Section ComplexIntegral.
       reflexivity.
   Qed.
 
-  Lemma Cintegral_minus (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
+  Lemma Cintegral_minus `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
     : Cintegral (fun x => g x - h x) = Cintegral g - Cintegral h.
   Proof.
     apply path_C.
@@ -122,7 +124,8 @@ Section ComplexIntegral.
     - exact (integral_minus mu (fun x => Im (g x)) (fun x => Im (h x))).
   Qed.
 
-  Lemma Cintegral_of_R (f : X -> R) : Cintegral (fun x => C_of_R (f x)) = C_of_R (integral mu f).
+  Lemma Cintegral_of_R `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f : X -> R) : Cintegral (fun x => C_of_R (f x)) = C_of_R (integral mu f).
   Proof.
     apply path_C; [reflexivity |].
     exact (integral_zero mu).
@@ -131,7 +134,8 @@ Section ComplexIntegral.
   (** * 3. The modulus *)
 
   (** The modulus of a function with measurable parts is measurable. *)
-  Lemma measurable_Cmod_of_parts (g : X -> C) `{mr : !IsMeasurableMap (fun x => Re (g x))}
+  Lemma measurable_Cmod_of_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : X -> C) `{mr : !IsMeasurableMap (fun x => Re (g x))}
     `{mi : !IsMeasurableMap (fun x => Im (g x))}
     : IsMeasurableMap (fun x => Cmod (g x)).
   Proof.
@@ -141,14 +145,16 @@ Section ComplexIntegral.
     exact (measurable_sqrt _ (IsMeasurableMap0 := c)).
   Qed.
 
-  Global Instance measurable_Cmod (g : X -> C) `{!IsCIntegrable g}
+  Global Instance measurable_Cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : X -> C) `{!IsCIntegrable g}
     : IsMeasurableMap (fun x => Cmod (g x)).
   Proof.
     destruct IsCIntegrable0 as [[mr _] [mi _]].
     exact (measurable_Cmod_of_parts g).
   Qed.
 
-  Global Instance integrable_Cmod (g : X -> C) `{!IsCIntegrable g}
+  Global Instance integrable_Cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (g : X -> C) `{!IsCIntegrable g}
     : IsIntegrable mu (fun x => Cmod (g x)).
   Proof.
     pose proof (integrable_abs mu (fun x => Re (g x))) as a.
@@ -161,7 +167,8 @@ Section ComplexIntegral.
   Qed.
 
   (** An integrable function times a measurable bounded one. *)
-  Lemma cintegrable_mult_bounded (g k : X -> C) `{!IsCIntegrable g}
+  Lemma cintegrable_mult_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (g k : X -> C) `{!IsCIntegrable g}
     `{!IsMeasurableMap (fun x => Re (k x))} `{!IsMeasurableMap (fun x => Im (k x))}
     (B : R) (hB : forall x, Cmod (k x) ≤ B)
     : IsCIntegrable (fun x => g x * k x).
@@ -190,7 +197,8 @@ Section ComplexIntegral.
   Qed.
 
   (** Pair with the conjugate of the integral: its real part integrates to [|∫ g|²]. *)
-  Theorem Cmod_Cintegral_le (g : X -> C) `{!IsCIntegrable g}
+  Theorem Cmod_Cintegral_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (g : X -> C) `{!IsCIntegrable g}
     : Cmod (Cintegral g) ≤ integral mu (fun x => Cmod (g x)).
   Proof.
     pose proof (integral_nonneg mu (fun x => Cmod (g x)) (fun x => Cmod_nonneg _)) as nn.
@@ -226,20 +234,22 @@ Section ComplexIntegral.
 
 End ComplexIntegral.
 
+Arguments Build_IsCIntegrable {X H} mu {lem ua} g cintegrable_re cintegrable_im.
+
 (** * 4. Examples *)
 
 Section Examples.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
-  Example Cintegral_re (g : X -> C) : Re (Cintegral mu g) = integral mu (fun x => Re (g x))
+  Example Cintegral_re `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : X -> C) : Re (Cintegral mu g) = integral mu (fun x => Re (g x))
     := idpath.
 
-  Example iscintegrable_of_parts (f : X -> R) `{!IsIntegrable mu f}
+  Example iscintegrable_of_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsIntegrable mu f}
     : IsIntegrable mu (fun x => Re (C_of_R (f x)))
     := cintegrable_re mu (g := fun x => C_of_R (f x)).
 
 End Examples.
-
-End Classical.

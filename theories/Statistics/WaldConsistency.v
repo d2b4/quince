@@ -131,7 +131,7 @@ Section Consistency.
                           -> sum_range (fun k => (wald_trunc mu p th0 psi) j (Y k w)) (S n) < 0}).
   Proof.
     destruct j as [th [m [c [cp neg]]]]. unfold wald_trunc; cbn.
-    pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
+    pose proof (@integrable_measurable _ _ mu _ _ (p th0) _) as m0.
     pose proof (truncated_sup_integrable mu dTh p th0 hpos th (psi th) (hsup th) c F hF m) as gi.
     refine (ae_mono _ _ _ _ (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x))
                               P Y hind hident hlaw (fun x => Rmax (ln c) (psi th m x)))).

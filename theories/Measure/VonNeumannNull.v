@@ -108,7 +108,7 @@ Section Decomposition.
     pose proof (integrable_rind rho ⊤ measurable_top (measure_plus_finite mu nu hmu hnu)) as i1.
     pose proof (integrable_scal rho (c * c) (rind ⊤) (IsIntegrable0 := i1)) as ic.
     assert (sq : IsIntegrable rho (fun x => f x * f x)).
-    { refine (@integrable_dominated _ _ _ _ rho (fun x => f x * f x) (fun x => c * c * rind ⊤ x)
+    { refine (@integrable_dominated _ _ rho _ _ (fun x => f x * f x) (fun x => c * c * rind ⊤ x)
                 (measurable_real_mult f f) ic (fun x => _)).
       rewrite (rind_in ⊤ x tt), Rabs_mult.
       pose proof (hf x) as b. pose proof (Rabs_pos (f x)) as p.

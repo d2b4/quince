@@ -108,11 +108,11 @@ Section Affinity.
 
   Lemma measurable_q `{lem : ExcludedMiddle} `{ua : Univalence}
     `{IsIntegrable0 : !IsIntegrable mu q} : IsMeasurableMap q.
-  Proof. exact (@integrable_measurable _ _ _ _ mu q _). Qed.
+  Proof. exact (@integrable_measurable _ _ mu _ _ q _). Qed.
 
   Lemma measurable_q0 `{lem : ExcludedMiddle} `{ua : Univalence}
     `{IsIntegrable1 : !IsIntegrable mu q0} : IsMeasurableMap q0.
-  Proof. exact (@integrable_measurable _ _ _ _ mu q0 _). Qed.
+  Proof. exact (@integrable_measurable _ _ mu _ _ q0 _). Qed.
 
   #[local] Existing Instances measurable_q measurable_q0.
 
@@ -168,7 +168,7 @@ Section Affinity.
     assert (hm : IsMeasurableMap h) by (unfold h; exact _).
     assert (hl : lintegral mu (fun x => of_real (h x)) = 0).
     { apply to_real_le_zero.
-      - pose proof (@integrable_finite _ _ _ _ mu h _) as f.
+      - pose proof (@integrable_finite _ _ mu _ _ h _) as f.
         assert (e : (fun x => of_real (Rabs (h x))) = (fun x => of_real (h x))).
         { apply path_forall; intro x. rewrite (Rabs_pos_eq _ (hn x)). reflexivity. }
         rewrite e in f. exact f.

@@ -63,7 +63,7 @@ Section Deviation.
 
   (** The ghost gap of Theorem 6.11 reads the gaps through [|·|]. *)
   Let mabs `{lem : ExcludedMiddle} `{ua : Univalence} : @IsMeasurableMap R R measurable_R measurable_R Rabs
-    := @measurable_real_abs _ _ R measurable_R issigmaalgebra_R idmap _.
+    := @measurable_real_abs R measurable_R issigmaalgebra_R _ _ idmap _.
 
   Let abs_unit `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) (h : Rabs a ≤ 1) : (0 ≤ Rabs a) * (Rabs a ≤ 1) := (Rabs_pos a, h).
 

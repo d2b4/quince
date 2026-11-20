@@ -116,7 +116,7 @@ Section Bounds.
       assert (h0 : forall x, 0 ≤ sum_range (fun n => sq n x) N)
         by exact (fun x => sum_range_nonneg _ N (fun n _ => Rle_0_sqr _)).
       unfold expectation. rewrite (integral_nonneg_eq _ _ h0).
-      pose proof (@integrable_finite _ _ X _ (pmeasure P) _ (integrable_const P A')) as fin.
+      pose proof (@integrable_finite X _ (pmeasure P) _ _ _ (integrable_const P A')) as fin.
       rewrite (lintegral_ext _ _ (fun _ => of_real A') (fun x => ap of_real (Rabs_pos_eq _ hA'))) in fin.
       refine (Rle_trans _ _ _ (to_real_mono _ _ (lintegral_ae_le (pmeasure P) _ _ _) fin) _).
       - refine (ae_mono (pmeasure P) _ _ (fun x v => of_real_le _ _ _)

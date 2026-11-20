@@ -145,7 +145,7 @@ Section Risk.
     : @IsMeasurableMap X R G _ (trunc (fun x => k x - c) n).
   Proof.
     pose proof measurable_u_sub as mu'.
-    pose proof (@measurable_real_abs _ _ X G sG _ mu') as ma.
+    pose proof (@measurable_real_abs X G sG _ _ _ mu') as ma.
     pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le X G _ _ _ ma (INR n))) as mr.
     exact (@measurable_real_mult X G sG _ _ _ _ mu' mr).
   Qed.
@@ -234,7 +234,7 @@ Section Risk.
   (** So the version has finite risk at [c] ... *)
   Corollary integrable_risk_version : IsIntegrable mu (fun x => (k x - c) * (k x - c)).
   Proof.
-    pose proof (@integrable_measurable _ _ _ _ mu k integrable_k).
+    pose proof (@integrable_measurable _ _ mu _ _ k integrable_k).
     constructor; [exact _ |].
     refine (finite_le _ _ _ (of_real_ne_infty (integral mu (fun x => (T0 x - c) * (T0 x - c))))).
     rewrite <- (lintegral_integral mu _ (fun x => Rle_0_sqr _)).

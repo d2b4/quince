@@ -89,12 +89,12 @@ Section LebesgueRiemann.
     split; [unfold piece; exact _ |].
     destruct (Rle_lt_dec a c) as [l | l].
     - pose proof (hb a c l) as b. strip_truncations. destruct b as [B hB].
-      exact (@integrable_finite _ _ _ _ lebesgue (piece a c)
+      exact (@integrable_finite _ _ lebesgue _ _ (piece a c)
                (integrable_rind_mult lebesgue (ico a c) (measurable_ico a c)
                   (lebesgue_ico_finite a c) f B
                   (fun x r => hB x (fst r) (Rlt_le_incl _ _ (snd r))))).
     - assert (hB : forall x, ico a c x -> Rabs (f x) ≤ 0).
-      2: exact (@integrable_finite _ _ _ _ lebesgue (piece a c)
+      2: exact (@integrable_finite _ _ lebesgue _ _ (piece a c)
                   (integrable_rind_mult lebesgue (ico a c) (measurable_ico a c)
                      (lebesgue_ico_finite a c) f 0 hB)).
       intros x [lx ux]. exact (Empty_rec (Rlt_not_le _ _ (Rle_lt_trans _ _ _ lx ux) (Rlt_le_incl _ _ l))).

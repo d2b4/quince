@@ -143,7 +143,7 @@ Section WaldLocal.
     `{!IsIntegrable mu (fun x => F x * p th0 x)} `{hpsi : forall n, IsMeasurableMap (psi n)}
     (n : nat) : IsIntegrable mu (fun x => Rmax (ln c) (psi n x) * p th0 x).
   Proof.
-    pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
+    pose proof (@integrable_measurable _ _ mu _ _ (p th0) _) as m0.
     exact (integrable_dominated_seq mu (fun n x => Rmax (ln c) (psi n x) * p th0 x) _
              (fun x => Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x)
              (truncated_sup_bound hsup c F hF) n).
@@ -164,7 +164,7 @@ Section WaldLocal.
   Proof.
     destruct (truncated_gibbs_gap mu (p th) (p th0) (hpos th) (hpos th0) (htot th) (htot th0)
                 (fun a => hne (hid th a))) as [c [cp neg]].
-    pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
+    pose proof (@integrable_measurable _ _ mu _ _ (p th0) _) as m0.
     assert (cv : forall x, Un_cv (fun n => Rmax (ln c) (psi n x) * p th0 x)
                                  (Rmax (ln c) (llr th x) * p th0 x)).
     { intro x. refine (CV_mult _ _ _ _ _ (Un_cv_const _)).

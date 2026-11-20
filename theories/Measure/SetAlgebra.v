@@ -41,11 +41,6 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Algebras of sets *)
 
 Class IsSetAlgebra {X : Type} (A : (X -> HProp) -> Type) := {
@@ -61,7 +56,7 @@ Global Instance issetalgebra_all {X : Type} : IsSetAlgebra (fun _ : X -> HProp =
 Example setalg_join_all {X : Type} (U V : X -> HProp)
   : setalg_join (A := fun _ : X -> HProp => Unit) U V tt tt = tt := idpath.
 
-Global Instance issetalgebra_sigma {X : Type} `{IsSigmaAlgebra X}
+Global Instance issetalgebra_sigma `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   : IsSetAlgebra (@is_measurable X _).
 Proof.
   snapply Build_IsSetAlgebra.
@@ -87,7 +82,8 @@ Section Laws.
   Proof. destruct n as [|[|n]]; [exact aU | exact aV | exact setalg_bot]. Qed.
 
 
-  Lemma setalg_ext (U V : X -> HProp) (p : subset U V) (q : subset V U) (aU : A U) : A V.
+  Lemma setalg_ext `{ua : Univalence}
+    (U V : X -> HProp) (p : subset U V) (q : subset V U) (aU : A U) : A V.
   Proof. exact (transport A (path_subset U V p q) aU). Qed.
 
   Lemma setalg_union_upto (F : nat -> X -> HProp) (aF : forall n, A (F n)) (n : nat)
@@ -95,7 +91,8 @@ Section Laws.
   Proof. induction n as [| n IH]; [exact (aF 0%nat) | exact (setalg_join _ _ IH (aF _))]. Qed.
 
 
-  Lemma setalg_meet (U V : X -> HProp) (aU : A U) (aV : A V) : A (U ⊓ V).
+  Lemma setalg_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+    (U V : X -> HProp) (aU : A U) (aV : A V) : A (U ⊓ V).
   Proof.
     refine (setalg_complement_of (complement U ⊔ complement V) _
               (setalg_join _ _ (setalg_compl _ aU) (setalg_compl _ aV)) _).
@@ -106,10 +103,12 @@ Section Laws.
       + destruct (LEM (V x) _) as [v|nv]; [exact v | destruct (nw (tr (inr nv)))].
   Qed.
 
-  Lemma setalg_diff (U V : X -> HProp) (aU : A U) (aV : A V) : A (U ⊓ complement V).
+  Lemma setalg_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+    (U V : X -> HProp) (aU : A U) (aV : A V) : A (U ⊓ complement V).
   Proof. exact (setalg_meet U _ aU (setalg_compl V aV)). Qed.
 
-  Lemma setalg_seq_diff (F : nat -> X -> HProp) (aF : forall n, A (F n)) (n : nat)
+  Lemma setalg_seq_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : nat -> X -> HProp) (aF : forall n, A (F n)) (n : nat)
     : A (seq_diff F n).
   Proof. destruct n as [| k]; [exact (aF 0%nat) | exact (setalg_diff _ _ (aF _) (aF _))]. Qed.
 
@@ -117,18 +116,21 @@ End Laws.
 
 (** * 3. Pre-measures *)
 
-Class IsPreMeasure {X : Type} (A : (X -> HProp) -> Type) (mu0 : (X -> HProp) -> ennreal) := {
+Class IsPreMeasure `{ua : Univalence}
+  {X : Type} (A : (X -> HProp) -> Type) (mu0 : (X -> HProp) -> ennreal) := {
   premeasure_bot : mu0 ⊥ = 0 ;
   premeasure_sigma_additive : forall E : nat -> X -> HProp,
     (forall n, A (E n)) -> Disjoint E -> A (sup E) ->
     is_sup (sum_range (fun n => mu0 (E n))) (mu0 (sup E)) }.
 
-Global Instance ispremeasure_measure {X : Type} `{IsSigmaAlgebra X}
+Arguments Build_IsPreMeasure {ua} X A mu0 premeasure_bot premeasure_sigma_additive.
+
+Global Instance ispremeasure_measure `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
   : IsPreMeasure (@is_measurable X _) mu
   := Build_IsPreMeasure X _ mu emeasure_bot (fun E mE d _ => emeasure_sigma_additive E mE d).
 
-Global Instance ispremeasure_zero {X : Type} (A : (X -> HProp) -> Type)
+Global Instance ispremeasure_zero `{ua : Univalence} {X : Type} (A : (X -> HProp) -> Type)
   : IsPreMeasure A (fun _ => 0).
 Proof.
   snapply Build_IsPreMeasure.
@@ -144,11 +146,12 @@ Example premeasure_zero_at {X : Type} (U : X -> HProp)
 Section PreMeasure.
 
   Context {X : Type} (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
-    (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
+    (mu0 : (X -> HProp) -> ennreal).
 
   (** * 4. Finite additivity and monotonicity *)
 
-  Theorem premeasure_join (U V : X -> HProp) (aU : A U) (aV : A V)
+  Theorem premeasure_join `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} (U V : X -> HProp) (aU : A U) (aV : A V)
     (d : forall x, U x -> V x -> Empty)
     : mu0 (U ⊔ V) = mu0 U + mu0 V.
   Proof.
@@ -164,7 +167,8 @@ Section PreMeasure.
   Qed.
 
 
-  Lemma premeasure_split (T B : X -> HProp) (aT : A T) (aB : A B)
+  Lemma premeasure_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} (T B : X -> HProp) (aT : A T) (aB : A B)
     : mu0 T = mu0 (T ⊓ B) + mu0 (T ⊓ complement B).
   Proof.
     refine (_ @ premeasure_join (T ⊓ B) _ (setalg_meet A _ _ aT aB)
@@ -174,7 +178,8 @@ Section PreMeasure.
     - intros x w. strip_truncations. destruct w as [w | w]; exact (fst w).
   Qed.
 
-  Theorem premeasure_mono (U V : X -> HProp) (aU : A U) (aV : A V) (p : subset U V)
+  Theorem premeasure_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} (U V : X -> HProp) (aU : A U) (aV : A V) (p : subset U V)
     : mu0 U ≤ mu0 V.
   Proof.
     rewrite (premeasure_split V U aV aU).
@@ -185,14 +190,15 @@ Section PreMeasure.
 
   (** * 5. Countable subadditivity *)
 
-  Lemma subset_seq_diff_union_upto (F : nat -> X -> HProp) (n : nat)
+  Lemma subset_seq_diff_union_upto `{ua : Univalence} (F : nat -> X -> HProp) (n : nat)
     : subset (seq_diff (union_upto F) n) (F n).
   Proof.
     destruct n as [| k]; [exact (subset_refl _) |].
     intros x [w nk]. strip_truncations. destruct w as [u | f]; [destruct (nk u) | exact f].
   Qed.
 
-  Theorem premeasure_countable_subadditive (E : X -> HProp) (aE : A E)
+  Theorem premeasure_countable_subadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} (E : X -> HProp) (aE : A E)
     (F : nat -> X -> HProp) (aF : forall n, A (F n)) (c : subset E (sup F))
     : mu0 E ≤ esum (fun n => mu0 (F n)).
   Proof.
@@ -214,5 +220,3 @@ Section PreMeasure.
   Qed.
 
 End PreMeasure.
-
-End Classical.

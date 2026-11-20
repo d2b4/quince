@@ -97,7 +97,7 @@ Section Moment.
     pose proof (@measurable_of_real X G sG _ _ (fun x => b x * b x)
                   (measurable_real_mult (H := G) b b)) as mh.
     pose proof (cond_exp_pos_factor_le (pmeasure P) G sG sub _ g hg _ mh c hc) as q.
-    pose proof (@integrable_finite _ _ X _ (pmeasure P) _ ib) as fin.
+    pose proof (@integrable_finite X _ (pmeasure P) _ _ _ ib) as fin.
     rewrite (lintegral_ext _ _ (fun x => of_real (b x * b x))
                (fun x => ap of_real (Rabs_pos_eq _ (Rle_0_sqr (b x))))) in fin.
     rewrite <- to_real_scale.

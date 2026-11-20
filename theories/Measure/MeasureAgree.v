@@ -72,7 +72,7 @@ Section MeasureAgree.
   Lemma integrable_agree `{lem : ExcludedMiddle} `{ua : Univalence}
       (f : X -> R) `{!IsIntegrable mu f} : IsIntegrable nu f.
   Proof.
-    split; [exact _ |]. rewrite <- lintegral_agree. exact (@integrable_finite _ _ _ _ mu f _).
+    split; [exact _ |]. rewrite <- lintegral_agree. exact (@integrable_finite _ _ mu _ _ f _).
   Qed.
 
   Theorem integral_agree `{lem : ExcludedMiddle} `{ua : Univalence}

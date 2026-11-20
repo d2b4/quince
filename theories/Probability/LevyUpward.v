@@ -169,7 +169,7 @@ Section Upward.
     - exact (Build_ae mu (ae_null c) (subinf _ (ae_measurable c)) (ae_zero c) (ae_holds c)).
     - refine (Un_cv_ext _ _ _ (fun n => _) l). pose proof (mg_inf mg n) as mn.
       exact (@integral_sub _ _ X Finf sinf H IsSigmaAlgebra0 subinf mu IsMeasure0 _
-               (@measurable_real_abs _ _ X Finf sinf _
+               (@measurable_real_abs X Finf sinf _ _ _
                   (@measurable_real_plus X Finf sinf _ _ _ _ mn
                      (@measurable_real_opp X Finf sinf _ _ _ mh))))^.
   Qed.

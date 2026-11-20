@@ -110,7 +110,7 @@ Section Density.
   Lemma measurable_trunc_density `{lem : ExcludedMiddle} `{ua : Univalence}
       (mgG : @IsMeasurableMap X R G _ g) (n : nat) : @IsMeasurableMap X R G _ (trunc g n).
   Proof.
-    pose proof (@measurable_real_abs _ _ X G sG _ mgG) as ma.
+    pose proof (@measurable_real_abs X G sG _ _ _ mgG) as ma.
     pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le X G _ _ _ ma (INR n))) as mr.
     exact (@measurable_real_mult X G sG _ _ _ _ mgG mr).
   Qed.
@@ -160,7 +160,7 @@ Section Density.
       `{IsIntegrable1 : !IsIntegrable nu (fun x => T0 x * g x)}
       : IsIntegrable nu (fun x => k x * g x).
   Proof.
-    pose proof (@integrable_measurable _ _ _ _ nu k (integrable_k s)) as mk.
+    pose proof (@integrable_measurable _ _ nu _ _ k (integrable_k s)) as mk.
     pose proof (integrable_k s) as ik. pose proof (measurable_g mgG) as mg.
     constructor; [exact _ |].
     assert (mt : forall n, IsMeasurableMap (trunc g n))
@@ -202,9 +202,9 @@ Section Density.
       : IsCondExpOf (with_density nu g) G T0 k.
   Proof.
     pose proof (integrable_version_density s mgG) as ikg.
-    pose proof (@integrable_measurable _ _ _ _ nu k (integrable_k s)) as mk.
+    pose proof (@integrable_measurable _ _ nu _ _ k (integrable_k s)) as mk.
     pose proof (integrable_k s) as ik. pose proof (measurable_g mgG) as mg.
-    pose proof (@integrable_measurable _ _ _ _ nu T0 _) as mT.
+    pose proof (@integrable_measurable _ _ nu _ _ T0 _) as mT.
     refine ((fst (fst s), integrable_with_density nu g g0 k), fun A hA => _).
     pose proof (sub A hA) as mA. pose proof (measurable_rind A mA) as mr.
     rewrite (integral_with_density nu g g0 (fun x => T0 x * rind A x)),

@@ -97,7 +97,7 @@ Section SubSigma.
       (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
       (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
       (f : X -> R) `{!IsMeasurableMap f}
-    : @integral _ _ X F mu f = integral mu f.
+    : @integral X F mu _ _ f = integral mu f.
   Proof.
     unfold integral.
     rewrite (lintegral_sub F sF sub mu mF (fun x => of_real (f x))), (lintegral_sub F sF sub mu mF (fun x => of_real (- f x))).
@@ -110,7 +110,7 @@ Section SubSigma.
       {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
       (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
       (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
-      (f : X -> R) `{!IsIntegrable mu f} : @IsIntegrable _ _ X F mu f.
+      (f : X -> R) `{!IsIntegrable mu f} : @IsIntegrable X F mu _ _ f.
   Proof.
     split.
     - exact (measurable_sub F sub f).
@@ -121,7 +121,7 @@ Section SubSigma.
       {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
       (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
       (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
-      (f : X -> R) `{!IsMeasurableMap f} (i : @IsIntegrable _ _ X F mu f)
+      (f : X -> R) `{!IsMeasurableMap f} (i : @IsIntegrable X F mu _ _ f)
     : IsIntegrable mu f.
   Proof.
     split; [exact _ |].
