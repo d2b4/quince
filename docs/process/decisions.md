@@ -497,3 +497,49 @@ Relayed by another session on 2026-11-19, with the owner's words.
 Recorded on 2026-11-19, in the batch of step (54) of the gap. That
 batch adds no step to the gap's entry, so as not to lengthen the log
 the next review rewrites.
+
+
+## 2026-11-19 (evening): mechanical refactors, and finishing the classical blocks
+
+Relayed by another session on 2026-11-19, as the owner's decision on mechanical refactors, with how to finish the classical blocks.
+
+1. **Finish the classical blocks in at most two batches.**
+   - **The work:** the files that still have a `Section Classical` (`git ls-files 'theories/*.v' | xargs grep -l '^Section Classical\.'`) and the five `Fourier/` sections of the gap's item 2.
+   - **The rules:** the narrowing of 2026-11-19 and its exception, unchanged.
+   - **A file that resists:** one that cannot be rewritten in those batches keeps its block. List it in the second batch's commit message with the reason, and leave it for one later batch.
+   - **The gap's item 3**, the map rows' wording, follows as one batch.
+2. **The rule for any later mechanical refactor across many files.**
+   - **Do it with a script** committed under `scripts/`. Apply it in a few large batches, not a few files per batch.
+   - **Each commit message** gives the files changed and the files skipped, with the reasons.
+   - **Hand fixes** for the skipped files follow in one batch.
+   - **The commit history** records the steps. The map and the plans record only what is left.
+3. **A script from another session.** Another session is drafting a script for the same rewrite, without building Quince. If it arrives before the work is finished, it may be used where it helps; the build is the check. Nobody waits for it.
+4. **Unchanged:**
+   - the narrowing of 2026-11-19 and its exception;
+   - the review rule of 2026-11-19 on the map's shared entries;
+   - the order of work after the gap.
+
+Recorded on 2026-11-19, after step (74) of the gap (`f1760bbb`), the last
+batch taken a file at a time.
+
+
+## 2026-11-19 (night): inner sections bind the hypotheses themselves
+
+Relayed by another session on 2026-11-19, as the owner's decision replacing the exception in item 1 of the narrowing of 2026-11-19 (later).
+
+1. **The exception is withdrawn.** No binder of an inner `Context` moves onto declarations any more.
+   - **Why:** under `hierarchy_scope`, R's `0`, minus, `Rabs` and its order come through `R_structure`, which takes `ExcludedMiddle` and `Univalence`. So nearly every inner `Context` of the analysis files named such a definition, and the exception took the sections apart, as in `f1760bbb`.
+2. **The rule from now on.**
+   - **The classical block goes:** remove the `Section Classical` block, its `Context` over `lem` and `ua`, and its comment, as before.
+   - **Declarations outside any inner section** bind `lem` and `ua` themselves, as now.
+   - **An inner section whose `Context` needs `lem` or `ua`** binds them in its own `Context`, by adding `` `{lem : ExcludedMiddle} `{ua : Univalence} `` (only those it needs) at its start. Its other binders stay where they are, and nothing else in the section changes. Rocq adds a section variable only to the declarations that use it.
+   - **The check:** the build is the check. `About` may change only by `lem` and `ua`.
+3. **The batch in progress:** redo its files by item 2 before committing. Keep what agrees with item 2; put back any inner binder it moved.
+4. **Files already done are left as they are.** Do not revert the moves of the steps before this decision.
+5. **Unchanged:**
+   - finishing the classical blocks in at most two batches;
+   - the rule for mechanical refactors;
+   - the order of work.
+
+Recorded on 2026-11-19, in the batch of step (75) of the gap, which it
+redid before committing.

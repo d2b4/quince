@@ -44,16 +44,12 @@ From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder Pow
   MultiSubst MultiPowerSum MultiSumExchange.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The inner series *)
 
 Section Substitution.
 
-  Context {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
+  Context `{lem : ExcludedMiddle} `{ua : Univalence}
+      {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
     (g G : Fin N -> (Fin n -> nat) -> R) (hG : forall i, mps_majorises (G i) (g i))
     (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0)
     (y : Fin n -> R) (hy : forall j, 0 ≤ y j) (θ : R) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
@@ -248,5 +244,3 @@ Section Substitution.
   Qed.
 
 End Substitution.
-
-End Classical.

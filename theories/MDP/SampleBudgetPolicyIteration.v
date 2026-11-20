@@ -45,14 +45,10 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptim
   SampleBudgetLevel SampleBudgetIterates SampleBudgetQIterates.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PolicyIteration.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
@@ -154,7 +150,7 @@ End PolicyIteration.
 
 Section PluginPolicyIteration.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -228,7 +224,8 @@ End PluginPolicyIteration.
 (** * 4. Examples *)
 
 (** A rule greedy for its own value, repeated, is a policy iteration. *)
-Example policy_iteration_const `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example policy_iteration_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
   (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule)
   (g : IsGreedy t reward γ (ltv t reward σ γ hγ0 hγ1) σ)
@@ -237,7 +234,5 @@ Proof. exact (fun _ => g). Qed.
 
 (** At [k = 0] the bound of [policy_iteration_dist] is the distance of
     the first rule. *)
-Example policy_iteration_dist_zero (γ d : R) : pow γ 0 * d = d.
+Example policy_iteration_dist_zero `{ua : Univalence} (γ d : R) : pow γ 0 * d = d.
 Proof. change (pow γ 0) with 1. cring_paths. Qed.
-
-End Classical.

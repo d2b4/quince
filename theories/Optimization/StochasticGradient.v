@@ -49,11 +49,6 @@ From Quince.Optimization Require Import ConvexVec Smooth GradientDescentLinear S
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The expected step *)
 
 (** [N t = G t - g (X t)]. *)
@@ -68,7 +63,7 @@ Example sgd_noise_at {Om : Type} {n : nat} (g : fvec (R := R) n -> fvec n)
 
 Section Expected.
 
-  Context {Om : Type} `{IsSigmaAlgebra Om}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {Om : Type} `{IsSigmaAlgebra Om}
     (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
     {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
     (X G : nat -> Om -> fvec (R := R) n).
@@ -211,7 +206,7 @@ End Expected.
 (** * 4. Examples *)
 
 (** Exact gradients have zero noise. *)
-Example sgd_noise_exact `{Funext} {Om : Type} {n : nat} (g : fvec (R := R) n -> fvec n)
+Example sgd_noise_exact `{ua : Univalence} `{Funext} {Om : Type} {n : nat} (g : fvec (R := R) n -> fvec n)
   (X : nat -> Om -> fvec n) (t : nat) (w : Om)
   : sgd_noise g X (fun t w => g (X t w)) t w = 0.
 Proof.
@@ -219,7 +214,7 @@ Proof.
 Qed.
 
 (** Exact gradients are unbiased. *)
-Example isunbiasedsgd_exact {Om : Type} `{IsSigmaAlgebra Om}
+Example isunbiasedsgd_exact `{lem : ExcludedMiddle} `{ua : Univalence} {Om : Type} `{IsSigmaAlgebra Om}
   (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} {n : nat}
   (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
   (X : nat -> Om -> fvec (R := R) n)
@@ -233,5 +228,3 @@ Proof.
   exact {| sgd_unbiased_iter t := z (fun w => X t w - xs) t ;
            sgd_unbiased_grad t := z (fun w => g (X t w)) t |}.
 Qed.
-
-End Classical.

@@ -43,11 +43,6 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNoise TsitsiklisLemma1.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -57,10 +52,11 @@ Section Runs.
   Context {X : Type} {n : nat} (alpha beta w : nat -> Fin n -> X -> R) (G : nat -> X -> R).
 
   (** The noise divided by the scale. *)
-  Definition ts_ww (t : nat) (i : Fin n) (z : X) : R := / G t z * w t i z.
+  Definition ts_ww `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (i : Fin n) (z : X) : R := / G t z * w t i z.
 
   (** The recursion [W_{t+1} = (1 - αₜ) Wₜ + βₜ wwₜ] restarted at [t₀]: [W i t t₀]. *)
-  Fixpoint ts_runs (i : Fin n) (t t0 : nat) : X -> R
+  Fixpoint ts_runs `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin n) (t t0 : nat) : X -> R
     := match t with
        | 0%nat => fun _ => 0
        | S t => fun z => (1 - alpha (t + t0)%nat i z) * ts_runs i t t0 z
@@ -68,7 +64,7 @@ Section Runs.
        end.
 End Runs.
 
-Example ts_runs_one {X : Type} (w : nat -> Fin 1 -> X -> R) (z : X)
+Example ts_runs_one `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} (w : nat -> Fin 1 -> X -> R) (z : X)
   : ts_runs (fun _ _ _ => 1) (fun _ _ _ => 1) w (fun _ _ => 1) (inr tt) 1 0 z = w 0%nat (inr tt) z.
 Proof. change ((1 - 1) * 0 + 1 * (/ 1 * w 0%nat (inr tt) z) = w 0%nat (inr tt) z). cfield_paths.
 Qed.
@@ -76,7 +72,7 @@ Qed.
 (** * 2. The restarted runs from 0 converge almost surely *)
 
 Section Converge.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (alpha beta w : nat -> Fin n -> X -> R) (G : nat -> X -> R)
@@ -173,5 +169,3 @@ Section Converge.
              (fun t => hb0 t i) (fun t => hb1 t i) (hce_ww i) (hv_ww i) (ha i) eps N (hT i)).
   Qed.
 End Converge.
-
-End Classical.

@@ -34,14 +34,10 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifference
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section CaratheodoryTheorem.
 
-  Context {X : Type} (nu : (X -> HProp) -> ennreal) `{!IsOuterMeasure nu}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (nu : (X -> HProp) -> ennreal) `{!IsOuterMeasure nu}
 .
 
   (** * 1. Finite unions of a disjoint sequence *)
@@ -152,8 +148,6 @@ Section CaratheodoryTheorem.
 End CaratheodoryTheorem.
 
 (** For the zero outer measure every subset is measurable. *)
-Example caratheodory_zero `{Funext} {X : Type} (E : X -> HProp)
+Example caratheodory_zero `{ua : Univalence} `{Funext} {X : Type} (E : X -> HProp)
   : caratheodory (fun _ : X -> HProp => 0 : ennreal) E
   := fun A => (ennreal_plus_zero_l 0)^.
-
-End Classical.

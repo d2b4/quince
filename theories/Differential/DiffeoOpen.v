@@ -42,15 +42,10 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoGrid Dif
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The factor tends to one *)
 
 (** [(1 + x)ᵏ ≤ 1 + x 3ᵏ] for [0 ≤ x ≤ 1]. *)
-Lemma pow_one_plus_le (x : R) (p0 : 0 ≤ x) (p1 : x ≤ 1) (k : nat)
+Lemma pow_one_plus_le `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (p0 : 0 ≤ x) (p1 : x ≤ 1) (k : nat)
   : pow (1 + x) k ≤ 1 + x * pow (1 + 1 + 1) k.
 Proof.
   induction k as [| k IH].
@@ -71,7 +66,8 @@ Qed.
 
 (** What every factor [1 + x C] with [0 < x ≤ 1] keeps above, [b] stays
     above. *)
-Lemma ennreal_le_of_factor `{Funext} (a b : ennreal) (C : R) (pC : 0 ≤ C)
+Lemma ennreal_le_of_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (a b : ennreal) (C : R) (pC : 0 ≤ C)
   (h : forall x, 0 < x -> x ≤ 1 -> a ≤ of_real (1 + x * C) * b)
   : a ≤ b.
 Proof.
@@ -96,7 +92,7 @@ Qed.
 
 Section Open.
 
-  Context `{HasTrChoice 0 nat} {n : nat}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {n : nat}
     (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
     (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -196,11 +192,9 @@ End Open.
 
 (** * 3. Examples *)
 
-Example good_from_at {n : nat} (g : fvec (R := R) n -> fvec n)
+Example good_from_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (g : fvec (R := R) n -> fvec n)
   (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) (W : fvec (R := R) n -> HProp)
   (eta eps : R) (m : nat) (y : fvec (R := R) n)
   : good_from g Dg Dh W eta eps m y
     = Build_HProp (W y * forall m', (m <= m')%nat -> sup (good_cell Dg Dh g W eta eps m') y)%type
   := idpath.
-
-End Classical.

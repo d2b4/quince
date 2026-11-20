@@ -46,15 +46,11 @@ From Quince.Differential Require Import PicardMap PicardBounds PicardLindelof.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Continuity from the coordinates *)
 
 (** Finitely many positive radii have a positive common lower bound. *)
-Lemma fin_common_radius (k : nat) (r : Fin k -> R) (hr : forall i, 0 < r i)
+Lemma fin_common_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (r : Fin k -> R) (hr : forall i, 0 < r i)
   : {q : R & (0 < q) * (forall i, q ≤ r i)}%type.
 Proof.
   induction k as [|k IH].
@@ -68,7 +64,7 @@ Qed.
 
 Section PicardUnique.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -210,7 +206,7 @@ End PicardUnique.
     assumed to stay in it, [T₀] is [picard_time], and [f] is continuous on all of [R × Rⁿ].
     Differential/PicardDependence's [ivp_unique_lipschitz] drops the ball for a field
     Lipschitz on all of [[a, b] × Rⁿ]. *)
-Theorem picard_lindelof_unique `{Funext} {n : nat}
+Theorem picard_lindelof_unique `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)
   (L0 : 0 ≤ L)
@@ -245,9 +241,7 @@ Qed.
 
 (** * 5. Examples *)
 
-Example sol_fun_at `{Funext} {n : nat} (a b : R) (X : R -> fvec (R := R) n)
+Example sol_fun_at `{ua : Univalence} `{Funext} {n : nat} (a b : R) (X : R -> fvec (R := R) n)
   (t : {s : R & closed_interval a b s})
   : sol_fun a b X t = X t.1
   := idpath.
-
-End Classical.

@@ -40,17 +40,12 @@ From Quince.Learning Require Import FiniteAgnostic Symmetrisation Symmetrisation
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Ghost.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -269,5 +264,3 @@ Section Ghost.
   Qed.
 
 End Ghost.
-
-End Classical.

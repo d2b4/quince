@@ -34,11 +34,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -48,7 +43,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Doob.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     {Z : Type} `{IsSigmaAlgebra Z}
     (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (z0 : Z)
@@ -232,5 +227,3 @@ Section Doob.
   Qed.
 
 End Doob.
-
-End Classical.

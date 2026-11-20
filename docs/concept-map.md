@@ -118,34 +118,21 @@ the strict order, the ordered ring and `archimedes` take at most
 lists it. The constructive route,
 [reals-constructive-route.md](plans/reals-constructive-route.md), is
 paused after its piece 1, and `Rle` stays "`<` or `=`" (owner,
-2026-11-19). Files bind `lem` and `ua` by the rule of the decision of
-2026-11-19 (later), "narrow the dissolving of sections": remove only the
-`Section Classical` block; each declaration binds what the section gave
-it, read from `About` before the change; inner sections and their
-`Context`s stay, but for the binders that name a definition taking the
-hypotheses, which move onto the section's declarations with them; the
-callers get their arguments in the new order. The traps of that work are
-in the pitfalls, under instance search, notations, universes,
-unification and rewriting.
+2026-11-19). No file has a `Section Classical` block any more: each
+declaration outside an inner section binds `lem` and `ua` itself, and an
+inner section whose `Context` needs them binds them at the start of that
+`Context` (decision of 2026-11-19 (night); `scripts/dissolve_classical.py`
+did the last 21 files). The traps of that work are in the pitfalls, under
+instance search, notations, universes, unification and rewriting.
 
 *What is left.*
 
-1. The `Section Classical` blocks, removed by that rule; `git ls-files
-   'theories/*.v' | xargs grep -l '^Section Classical\.'` lists the files
-   (without the anchor the pattern also matches
-   `Hierarchy/ClassicalOrderedField`, which has no such block).
-2. The five sections of `Fourier/` whose `Context` binds `lem` and `ua`
-   by name beside a binder that needs them (`Fejer`, `Parseval`,
-   `PartialSums`, `Periodic`, `PeriodicExtend`), left for the owner's
-   question on inner sections, which that decision answered: the
-   classical binders, and the binders naming such a definition, move onto
-   the declarations.
-3. The map rows that note "no `ExcludedMiddle`" outside section 25
+1. The map rows that note "no `ExcludedMiddle`" outside section 25
    (`grep -rn 'no .ExcludedMiddle.' docs/concept-map/`), each checked
    against its theorems' bindings on the cuts and reworded where a
    decision in `R` makes it false, as S25-7's fix did for section 25.
 
-*Done when* all three are: then this entry and the gap's sentence in
+*Done when* it is: then this entry and the gap's sentence in
 item 3 of [selecting-sources.md](process/selecting-sources.md) are
 deleted.
 

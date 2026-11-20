@@ -47,15 +47,10 @@ From Quince.Learning Require Import ExploreCommit MeasurableArgmax.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 Section Regret.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (mu : Fin (S k) -> R) (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
     (arm : nat -> Fin (S k)) (f : nat -> X -> R)
@@ -189,7 +184,7 @@ End Regret.
 
 Section CommitArgmax.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (mu : Fin (S k) -> R) (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
     (arm : nat -> Fin (S k)) (f : nat -> X -> R)
@@ -214,5 +209,3 @@ Section CommitArgmax.
   Qed.
 
 End CommitArgmax.
-
-End Classical.

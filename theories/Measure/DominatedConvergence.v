@@ -30,17 +30,12 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 Section Dominated.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Non-negative integrable functions *)
@@ -180,5 +175,3 @@ Section Dominated.
   Qed.
 
 End Dominated.
-
-End Classical.

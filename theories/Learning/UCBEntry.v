@@ -38,11 +38,6 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBLocal.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -77,7 +72,7 @@ Qed.
 
 Section Entry.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
     (hZ : IndependentRVSeq P Z)
@@ -192,7 +187,8 @@ End Entry.
 (** * 3. Examples *)
 
 (** No arm reads its [n]-th entry in [n] rounds. *)
-Example gt_ind_late {X : Type} (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat)
+Example gt_ind_late `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat)
   (delta : R) (n : nat) (i : Fin (S k)) (x : X)
   : gt_ind k Z enc delta n i n x = 0.
 Proof.
@@ -208,5 +204,3 @@ Proof.
   unfold table_off, below_bound. destruct (dec (i = i)) as [_ | ni]; [| elim (ni idpath)].
   destruct (dec (s < s)%nat) as [l | _]; [elim (lt_irrefl _ l) | reflexivity].
 Qed.
-
-End Classical.

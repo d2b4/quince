@@ -46,14 +46,9 @@ From Quince.Differential Require Import PicardMap PicardBounds.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PicardBall.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -142,13 +137,13 @@ Section PicardTime.
   Context {n : nat} (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M) (L0 : 0 ≤ L).
 
   (** The time [T₀]. *)
-  Definition picard_time : R
+  Definition picard_time `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := Rmin T (Rmin (delta / (of_nat n * M + 1)) (1 / (of_nat n * L + 1))).
 
-  Lemma picard_time_le : picard_time ≤ T.
+  Lemma picard_time_le `{lem : ExcludedMiddle} `{ua : Univalence} : picard_time ≤ T.
   Proof. exact (Rmin_l _ _). Qed.
 
-  Lemma picard_time_pos : 0 < picard_time.
+  Lemma picard_time_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < picard_time.
   Proof.
     pose proof (Rmult_le_pos _ _ (of_nat_nonneg (A := R) n) M0).
     pose proof (Rmult_le_pos _ _ (of_nat_nonneg (A := R) n) L0).
@@ -158,7 +153,8 @@ Section PicardTime.
   Qed.
 
   (** [N T₀ ≤ N (c / (N + 1)) < c] for [0 ≤ N] and [0 < c]. *)
-  Lemma picard_time_scaled (N c : R) (N0 : 0 ≤ N) (c0 : 0 < c) (h : picard_time ≤ c / (N + 1))
+  Lemma picard_time_scaled `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N c : R) (N0 : 0 ≤ N) (c0 : 0 < c) (h : picard_time ≤ c / (N + 1))
     : N * picard_time < c.
   Proof.
     assert (k1 : N * picard_time ≤ N * (c / (N + 1))) by exact (Rmult_le_compat_l _ _ _ N0 h).
@@ -169,7 +165,7 @@ Section PicardTime.
     linarith.
   Qed.
 
-  Lemma picard_time_ball : of_nat n * (M * picard_time) ≤ delta.
+  Lemma picard_time_ball `{lem : ExcludedMiddle} `{ua : Univalence} : of_nat n * (M * picard_time) ≤ delta.
   Proof.
     rewrite Rmult_assoc.
     refine (Rlt_le_incl _ _ (picard_time_scaled _ _ _ delta0 _)).
@@ -177,7 +173,7 @@ Section PicardTime.
     - exact (Rle_trans _ _ _ (Rmin_r _ _) (Rmin_l _ _)).
   Qed.
 
-  Lemma picard_time_contraction : of_nat n * (L * picard_time) < 1.
+  Lemma picard_time_contraction `{lem : ExcludedMiddle} `{ua : Univalence} : of_nat n * (L * picard_time) < 1.
   Proof.
     rewrite Rmult_assoc.
     refine (picard_time_scaled _ _ (Rmult_le_pos _ _ (of_nat_nonneg n) L0) Rlt_0_1 _).
@@ -191,7 +187,7 @@ End PicardTime.
     in [B̄_δ (x₀)]. It differs from the theorem in three ways: [T₀] is [picard_time], smaller
     than his [min {T, δ / M}], so that [n L T₀ < 1]; [f] is continuous on all of [R × Rⁿ], his
     case [U = Rⁿ⁺¹]; and only the interval forward of [t₀] is treated. *)
-Theorem picard_lindelof `{Funext} {n : nat}
+Theorem picard_lindelof `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)
   (L0 : 0 ≤ L)
@@ -220,13 +216,12 @@ Qed.
 
 (** * 4. Examples *)
 
-Example picard_center_at `{Funext} {n : nat} (a b : R) (x0 : fvec (R := R) n)
+Example picard_center_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (a b : R) (x0 : fvec (R := R) n)
   (t : {s : R & closed_interval a b s})
   : picard_center a b x0 t = x0
   := idpath.
 
-Example picard_time_at (T delta M L : R)
+Example picard_time_at `{lem : ExcludedMiddle} `{ua : Univalence} (T delta M L : R)
   : picard_time (n := 0) T delta M L = Rmin T (Rmin (delta / (of_nat 0 * M + 1)) (1 / (of_nat 0 * L + 1)))
   := idpath.
-
-End Classical.

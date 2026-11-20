@@ -47,11 +47,6 @@ From Quince.Learning Require Import FiniteAgnostic Symmetrisation GhostSigns.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -61,7 +56,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Sequences.
 
-  Context {Z : Type} `{IsSigmaAlgebra Z}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {Z : Type} `{IsSigmaAlgebra Z}
     (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
     (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
     (r : nat -> R) (hr : forall i, (0 ≤ r i) * (r i ≤ 1)).
@@ -166,7 +161,7 @@ End Sequences.
 
 Section Concentration.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z)
     (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
@@ -200,5 +195,3 @@ Section Concentration.
   Qed.
 
 End Concentration.
-
-End Classical.

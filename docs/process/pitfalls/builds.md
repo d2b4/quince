@@ -81,3 +81,16 @@ is written and when to add one.
   `Measure/Fubini` imports `IteratedIntegrable`, on their second lines). List them with
   `git grep -lw Name -- 'theories/*.v'` and read each hit; a scratch compile reporting
   "makes inconsistent assumptions over library" names one missed (2026-11-19).
+- A `.vo` older than its source does not mean the file failed to build: dune
+  keys its cache on content, so a source put back to a version it already
+  built gets no new `.vo`, and a timestamp check lists it as unbuilt. Ask
+  dune instead: build the files alone and read the errors, and send
+  dune's errors to a log with `> LOG 2>&1` (not `2>&1 > LOG`, which
+  leaves them on the terminal) (2026-11-19).
+- In the classical-block rewrite, an error inside an inner `Context` is
+  printed as `UNDEFINED EVARS` or "Could not find an instance … ?lem"
+  at the whole `Context` command, not at the binder; under
+  `hierarchy_scope` almost any binder over `R` needs `lem` and `ua`
+  (`0`, minus, `Rabs`, the order go through `R_structure`).
+  `scripts/dissolve_classical.py from-log` reads these and binds the
+  hypotheses in the section's `Context` (2026-11-19).

@@ -32,17 +32,12 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 Section Decomposition.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
     (hmu : mu ⊤ <> infty) (hnu : nu ⊤ <> infty).
 
@@ -212,12 +207,10 @@ End Decomposition.
 
 (** * 2. Examples *)
 
-Example vn_ratio_zero {X : Type} (x : X)
+Example vn_ratio_zero `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} (x : X)
   : vn_ratio (fun _ : X => 0) x = 0.
 Proof. unfold vn_ratio. cring_paths. Qed.
 
-Example vn_left_zero {X : Type} (W : X -> HProp) (n : nat) (x : X)
+Example vn_left_zero `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} (W : X -> HProp) (n : nat) (x : X)
   : vn_left (fun _ : X => 0) W n x = rind W x.
 Proof. unfold vn_left. rewrite pow_S. cring_paths. Qed.
-
-End Classical.
