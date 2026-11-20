@@ -10,9 +10,6 @@
     as types, by a map fixing the rationals. The map preserves addition,
     since a rational lies below a sum exactly when it splits into one
     below each summand (ArchimedeanRationals.v, [of_Q_lt_plus_iff]).
-    That it preserves multiplication, and is the only order-preserving
-    ring map, is the rest of the section 2 row "Reals, constructed
-    (g)".
 
     Original. The statement list is Mathlib's (at the commit the ledger
     pins) Algebra/Order/CompleteField.lean: [cutMap], [cutMap_nonempty],

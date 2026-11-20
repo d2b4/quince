@@ -120,4 +120,59 @@ backlog, and until then this gap is blocked.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S16-12: imports the files do not use, in `Tensor/` and `Analysis/GradientProduct`.**
+- 30 imports in 15 files: `Tensor/Backprop` imports
+  `Analysis/FrechetDerivative`; `ExteriorLift` imports
+  `Algebra/QuotientRing`, `Algebra/AlgebraOver` and
+  `Tensor/MultilinearExpand`; `ExteriorPowerRec` imports
+  `Algebra/KernelImage` and `LinearAlgebra/LinearMap`; `ExteriorTop`
+  imports `Algebra/RingHom`, `Algebra/AlgebraOver`, `Tensor/Multilinear`
+  and `Tensor/AlternatingDet`; `HessianArray` imports
+  `Analysis/Derivatives` and `Analysis/DirectionalDerivative`;
+  `HigherDerivative` imports `Hierarchy/Orders`,
+  `Analysis/FrechetDerivative`, `Analysis/DirectionalDerivative`,
+  `Tensor/TensorArray` and `Tensor/MultilinearExpand`;
+  `IteratedDirectional` imports `Hierarchy/Orders` and
+  `Analysis/FrechetDerivative`; `StochasticGraph` imports
+  `Hierarchy/Orders`; `TensorAlgebra` imports `Algebra/Submodule`;
+  `TensorUniversal` imports `Hierarchy/Monoid` and
+  `LinearAlgebra/LinearMap`; `VectorJacobian` imports `Analysis/Exp`;
+  `Wedge` imports `Hierarchy/Group`; `WedgeOne` imports
+  `Hierarchy/Monoid`, `Hierarchy/Ring` and `Hierarchy/FinEquiv`;
+  `WedgeOneLast` imports `Hierarchy/FinNat`; `Analysis/GradientProduct`
+  imports `Analysis/FrechetDerivative`. (`Wedge`, `WedgeOne` and
+  `WedgeOneLast` are section 24's rows' files, in the same directory.)
+- Each file compiles with its list removed, against the built tree; its
+  `.glob` references none of the modules; `Print` of every declaration
+  of the file under `Set Printing All`, from a file that `Require`s it
+  without importing anything, names no constant of these modules, so no
+  instance of theirs is used either; none of them declares a global
+  notation or tactic, or re-exports another module.
+- Nothing builds on the imports; the fix gains files that name only what
+  they use (decisions, item 8 of 2026-11-18 (late)). Every file has fewer
+  than 100 importers (`Wedge` the most, 97).
+- *Fix (one batch):* drop the imports, and add them to any file further
+  up that relied on them; the full build is the check.
+
+**S16-13: `Tensor/TensorArray` imports `Hierarchy/Monoid`, which it does not use.**
+- Tested as S16-12's files were. 152 files import `TensorArray`.
+- *Fix:* Waits: `Tensor/TensorArray`. Drop the import.
+
+**S16-14: `Tensor/IteratedPartials` imports `Hierarchy/Orders`, which it does not use.**
+- Tested as S16-12's files were. 122 files import `IteratedPartials`.
+- *Fix:* Waits: `Tensor/IteratedPartials`. Drop the import.
+
+**S16-15: `Analysis/OpenVec` imports `Hierarchy/Orders`, which it does not use.**
+- Tested as S16-12's files were; row (b′) names the file. 178 files
+  import `OpenVec`.
+- *Fix:* Waits: `Analysis/OpenVec`. Drop the import.
+
+**S16-16: `Analysis/PartialIncrement` imports `Analysis/Continuity`, which it does not use.**
+- Tested as S16-12's files were; row (b′) names the file
+  (`rpartial_local`). 203 files import `PartialIncrement`.
+- *Fix:* Waits: `Analysis/PartialIncrement`. Drop the import.
+
+**S16-17: `Algebra/Transpositions` imports `Hierarchy/Operations`, `Monoid` and `AlgebraStructures`, which it does not use.**
+- Tested as S16-12's files were; row (a) of the top exterior power
+  names the file. 106 files import `Transpositions`.
+- *Fix:* Waits: `Algebra/Transpositions`. Drop the three imports.

@@ -612,3 +612,10 @@ folds it removes the line.
   first target: 573 of the 956 files importing `Reals/Order` name none
   of its four declarations (`Rlt_neq`, `Rlt_neq_neg`, `Rle_of_eq`,
   `R_decpaths`), and it declares no instance, notation or hint.
+  Section 16's files are tested (S16-12 to S16-17). A test that also
+  meets the owner's rule for instances: `Print` every declaration of the
+  file under `Set Printing All` from a scratch file that `Require`s it
+  and imports nothing, so each constant prints with its module, and grep
+  for the candidate module's name; it cannot see a notation, so a module
+  of notations (`Hierarchy/Notations`) or a re-exporting one
+  (`ListTheory`, `FinSets`, `FiniteTypes`) stays out of such a list.
