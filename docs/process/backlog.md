@@ -399,7 +399,7 @@ maintain status columns. Pitfalls met while proving are in
   `docs/concept-map/05-analysis.md`, the duplication formula for complex
   `s`, is blocked with (b4b) and (d3): the real proof goes through
   Bohr–Mollerup, which has no complex form, and continuation from the
-  reals needs `Γ` holomorphic on `Re s > 0` ((b4a2)). By the owner's
+  reals needs `Γ` holomorphic on `Re s > 0` ((b4a2), landed 2026-11-19). By the owner's
   decision of 2026-11-19 it stays blocked until (b4b) lands.
 - 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
   118, after header-only edits to 17 `theories/Numbers/` files (batch

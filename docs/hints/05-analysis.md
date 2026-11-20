@@ -1573,8 +1573,8 @@ the repository.
 
 ## The Gamma function (b4a)
 
-Ready, in two sessions, (b4a1) and (b4a2); (b4a1a) landed on 2026-11-18,
-(b4a1b) on 2026-11-19, and (b4a2) remains (see "Split" below). This row is the fact that
+Landed, in two sessions, (b4a1) and (b4a2); (b4a1a) on 2026-11-18,
+(b4a1b) and (b4a2) on 2026-11-19 (see "Split" below). This row is the fact that
 (b4b), (c2c) and the last three parts of (d3) wait on: `Γ` is holomorphic
 on `Re s > 0`, with `Γ' (s) = ∫₀^∞ tˢ⁻¹ ln t · e⁻ᵗ dt`. Flajolet and
 Sedgewick's appendix B.3 (p. 744) continues `Γ` from that half-plane and
@@ -2109,7 +2109,14 @@ are this row.
   (`C_infinite_sum_Re`, `Rabs_Re_le`), and `|w|ᵏ⁺² / (k + 2)! ≤
   |w|² |w|ᵏ / k!`; a constant `2` in the bound is harmless downstream.
 - (b4a2): lemmas 12–20; F1. FS (10), p. 744, for the integral.
-  Lands `Complex/CGammaDerivative`.
+  Landed on 2026-11-19 as `Complex/CGammaIntegrand` (12–16, with
+  `euler_log_C` built from its parts and `euler_log_C_eq` giving the
+  hint's form) and `Complex/CGammaDerivative` (17–20). Lemma 17 on
+  `(0, 1]` takes any `e > 0` with `|h| ≤ 2 e` and bounds by the real
+  integrand at `a − 4 e`; `quarter_below` supplies `e` with `4 e < a`.
+  The halves of `Γ` are total maps `gamma_C_head` (`0` where
+  `Re s ≤ 0`) and `gamma_C_tail`, differentiated separately and summed
+  on the ball of radius `Re s`, where `gamma_C_ext_split` holds.
 - (b4b1): lemmas 21–25; F2, F3. FS p. 744, S3, first half.
   Lands `Complex/CGammaAll`.
 - (b4b2): lemmas 26–28; F4, F5, F6. FS p. 744, S3, second half.
