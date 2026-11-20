@@ -186,6 +186,12 @@ folds it removes the line.
   Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
   sampling with a `log n` factor. Row (b), the far target over it,
   waits for it.
+- 2026-11-20: Kripke semantics (e), section 19, is blocked. It needs
+  Forster, Kirst and Wehr's Lemma 61 (`L`'s halting problem reduces to
+  `⊢c` through PCP) and Lemma 63 (`⊢` is `L`-enumerable), pp. 21-22.
+  No row defines PCP or a reduction to it, and the hint for
+  Incompleteness (e4e6d) records the same missing chain
+  (`Halt ⪯ PCP`, from works not stored).
 - 2026-10-31: Hyperdoctrines (g2h2), the tripos-to-topos construction,
   is blocked: `Topos` asks for `Pullbacks` of every cospan of classes
   in `partial_setoid_precategory`, and `ps_pullback` of

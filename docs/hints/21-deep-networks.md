@@ -2491,6 +2491,14 @@ steps 1–4 with these differences:
 For (b), `ttt_weight` at `W0 = 0` reduces each summand by
 `matrix_apply_mat_zero`; then `outer_sum_attn`.
 
+**Landed (2026-11-20), (b).** `DeepLearning/TestTimeTraining` defines
+the loss `ttt_loss` of Equation 4 and its gradient `ttt_grad`, which
+`ttt_loss_grad` proves from `sq_loss_grad` and `grad_scal 2`. Batch
+gradient descent `ttt_weight` is the recursion of Equation 6 (every
+gradient at `W0`), not the closed sum. `ttt_weight_zero` gives the
+weight as a sum of outer products, and `ttt_linear_attn` follows by
+`outer_sum_attn`. `/ 2` needs `ExcludedMiddle` for the reals' inverse.
+
 **Checked against.** Irie et al. pp. 2–3, Sun et al. p. 10, Wang, Shi
 and Fox pp. 12–13 (text extracted from the PDFs); the statements
 typechecked at `1d100d5`, with proofs `Admitted`.
