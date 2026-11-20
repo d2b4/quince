@@ -552,6 +552,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/IvpTwoSided.v` | original over `Differential/PicardDependence`, `PicardGlobal`; Teschl, Theorem 2.8, (2.40), p. 43 [144] |
 | `theories/Differential/Flow.v` | original over `Differential/PicardGlobal`, `IvpTwoSided`; Teschl, section 6.2, (6.8)–(6.11), pp. 189–190 [145] |
 | `theories/Differential/LieBracket.v` | original over `Differential/VectorField`, `Atlas`, `Tangent`; Michor (2008), author's PDF, 3.4 and its Theorem, pp. 22–23 [146] |
+| `theories/Differential/CurveNormBound.v` | original over `Analysis/PowerIncrement`, `Topology/InnerNorm`; for Teschl, Theorem 2.2, p. 38 [147] |
+| `theories/Differential/BallRetract.v` | original over `Topology/InnerNorm`, `Reals/MinMax`; for Teschl, Theorem 2.2, p. 38 [148] |
+| `theories/Differential/PicardBox.v` | original over `Differential/PicardGlobal`, `CurveNormBound`, `BallRetract`; Teschl, Theorem 2.2, p. 38 [149] |
 
 Notes:
 
@@ -701,3 +704,6 @@ Notes:
 144. (Teschl, author's preliminary version, section 2.4, Theorem 2.8, (2.40), p. 43, rendered 2026-11-20: the case `f = g`, `x₀ = y₀`, for `f` Lipschitz on all of `[a, b] × Rⁿ`, with uniqueness on both sides of `t₀` and no exponential bound; the part before `t₀` by reflecting time, as Teschl's remark after Theorem 6.1, p. 190, replaces `f` by `-f`.)
 145. (Teschl, author's preliminary version, section 6.2, (6.8)–(6.11) and Theorem 6.1, p. 189, and the remark after it, p. 190, rendered 2026-11-20. `M = Rⁿ` and `f` Lipschitz on all of it, in place of `f ∈ Cᵏ(M, Rⁿ)`, `k ≥ 1` (p. 188), so `I_x = R` and `W = R × Rⁿ`; the openness of `W` and the smoothness of `Φ` are not proved.)
 146. (Michor, *Topics in Differential Geometry* (2008), author's PDF, 3.4, pp. 22–23, rendered 2026-11-20. The bracket on Quince's vector fields, which are derivations of the smooth functions (`VectorField`, Michor's 3.3); the Theorem's four properties as stated, `−[Y, X]` as `vector_field_neg`, `(Y f) X` as `vector_field_mult`. The chart formula of 3.4 is not proved.)
+147. (Teschl, author's preliminary version, Theorem 2.2, p. 38, rendered 2026-11-20, whose solution stays in `B̄_δ(x₀)` for `T₀ ≤ δ/M`: that needs `‖x(t) − x₀‖ ≤ M |t − t₀|` without the factor `n` of the coordinatewise integral. Proved here from `‖X'‖ ≤ φ'` by Cauchy–Schwarz on `s ↦ ⟨v, X s⟩`, with no integral; the sharp bound `‖∫ g‖ ≤ |∫ ‖g‖|` (the hint's L6) is a corollary.)
+148. (The radial retraction `x₀ + (δ / max(δ, ‖y − x₀‖)) (y − x₀)` onto `B̄_δ(x₀)`, `2`-Lipschitz by cases on `‖y − x₀‖`, `‖z − x₀‖` against `δ`; written for Teschl's Theorem 2.2, p. 38, whose field is given on a box only. Teschl does not use a retraction: his contraction runs in the closed ball of `C([t₀, t₀ + T₀], Rⁿ)`.)
+149. (Teschl, author's preliminary version, Theorem 2.2, second paragraph, p. 38, rendered 2026-11-20: on `[c, d] × B̄_δ(x₀)` with `c ≤ t₀ ≤ d`, `M (d − t₀) ≤ δ` and `M (t₀ − c) ≤ δ`, forward and backward at once; `M` any bound of `|f|` on the box, not its maximum; continuity asked at the points of the box. The two corollaries take `T₀ = min {T, δ/M}` forward and backward, for `M > 0`. Teschl's proof needs `T₀ < 1/L`, removed in his section 2.3; here Corollary 2.6 (`PicardGlobal.picard_global`) is applied to the field read through `clamp` and the retraction.)

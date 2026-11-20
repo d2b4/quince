@@ -2960,6 +2960,15 @@ manifolds (d4) (`VectorField`).
    - Forward existence: `PicardLindelof.picard_lindelof`, with the
      Lipschitz bound from `MeanValueIneq.lipschitz_near` on a closed ball
      inside `Vc i`.
+     (2026-11-20: `picard_lindelof` needs `f` continuous on all of
+     `R × Rⁿ`, which the chart field is not; use section 23's
+     `PicardBox.picard_lindelof_box`, which reads `f` on a box only and is
+     two-sided, so the reversal below is not needed for existence, and
+     (g2a3) for uniqueness near a point. The coefficients of `X` in a chart
+     are not shown smooth anywhere yet: `vector_field_chart` is pointwise.
+     Without a bump equal to `1` near a point, `X(Yⱼ) = (yⱼ − cⱼ) X β + β aⱼ`
+     for `Yⱼ = β (yⱼ − cⱼ)` gives `aⱼ` as a quotient by `β`, Lipschitz
+     where `β ≥ β(c)/2`.)
    - Backward time: solve for `−X` forward and reverse. At `0` both
      one-sided derivatives equal `X(p)`, so the glued curve is derivable.
      This avoids section 23's backward row (g2a).

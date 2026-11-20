@@ -3186,6 +3186,19 @@ For (g4): a field Lipschitz on `R × Rⁿ` has solutions on every `[-T, T]` by
 `t₀` as well; `ivp_unique_lipschitz` is forward only, so (g4) needs the
 reflection of (g2a3)'s L28 (or a backward copy of `ivp_unique_lipschitz`).
 
+**Landed (g2a2), 2026-11-20.** `Differential/CurveNormBound`:
+`curve_increment_norm_le` (`‖X'‖ ≤ φ'` on `[u, w]` gives
+`‖X w - X u‖ ≤ φ w - φ u`, by `PowerIncrement.increment_le_deriv` on
+`s ↦ ⟨v, X s⟩` with `v = X w - X u`, no integral), `curve_norm_lipschitz`
+(`M |t - t₀|`, either side) and L6 as `integral_vec_norm_le`.
+`Differential/BallRetract`: L16–L19 with the scale
+`retract_scale δ a = δ / Rmax δ a` and its lemmas; the hint's
+`ball_retract_center` is an Example. `Differential/PicardBox`: L15, L20–L24
+(`box_field f c d x₀ δ` takes `x₀`, `δ` as arguments), L25
+`picard_lindelof_box`, which applies `picard_global` to the box field (so no
+`T₀ < 1/L` and no integral: the box bound is `curve_norm_lipschitz`), L26–L27,
+and `picard_lindelof_teschl_back` for `[t₀ − T₀, t₀]`. All `Qed`.
+
 **Landed (g4), 2026-11-20.** `Differential/IvpTwoSided`: `reflect_field f t y
 = -f (-t) y` (reflection about `0`, not about `t₀` as L30 plans),
 `solves_ivp_on_forward` (restriction to `[t₀, b]`), `solves_ivp_reflect`
