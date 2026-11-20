@@ -6,8 +6,8 @@
     apart by at most [γ] times their sup distance, so it is a
     contraction for Topology/SupMetric's complete metric. The long-term
     value of [σ] is a fixed point of it (Mdp's one-step recursion), so
-    under [Funext] it is the only fixed point and the Banach fixed point,
-    and the iterates of the operator from any value function converge to
+    it is the only fixed point and the Banach fixed point, and the
+    iterates of the operator from any value function converge to
     it uniformly (policy evaluation). The operator is monotone. Example:
     for one state paid [r] at every step it is [W ↦ r + γ W].
 

@@ -64,7 +64,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiDeriv.v` | original over `Analysis/MultiCauchyProduct`, `ChainRule` (the family `∂_i a` by recursion on `n`; the derivative of one degree part along a coordinate line) [134] |
 | `theories/Analysis/MultiPartial.v` | original over `Analysis/MultiDeriv`, `UniformDerivative`, `UniformConvergence` (the sum of `∂_i a` is `rpartial` of the sum on the diamond, under `ExcludedMiddle` and `Funext`) [134] |
 | `theories/Analysis/PsIdentity.v` | original over `Analysis/Radius`, `PowerSeriesTerms` (one variable, zeros tending to `0`; on the cuts under `ExcludedMiddle`) [135] |
-| `theories/Analysis/MultiIdentity.v` | original over `Analysis/MultiPowerSeries`, `PsIdentity` (G2, along lines; under `Funext`) [135] |
+| `theories/Analysis/MultiIdentity.v` | original over `Analysis/MultiPowerSeries`, `PsIdentity` (G2, along lines; on the cuts under `ExcludedMiddle`) [135] |
 | `theories/Analysis/MultiPower.v` | original over `Analysis/MultiCauchyProduct` (powers `a^k`, `g^β`; order, locality, majorants) [136] |
 | `theories/Analysis/MultiSubst.v` | original over `Analysis/MultiPower`, `MultiMajorant` (the composite family `a ∘ g`) [136] |
 | `theories/Analysis/MultiDelta.v` | original over `Analysis/MultiPower`, `MultiSubst` (monomial families `mdelta`; products and powers of monomials) [137] |
@@ -170,7 +170,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/GammaHalfInt.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `GammaHalf`, under `ExcludedMiddle` [61] |
 | `theories/Analysis/Stirling.v` | original over `Analysis/StirlingSequence` and `GammaHalfInt`, under `ExcludedMiddle` [61] |
 | `theories/Analysis/LnRatioBounds.v` | original over `Analysis/LnDerivative`, `Reciprocal` and `MeanValue`, the bounds under `ExcludedMiddle` [132] |
-| `theories/Analysis/StirlingError.v` | original over `Analysis/LnRatioBounds`, `LnBounds`, `StirlingSequence`, `Stirling`, `GaussFormula` and `GammaChordBounds`, under `ExcludedMiddle` and `Funext` [132] |
+| `theories/Analysis/StirlingError.v` | original over `Analysis/LnRatioBounds`, `LnBounds`, `StirlingSequence`, `Stirling`, `GaussFormula` and `GammaChordBounds`, on the cuts under `ExcludedMiddle` [132] |
 | `theories/Analysis/BetaReal.v` | original over `Analysis/ImproperPower` and `ImproperLeft`, under `ExcludedMiddle` [74] |
 | `theories/Analysis/BetaRecurrence.v` | original over `Analysis/BetaReal`, `ImproperPower` and `ImproperShift`, under `ExcludedMiddle` [75] |
 | `theories/Analysis/BetaGamma.v` | original over `Analysis/BetaRecurrence`, `GammaConvex`, `BohrMollerup` and `GammaHalf`, under `ExcludedMiddle` [76] |

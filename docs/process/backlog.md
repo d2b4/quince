@@ -50,6 +50,13 @@ folds it removes the line.
 
 ## Open work
 
+- 2026-11-20: after S15-18, some of the about 200 places in the map's
+  sections, the ledger and `theories/` headers that say a result is
+  "under `Funext`" may describe a file whose declarations now take
+  `Univalence` instead (S15-19 fixed sections 5 and 15 and the ledgers
+  of `Analysis/MultiIdentity` and `StirlingError`). Check one against
+  `About` when a batch touches its file; `grep -rn 'under .Funext'`
+  lists them.
 - 2026-11-18: optional (owner, 2026-11-18, the split request, item 6):
   the out-of-memory instance searches of `Statistics/MLENormal`,
   `BetaLaw` and `GammaLaw` may come from search unfolding the

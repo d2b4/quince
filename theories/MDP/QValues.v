@@ -8,8 +8,8 @@
     Q-function. A Q-function is a real function on the state-action
     pairs; the Bellman operator on Q-functions takes the action value
     against the value function [s ↦ max_a Q(s, a)], and it is a
-    γ-contraction for Topology/SupMetric's metric on the pairs. Under
-    [Funext] its one fixed point, the optimal Q-function, is the action
+    γ-contraction for Topology/SupMetric's metric on the pairs. Its one
+    fixed point, the optimal Q-function, is the action
     value against the optimal value; its maximum over the actions is the
     optimal value; a rule taking at every state an action maximal for it
     is optimal; and Q-value iteration converges to it. Example: with one

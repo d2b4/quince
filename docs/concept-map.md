@@ -23,6 +23,11 @@ built on Coquelicot, so a session restates them over Quince's reals and
 hierarchy, with `ExcludedMiddle` bound where they need it
 ([proofs.md](standards/proofs.md), "What a theorem may assume").
 
+The cuts' ring and order instances take `Univalence`, so most results
+over the reals take it, and with it `Funext`, which it gives. A row
+over the reals names only the other classes its files bind, such as
+`ExcludedMiddle` or `HasTrChoice 0 nat`.
+
 A row's Sources cell names the node's upstream sources and the Quince
 files it landed in. It does not list declarations: the files hold them,
 and the ledger records each file's origin. Planning reads this map
@@ -141,20 +146,4 @@ what does not fit goes to the owner.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S15-19: map rows and headers on `Funext` and `Univalence` that the files no longer match.**
-- Section 15's rows Markov decision processes (a), (b1), (b3) and (c)
-  say some results are "also under `Funext`" (or "under `ExcludedMiddle`
-  and `Funext`"), and the headers of `MDP/BellmanPolicy`, `BellmanOptimal`
-  and `QValues` say "under [Funext]"; every theorem of those files takes
-  `Univalence`. Of the section's 84 present rows, 57 name `ExcludedMiddle`
-  (or, for mass functions (a), "no `ExcludedMiddle`") and not
-  `Univalence` while their files' theorems bind it, and 21 others
-  name it. Section 5's `MultiIdentity` "(under `Funext`)" and "with
-  `Funext` for Gauss's formula" are of the same kind.
-- Nothing builds on the notes; the fix gains rows that say what the files
-  take.
-- *Fix (one batch):* add to the map's preamble that results over the reals
-  take `Univalence` through the cuts, so that a row names the other
-  classes; delete the `Funext` and `Univalence` clauses of section 15's
-  and section 5's rows that it covers, and the three headers' `[Funext]`
-  sentences, checking each against `About` of the files' theorems.
+None open.

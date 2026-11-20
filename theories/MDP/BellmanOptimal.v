@@ -6,8 +6,8 @@
     [s] by [a], and the optimal Bellman operator takes its maximum over
     the actions (Analysis/FiniteArgmax's [amax]). It is above the
     Bellman operator of every decision rule, monotone, and a
-    γ-contraction for Topology/SupMetric's complete metric, so under
-    [Funext] it has one fixed point, the optimal value, and value
+    γ-contraction for Topology/SupMetric's complete metric, so it has
+    one fixed point, the optimal value, and value
     iteration (iterating the operator from any value function)
     converges to it uniformly. Example: with one state and one action
     paid [r] it is [W ↦ r + γ W].
