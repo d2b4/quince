@@ -25,11 +25,9 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
-From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
-  MeasurableExtended Measure Integral IntegralAdditive IntegralScaling MeasurableReal Integrable
-  IntegralLinear LpIntegrable LebesgueBorel IntegralTranslate IntegralDilate DominatedConvergence
-  TranslateContinuous ProductSigma ProductMeasure ProductSigmaFinite Tonelli Fubini LebesgueVec
-  LinearChange ComplexFubini ShearedPlane.
+From Quince.Measure Require Import MeasurableMap Borel MeasurableExtended MeasurableReal
+  Integrable IntegralLinear LpIntegrable LebesgueBorel IntegralTranslate DominatedConvergence
+  TranslateContinuous ProductSigma ProductMeasure Fubini LebesgueVec ComplexFubini ShearedPlane.
 
 Local Open Scope hierarchy_scope.
 
