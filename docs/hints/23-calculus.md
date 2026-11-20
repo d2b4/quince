@@ -3698,7 +3698,8 @@ scratch file outside the repository.
 Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b2a)" note).
 Teschl's Theorem 2.9 is the map's row (g3b4a), landed in
 `Differential/DependenceTwoSided` and `FlowLocal` (`flow_local`, L6 below);
-(g3b4b) to (g3b4e) are left, and L5 moved to (g3b4b), which uses it.
+(g3b4b) landed in `Differential/FieldMap` and `FieldLipschitz` (L1, L2, L5);
+(g3b4c) to (g3b4e) are left.
 
 **Statements.**
 
@@ -3827,7 +3828,9 @@ Test of (2.44), by hand: on `R`, `f (x) = x` (`L = 1`), `φ (t, s, x) = x e^{t -
   `Analysis/OpenVec.IsOpenVec`, `Differential/MeanValueIneq.lipschitz_near`,
   `Differential/FDerivEuclid.fderiv_iff_deriv`.
 
-Missing: L1–L5 and L7.
+Missing: L3, L4 and L7. L1 is `FieldMap.field_map`; L2 is not defined, since
+`time_point t y` is `fin_snoc y t` (Hierarchy/FinSnoc); L5 is
+`FieldMap.isopenregion_of_isopenvec`.
 
 **Obstacles.**
 
@@ -3848,7 +3851,12 @@ Missing: L1–L5 and L7.
   inside `U`, and (2.44) as `flow_estimate`, through (2.43) from `s'`
   (`dependence_two_sided`) in place of Teschl's Gronwall step.
 - (g3b4b) L5, and `C¹` gives the hypotheses of (g2a) and of `LinearizeAlong`:
-  Problem 2.5, pp. 38–39; (2.52), p. 47.
+  Problem 2.5, pp. 38–39; (2.52), p. 47. Landed: `FieldLipschitz.c1_field_hypotheses`
+  (open region, continuity, `IsLocallyLipschitzField` through a compact box and
+  `matrix_bound_on_box`), and `FieldMap.deriv_x_of_c1`, `∂f/∂x (t, y) v = D(y, t)(v, 0)`
+  with the rows of `D` continuous on `U`. `LinearizeAlong`'s `IsContinuousDeriv` is a
+  continuity in operator norm on all of `R × Rⁿ`; it is left to (g3b4c), for the
+  globalized field, from the rows (`LipschitzC1.matrix_apply_norm_le` bounds `‖A v‖`).
 - (g3b4c) The derivative in `x` of the local flow, two-sided: proof of
   Theorem 2.10, pp. 46–47. Needs (g3b3).
 - (g3b4d) Joint continuity of `∂φ/∂x` and of `∂ₜφ`. Needs (g3a2).

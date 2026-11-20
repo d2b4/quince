@@ -42,24 +42,22 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance isinnerproduct_dot.
 
-Section LipschitzC1.
+(** * 1. A bound on the derivative near a point *)
 
-  Context `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}.
+Section Bounds.
 
-  Local Notation V := (fvec (R := R) n).
-  Local Notation nV := (inner_norm (dot (n := n))).
-
-  (** * 1. A bound on the derivative near a point *)
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {m p : nat}.
 
   (** [matrix_bound A ≤ B] gives [‖A v‖ ≤ √B ‖v‖]. *)
-  Lemma matrix_apply_norm_le (A : matrix (R := R) n n) (B : R) (B0 : 0 ≤ B)
-      (hB : matrix_bound A ≤ B) (v : V)
-    : nV (matrix_apply A v) ≤ sqrt B * nV v.
+  Lemma matrix_apply_norm_le (A : matrix (R := R) m p) (B : R) (B0 : 0 ≤ B)
+      (hB : matrix_bound A ≤ B) (v : fvec (R := R) p)
+    : inner_norm dot (matrix_apply A v) ≤ sqrt B * inner_norm dot v.
   Proof.
     pose proof (sqrt_pos B) as ps. pose proof (inner_norm_nonneg dot v) as nv.
     apply le_of_square_le.
     - exact (Rmult_le_pos _ _ ps nv).
-    - assert (e : sqrt B * nV v * (sqrt B * nV v) = (sqrt B * sqrt B) * (nV v * nV v))
+    - assert (e : sqrt B * inner_norm dot v * (sqrt B * inner_norm dot v)
+                  = (sqrt B * sqrt B) * (inner_norm dot v * inner_norm dot v))
         by cring_paths.
       rewrite e, (sqrt_sqrt B B0), !dot_norm_square.
       refine (Rle_trans _ _ _ (matrix_apply_bound A v) _).
@@ -67,16 +65,16 @@ Section LipschitzC1.
   Qed.
 
   (** Rows continuous at [x₀] keep [matrix_bound (D z)] below a fixed [B] near [x₀]. *)
-  Lemma rows_bounded_near (D : V -> matrix (R := R) n n) (x0 : V)
+  Lemma rows_bounded_near (D : fvec (R := R) p -> matrix (R := R) m p) (x0 : fvec (R := R) p)
       (hc : forall i, continuous_at_vec (fun z => D z i) x0)
     : merely {q : R & prod (0 < q)
                 (forall z, dot (z - x0) (z - x0) < q
-                 -> matrix_bound (D z) ≤ sum_fin n (fun i => 2 + 2 * dot (D x0 i) (D x0 i)))}.
+                 -> matrix_bound (D z) ≤ sum_fin m (fun i => 2 + 2 * dot (D x0 i) (D x0 i)))}.
   Proof.
     pose proof (finite_choice _ (fun _ => tt) (fun i => hc i 1 Rlt_0_1)) as hd.
     strip_truncations. apply tr.
-    destruct (fin_common_radius n (fun i => (hd i).1) (fun i => fst (hd i).2)) as [q [pq hq]].
-    refine (q; (pq, fun z hz => sum_fin_le n _ _ (fun i => _))).
+    destruct (fin_common_radius m (fun i => (hd i).1) (fun i => fst (hd i).2)) as [q [pq hq]].
+    refine (q; (pq, fun z hz => sum_fin_le m _ _ (fun i => _))).
     assert (ez : x0 + (z - x0) = z).
     { apply path_forall; intro k. change (x0 k + (z k + - x0 k) = z k). cring_paths. }
     pose proof (snd (hd i).2 (z - x0) (Rlt_le_trans _ _ _ hz (hq i))) as k.
@@ -89,6 +87,15 @@ Section LipschitzC1.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ _ (Rlt_le_incl _ _ k)) _);
       [linarith | right; cring_paths].
   Qed.
+
+End Bounds.
+
+Section LipschitzC1.
+
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}.
+
+  Local Notation V := (fvec (R := R) n).
+  Local Notation nV := (inner_norm (dot (n := n))).
 
   (** * 2. The Lipschitz bound on a ball *)
 
