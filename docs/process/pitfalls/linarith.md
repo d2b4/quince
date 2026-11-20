@@ -3,33 +3,35 @@
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
-- `linarith`, "no certificate", on a fact or goal that is an order fact only
-  up to conversion. It does not read these as `<` or `≤`: `na : Rlt a 0` from a
-  `destruct` on `a ≤ 0`, and a goal such as `lower cut_zero q`, take `change (a
-  < 0) in na` or `change (q < 0)`; the beta-redex `pose proof t.2` gives for `t
-  : Qpos` takes a cast, `pose proof (t.2 : 0 < t.1)`; `c.2 : 0 ≤ c.1` for `c :
-  nonneg_real` goes in a term, `Rplus_le_0_compat _ _ c.2 IH`; a goal holding
-  beta-redexes `(fun s => …) y`, as one built from `Riemann_integrable_minus`
-  does, takes `cbn beta` first (2026-11-07).
-- `linarith`, "no certificate", with one term spelled two ways. Atoms are
-  compared up to beta and conversion only when their heads are the same, so
-  these are two atoms each: a `set` variable and the term it names (a
-  hypothesis proved or destructed after `set (y := e)` still names `e`, and
-  `fold y in h` can miss it); one term with binder types `fp_outcome
-  (sign_space n)` and `Fin n -> Bool`; `fun j : Fin n` and the `fun j : (fix
-  Fin ...) n` that `cbn` leaves in a `dot` or `sum_fin` (`cring_paths` too).
-  `set (x := ...) in *` after the `destruct`, or `unfold x in h` on the
-  hypothesis that names it, then `change (... x ...) in h` on the other
-  spelling, and `change` instead of `cbn` (2026-11-07). Also a sum over
-  `R` whose monoid instance differs between the `set` variable and the
-  hypothesis (`fsum` after the reals' instances changed): `change (/ c x
-  ≤ S) in q` (MDP/SoftmaxRuleWeight, 2026-11-19).
+- `linarith`, "no certificate" (or "no certificate from the order
+  hypotheses"), on a fact or goal that is an order fact only up to
+  conversion. It does not read these as `<` or `≤`: `na : Rlt a 0` from a
+  `destruct` on `a ≤ 0`, and a goal such as `lower cut_zero q`, take
+  `change (a < 0) in na` or `change (q < 0)`; the beta-redex `pose proof
+  t.2` gives for `t : Qpos` takes a cast, `pose proof (t.2 : 0 < t.1)`;
+  `c.2 : 0 ≤ c.1` for `c : nonneg_real` goes in a term,
+  `Rplus_le_0_compat _ _ c.2 IH`; a goal holding beta-redexes `(fun s =>
+  …) y`, as one built from `Riemann_integrable_minus` does, takes `cbn
+  beta` first. Over `R`, `Rle` is `Rlt x y + (x = y)`, and the goal that
+  `left` (or `apply inl`) leaves on `x ≤ y` is not one it reads: `assert
+  (h : x < y) by linarith` and give `exact (inl h)` (2026-11-17).
+- `linarith`, "no certificate", with one term spelled two ways (atoms).
+  Atoms are compared up to beta and conversion only when their heads are
+  the same, so these are two atoms each: a `set` variable and the term it
+  names (a hypothesis proved or destructed after `set (y := e)` still
+  names `e`, and `fold y in h` can miss it); one term with binder types
+  `fp_outcome (sign_space n)` and `Fin n -> Bool`; `fun j : Fin n` and the
+  `fun j : (fix Fin ...) n` that `cbn` leaves in a `dot` or `sum_fin`
+  (`cring_paths` too); a sum over `R` whose monoid instance differs
+  between the `set` variable and the hypothesis. `set (x := ...) in *`
+  after the `destruct`, or `unfold x in h` on the hypothesis that names
+  it, then `change (... x ...) in h` on the other spelling (`change (/ c
+  x ≤ S) in q`), and `change` instead of `cbn` (2026-11-19).
 - `linarith`, "no certificate", on an inverse: `/ (x * y)` is not `/ x * /
   y`, and `x * / x` is not `1`, since an inverse of a term with atoms is one
   atom. Products are distributed over sums. Give such facts as hypotheses,
-  equations proved first by `cfield_paths` (`field_paths` in a file not yet
-  migrated), or by `cfield_lra` when each nonzero condition is a hypothesis
-  `t <> 0` or `0 < t` (2026-10-22).
+  equations proved first by `cfield_paths`, or by `cfield_lra` when each
+  nonzero condition is a hypothesis `t <> 0` or `0 < t` (2026-10-22).
 - `linarith`, or any `ltac:(tac)` in a term, "no certificate", "Not
   convertible", "No matching clauses for match", on a goal that still holds
   evars. `ltac:` runs before the term around it is unified, so its goal has
@@ -48,22 +50,15 @@ is written and when to add one.
 - `linarith` builds a term that `Qed` rejects, "Illegal application", after
   `generalize t h`: `h` stays in the context with `t` in its type. `revert
   h. generalize t.` instead (2026-10-22).
-- `linarith`, "no certificate from the order hypotheses", after `left` (or
-  `apply inl`) on a goal `x ≤ y` over `R`: `Rle` is `Rlt x y + (x = y)`,
-  and the goal `left` leaves is not one `linarith` reads. `assert (h : x <
-  y) by linarith` and give `exact (inl h)` (2026-11-17).
-- "Attempt to save an incomplete proof" at a `cfield_lra`, `lra` or
-  `linarith` proof once a section's `Let H : 0 < x := ...` binds
-  `` `{ua : Univalence} `` itself: the `Let` is now a function of `ua`,
-  not a hypothesis the tactic reads. Add `pose proof H.` at the proof's
-  start, for only the `Let`s the proof needs: a `pose proof` of one it
-  does not need makes the lemma take that `Let`'s section variables, and
-  callers break (StatsBook/Anova2Means, BetaMome, SlrOlsvar, 2026-11-19,
-  step (48) of the gap "The Dedekind cuts as the reals").
-- A lemma whose `About` binds a section hypothesis its proof never names,
-  such as SoftmaxRestTerms.n_pos (`0 < n`) binding `hμ` and `hp`: the
-  proof term `linarith` builds names every order hypothesis in the
-  context, so the section gave the lemma each of them. When such a
-  hypothesis leaves a `Context`, bind it on the lemma as well, or the
-  lemma loses a binder its callers pass (2026-11-19, step (69) of the
-  gap "The Dedekind cuts as the reals").
+- `linarith` (also `lra`, `cfield_lra`) and a section's hypotheses, two
+  ways. "Attempt to save an incomplete proof" once a section's `Let H : 0
+  < x := ...` binds `` `{ua : Univalence} `` itself: the `Let` is now a
+  function of `ua`, not a hypothesis the tactic reads. Add `pose proof H.`
+  at the proof's start, for only the `Let`s the proof needs: a `pose
+  proof` of one it does not need makes the lemma take that `Let`'s section
+  variables, and callers break. Conversely, a lemma whose `About` binds a
+  section hypothesis its proof never names (`0 < n` binding two unrelated
+  order hypotheses): the proof term `linarith` builds names every order
+  hypothesis in the context, so the section gave the lemma each of them.
+  When such a hypothesis leaves a `Context`, bind it on the lemma as well,
+  or the lemma loses a binder its callers pass (2026-11-19).

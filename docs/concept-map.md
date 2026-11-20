@@ -102,4 +102,18 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S31-6: imports the files do not use.**
+- `SyntheticHomotopy/HomotopyGroup` imports `Hierarchy/Operations`,
+  `Hierarchy/Notations` and `Algebra/OoGroup`; `ClassifyingSpaceHSpace`
+  and `EMSpace` import `Hierarchy/Operations` and `Hierarchy/Notations`;
+  `HopfCounit` imports `Hierarchy/Notations`; `ClassifyingSpaceFunctor`,
+  `ClassifyingSpaceAdjoint`, `ClassifyingSpaceMaps`,
+  `ClassifyingSpaceMapsAdjoint`, `EMSpaceDeloop`, `EMSpaceNatural` and
+  `HomotopyGroupConnMap` import `Hierarchy/Monoid`.
+- Each file compiles with that import removed, its printed terms
+  (`Set Printing All`) name no constant of the module, and its text uses
+  none of the module's notations.
+- Nothing builds on the imports; the fix gains files that name only what
+  they use (decisions, item 8 of 2026-11-18 (late)).
+- *Fix (one batch):* drop the imports, and add them to any file further
+  up that relied on them; the build is the check.
