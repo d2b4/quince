@@ -186,6 +186,15 @@ folds it removes the line.
   Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
   sampling with a `log n` factor. Row (b), the far target over it,
   waits for it.
+- 2026-11-20: Bayesian inference (c), section 22 (Doob's theorem), is
+  blocked, and (d) with it. Miller, arXiv 1801.03122v1, proves Theorem 2.2
+  through measurable recovery of `θ` (Theorem 4.1, p. 7, PDF text), which
+  rests on the Lusin–Souslin theorem (his Theorem 4.2: a Borel map
+  injective on a Borel set has a Borel image and a Borel inverse there,
+  for which he cites Kechris, Corollary 15.2).
+  The map has no row for Polish spaces, analytic sets or that theorem, so
+  the prerequisite would be a new subject (docs/vision.md,
+  docs/literature.md), not a row of section 22.
 - 2026-11-20: Kripke semantics (e), section 19, is blocked. It needs
   Forster, Kirst and Wehr's Lemma 61 (`L`'s halting problem reduces to
   `⊢c` through PCP) and Lemma 63 (`⊢` is `L`-enumerable), pp. 21-22.

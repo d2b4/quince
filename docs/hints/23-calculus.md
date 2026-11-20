@@ -2688,6 +2688,18 @@ cover `[a, b]` by the intervals where both stay close, take a finite subcover
 from `compact_c_interval`, and the least radius by `PicardUnique.fin_common_radius`
 (or `CompactMetric.lebesgue_number`); the same cover gives `K` and `cA`.
 
+**Landed (g3b2b), 2026-11-20.** `Differential/UniformDerivAlong`:
+`IsContinuousDeriv D` (joint continuity in operator norm, at every
+`(t, z)`), `deriv_cover` (one finite subcover of `compact_interval`, indexed
+by centre, radius in `(t, z)` and radius in `t`, so no choice is needed;
+the least radius by `list_common_radius`), then
+`uniform_deriv_along_of_continuous`, `deriv_along_bounded` (bounds per
+centre joined by `list_common_bound`) and `continuous_field_along`, and
+`differentiable_dependence_continuous`. `IsContinuousField` asks continuity
+at every `t ∈ R`, so the last two take the curve continuous on all of `R`,
+which a solution on `[a, b]` does not give; `HasDerivativeAt` is a
+proposition (`ishprop_ismodulehom`), so the bound `K` comes out of `merely`.
+
 **Checked against.** Teschl, author's version, pp. 35, 38, 44, 46–47 (pp. 46 and 47 rendered) and
 188–189 (text, and p. 38 rendered); Wang, pp. 12–16 (text); Dieudonné's
 chapter title from Wikipedia's contents list; the statements typechecked
@@ -3597,7 +3609,7 @@ scratch file outside the repository.
 ## Dependence on initial data (g3b4)
 
 Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b2a)" note).
-Blocked on (g2a), (g3b2b) and (g3b3), as the row says, and also on (g3a2) and
+Blocked on (g2a) and (g3b3) ((g3b2b) is present), as the row says, and also on (g3a2) and
 on Teschl's Theorem 2.9, which no row holds: the row's "needs" clause misses
 both. The split below carries Theorem 2.9 as the sub-node (g3b4a).
 
@@ -3638,9 +3650,10 @@ Faults), and with Teschl's constants (no `n`, through (g2a1)'s L6).
    `D_x f` jointly continuous (the rows of the derivative's matrix).
 3. (g3b4c) The derivative in `x` at each point of `I × I × B`: globalize the
    local flow with (g2a2)'s `box_field`, so that
-   `LinearizeAlong.differentiable_dependence_deriv` applies, with (g3b2b) for
-   its uniform hypothesis, the bound and continuity of `D_x f (t, φ)`, and
-   (g3b3) for `Ψ`; for `t < s` reflect time ((g2a3)'s L30).
+   `UniformDerivAlong.differentiable_dependence_continuous` applies (it
+   discharges the uniform hypothesis, the bound and the continuity of
+   `D_x f (t, φ)`, and asks `φ x₀` continuous on all of `R`), with (g3b3)
+   for `Ψ`; for `t < s` reflect time ((g2a3)'s L30).
 4. (g3b4d) `∂φ/∂x` jointly continuous: Teschl says only that it is `C⁰` "as
    the solution of the first variational equation"; (g3a2)'s
    `perturbation_dependence`, applied to the variational equations at `x` and
@@ -3726,7 +3739,7 @@ Test of (2.44), by hand: on `R`, `f (x) = x` (`L = 1`), `φ (t, s, x) = x e^{t -
   `Analysis/OpenVec.IsOpenVec`, `Differential/MeanValueIneq.lipschitz_near`,
   `Differential/FDerivEuclid.fderiv_iff_deriv`.
 
-Missing: (g2a), (g3a2), (g3b2b), (g3b3), and all of L1–L7.
+Missing: (g2a), (g3a2), (g3b3), and all of L1–L7.
 
 **Obstacles.**
 
@@ -3746,7 +3759,7 @@ Missing: (g2a), (g3a2), (g3b2b), (g3b3), and all of L1–L7.
 - (g3b4b) `C¹` gives the hypotheses of (g2a) and of `LinearizeAlong`:
   Problem 2.5, pp. 38–39; (2.52), p. 47.
 - (g3b4c) The derivative in `x` of the local flow, two-sided: proof of
-  Theorem 2.10, pp. 46–47. Needs (g3b2b), (g3b3).
+  Theorem 2.10, pp. 46–47. Needs (g3b3).
 - (g3b4d) Joint continuity of `∂φ/∂x` and of `∂ₜφ`. Needs (g3a2).
 - (g3b4e) L1–L4, L7: the autonomous reduction (Wang 4.3, pp. 13–14; Teschl,
   p. 46) and F1.
