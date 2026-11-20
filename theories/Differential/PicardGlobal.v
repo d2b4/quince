@@ -7,7 +7,7 @@
     Lipschitz constant, [‖Kᵐ x t - Kᵐ y t‖ ≤ (n L |t - t₀|)ᵐ / m! ‖x - y‖]
     ([picard_from_iter_le]), Teschl's (2.29) with the factor [n] of the coordinatewise
     integral. Some [(n L (b - a))ᵐ / m!] is below [1], so [Kᵐ] is a contraction and [K] has a
-    fixed point (Topology/ContractionIter), which solves the initial value problem
+    fixed point (Teschl's Problem 2.10), which solves the initial value problem
     ([picard_global]). Teschl's form has no factor [n] and a time-dependent [L(t)] with
     [∫ L < ∞]; here [L] is a constant.
 
