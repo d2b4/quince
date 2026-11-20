@@ -6818,6 +6818,22 @@ found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
 with their proofs `Admitted` unless a proof is shown, in a scratch file
 outside the repository.
 
+**Landed** (2026-11-20): (e4e6a), split (x1) above, as `Logic/H10Chain`.
+Departures from L1-L4: H10 is `QPrimeH10`'s `h10` over `h10_problem`
+(`dpoly (m + 0)`, no parameters), not a new `h10_inst`, so (e4a2b) can
+compose with `complete_decides_h10` directly; `up_close` lands in
+`dpoly (m + 0)` (`dp_eval_up_close` reads it with `fin_app m 0 w
+fin0_nat`). The chain goes through DIO_ELEM as the source's does, since
+`Logic/DioSingleList` (`dcs_single_spec`, `ns_fin_spec`) has landed:
+`dioelem_problem` and `diosingle_problem` are `hexists` over unknowns
+`nat → nat`, and `ds_close` with `ds_close_iff` is the last link. A
+FRACTRAN instance carries `fr_regular`, as in Figure 1. Reductions are
+`{r & reduction P Q r}`, composed by `reduction_compose`; `mm_h10` and
+`h10_decider_mm` (a decider of `h10` decides `mm_problem`) are the
+results. For (x2) = (e4e6b): state L5-L6 with `h10_problem` and
+`mm_problem` from `H10Chain`; `mm_fractran_red` is the MM-to-FRACTRAN
+half.
+
 ## Incompleteness and ordinal analysis (f1b)
 
 Continues the **Landed** paragraph of (f1).
