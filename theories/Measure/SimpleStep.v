@@ -80,7 +80,7 @@ Section Simple.
       2: { apply (IH ml). intro x. pose proof (b x).
            pose proof (Rmult_le_pos _ _ c.2 (rind_nonneg A x)). linarith. }
       intros hc.
-      pose proof (@lp_integrable _ _ _ _ lebesgue p s _) as i.
+      pose proof (@lp_integrable _ _ lebesgue _ _ p s _) as i.
       pose proof (measurable_rind A mA).
       pose proof (power_pos c.1 p hc) as pc.
       (** [cᵖ χ_A ≤ |s|ᵖ], so [χ_A] is integrable. *)

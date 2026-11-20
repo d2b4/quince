@@ -42,71 +42,76 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Lp.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Powers of measurable functions *)
 
-  Lemma measurable_power (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
+  Lemma measurable_power `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => power (Rabs (f x)) p).
   Proof.
     pose proof (iscontinuous_of_pt (fun y => power y p) (continuity_power p hp)).
     exact (measurable_real_continuous (fun x => Rabs (f x)) (fun y => power y p)).
   Qed.
 
-  Lemma integrable_ext (f g : X -> R) (h : forall x, f x = g x) `{!IsIntegrable mu f}
+  Lemma integrable_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : X -> R) (h : forall x, f x = g x) `{!IsIntegrable mu f}
     : IsIntegrable mu g.
   Proof. exact (transport (IsIntegrable mu) (path_forall _ _ h) _). Qed.
 
-  Lemma power_abs_mult (c y p : R) : power (Rabs (c * y)) p = power (Rabs c) p * power (Rabs y) p.
+  Lemma power_abs_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c y p : R) : power (Rabs (c * y)) p = power (Rabs c) p * power (Rabs y) p.
   Proof. rewrite Rabs_mult. exact (power_mult_distr _ _ p (Rabs_pos c) (Rabs_pos y)). Qed.
 
   (** * 2. [Lᵖ] functions *)
 
-  Class IsLp (p : R) (f : X -> R) := {
+  Class IsLp `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (f : X -> R) := {
     lp_measurable :: IsMeasurableMap f ;
     lp_integrable :: IsIntegrable mu (fun x => power (Rabs (f x)) p) }.
 
-  Global Instance ishprop_islp (p : R) (f : X -> R) : IsHProp (IsLp p f).
+  Global Instance ishprop_islp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : IsHProp (IsLp p f).
   Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLp p f)). Qed.
 
-  Global Instance islp_zero (p : R) : IsLp p (fun _ => 0).
+  Global Instance islp_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) : IsLp p (fun _ => 0).
   Proof.
     split; [exact _ |]. refine (integrable_ext (fun _ => 0) _ _). intros x.
     rewrite Rabs_R0. exact (power_nonpos_base 0 p (Rle_refl 0))^.
   Qed.
 
-  Example islp_zero_two : IsLp 2 (fun _ => 0) := _.
+  Example islp_zero_two `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : IsLp 2 (fun _ => 0) := _.
 
-  Global Instance islp_opp (p : R) (f : X -> R) `{!IsLp p f} : IsLp p (fun x => - f x).
+  Global Instance islp_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) `{!IsLp p f} : IsLp p (fun x => - f x).
   Proof.
     split; [exact _ |]. refine (integrable_ext (fun x => power (Rabs (f x)) p) _ _).
     intros x. rewrite Rabs_Ropp. reflexivity.
   Qed.
 
-  Global Instance islp_abs (p : R) (f : X -> R) `{!IsLp p f} : IsLp p (fun x => Rabs (f x)).
+  Global Instance islp_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) `{!IsLp p f} : IsLp p (fun x => Rabs (f x)).
   Proof.
     split; [exact _ |]. refine (integrable_ext (fun x => power (Rabs (f x)) p) _ _).
     intros x. rewrite Rabs_Rabsolu. reflexivity.
   Qed.
 
-  Global Instance islp_scal (p c : R) (f : X -> R) `{!IsLp p f} : IsLp p (fun x => c * f x).
+  Global Instance islp_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p c : R) (f : X -> R) `{!IsLp p f} : IsLp p (fun x => c * f x).
   Proof.
     split; [exact _ |].
     refine (integrable_ext (fun x => power (Rabs c) p * power (Rabs (f x)) p) _ _).
     intros x. exact (power_abs_mult c (f x) p)^.
   Qed.
 
-  Lemma islp_plus (p : R) (hp : 1 ≤ p) (f g : X -> R) `{!IsLp p f} `{!IsLp p g}
+  Lemma islp_plus `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 1 ≤ p) (f g : X -> R) `{!IsLp p f} `{!IsLp p g}
     : IsLp p (fun x => f x + g x).
   Proof.
     assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
@@ -123,59 +128,71 @@ Section Lp.
     - apply Rmult_le_pos; [exact (power_nonneg 2 p) | linarith].
   Qed.
 
-  Lemma islp_minus (p : R) (hp : 1 ≤ p) (f g : X -> R) `{!IsLp p f} `{!IsLp p g}
+  Lemma islp_minus `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 1 ≤ p) (f g : X -> R) `{!IsLp p f} `{!IsLp p g}
     : IsLp p (fun x => f x - g x).
   Proof. exact (islp_plus p hp f (fun x => - g x)). Qed.
 
   (** * 3. The norm *)
 
-  Definition lp_integral (p : R) (f : X -> R) : R := integral mu (fun x => power (Rabs (f x)) p).
+  Definition lp_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : R := integral mu (fun x => power (Rabs (f x)) p).
 
-  Definition lp_norm (p : R) (f : X -> R) : R := power (lp_integral p f) (/ p).
+  Definition lp_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : R := power (lp_integral p f) (/ p).
 
-  Example lp_norm_at (p : R) (f : X -> R)
+  Example lp_norm_at `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (f : X -> R)
     : lp_norm p f = power (integral mu (fun x => power (Rabs (f x)) p)) (/ p) := idpath.
 
-  Lemma lp_integral_nonneg (p : R) (f : X -> R) : 0 ≤ lp_integral p f.
+  Lemma lp_integral_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (f : X -> R) : 0 ≤ lp_integral p f.
   Proof. exact (integral_nonneg mu _ (fun x => power_nonneg _ _)). Qed.
 
-  Lemma lp_norm_nonneg (p : R) (f : X -> R) : 0 ≤ lp_norm p f.
+  Lemma lp_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : 0 ≤ lp_norm p f.
   Proof. exact (power_nonneg _ _). Qed.
 
-  Lemma lp_norm_power (p : R) (hp : 0 < p) (f : X -> R) : power (lp_norm p f) p = lp_integral p f.
+  Lemma lp_norm_power `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (f : X -> R) : power (lp_norm p f) p = lp_integral p f.
   Proof. exact (power_cancel_inv _ p (lp_integral_nonneg p f) hp). Qed.
 
-  Lemma lp_integral_zero (p : R) : lp_integral p (fun _ => 0) = 0.
+  Lemma lp_integral_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) : lp_integral p (fun _ => 0) = 0.
   Proof.
     unfold lp_integral. rewrite Rabs_R0, (power_nonpos_base 0 p (Rle_refl 0)).
     exact (integral_zero mu).
   Qed.
 
-  Example lp_norm_zero (p : R) : lp_norm p (fun _ => 0) = 0.
+  Example lp_norm_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) : lp_norm p (fun _ => 0) = 0.
   Proof.
     unfold lp_norm. rewrite lp_integral_zero. exact (power_nonpos_base 0 _ (Rle_refl 0)).
   Qed.
 
-  Lemma lp_integral_opp (p : R) (f : X -> R) : lp_integral p (fun x => - f x) = lp_integral p f.
+  Lemma lp_integral_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : lp_integral p (fun x => - f x) = lp_integral p f.
   Proof.
     unfold lp_integral. refine (ap (integral mu) (path_forall _ _ _)). intros x.
     rewrite Rabs_Ropp. reflexivity.
   Qed.
 
-  Lemma lp_norm_opp (p : R) (f : X -> R) : lp_norm p (fun x => - f x) = lp_norm p f.
+  Lemma lp_norm_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : lp_norm p (fun x => - f x) = lp_norm p f.
   Proof. unfold lp_norm. rewrite lp_integral_opp. reflexivity. Qed.
 
-  Lemma lp_integral_abs (p : R) (f : X -> R)
+  Lemma lp_integral_abs `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (f : X -> R)
     : lp_integral p (fun x => Rabs (f x)) = lp_integral p f.
   Proof.
     unfold lp_integral. refine (ap (integral mu) (path_forall _ _ _)). intros x.
     rewrite Rabs_Rabsolu. reflexivity.
   Qed.
 
-  Lemma lp_norm_abs (p : R) (f : X -> R) : lp_norm p (fun x => Rabs (f x)) = lp_norm p f.
+  Lemma lp_norm_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (f : X -> R) : lp_norm p (fun x => Rabs (f x)) = lp_norm p f.
   Proof. unfold lp_norm. rewrite lp_integral_abs. reflexivity. Qed.
 
-  Lemma lp_integral_scal (p c : R) (f : X -> R) `{!IsLp p f}
+  Lemma lp_integral_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p c : R) (f : X -> R) `{!IsLp p f}
     : lp_integral p (fun x => c * f x) = power (Rabs c) p * lp_integral p f.
   Proof.
     unfold lp_integral.
@@ -183,7 +200,8 @@ Section Lp.
     exact (integral_scal mu _ _).
   Qed.
 
-  Theorem lp_norm_scal (p : R) (hp : 0 < p) (c : R) (f : X -> R) `{!IsLp p f}
+  Theorem lp_norm_scal `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (p : R) (hp : 0 < p) (c : R) (f : X -> R) `{!IsLp p f}
     : lp_norm p (fun x => c * f x) = Rabs c * lp_norm p f.
   Proof.
     unfold lp_norm. rewrite (lp_integral_scal p c f).
@@ -193,30 +211,32 @@ Section Lp.
 
   (** * 4. [L¹] *)
 
-  Lemma integrable_of_islp_one (f : X -> R) `{!IsLp 1 f} : IsIntegrable mu f.
+  Lemma integrable_of_islp_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLp 1 f} : IsIntegrable mu f.
   Proof.
     refine (integrable_dominated mu f (fun x => power (Rabs (f x)) 1) _). intros x.
     rewrite (power_one _ (Rabs_pos _)), Rabs_Rabsolu. exact (Rle_refl _).
   Qed.
 
-  Global Instance islp_one_of_integrable (f : X -> R) `{!IsIntegrable mu f} : IsLp 1 f.
+  Global Instance islp_one_of_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsIntegrable mu f} : IsLp 1 f.
   Proof.
     split; [exact _ |]. refine (integrable_ext (fun x => Rabs (f x)) _ _). intros x.
     exact (power_one _ (Rabs_pos _))^.
   Qed.
 
-  Lemma lp_integral_one (f : X -> R) : lp_integral 1 f = integral mu (fun x => Rabs (f x)).
+  Lemma lp_integral_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) : lp_integral 1 f = integral mu (fun x => Rabs (f x)).
   Proof.
     unfold lp_integral. refine (ap (integral mu) (path_forall _ _ _)). intros x.
     exact (power_one _ (Rabs_pos _)).
   Qed.
 
-  Theorem lp_norm_one (f : X -> R) : lp_norm 1 f = integral mu (fun x => Rabs (f x)).
+  Theorem lp_norm_one `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f : X -> R) : lp_norm 1 f = integral mu (fun x => Rabs (f x)).
   Proof.
     unfold lp_norm. pose proof Rlt_0_1. assert (q : / 1 = (1 : R)) by cfield_lra.
     rewrite q, (power_one _ (lp_integral_nonneg 1 f)). exact (lp_integral_one f).
   Qed.
 
 End Lp.
-
-End Classical.

@@ -63,7 +63,7 @@ Section CircleDense.
   Lemma islp_cut `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) `{!IsLp circle_measure 2 f}
     : IsLp lebesgue 2 (fun x => rind circle_set x * f x).
   Proof.
-    pose proof (@lp_measurable _ _ _ _ circle_measure 2 f _) as mf.
+    pose proof (@lp_measurable _ _ circle_measure _ _ 2 f _) as mf.
     pose proof (measurable_real_mult (rind circle_set) f) as mc.
     apply (islp_two_of_square lebesgue); [exact mc |].
     pose proof (measurable_real_mult f f) as m2.
@@ -81,7 +81,7 @@ Section CircleDense.
   Proof.
     pose proof pi_pos as hpi. pose proof Rlt_0_2 as h2. pose proof Rlt_0_1 as h1.
     assert (h20 : 0 < 2) by linarith.
-    pose proof (@lp_measurable _ _ _ _ circle_measure 2 f _) as mf.
+    pose proof (@lp_measurable _ _ circle_measure _ _ 2 f _) as mf.
     pose proof (islp_cut f) as lF1.
     pose (U := open_interval (- pi) pi).
     pose (F1 := fun x => rind circle_set x * f x).

@@ -34,15 +34,10 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Measu
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section AlmostEverywhere.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Almost everywhere *)
 
@@ -58,15 +53,18 @@ Section AlmostEverywhere.
   Arguments ae_zero {P} _.
   Arguments ae_holds {P} _ _ _.
 
-  Definition ae_of_all (P : X -> Type) (h : forall x, P x) : ae P
+  Definition ae_of_all `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (P : X -> Type) (h : forall x, P x) : ae P
     := Build_ae ⊥ measurable_bot emeasure_bot (fun x _ => h x).
 
-  Example ae_unit : ae (fun _ => Unit) := ae_of_all _ (fun _ => tt).
+  Example ae_unit `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    : ae (fun _ => Unit) := ae_of_all _ (fun _ => tt).
 
   Definition ae_mono (P Q : X -> Type) (h : forall x, P x -> Q x) (a : ae P) : ae Q
     := Build_ae (ae_null a) (ae_measurable a) (ae_zero a) (fun x n => h x (ae_holds a x n)).
 
-  Lemma null_join (N M : X -> HProp) (mN : is_measurable N) (mM : is_measurable M)
+  Lemma null_join `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (N M : X -> HProp) (mN : is_measurable N) (mM : is_measurable M)
     (zN : mu N = 0) (zM : mu M = 0)
     : mu (N ⊔ M) = 0.
   Proof.
@@ -74,7 +72,8 @@ Section AlmostEverywhere.
     rewrite zN, zM, ennreal_plus_zero_l. exact (reflexivity _).
   Qed.
 
-  Definition ae_and (P Q : X -> Type) (a : ae P) (b : ae Q) : ae (fun x => P x * Q x)
+  Definition ae_and `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (P Q : X -> Type) (a : ae P) (b : ae Q) : ae (fun x => P x * Q x)
     := Build_ae (ae_null a ⊔ ae_null b)
          (measurable_join _ _ (ae_measurable a) (ae_measurable b))
          (null_join _ _ (ae_measurable a) (ae_measurable b) (ae_zero a) (ae_zero b))
@@ -84,7 +83,8 @@ Section AlmostEverywhere.
   (** Finitely many properties that each hold almost everywhere hold
       together almost everywhere; over a finite type, merely, since the
       enumeration is. *)
-  Lemma ae_forall_fin (m : nat) (P : Fin m -> X -> Type) (h : forall i, ae (P i))
+  Lemma ae_forall_fin `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (m : nat) (P : Fin m -> X -> Type) (h : forall i, ae (P i))
     : ae (fun x => forall i, P i x).
   Proof.
     induction m as [| m IH].
@@ -93,7 +93,8 @@ Section AlmostEverywhere.
       intros x [a b] [i | []]; [exact (a i) | exact b].
   Qed.
 
-  Lemma ae_forall_finite {I : Type} `{Finite I} (P : I -> X -> Type) (h : forall i, ae (P i))
+  Lemma ae_forall_finite `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    {I : Type} `{Finite I} (P : I -> X -> Type) (h : forall i, ae (P i))
     : merely (ae (fun x => forall i, P i x)).
   Proof.
     pose proof (merely_equiv_fin I) as e. strip_truncations. apply tr.
@@ -105,23 +106,27 @@ Section AlmostEverywhere.
       ways, so choice applies to families of such statements. *)
   Local Definition issig_ae (P : X -> Type) : _ <~> ae P := ltac:(issig).
 
-  Global Instance ishset_ae (P : X -> Type) `{forall x, IsHSet (P x)} : IsHSet (ae P)
+  Global Instance ishset_ae `{ua : Univalence}
+    (P : X -> Type) `{forall x, IsHSet (P x)} : IsHSet (ae P)
     := istrunc_equiv_istrunc _ (issig_ae P).
 
   Definition ae_eq {Y : Type} (f g : X -> Y) : Type := ae (fun x => f x = g x).
 
-  Definition ae_eq_refl {Y : Type} (f : X -> Y) : ae_eq f f := ae_of_all _ (fun x => idpath).
+  Definition ae_eq_refl `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    {Y : Type} (f : X -> Y) : ae_eq f f := ae_of_all _ (fun x => idpath).
 
   Definition ae_eq_sym {Y : Type} (f g : X -> Y) (a : ae_eq f g) : ae_eq g f
     := ae_mono _ _ (fun x e => e^) a.
 
-  Definition ae_eq_trans {Y : Type} (f g h : X -> Y) (a : ae_eq f g) (b : ae_eq g h)
+  Definition ae_eq_trans `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    {Y : Type} (f g h : X -> Y) (a : ae_eq f g) (b : ae_eq g h)
     : ae_eq f h
     := ae_mono _ _ (fun x e => fst e @ snd e) (ae_and _ _ a b).
 
   (** * 2. Simple functions on null sets *)
 
-  Lemma srep_integral_on_null (l : srep X) (ml : srep_measurable l) (S : X -> HProp)
+  Lemma srep_integral_on_null `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (l : srep X) (ml : srep_measurable l) (S : X -> HProp)
     (mS : is_measurable S) (z : mu S = 0)
     : srep_integral_on mu S l = 0.
   Proof.
@@ -135,7 +140,8 @@ Section AlmostEverywhere.
 
   (** * 3. Integrals of almost everywhere related functions *)
 
-  Theorem lintegral_ae_le (f g : X -> ennreal) (h : ae (fun x => f x ≤ g x))
+  Theorem lintegral_ae_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f g : X -> ennreal) (h : ae (fun x => f x ≤ g x))
     : lintegral mu f ≤ lintegral mu g.
   Proof.
     destruct h as [N mN zN hN].
@@ -166,7 +172,8 @@ Section AlmostEverywhere.
     rewrite ennreal_mult_zero_l, !ennreal_plus_zero_l in p. exact p.
   Qed.
 
-  Corollary lintegral_ae_eq (f g : X -> ennreal) (h : ae_eq f g)
+  Corollary lintegral_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f g : X -> ennreal) (h : ae_eq f g)
     : lintegral mu f = lintegral mu g.
   Proof.
     apply (antisymmetry (≤)).
@@ -176,7 +183,8 @@ Section AlmostEverywhere.
                                                            (reflexivity _)) h)).
   Qed.
 
-  Corollary lintegral_ae_zero (f : X -> ennreal) (h : ae (fun x => f x = 0))
+  Corollary lintegral_ae_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (f : X -> ennreal) (h : ae (fun x => f x = 0))
     : lintegral mu f = 0.
   Proof.
     refine (lintegral_ae_eq f (fun _ => 0) h @ _). exact (lintegral_zero mu).
@@ -189,5 +197,3 @@ End AlmostEverywhere.
 #[global] Arguments ae_measurable {X _ mu P} a.
 #[global] Arguments ae_zero {X _ mu P} a.
 #[global] Arguments ae_holds {X _ mu P} a x _.
-
-End Classical.

@@ -139,7 +139,7 @@ Section LpSums.
       destruct (lp_norm_le_of_lintegral mu p hp (abs_sum d K) _ s0 l) as [i mn].
       pose proof (hd K).
       pose proof (islp_plus mu p hp (abs_sum d K) (fun x => Rabs (d K x))) as iS.
-      split; [exact (@lp_measurable _ _ _ _ mu p _ iS) |].
+      split; [exact (@lp_measurable _ _ mu _ _ p _ iS) |].
       change (lintegral mu (fun x => of_real (power (Rabs (abs_sum d K x + Rabs (d K x))) p))
               ≤ of_real (power (sum_range (fun j => lp_norm mu p (d j)) K + lp_norm mu p (d K)) p)).
       rewrite (lintegral_integral mu (fun x => power (Rabs (abs_sum d K x + Rabs (d K x))) p)

@@ -94,7 +94,7 @@ Section Dense.
       refine (Rle_trans _ _ _ (power_le_base _ _ _ (Rlt_le_incl _ _ hp) (pw x)) _).
       refine (Rle_trans _ _ _ (power_plus_le _ _ _ (Rabs_pos _) hb hp) _).
       rewrite (power_rind_mult B p hB hp D x). exact (Rle_refl _). }
-    pose proof (@lp_integrable _ _ _ _ lebesgue p u iu) as i1.
+    pose proof (@lp_integrable _ _ lebesgue _ _ p u iu) as i1.
     pose proof (integrable_rind lebesgue D mD fD) as i2.
     assert (iF : IsIntegrable lebesgue F) by (unfold F; exact _).
     assert (iv : IsLp lebesgue p v).
@@ -105,7 +105,7 @@ Section Dense.
       exact (Rle_trans _ _ _ (pp x) (Rle_abs _)). }
     refine (iv, _).
     (** [∫ |v|ᵖ ≤ 2ᵖ (∫ |u|ᵖ + Bᵖ λ(D)) < 2ᵖ (a + a)]. *)
-    pose proof (@lp_integrable _ _ _ _ lebesgue p _ iv).
+    pose proof (@lp_integrable _ _ lebesgue _ _ p _ iv).
     assert (IF : integral lebesgue F
                  = P2 * (lp_integral lebesgue p u + power B p * to_real (lebesgue D))).
     { unfold F. rewrite (integral_scal lebesgue P2 _).
@@ -203,7 +203,7 @@ Section Dense.
       pose proof (Rmult_le_compat_l _ _ _ (srep_mass_nonneg lt)
                     (rind_mono Dt D x (fun w => tr (n := -1) (inr w)))).
       unfold B. rewrite Rmult_plus_distr_r. linarith. }
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
     exact (kd h (fun x => f x - step_fun g x) D _ ih Lh mD lD pw).
   Qed.
 

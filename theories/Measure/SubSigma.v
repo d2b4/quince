@@ -132,7 +132,7 @@ Section SubSigma.
       {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
       (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
       (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
-      (p : R) (f : X -> R) `{!IsLp mu p f} : @IsLp _ _ X F mu p f.
+      (p : R) (f : X -> R) `{!IsLp mu p f} : @IsLp X F mu _ _ p f.
   Proof. split; [exact (measurable_sub F sub f) | exact (integrable_sub F sF sub mu mF _)]. Qed.
 
   Lemma islp_of_sub `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -140,7 +140,7 @@ Section SubSigma.
       (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
       (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
       (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
-    (i : @IsLp _ _ X F mu p f)
+    (i : @IsLp X F mu _ _ p f)
     : IsLp mu p f.
   Proof.
     pose proof (measurable_power p hp f).
@@ -152,7 +152,7 @@ Section SubSigma.
       (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
       (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
       (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
-    : @lp_norm _ _ X F mu p f = lp_norm mu p f.
+    : @lp_norm X F mu _ _ p f = lp_norm mu p f.
   Proof.
     pose proof (measurable_power p hp f).
     unfold lp_norm, lp_integral. rewrite (integral_sub F sF sub mu mF (fun x => power (Rabs (f x)) p)).

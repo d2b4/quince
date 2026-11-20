@@ -175,7 +175,7 @@ Section Dense.
     destruct (tent_near p hp eps he) as [a [pa ka]].
     pose proof (step_dense_lp p hp f (power a (/ p)) (power_pos a _ pa)) as s.
     strip_truncations. destruct s as [l [il nl]].
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
     destruct (ka f l _ il (lp_integral_lt_of_norm p hp _ a pa nl)) as [w [[pw iv] nv]].
     refine (tr (tent_step w l; (((continuity_pt_tent_step w l, (step_reach l; _)), iv), nv))).
     exact (fun x hx => tent_step_off w pw l x (step_off_reach l x hx)).
@@ -194,7 +194,7 @@ Section Dense.
     destruct (tent_near p hp eps he) as [a [pa ka]].
     pose proof (step_dense_lp p hp f (power a (/ p)) (power_pos a _ pa)) as s.
     strip_truncations. destruct s as [l [il nl]].
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
     pose (l' := step_clip u v l).
     (** Clipping brings the step function no further from [f]. *)
     assert (b : forall x, Rabs (f x - step_fun l' x) ≤ Rabs (f x - step_fun l x)).
@@ -216,8 +216,8 @@ Section Dense.
       by exact (islp_dominated lebesgue p hp _ _ b).
     assert (Ll' : lp_integral lebesgue p (fun x => f x - step_fun l' x) < a).
     { refine (Rle_lt_trans _ _ _ _ (lp_integral_lt_of_norm p hp _ a pa nl)).
-      pose proof (@lp_integrable _ _ _ _ lebesgue p _ il).
-      pose proof (@lp_integrable _ _ _ _ lebesgue p _ il').
+      pose proof (@lp_integrable _ _ lebesgue _ _ p _ il).
+      pose proof (@lp_integrable _ _ lebesgue _ _ p _ il').
       exact (integral_mono lebesgue _ _ (fun x => power_le_base _ _ _ (Rlt_le_incl _ _ hp) (b x))). }
     destruct (ka f l' _ il' Ll') as [w [[pw iv] nv]].
     refine (tr (tent_step w l'; (((continuity_pt_tent_step w l', _), iv), nv))).

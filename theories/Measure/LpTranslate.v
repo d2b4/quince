@@ -39,8 +39,8 @@ Section LpTranslate.
       (p t : R) (f : R -> R) `{!IsLp lebesgue p f}
     : IsLp lebesgue p (fun x => f (x - t)).
   Proof.
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
-    pose proof (@lp_integrable _ _ _ _ lebesgue p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
+    pose proof (@lp_integrable _ _ lebesgue _ _ p f _).
     split.
     - exact (measurable_compose (fun x => x - t) f).
     - exact (integrable_translate t (fun y => power (Rabs (f y)) p)).
@@ -82,7 +82,7 @@ Section LpTranslate.
   Proof.
     assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
     pose proof (islp_translate p t f).
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
     pose proof (minkowski_minus lebesgue p hp f (fun x => f (x - t))) as m.
     rewrite (lp_norm_translate p hp0 t f) in m. linarith.
   Qed.

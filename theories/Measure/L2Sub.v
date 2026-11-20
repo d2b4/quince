@@ -112,11 +112,11 @@ Section L2Sub.
     refine (Trunc_rec (fun r : forall n, B n => _) (hasochoice B hB (fun n => fst (l2_sub_iff mu G _) (hu n)))).
     pose (F := fun n => lp_fun mu 2 (r n).1).
     pose proof (fun n => fst (r n).2) as mF.
-    assert (iF : forall n, @IsLp _ _ X G mu 2 (F n)).
+    assert (iF : forall n, @IsLp X G mu _ _ 2 (F n)).
     { intros n. exact (islp_of_sub (H := G) _ _ sub mu _ 2 h2 (F n) (IsMeasurableMap0 := mF n)
                          (lp_fun_islp mu 2 (r n).1)). }
     assert (eD : forall m n, inner_dist (l2_qinner mu) (u m) (u n)
-                             = @lp_norm _ _ X G mu 2 (fun x => F m x - F n x)).
+                             = @lp_norm X G mu _ _ 2 (fun x => F m x - F n x)).
     { intros m n. rewrite <- (snd (r m).2), <- (snd (r n).2), l2_inner_dist.
       exact (lp_norm_sub (H := G) _ _ sub mu _ 2 h2 _ (IsMeasurableMap0 := mD _ _ (mF m) (mF n))). }
     assert (cF : @IsLpCauchy _ _ X G mu 2 F).

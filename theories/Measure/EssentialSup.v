@@ -42,35 +42,35 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section EssentialSup.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Level sets and essential bounds *)
 
-  Definition above (f : X -> R) (t : R) : X -> HProp := level_gt (fun x => Rabs (f x)) t.
+  Definition above `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (t : R) : X -> HProp := level_gt (fun x => Rabs (f x)) t.
 
-  Example above_at (f : X -> R) (t : R) (x : X) : above f t x = Build_HProp (t < Rabs (f x))
+  Example above_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (t : R) (x : X) : above f t x = Build_HProp (t < Rabs (f x))
     := idpath.
 
-  Lemma measurable_above (f : X -> R) `{!IsMeasurableMap f} (t : R) : is_measurable (above f t).
+  Lemma measurable_above `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsMeasurableMap f} (t : R) : is_measurable (above f t).
   Proof. exact (measurable_real_gt (fun x => Rabs (f x)) t). Qed.
 
-  Lemma above_mono (f : X -> R) (s t : R) (h : s ≤ t) : subset (above f t) (above f s).
+  Lemma above_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (s t : R) (h : s ≤ t) : subset (above f t) (above f s).
   Proof. intros x l. exact (Rle_lt_trans _ _ _ h l). Qed.
 
-  Definition ess_bound (f : X -> R) (t : R) : HProp
+  Definition ess_bound `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (t : R) : HProp
     := Build_HProp ((0 ≤ t) * (mu (above f t) = 0))%type.
 
-  Lemma ess_bound_of_ae (f : X -> R) `{!IsMeasurableMap f} (t : R) (ht : 0 ≤ t)
+  Lemma ess_bound_of_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f : X -> R) `{!IsMeasurableMap f} (t : R) (ht : 0 ≤ t)
     (a : ae mu (fun x => Rabs (f x) ≤ t))
     : ess_bound f t.
   Proof.
@@ -80,7 +80,8 @@ Section EssentialSup.
     destruct (Rlt_not_le _ _ l (ae_holds a x n)).
   Qed.
 
-  Definition ae_of_ess_bound (f : X -> R) `{!IsMeasurableMap f} (t : R) (b : ess_bound f t)
+  Definition ae_of_ess_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsMeasurableMap f} (t : R) (b : ess_bound f t)
     : ae mu (fun x => Rabs (f x) ≤ t)
     := Build_ae mu (above f t) (measurable_above f t) (snd b)
          (fun x n => match Rle_lt_dec (Rabs (f x)) t with
@@ -88,7 +89,8 @@ Section EssentialSup.
                      | inr l => Empty_rec (n l)
                      end).
 
-  Lemma ess_bound_mono (f : X -> R) `{!IsMeasurableMap f} (s t : R) (h : s ≤ t)
+  Lemma ess_bound_mono `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f : X -> R) `{!IsMeasurableMap f} (s t : R) (h : s ≤ t)
     (b : ess_bound f s)
     : ess_bound f t.
   Proof.
@@ -96,52 +98,63 @@ Section EssentialSup.
     exact (emeasure_mono mu _ _ (measurable_above f t) (measurable_above f s) (above_mono f s t h)).
   Qed.
 
-  Class IsLinf (f : X -> R) := {
+  Class IsLinf `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) := {
     linf_measurable :: IsMeasurableMap f ;
     linf_bounded : merely {t : R & ess_bound f t} }.
 
-  Global Instance ishprop_islinf (f : X -> R) : IsHProp (IsLinf f).
+  Global Instance ishprop_islinf `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) : IsHProp (IsLinf f).
   Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLinf f)). Qed.
 
   (** * 2. The essential supremum *)
 
-  Definition neg_bounds (f : X -> R) : R -> HProp := fun y => ess_bound f (- y).
+  Definition neg_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) : R -> HProp := fun y => ess_bound f (- y).
 
-  Lemma neg_bounds_bound (f : X -> R) : bound (neg_bounds f).
+  Lemma neg_bounds_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) : bound (neg_bounds f).
   Proof. apply tr. exists 0. intros y b. pose proof (fst b). linarith. Qed.
 
-  Lemma neg_bounds_inhabited (f : X -> R) `{!IsLinf f} : merely {y : R & neg_bounds f y}.
+  Lemma neg_bounds_inhabited `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} : merely {y : R & neg_bounds f y}.
   Proof.
     refine (Trunc_functor _ _ linf_bounded). intros [t b]. exists (- t).
     exact (transport (ess_bound f) (Ropp_involutive t)^ b).
   Qed.
 
-  Definition linf_lub (f : X -> R) `{!IsLinf f} : {m : R & is_lub (neg_bounds f) m}
+  Definition linf_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} : {m : R & is_lub (neg_bounds f) m}
     := completeness (neg_bounds f) (neg_bounds_bound f) (neg_bounds_inhabited f).
 
-  Definition linf_norm (f : X -> R) `{!IsLinf f} : R := - (linf_lub f).1.
+  Definition linf_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} : R := - (linf_lub f).1.
 
-  Example linf_norm_at (f : X -> R) `{!IsLinf f} : linf_norm f = - (linf_lub f).1 := idpath.
+  Example linf_norm_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} : linf_norm f = - (linf_lub f).1 := idpath.
 
-  Lemma linf_norm_le (f : X -> R) `{!IsLinf f} (t : R) (b : ess_bound f t) : linf_norm f ≤ t.
+  Lemma linf_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} (t : R) (b : ess_bound f t) : linf_norm f ≤ t.
   Proof.
     pose proof (fst (linf_lub f).2 (- t) (transport (ess_bound f) (Ropp_involutive t)^ b)).
     unfold linf_norm. linarith.
   Qed.
 
-  Lemma le_linf_norm (f : X -> R) `{!IsLinf f} (c : R) (h : forall t, ess_bound f t -> c ≤ t)
+  Lemma le_linf_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} (c : R) (h : forall t, ess_bound f t -> c ≤ t)
     : c ≤ linf_norm f.
   Proof.
     pose proof (snd (linf_lub f).2 (- c) (fun y b => ltac:(pose proof (h (- y) b); linarith))).
     unfold linf_norm. linarith.
   Qed.
 
-  Lemma linf_norm_nonneg (f : X -> R) `{!IsLinf f} : 0 ≤ linf_norm f.
+  Lemma linf_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsLinf f} : 0 ≤ linf_norm f.
   Proof. exact (le_linf_norm f 0 (fun t b => fst b)). Qed.
 
   (** * 3. The bound is attained *)
 
-  Theorem linf_norm_ess_bound (f : X -> R) `{!IsLinf f} : ess_bound f (linf_norm f).
+  Theorem linf_norm_ess_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLinf f} : ess_bound f (linf_norm f).
   Proof.
     split; [exact (linf_norm_nonneg f) |].
     pose (U := fun n => above f (linf_norm f + / INR (S n))).
@@ -170,17 +183,20 @@ Section EssentialSup.
       rewrite (esum_eventually_zero _ 0 (fun n _ => zU n)). exact (reflexivity _).
   Qed.
 
-  Definition linf_ae (f : X -> R) `{!IsLinf f} : ae mu (fun x => Rabs (f x) ≤ linf_norm f)
+  Definition linf_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f : X -> R) `{!IsLinf f} : ae mu (fun x => Rabs (f x) ≤ linf_norm f)
     := ae_of_ess_bound f _ (linf_norm_ess_bound f).
 
-  Lemma linf_norm_le_of_ae (f : X -> R) `{!IsLinf f} (t : R) (ht : 0 ≤ t)
+  Lemma linf_norm_le_of_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f : X -> R) `{!IsLinf f} (t : R) (ht : 0 ≤ t)
     (a : ae mu (fun x => Rabs (f x) ≤ t))
     : linf_norm f ≤ t.
   Proof. exact (linf_norm_le f t (ess_bound_of_ae f t ht a)). Qed.
 
   (** * 4. Almost-everywhere equality *)
 
-  Lemma ess_bound_ae_eq (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Lemma ess_bound_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     (h : ae_eq mu f g) (t : R) (b : ess_bound f t)
     : ess_bound g t.
   Proof.
@@ -188,14 +204,16 @@ Section EssentialSup.
     intros x [e l]. exact (transport (fun s => Rabs s ≤ t) e l).
   Qed.
 
-  Lemma islinf_ae_eq (f g : X -> R) `{!IsLinf f} `{!IsMeasurableMap g} (h : ae_eq mu f g)
+  Lemma islinf_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f g : X -> R) `{!IsLinf f} `{!IsMeasurableMap g} (h : ae_eq mu f g)
     : IsLinf g.
   Proof.
     split; [exact _ |].
     exact (Trunc_functor _ (fun tb => (tb.1; ess_bound_ae_eq f g h tb.1 tb.2)) linf_bounded).
   Qed.
 
-  Theorem linf_norm_ae_eq (f g : X -> R) `{!IsLinf f} `{!IsLinf g} (h : ae_eq mu f g)
+  Theorem linf_norm_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (f g : X -> R) `{!IsLinf f} `{!IsLinf g} (h : ae_eq mu f g)
     : linf_norm f = linf_norm g.
   Proof.
     apply Rle_antisym.
@@ -203,14 +221,16 @@ Section EssentialSup.
     - exact (linf_norm_le g _ (ess_bound_ae_eq f g h _ (linf_norm_ess_bound f))).
   Qed.
 
-  Theorem ae_zero_of_linf_norm (f : X -> R) `{!IsLinf f} (z : linf_norm f = 0)
+  Theorem ae_zero_of_linf_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLinf f} (z : linf_norm f = 0)
     : ae_eq mu f (fun _ => 0).
   Proof.
     refine (ae_mono mu _ _ _ (linf_ae f)). intros x l. rewrite z in l.
     exact (Rabs_eq_0 _ (Rle_antisym _ _ l (Rabs_pos _))).
   Qed.
 
-  Lemma linf_norm_of_ae_zero (f : X -> R) `{!IsLinf f} (h : ae_eq mu f (fun _ => 0))
+  Lemma linf_norm_of_ae_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLinf f} (h : ae_eq mu f (fun _ => 0))
     : linf_norm f = 0.
   Proof.
     apply Rle_antisym; [| exact (linf_norm_nonneg f)].
@@ -219,5 +239,3 @@ Section EssentialSup.
   Qed.
 
 End EssentialSup.
-
-End Classical.

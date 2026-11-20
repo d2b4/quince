@@ -100,7 +100,7 @@ Section CondExpL1Exists.
     pose proof (fun n => lp_fun_islp mu 2 (r n).1) as lF.
     assert (iA : forall n, IsIntegrable mu (F n))
       by (intros n; exact (integrable_l2 mu hfin (F n) (IsLp0 := lF n))).
-    assert (iF : forall n, @IsLp _ _ X G mu 1 (F n)).
+    assert (iF : forall n, @IsLp X G mu _ _ 1 (F n)).
     { intros n. exact (islp_of_sub (H := G) _ _ sub mu _ 1 Rlt_0_1 (F n) (IsMeasurableMap0 := mF n)
                          (islp_one_of_integrable mu (F n) (IsIntegrable0 := iA n))). }
     assert (mD : forall a b : X -> R, @IsMeasurableMap X R G _ a -> @IsMeasurableMap X R G _ b
@@ -108,7 +108,7 @@ Section CondExpL1Exists.
     { intros a b ma mb. exact (measurable_real_plus (H := G) a (fun x => - b x)
                                  (IsMeasurableMap1 := measurable_real_opp (H := G) b)). }
     assert (nD : forall a b : X -> R, @IsMeasurableMap X R G _ a -> @IsMeasurableMap X R G _ b
-               -> @lp_norm _ _ X G mu 1 (fun x => a x - b x) = integral mu (fun x => Rabs (a x - b x))).
+               -> @lp_norm X G mu _ _ 1 (fun x => a x - b x) = integral mu (fun x => Rabs (a x - b x))).
     { intros a b ma mb.
       rewrite <- (lp_norm_sub (H := G) _ _ sub mu _ 1 Rlt_0_1 _ (IsMeasurableMap0 := mD _ _ ma mb)).
       exact (lp_norm_one mu _). }

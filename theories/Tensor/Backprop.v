@@ -47,39 +47,39 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient Gradi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Primitives and expressions *)
 
 (** A real function of one variable with its derivative. *)
-Record Primitive : Type := {
+Record Primitive `{lem : ExcludedMiddle} `{ua : Univalence} : Type := {
   prim_fun : R -> R;
   prim_der : R -> R;
   prim_deriv : forall a, derivable_pt_lim prim_fun a (prim_der a) }.
 
-Definition prim_exp : Primitive := {| prim_deriv := derivable_pt_lim_exp |}.
+Arguments Build_Primitive {lem ua} prim_fun prim_der prim_deriv.
 
-Example prim_exp_der (a : R) : prim_der prim_exp a = exp a := idpath.
+Definition prim_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  : Primitive := {| prim_deriv := derivable_pt_lim_exp |}.
 
-Inductive sexpr (n : nat) : Type :=
+Example prim_exp_der `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) : prim_der prim_exp a = exp a := idpath.
+
+Inductive sexpr `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : Type :=
   | sx_var : Fin n -> sexpr n
   | sx_const : R -> sexpr n
   | sx_add : sexpr n -> sexpr n -> sexpr n
   | sx_mul : sexpr n -> sexpr n -> sexpr n
   | sx_prim : Primitive -> sexpr n -> sexpr n.
 
-#[global] Arguments sx_var {n} i.
-#[global] Arguments sx_const {n} c.
-#[global] Arguments sx_add {n} u v.
-#[global] Arguments sx_mul {n} u v.
-#[global] Arguments sx_prim {n} p u.
+#[global] Arguments sx_var {lem ua n} i.
+#[global] Arguments sx_const {lem ua n} c.
+#[global] Arguments sx_add {lem ua n} u v.
+#[global] Arguments sx_mul {lem ua n} u v.
+#[global] Arguments sx_prim {lem ua n} p u.
 
 (** * 2. Evaluation, the backward pass and the forward pass *)
 
-Fixpoint sexpr_eval {n : nat} (e : sexpr n) (x : fvec (R := R) n) : R :=
+Fixpoint sexpr_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (e : sexpr n) (x : fvec (R := R) n) : R :=
   match e with
   | sx_var i => x i
   | sx_const c => c
@@ -89,7 +89,8 @@ Fixpoint sexpr_eval {n : nat} (e : sexpr n) (x : fvec (R := R) n) : R :=
   end.
 
 (** The adjoints of the inputs, given the adjoint [a] of the value. *)
-Fixpoint sexpr_backward {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R) : fvec (R := R) n :=
+Fixpoint sexpr_backward `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R) : fvec (R := R) n :=
   match e with
   | sx_var i => scalar a (fbasis n i)
   | sx_const _ => 0
@@ -98,11 +99,13 @@ Fixpoint sexpr_backward {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R) : 
   | sx_prim p u => sexpr_backward u x (a * prim_der p (sexpr_eval u x))
   end.
 
-Definition sexpr_gradient {n : nat} (e : sexpr n) (x : fvec (R := R) n) : fvec (R := R) n
+Definition sexpr_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (e : sexpr n) (x : fvec (R := R) n) : fvec (R := R) n
   := sexpr_backward e x 1.
 
 (** The derivative along [v], computed alongside the value. *)
-Fixpoint sexpr_tangent {n : nat} (e : sexpr n) (x v : fvec (R := R) n) : R :=
+Fixpoint sexpr_tangent `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (e : sexpr n) (x v : fvec (R := R) n) : R :=
   match e with
   | sx_var i => v i
   | sx_const _ => 0
@@ -111,24 +114,28 @@ Fixpoint sexpr_tangent {n : nat} (e : sexpr n) (x v : fvec (R := R) n) : R :=
   | sx_prim p u => prim_der p (sexpr_eval u x) * sexpr_tangent u x v
   end.
 
-Example sexpr_eval_at {n : nat} (i j : Fin n) (x : fvec (R := R) n)
+Example sexpr_eval_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (i j : Fin n) (x : fvec (R := R) n)
   : sexpr_eval (sx_prim prim_exp (sx_mul (sx_var i) (sx_var j))) x = exp (x i * x j)
   := idpath.
 
 (** The gradient of [exp (xᵢ xⱼ)], read off the backward pass. *)
-Example sexpr_gradient_at {n : nat} (i j : Fin n) (x : fvec (R := R) n)
+Example sexpr_gradient_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (i j : Fin n) (x : fvec (R := R) n)
   : sexpr_gradient (sx_prim prim_exp (sx_mul (sx_var i) (sx_var j))) x
     = scalar (1 * exp (x i * x j) * x j) (fbasis n i)
       + scalar (1 * exp (x i * x j) * x i) (fbasis n j)
   := idpath.
 
-Example sexpr_tangent_at {n : nat} (i j : Fin n) (x v : fvec (R := R) n)
+Example sexpr_tangent_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (i j : Fin n) (x v : fvec (R := R) n)
   : sexpr_tangent (sx_mul (sx_var i) (sx_var j)) x v = v i * x j + x i * v j
   := idpath.
 
 (** * 3. The backward pass is linear in its seed *)
 
-Theorem sexpr_backward_seed {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R) (j : Fin n)
+Theorem sexpr_backward_seed `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R) (j : Fin n)
   : sexpr_backward e x a j = a * sexpr_gradient e x j.
 Proof.
   unfold sexpr_gradient. revert a.
@@ -149,13 +156,15 @@ Section Gradient.
 
   Context `{Funext}.
 
-  Corollary sexpr_backward_scalar {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R)
+  Corollary sexpr_backward_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R)
     : sexpr_backward e x a = scalar a (sexpr_gradient e x).
   Proof. apply path_forall; intro j. exact (sexpr_backward_seed e x a j). Qed.
 
   (** * 4. The backward pass computes the gradient *)
 
-  Theorem sexpr_gradient_correct {n : nat} (e : sexpr n) (x : fvec (R := R) n)
+  Theorem sexpr_gradient_correct `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (e : sexpr n) (x : fvec (R := R) n)
     : HasGradientAt (sexpr_eval e) x (sexpr_gradient e x).
   Proof.
     induction e as [i | c | u IHu v IHv | u IHu v IHv | p u IHu].
@@ -177,7 +186,8 @@ Section Gradient.
   Qed.
 
   (** Seeded with [a], the backward pass is the gradient of [a e]. *)
-  Corollary sexpr_backward_correct {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R)
+  Corollary sexpr_backward_correct `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R)
     : HasGradientAt (fun y => a * sexpr_eval e y) x (sexpr_backward e x a).
   Proof.
     rewrite sexpr_backward_scalar. exact (grad_scal a _ x _ (sexpr_gradient_correct e x)).
@@ -185,7 +195,8 @@ Section Gradient.
 
   (** * 5. Reverse mode transposes forward mode *)
 
-  Theorem sexpr_backward_tangent {n : nat} (e : sexpr n) (x v : fvec (R := R) n) (a : R)
+  Theorem sexpr_backward_tangent `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (e : sexpr n) (x v : fvec (R := R) n) (a : R)
     : dot (sexpr_backward e x a) v = a * sexpr_tangent e x v.
   Proof.
     revert a.
@@ -198,7 +209,8 @@ Section Gradient.
   Qed.
 
   (** The tangent is the derivative of the evaluation along [v]. *)
-  Corollary sexpr_tangent_gradient {n : nat} (e : sexpr n) (x v : fvec (R := R) n)
+  Corollary sexpr_tangent_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (e : sexpr n) (x v : fvec (R := R) n)
     : sexpr_tangent e x v = dot (sexpr_gradient e x) v.
   Proof.
     unfold sexpr_gradient. rewrite sexpr_backward_tangent. cring_paths.
@@ -209,7 +221,8 @@ End Gradient.
 (** * 6. Substitution *)
 
 (** Substituting expressions over [k] slots for the [m] variables. *)
-Fixpoint sexpr_subst {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k) : sexpr k :=
+Fixpoint sexpr_subst `{lem : ExcludedMiddle} `{ua : Univalence}
+  {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k) : sexpr k :=
   match e with
   | sx_var i => sigma i
   | sx_const c => sx_const c
@@ -218,11 +231,13 @@ Fixpoint sexpr_subst {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k) : sexp
   | sx_prim p u => sx_prim p (sexpr_subst u sigma)
   end.
 
-Example sexpr_subst_at {m k : nat} (i j : Fin m) (sigma : Fin m -> sexpr k)
+Example sexpr_subst_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {m k : nat} (i j : Fin m) (sigma : Fin m -> sexpr k)
   : sexpr_subst (sx_mul (sx_var i) (sx_var j)) sigma = sx_mul (sigma i) (sigma j)
   := idpath.
 
-Theorem sexpr_eval_subst {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k)
+Theorem sexpr_eval_subst `{lem : ExcludedMiddle} `{ua : Univalence}
+  {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k)
   (x : fvec (R := R) k)
   : sexpr_eval (sexpr_subst e sigma) x = sexpr_eval e (fun i => sexpr_eval (sigma i) x).
 Proof.
@@ -233,5 +248,3 @@ Proof.
   - rewrite IHu, IHv. reflexivity.
   - rewrite IHu. reflexivity.
 Qed.
-
-End Classical.

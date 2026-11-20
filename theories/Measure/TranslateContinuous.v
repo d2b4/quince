@@ -91,7 +91,7 @@ Section Continuous.
     pose proof (islp_of_rind_bound p hp _ eta (Rlt_le_incl _ _ peta) K mK fK b) as iu.
     refine (iu, _).
     (** [∫ |g - g_h|ᵖ ≤ ηᵖ λ(K) = q (L + L) < εᵖ]. *)
-    pose proof (@lp_integrable _ _ _ _ lebesgue p _ iu).
+    pose proof (@lp_integrable _ _ lebesgue _ _ p _ iu).
     pose proof (integrable_rind lebesgue K mK fK).
     pose proof (measurable_rind K mK).
     assert (le1 : lp_integral lebesgue p (fun x => g x - g (x - h))
@@ -130,8 +130,8 @@ Section Translate.
     assert (pe3 : 0 < e3) by (apply Rmult_lt_0_compat; [exact he | apply Rinv_pos; linarith]).
     pose proof (continuous_dense_lp p hp0 f e3 pe3) as c.
     strip_truncations. destruct c as [g [[[cg [M hM]] igl] ngl]].
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
-    pose proof (@lp_measurable _ _ _ _ lebesgue p _ igl).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p _ igl).
     assert (mg : IsMeasurableMap g).
     { assert (e : (fun x => f x - (f x - g x)) = g) by (apply path_forall; intro x; cring_paths).
       exact (transport IsMeasurableMap e _). }
@@ -166,7 +166,7 @@ Section Translate.
     pose proof (lp_translate_small p hp f eps he) as k.
     strip_truncations. destruct k as [d [pd kd]].
     refine (tr (d; (pd, fun s t hst => _))).
-    pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
+    pose proof (@lp_measurable _ _ lebesgue _ _ p f _).
     (** [‖f - f_s‖ₚ ≤ ‖f - f_t‖ₚ + ‖f_t - f_s‖ₚ], and
         [‖f_t - f_s‖ₚ = ‖f - f_(s - t)‖ₚ]. *)
     assert (step : forall s t, Rabs (s - t) < d
