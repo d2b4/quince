@@ -1551,6 +1551,22 @@ on `p`) and `part_comp_le`. `prod_fin` of a pointwise product splits by
 bundled `BoundedMultilinear` of the composite is not built; (d2b2)
 can build it from these two lemmas with `bml_norm_least`.
 
+**Landed (d2b2).** Not by the `bml_curry` route above. The product rule
+is general: `Differential/FDerivMultilinear.fderiv_multilinear` takes a
+multilinear `Φ` on a family of normed spaces `V : Fin k -> Type`,
+bounded by `c Π_i ‖u i‖` (`ml_bounded`), and differentiable `f i`, and
+gives the derivative `h ↦ sum_fin k (fun i => Φ (update (f · x) i (L i
+h)))`. Its induction on `k` curries the last argument into
+`BoundedLinear` (`ml_curry_last`, through `fin_snoc_dep`) and adds it
+by `fderiv_mult_bilinear` with evaluation as the bilinear map.
+`Differential/FDerivPartition` bundles the composite (`bml_part_comp`),
+reads it as bounded linear in `Q` for fixed `P` (`part_comp_op`, which
+is multilinear and bounded in `P`), and gets `fderiv_part_comp`: the
+derivative of `y ↦ bml_part_comp (Q y) (P · y)` is `bml_part_comp (A h)
+(P · x) + sum_fin k (fun b => bml_part_comp (Q x) (update (P · x) b (B b
+h)))`. The `update` there is the dependent one of `Hierarchy/Update`,
+over `fun b => BoundedMultilinear R nE nF (length (sp_blocks p b))`.
+
 **Checked against.** Hardy (2006), arXiv source, the introduction,
 Propositions 1–2 (section 2) and the proof of Proposition 1 (section 3); the Banach-space restatement and the
 inductive encoding are this hint's; the statements typechecked at

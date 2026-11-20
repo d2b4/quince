@@ -173,3 +173,11 @@ are in [instances-cuts.md](instances-cuts.md).
   and then fails against the intended type ("has type ... `@inv R` ...
   while it is expected to have type ... `reals_carrier ?r`"). Annotate a
   numeral, `/ (0 : R) = 0` (2026-11-18).
+- `fderiv_mult_bilinear` failing with "Cannot infer the implicit
+  parameter IsNormed3 ... (no type class instance found)" although the
+  instance is a hypothesis, in a proof whose families of instances are
+  hypotheses `hV : forall i, IsNormedModule (V i) Rabs (nV i)` reverted
+  and reintroduced for an induction. Name the instances and pass each,
+  `(IsNormed1 := hV (inr tt)) (IsNormed2 := hW) (IsNormed3 := hD)`, and
+  the `IsBilinear` argument too (`Differential/FDerivMultilinear`,
+  2026-11-20).

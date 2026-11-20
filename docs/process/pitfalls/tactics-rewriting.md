@@ -5,6 +5,11 @@ is written and when to add one.
 
 ## rewrite
 
+- `rewrite <- !(lemma u m)` where the lemma's left side contains its
+  right side, as `update (fin_snoc_dep u m) (inr tt) a = fin_snoc_dep u
+  a`: each rewrite makes a new match, and the compile hangs. Write the
+  path out instead, `(ap Φ (lemma u m a))^ @ multilinear_plus _ _ _ _ @
+  ...` (2026-11-20).
 - `rewrite lemma` or `rewrite !lemma` with its arguments left open, which
   takes the wrong match, so that it or a later rewrite fails with "Found
   no subterm matching", or tries every match and hangs or runs out of
