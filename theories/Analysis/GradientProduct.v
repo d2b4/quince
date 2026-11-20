@@ -26,7 +26,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient.
+From Quince.Analysis Require Import Derivatives Gradient.
 
 Local Open Scope hierarchy_scope.
 

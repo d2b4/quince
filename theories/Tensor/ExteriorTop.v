@@ -25,10 +25,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
-From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage Submodule FreeModule Matrix
-  AlgebraOver.
+From Quince.Algebra Require Import Module ModuleHom KernelImage Submodule
+  FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
-From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec Multilinear Alternating AlternatingDet
+From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec Alternating
   ExteriorAlgebra ExteriorWedge ExteriorLift ExteriorPower.
 
 Local Open Scope hierarchy_scope.

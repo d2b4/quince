@@ -33,8 +33,8 @@ From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
-  GradientProduct Exp.
+From Quince.Analysis Require Import Derivatives FrechetDerivative
+  DirectionalDerivative Gradient GradientProduct.
 From Quince.Tensor Require Import TensorArray JacobianArray Backprop
   VectorBackprop.
 

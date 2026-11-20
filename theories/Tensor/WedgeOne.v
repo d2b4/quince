@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring Update
-  FinTranspose FinEquiv CRingTactic.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+  Update FinTranspose CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module.

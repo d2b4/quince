@@ -27,9 +27,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Ring.
 From Quince.Algebra Require Import Module ModuleHom Bilinear.
-From Quince.LinearAlgebra Require Import LinearMap.
 From Quince.Tensor Require Import TensorProduct TensorRec.
 
 Local Open Scope hierarchy_scope.

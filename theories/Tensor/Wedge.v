@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   Update CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.

@@ -29,11 +29,11 @@
 
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core Types.Universe.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders.
+  Notations.
 From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative
+From Quince.Analysis Require Import Derivatives DirectionalDerivative
   PartialIncrement Gradient LineDerivative ContinuousPartials.
 From Quince.Tensor Require Import Shape TensorArray ArrayForm IteratedPartials HigherDerivative.
 

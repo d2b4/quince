@@ -42,8 +42,8 @@ From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient GradientProduct
-  Exp ExpDerivative.
+From Quince.Analysis Require Import Derivatives Gradient GradientProduct Exp
+  ExpDerivative.
 
 Local Open Scope hierarchy_scope.
 

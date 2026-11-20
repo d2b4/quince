@@ -32,10 +32,11 @@
 From HoTT Require Import Basics Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Monoid Ring ListPairs.
-From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage SubgroupGenerated IdealGenerated
-  QuotientRing QuotientModule AlgebraOver.
-From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec FreeAlgebra TensorAlgebra ExteriorAlgebra
-  Multilinear Alternating MultilinearExpand ExteriorWords ExteriorWedge.
+From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage
+  SubgroupGenerated IdealGenerated QuotientModule.
+From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec FreeAlgebra
+  TensorAlgebra ExteriorAlgebra Multilinear Alternating ExteriorWords
+  ExteriorWedge.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

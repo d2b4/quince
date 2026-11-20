@@ -31,8 +31,8 @@ From Quince.Reals Require Import Axioms Abs.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Semidefinite.
-From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative
-  Gradient PartialIncrement SecondPartials Taylor2.
+From Quince.Analysis Require Import FrechetDerivative Gradient
+  PartialIncrement SecondPartials Taylor2.
 From Quince.Tensor Require Import TensorArray Contraction JacobianArray.
 
 Local Open Scope hierarchy_scope.

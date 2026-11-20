@@ -26,8 +26,8 @@
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
   Ring.
-From Quince.Algebra Require Import Module ModuleHom RingHom Submodule Ideal IdealGenerated QuotientRing
-  QuotientAlgebra AlgebraOver.
+From Quince.Algebra Require Import Module ModuleHom RingHom Ideal
+  IdealGenerated QuotientRing QuotientAlgebra AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn FreeAlgebra.
 
 Local Open Scope hierarchy_scope.

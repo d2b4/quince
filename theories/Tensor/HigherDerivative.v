@@ -22,15 +22,14 @@
 
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core Types.Universe.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders.
+  Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative
-  PartialIncrement Gradient.
-From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpand ArrayForm
-  IteratedPartials IteratedPartialsOpen.
+From Quince.Analysis Require Import Derivatives PartialIncrement Gradient.
+From Quince.Tensor Require Import Shape Multilinear ArrayForm IteratedPartials
+  IteratedPartialsOpen.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
