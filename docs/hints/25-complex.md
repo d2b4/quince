@@ -3155,9 +3155,18 @@ hint for (a2) above. "de Oliveira" is arXiv 1803.11250v1, as in
 the copy that [30-analytic-combinatorics.md](30-analytic-combinatorics.md)
 names.
 
-Blocked on two absent rows: (a2) and
-section 9's "Polynomials over a commutative ring (b)". Nothing else is
-missing.
+Landed 2026-11-20 in `Algebra/PolyRootGroup` (lemmas 1–3 and the
+general half of lemma 6) and `Complex/CPartialFractions` (lemmas 4, 5, 7
+and the complex half of lemma 6); lemma 8 waits. Where the files depart
+from this hint: G1 and G2 are under `ExcludedMiddle`, since `fta` and
+`C_decpaths` are; G1 takes a degree `n` with `pcoeff q n ≠ 0`, and
+`C_factor_powers_nonzero` gives it for `q ≠ 0`; G2 and G3 take a
+factorization `q = const a · pfrac_den l` with `a ≠ 0`, distinct roots and
+every root of `l` a root of `q`, not G1's own output; positivity is a
+`for_all` over `l`; lemma 6 uses `list_map e (seq_rev n)`, not
+`fin_list`. `eval` and `pfrac_den` take the ring proof, and
+`C_decfield`'s is not `C_cring` by conversion: rewrite the lemmas over a
+decidable field with `C_decfield_cring` before using them at `C`.
 
 **Statements.**
 

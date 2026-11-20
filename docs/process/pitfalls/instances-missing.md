@@ -164,7 +164,10 @@ are in [instances-cuts.md](instances-cuts.md).
   to have type `@det ... (decfield_cring R_decfield) ...`": `det` takes the ring proof, and the two
   proofs are not convertible. Move along `ap (fun r => @det _ R _ _ _ _ _ r n T)` and
   `path_ishprop` (with `Hierarchy/Ring` imported for `ishprop_iscommutativering`), as
-  `Measure/LinearSingular`'s `singular_hyperplane` does (2026-11-14).
+  `Measure/LinearSingular`'s `singular_hyperplane` does. The same holds at `C` for `eval`
+  and `pfrac_den` from a lemma over `IsDecField` (`pfrac_eval`): `pose proof (lemma (K :=
+  C) ...)`, then `rewrite C_decfield_cring in` it (`Complex/CPartialFractions`); checking
+  `idpath` against the other proof instead timed out (2026-11-20).
 - `/ 0 = 0` with `Hierarchy/CompleteField` imported elaborates at
   `reals_carrier ?r`, through the projection `reals_inv` of `RealsModel`,
   and then fails against the intended type ("has type ... `@inv R` ...
