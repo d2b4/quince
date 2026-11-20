@@ -197,8 +197,6 @@ Section Rescaling.
 
   (** * 4. Continuity *)
 
-  Context `{Funext}.
-
   (** Axler's 6.48, one direction: this one needs no rescaling. *)
   Theorem continuous_of_bounded_linear `{lem : ExcludedMiddle} `{ua : Univalence}
       (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}

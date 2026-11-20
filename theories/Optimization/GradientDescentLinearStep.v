@@ -60,8 +60,6 @@ Fixpoint gds_iter {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x0 : fv
 
 Section GradientDescentLinearStep.
 
-  Context `{Funext}.
-
   Lemma gds_step_sub `{ua : Univalence}
       {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x z : fvec n)
     : gds_step gamma g x - z = scalar 1 (x - z) + scalar (- gamma) (g x).
@@ -242,7 +240,7 @@ Example gds_iter_two {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x0 :
   := idpath.
 
 (** On [f x = |x|² / 2], with gradient [x], the step [γ] scales by [1 - γ]. *)
-Example gds_step_quadratic `{ua : Univalence} `{Funext} {n : nat} (gamma : R) (x : fvec (R := R) n)
+Example gds_step_quadratic `{ua : Univalence} {n : nat} (gamma : R) (x : fvec (R := R) n)
   : gds_step gamma (fun y => y) x = scalar (1 - gamma) x.
 Proof.
   apply path_forall; intro i.

@@ -47,7 +47,7 @@ Local Open Scope hierarchy_scope.
 
 Section SVD.
 
-  Context `{Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
+  Context (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
     (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
 
   #[local] Existing Instance R_decpaths.
@@ -62,7 +62,7 @@ Section SVD.
 
   (** The converse of [orthogonal_col_dot]: orthonormal columns make an
       orthogonal matrix. *)
-  Lemma orthogonal_of_col_dot {n : nat} (Q : matrix (R := R) n n)
+  Lemma orthogonal_of_col_dot `{Funext} {n : nat} (Q : matrix (R := R) n n)
     (h : forall i j, dot (matrix_col Q i) (matrix_col Q j) = kronecker n i j)
     : matrix_orthogonal Q.
   Proof.
@@ -142,7 +142,7 @@ Section SVD.
         * (forall i j, 0 < s i -> 0 < s j -> dot (f i) (f j) = kronecker n i j)
         * (forall v, matrix_apply A v = svd_apply e f s v))%type.
 
-  Example is_svd_empty {m : nat} (A : matrix (R := R) m 0) (e : Fin 0 -> fvec 0)
+  Example is_svd_empty `{Funext} {m : nat} (A : matrix (R := R) m 0) (e : Fin 0 -> fvec 0)
     (f : Fin 0 -> fvec m) (s : fvec 0) : is_svd A e f s.
   Proof.
     refine (((fun i => Empty_rec i, fun k => Empty_rec k), fun i => Empty_rec i), _).

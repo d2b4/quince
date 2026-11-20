@@ -97,12 +97,12 @@ Qed.
 
 Section PairHistory.
 
-  Context `{Funext} {Z : Type} `{Finite Z} (t : Z -> nat).
+  Context {Z : Type} `{Finite Z} (t : Z -> nat).
 
   (** A history of every pair. *)
   Definition pair_hist : Type := forall z, hist (t z).
 
-  #[export] Instance finite_pair_hist : Finite pair_hist
+  #[export] Instance finite_pair_hist `{Funext} : Finite pair_hist
     := finite_forall (fun z => hist (t z)).
 
   (** Its mass when pair [z] succeeds with probability [q z]. *)
@@ -164,7 +164,7 @@ End PairHistory.
 
 
 Example pair_mass_value `{ua : Univalence}
-    `{Funext} {Z : Type} `{Finite Z} (t : Z -> nat) (q : Z -> R)
+    {Z : Type} `{Finite Z} (t : Z -> nat) (q : Z -> R)
   (w : pair_hist t) : pair_mass t q w = fprod (fun z => hist_mass (q z) (t z) (w z)) := idpath.
 
 Example model_law_all_high (p0 p1 : R) {Z : Type} (z : Z)
@@ -179,6 +179,6 @@ Example all_hit_two_pairs `{lem : ExcludedMiddle} `{ua : Univalence}
         (if Rle_lt_dec (Rabs (c (inr tt) - f w (inr tt))) ε then true else false) := idpath.
 
 Example pair_space_outcome `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {Z : Type} `{Finite Z} (t : Z -> nat) (p0 p1 : R)
+    {Z : Type} `{Finite Z} (t : Z -> nat) (p0 p1 : R)
   (hp00 : 0 ≤ p0) (hp01 : p0 ≤ 1) (hp10 : 0 ≤ p1) (hp11 : p1 ≤ 1) (m : Z -> Bool)
   : fp_outcome (pair_space t p0 p1 hp00 hp01 hp10 hp11 m) = pair_hist t := idpath.

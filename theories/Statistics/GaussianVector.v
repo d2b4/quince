@@ -61,7 +61,7 @@ Definition std_normal_vec `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) :
 
 (** [x ↦ |det B| φ_d(B (x - μ))]. *)
 Definition affine_density `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d : nat} (B : matrix (R := R) d d) (mu : Fin d -> R)
+    {d : nat} (B : matrix (R := R) d d) (mu : Fin d -> R)
   (x : Fin d -> R) : R
   := Rabs (det B) * std_normal_vec d (matrix_apply B (vec_shift mu x)).
 

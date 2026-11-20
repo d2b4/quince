@@ -36,8 +36,6 @@ Local Open Scope hierarchy_scope.
 
 Section Bernstein.
 
-  Context `{Funext}.
-
   (** * 1. Bernstein polynomials are polynomial functions *)
 
   Lemma binp_polyfun `{ua : Univalence} (n k : nat) : IsPolyFun (fun x => binp x n k).

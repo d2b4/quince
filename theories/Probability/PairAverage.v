@@ -45,7 +45,7 @@ Local Ltac nonzero := repeat split; apply Rlt_neq; linarith.
 
 Section PairAverage.
 
-  Context `{Funext} {Z : Type} `{Finite Z} (t : Z -> nat)
+  Context {Z : Type} `{Finite Z} (t : Z -> nat)
     (p0 p1 : R) (hp00 : 0 ≤ p0) (hp01 : p0 ≤ 1) (hp10 : 0 ≤ p1) (hp11 : p1 ≤ 1).
 
   (** * 1. The larger of two masses *)

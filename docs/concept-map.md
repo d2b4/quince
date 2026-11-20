@@ -141,31 +141,6 @@ what does not fit goes to the owner.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S15-18: `Funext` bound beside `Univalence`, which gives it.**
-- Declarations take both a `Funext` and a `Univalence` hypothesis: a
-  section's `` Context `{Funext} `` and the declaration's own
-  `` `{ua : Univalence} ``, which the cuts brought to every result over
-  `R`. Coq-HoTT's instance `Univalence_implies_Funext` gives the first
-  from the second. The script `scripts/s15_18_funext.py` (its
-  `rewrite --dry-run`) fits 67 files left, with 117 `Funext` binders,
-  most in `Complex/` (13), `Probability/` (11), `Statistics/` (9),
-  `Optimization/` (9) and `LinearAlgebra/` (9).
-- Every statement over them carries a needless hypothesis, and a caller
-  must supply both; each new file copies the pattern.
-- *Fix:* a mechanical change ([entry/mechanical-change.md](process/entry/mechanical-change.md)):
-  the count over every remaining file came before the first batch under
-  that rule, which allows two (owner, 2026-11-20), so the 67 files left
-  go in one batch, which deletes the script. The script's docstring
-  gives the steps: `rewrite` removes `Funext` from the section
-  `Context`s whose section names `Univalence` and from the binders of
-  declarations that bind it; `funext-only` and `give` give
-  `` `{Funext} `` to the declarations that took it without
-  `Univalence`; the build finds the rest, with their kinds in
-  [instances-cuts.md](process/pitfalls/instances-cuts.md); `compare`
-  sorts `About` before and after, where only the dropped binder, binder
-  names and binder order may differ, and no declaration may come to take
-  `Univalence`.
-
 **S15-19: map rows and headers on `Funext` and `Univalence` that the files no longer match.**
 - Section 15's rows Markov decision processes (a), (b1), (b3) and (c)
   say some results are "also under `Funext`" (or "under `ExcludedMiddle`
@@ -177,7 +152,7 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   name it. Section 5's `MultiIdentity` "(under `Funext`)" and "with
   `Funext` for Gauss's formula" are of the same kind.
 - Nothing builds on the notes; the fix gains rows that say what the files
-  take, after S15-18 or before it.
+  take.
 - *Fix (one batch):* add to the map's preamble that results over the reals
   take `Univalence` through the cuts, so that a row names the other
   classes; delete the `Funext` and `Univalence` clauses of section 15's

@@ -39,7 +39,7 @@ Local Open Scope hierarchy_scope.
 
 Section Neumann.
 
-  Context `{Funext} {E : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} (nE : E -> R) (A : E -> E)
+  Context {E : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} (nE : E -> R) (A : E -> E)
     `{!IsModuleHom (R := R) A} (k : R) (hk0 : 0 ≤ k) (hk1 : k < 1)
     (hA : forall v, nE (A v) ≤ k * nE v).
 
@@ -152,7 +152,7 @@ End Neumann.
 Proof. split; intros; [cring_paths | change (0 = r * 0); cring_paths]. Qed.
 
 (** With [A = 0] the step is constant, and its fixed point is [y]. *)
-Example neumann_inv_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (y : R)
+Example neumann_inv_zero `{lem : ExcludedMiddle} `{ua : Univalence} (y : R)
   : neumann_inv Rabs (fun _ => 0) 0 (Rle_refl 0) Rlt_0_1
       (fun v => Rle_of_eq (Rabs 0) (0 * Rabs v)
                 (Rabs_R0 @ (ltac:(cring_paths) : 0 = 0 * Rabs v))) y = y.

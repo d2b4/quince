@@ -60,7 +60,7 @@ Proof.
   exact (sum_fin_mult_r _ _ _)^.
 Qed.
 
-Lemma quad_form_identity `{ua : Univalence} `{Funext} {d : nat} (v : Fin d -> R)
+Lemma quad_form_identity `{ua : Univalence} {d : nat} (v : Fin d -> R)
   : quad_form (identity_matrix d) v = dot v v.
 Proof. unfold quad_form. rewrite matrix_apply_identity. reflexivity. Qed.
 

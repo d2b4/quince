@@ -66,19 +66,17 @@ Definition subst_abs2 {m n : nat} (t : Ter (S (S m))) (σ : Fin m -> Ter n)
 
 Section MapFst.
 
-  Context `{Funext}.
-
-  Lemma subst_wk0_any {m n : nat} (t : Ter 0) (σ : Fin m -> Ter n) : subst (wk0 t) σ = wk0 t.
+  Lemma subst_wk0_any `{Funext} {m n : nat} (t : Ter 0) (σ : Fin m -> Ter n) : subst (wk0 t) σ = wk0 t.
   Proof.
     unfold wk0. refine (subst_rename _ _ _ @ _ @ (rename_as_subst _ _)^).
     apply subst_ext. intros [].
   Qed.
 
-  Lemma rename_enc_list_at (x : list Bool) {m n : nat} (ρ : Fin m -> Fin n)
+  Lemma rename_enc_list_at `{Funext} (x : list Bool) {m n : nat} (ρ : Fin m -> Fin n)
     : rename (enc_list_at x) ρ = enc_list_at x.
   Proof. exact (rename_as_subst _ _ @ subst_enc_list_at x _). Qed.
 
-  Lemma subst_lam_run_fst {m n : nat} (s : Ter 1) (σ : Fin m -> Ter n)
+  Lemma subst_lam_run_fst `{Funext} {m n : nat} (s : Ter 1) (σ : Fin m -> Ter n)
     : subst (lam_run_fst s) σ = lam_run_fst s.
   Proof.
     unfold lam_run_fst. refine (subst_abs2 _ _ @ ap (fun u => lam_abs (lam_abs u)) _).
@@ -92,7 +90,7 @@ Section MapFst.
   (** The program runs [λ s_g] on the first component in its own time
       and five steps more: into the program, into the pair, twice into
       [λab. _], and into [λu. λc. c u ⌜y⌝]. *)
-  Theorem lcomputable_map_fst {g : list Bool -> list Bool} {T : nat -> nat}
+  Theorem lcomputable_map_fst `{Funext} {g : list Bool -> list Bool} {T : nat -> nat}
     (hmono : forall n m, n <= m -> T n <= T m)
     (cg : IsLComputableIn enc_list enc_list length g T)
     : IsLComputableIn enc_pair enc_pair pair_size (map_fst g) (fun n => 5 + T n).
@@ -164,8 +162,6 @@ End MapFst.
 
 Section Closure.
 
-  Context `{Funext}.
-
   (** If [q] is in NP and [p] reduces to [q] by [g], then [p] is in NP
       (Lemma 7.1): the verifier of [p] runs [g] on the instance and then
       [q]'s verifier, and a certificate for [g x] serves for [x]. *)
@@ -203,8 +199,6 @@ Example npcomplete_nphard `{lem : ExcludedMiddle} `{ua : Univalence}
     (p : list Bool -> Type) : NPComplete p -> NPHard p := fst.
 
 Section Hardness.
-
-  Context `{Funext}.
 
   (** Hardness passes along a reduction (Lemma 7.2). *)
   Theorem nphard_polyreduces `{lem : ExcludedMiddle} `{ua : Univalence} (p q : list Bool -> Type)

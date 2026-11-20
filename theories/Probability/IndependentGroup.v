@@ -63,7 +63,7 @@ Definition group_event `{lem : ExcludedMiddle} `{ua : Univalence}
 
 (** With no coordinates, the one event of a label is [⊤]. *)
 Example group_event_none `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (Z : nat -> X -> R)
+    {X : Type} (Z : nat -> X -> R)
   (c : nat -> nat) (i : nat)
   : group_event Z c 0 i ⊤
   := ((fun _ => ⊤); ((fun _ => measurable_top), idpath)).

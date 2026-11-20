@@ -47,8 +47,6 @@ Local Open Scope hierarchy_scope.
 
 Section Rayleigh.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   Definition rayleigh_set `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -200,8 +198,6 @@ End Rayleigh.
     Every quotient of the identity is [1], so its supremum is [1]. *)
 
 Section Identity.
-
-  Context `{Funext}.
 
   #[local] Existing Instance R_decpaths.
 

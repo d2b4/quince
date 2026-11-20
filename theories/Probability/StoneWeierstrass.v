@@ -107,7 +107,7 @@ End ListExtrema.
 
 Section StoneWeierstrass.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X' : Open X := open_metric d.
   #[local] Existing Instance open_R.

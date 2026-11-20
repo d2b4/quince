@@ -202,7 +202,7 @@ Proof.
   exact (Rmult_lt_compat_r _ _ _ (pow_lt _ k hy) l).
 Qed.
 
-Lemma R_pos_root `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (k : nat) (x : R) (hx : 0 < x)
+Lemma R_pos_root `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (x : R) (hx : 0 < x)
   : {y : R & ((0 < y) * (pow y (S k) = x))%type}.
 Proof.
   destruct (C_root_exists k (C_of_R x)) as [z e].
@@ -218,7 +218,7 @@ Qed.
 (** GWZ's invariant in their proof of Lemma 2, for the indices from [e] to
     [S m], in the exact form. *)
 Lemma top_init `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (a : nat -> R) (hpos : forall i, 0 ≤ a i) (m : nat)
+    (a : nat -> R) (hpos : forall i, 0 ≤ a i) (m : nat)
     (han : a (S m) = 1) (b : R) (hb : 0 < b) (d : nat)
   : forall e, (e + d)%nat = S m -> (1 <= e)%nat
     -> {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S m)%nat

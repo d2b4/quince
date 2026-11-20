@@ -48,7 +48,7 @@ Example rss_grad_at {m n : nat} (A : matrix (R := R) m n) (b : fvec m) (x : fvec
 
 Section LeastSquaresConvex.
 
-  Context `{Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m).
+  Context {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m).
 
   (** Section 11's [rss A b x = |b - A x|²] is [|A x - b|²]. *)
   Lemma rss_flip `{ua : Univalence}

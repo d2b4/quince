@@ -47,7 +47,7 @@ Definition ray_lt (t : R) : R -> HProp := fun y => Build_HProp (y < t).
 Definition left_distribution (Q : (R -> HProp) -> R) (t : R) : R := Q (ray_lt t).
 
 Lemma borel_ray_lt `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (t : R) : measurable_R (ray_lt t).
+    (t : R) : measurable_R (ray_lt t).
 Proof. exact (borel_open _ (open_R_lt t)). Qed.
 
 (** * 2. The left limit *)

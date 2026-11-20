@@ -112,8 +112,6 @@ Qed.
 
 Section Compose.
 
-  Context `{Funext}.
-
   (** Polynomial-time functions compose. The bounds of [f] are first
       raised to monotone polynomials, so that they may be applied to
       the bound [r_g] on the size of [g]'s results. *)
@@ -177,8 +175,6 @@ Lemma polyreduces_refl `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof. exact (tr (idmap; (polytime_id enc_list length isabs_enc_list, fun x => (idmap, idmap)))). Qed.
 
 Section Classes.
-
-  Context `{Funext}.
 
   (** Reductions compose (Lemma 7.3). *)
   Theorem polyreduces_trans `{lem : ExcludedMiddle} `{ua : Univalence} (p q r : list Bool -> Type)

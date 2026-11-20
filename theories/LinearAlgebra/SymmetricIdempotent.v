@@ -30,8 +30,6 @@ Local Open Scope hierarchy_scope.
 
 Section SymmetricIdempotent.
 
-  Context `{Funext}.
-
   Local Notation mat n := (matrix (R := R) n n).
   Local Notation vec n := (fvec (R := R) n).
 
@@ -85,8 +83,6 @@ Section SymmetricIdempotent.
 End SymmetricIdempotent.
 
 Section Cube.
-
-  Context `{Funext}.
 
   (** * 3. Idempotence from [P³ = P²] *)
 

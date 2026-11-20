@@ -191,25 +191,25 @@ End ConstructiveReals.
 
 (** The constant approximation at a cut, its closeness that of the
     field. *)
-Local Definition const_cut `{Univalence} `{Funext} (a : Cut) : Approximation Cut
+Local Definition const_cut `{Univalence} (a : Cut) : Approximation Cut
   := @const_approximation Cut _ ispremetric_cr a.
 
 (** The limit of the constant approximation at the cut of zero has
     [- 3] in its lower cut and [3] in its upper cut. *)
-Example cut_lim_const_lower `{Univalence} `{Funext}
+Example cut_lim_const_lower `{Univalence}
   : lower (cut_lim (const_cut (Q_cut 0))) (- 3).
 Proof.
   apply tr. exists qpos_one, qpos_one. cbn. linarith.
 Qed.
 
-Example cut_lim_const_upper `{Univalence} `{Funext}
+Example cut_lim_const_upper `{Univalence}
   : upper (cut_lim (const_cut (Q_cut 0))) 3.
 Proof.
   apply tr. exists qpos_one, qpos_one. cbn. linarith.
 Qed.
 
 (** In the cuts the limit of a constant approximation is its value. *)
-Example cr_limit_const_cut `{Univalence} `{Funext}
+Example cr_limit_const_cut `{Univalence}
   : (cr_limit (const_cut (Q_cut 0))).1 = Q_cut 0
   := cr_limit_const (Q_cut 0).
 

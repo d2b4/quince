@@ -92,7 +92,7 @@ Proof.
 Qed.
 
 Theorem poly_dominant `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n)) (eps : R)
+  (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n)) (eps : R)
     (he : 0 < eps)
   : merely {R0 : R & ((0 < R0)
       * (forall z, R0 ≤ Cmod z
@@ -106,7 +106,7 @@ Qed.
 
 (** Beck's Proposition 5.3.1, its two inequalities. *)
 Theorem poly_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n))
+  (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n))
     (hc : pcoeff P n <> 0)
   : merely {R0 : R & ((0 < R0)
       * (forall z, R0 ≤ Cmod z

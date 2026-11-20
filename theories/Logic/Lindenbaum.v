@@ -190,10 +190,10 @@ End Classes.
 
 Section Completeness.
 
-  Context `{Funext} {A : Type}.
+  Context {A : Type}.
 
   (** A quantifier-free formula evaluates to its own class. *)
-  Lemma heval_lindenbaum (m : ndmode) {n : nat} (φ : form (prop_sig A) n) (hq : qfree φ)
+  Lemma heval_lindenbaum `{Funext} (m : ndmode) {n : nat} (φ : form (prop_sig A) n) (hq : qfree φ)
     : heval (fun P => lclass (m := m) (n := n) (patom P)) φ = lclass φ.
   Proof.
     induction φ as [n | n P ts | n φ IHφ ψ IHψ | n φ IHφ ψ IHψ | n φ IHφ ψ IHψ
@@ -208,7 +208,7 @@ Section Completeness.
   Qed.
 
   (** Validity in the Lindenbaum algebra makes the class that of [⊤]. *)
-  Theorem lindenbaum_complete_class (m : ndmode) {n : nat} (φ : form (prop_sig A) n)
+  Theorem lindenbaum_complete_class `{Funext} (m : ndmode) {n : nat} (φ : form (prop_sig A) n)
     (hq : qfree φ) (hv : ⊤ ≤ heval (fun P => lclass (m := m) (n := n) (patom P)) φ)
     : lclass (m := m) (fimp fbot fbot) ≤ lclass φ.
   Proof.

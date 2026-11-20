@@ -27,7 +27,7 @@ Local Open Scope hierarchy_scope.
 
 Section Continuity.
 
-  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
+  Context {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
 
   Context {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
     {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R) `{!IsNormedModule F abs nF}.
@@ -124,7 +124,7 @@ Section Continuity.
 End Continuity.
 
 Example continuous_normed_at_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) (f : X -> R) (x : X)
+    {X : Type} (dX : X -> X -> R) (f : X -> R) (x : X)
   : continuous_normed_at dX Rabs f x
     = forall e : R, 0 < e
       -> merely {r : R & (0 < r) * (forall y, dX x y < r -> Rabs (f x - f y) < e)}%type

@@ -59,7 +59,7 @@ Qed.
 
 (** A finite sum of convergent sequences converges to the sum of the limits. *)
 Lemma fsum_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {I : Type} `{Finite I} (u : nat -> I -> R) (l : I -> R)
+    {I : Type} `{Finite I} (u : nat -> I -> R) (l : I -> R)
   (h : forall i, Un_cv (fun n => u n i) (l i))
   : Un_cv (fun n => fsum (u n)) (fsum l).
 Proof.

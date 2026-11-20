@@ -54,8 +54,6 @@ Qed.
 
 Section StepInv.
 
-  Context `{Funext}.
-
   Local Lemma inv_le_inv `{lem : ExcludedMiddle} `{ua : Univalence} (L : R) (hL : 0 < L) : 0 ≤ / L.
   Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ hL)). Qed.
 

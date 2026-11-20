@@ -40,8 +40,6 @@ Local Open Scope hierarchy_scope.
 
 Section Fta.
 
-  Context `{Funext}.
-
   (** * 1. The monic case *)
 
   (** GWZ's Lemma 5. *)
@@ -149,5 +147,5 @@ End Fta.
 
 (** The coefficient of [var] at one is one, so [var] is nonconstant. *)
 Example fta_nonconstant_var `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : {z : C & eval var z = 0}
+    : {z : C & eval var z = 0}
   := fta_nonconstant var O (fun e => Rlt_neq _ Rlt_0_1 (ap Re e)).

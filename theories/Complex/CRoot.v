@@ -107,7 +107,7 @@ Proof.
     + exact (t1 @ ap (fun u => Ci * u) e2).
 Qed.
 
-Lemma polyfun_lin_pow `{ua : Univalence} `{Funext} (n : nat)
+Lemma polyfun_lin_pow `{ua : Univalence} (n : nat)
   : ((IsPolyFun (fun t => Re (npow (1 + Ci * C_of_R t)%hierarchy n)))
      * (IsPolyFun (fun t => Im (npow (1 + Ci * C_of_R t)%hierarchy n))))%type.
 Proof.
@@ -157,7 +157,7 @@ Lemma Im_sub_mult_real `{ua : Univalence}
 Proof. cbn. cring_paths. Qed.
 
 Lemma lin_im_root `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (j : nat) (w : C) (hw : Re w <> 0)
+  (j : nat) (w : C) (hw : Re w <> 0)
   : {t : R & Im (Cconj w * npow (1 + Ci * C_of_R t) (S (j + j))) = 0}.
 Proof.
   set (n := S (j + j)).
@@ -229,7 +229,7 @@ Proof.
 Qed.
 
 Theorem C_odd_root `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (j : nat) (w : C) : {z : C & npow z (S (j + j)) = w}.
+  (j : nat) (w : C) : {z : C & npow z (S (j + j)) = w}.
 Proof.
   destruct (R_decpaths (Re w) 0) as [r | r].
   - destruct (R_odd_root j (Im w)) as [y hy].
@@ -266,7 +266,7 @@ Qed.
 (** * 5. Every order *)
 
 Theorem C_root_exists `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (k : nat) (w : C) : {z : C & npow z (S k) = w}.
+  (k : nat) (w : C) : {z : C & npow z (S k) = w}.
 Proof.
   revert w. induction k as [n IH] using nat_ind_strong. intro w.
   destruct (nat_parity n) as [[j e] | [j e]]; rewrite nat_double_plus in e.

@@ -129,8 +129,21 @@ Section FactorSecondIso.
       : IsGroupHom (group_op (sb_factor (x ⊓ y) y hm)) (group_op (sb_factor x (x ⊔ y) hn))
           second_factor_map.
     Proof. unfold second_factor_map. exact _. Qed.
+  End Second.
 
-    Context `{Univalence}.
+End FactorSecondIso.
+
+(** Under Univalence, which gives [Funext]. *)
+Section FactorSecondIsoUA.
+  Context `{Univalence} {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A}
+    `{!IsGroup op e inv} `{!Finite A}.
+
+  Local Notation SB := (@SubgroupBool A op e inv).
+
+  Section Second.
+    Context (x y : SB) (hn : IsNormalIn x (x ⊔ y)) (hm : IsNormalIn (x ⊓ y) y).
+
+    Local Notation Y := (subgroup_carrier (bool_pred y.1)).
 
     Local Notation hHN := (join_normaliser x y hn).
     Local Notation hK := (join_products_bool x y hn).
@@ -138,7 +151,7 @@ Section FactorSecondIso.
     (** The map is [NormaliserSecondIso.second_iso_normalising_map] at
         [y], [x] and [x ⊔ y], between quotients by predicates with the
         same elements, as [FactorAnyGroup.factor_second_iso] is. *)
-    Theorem second_factor_isequiv : IsEquiv second_factor_map.
+    Theorem second_factor_isequiv : IsEquiv (second_factor_map x y hn hm).
     Proof.
       pose (iL := isnormal_restrict_normalising_l (bool_pred y.1) (bool_pred x.1) hHN).
       pose (iK := isnormal_restrict_normalising (bool_pred y.1) (bool_pred x.1) hHN
@@ -157,16 +170,15 @@ Section FactorSecondIso.
 
     (** The second isomorphism theorem: [y / (x ⊓ y) ≅ (x ⊔ y) / x]. *)
     Definition second_factor_iso : GroupIso (sb_factor (x ⊓ y) y hm) (sb_factor x (x ⊔ y) hn)
-      := (Build_Equiv _ _ second_factor_map second_factor_isequiv; isgrouphom_second_factor_map).
+      := (Build_Equiv _ _ (second_factor_map x y hn hm) second_factor_isequiv;
+          isgrouphom_second_factor_map x y hn hm).
 
     Example second_factor_iso_class (u : Y)
-      : second_factor_iso (factor_class (x ⊓ y) y hm u) = factor_class x (x ⊔ y) hn (join_incl u)
+      : second_factor_iso (factor_class (x ⊓ y) y hm u) = factor_class x (x ⊔ y) hn (join_incl x y u)
       := idpath.
   End Second.
 
   (** * 2. Intervals related by [JHIso] *)
-
-  Context `{Univalence}.
 
   Lemma factoriso_second (x y : SB) (m : IsMaximalNormal x (x ⊔ y))
     : FactorIso (x, x ⊔ y) (x ⊓ y, y).
@@ -199,7 +211,7 @@ Section FactorSecondIso.
   (** Lists of intervals equal up to order and isomorphic factors. *)
   Definition PermFactor : list (SB * SB) -> list (SB * SB) -> Type := PermRel FactorIso.
 
-  Example permfactor_one (a : SB * SB) : PermFactor (a :: nil) (a :: nil)
+  Example permfactor_one `{Funext} (a : SB * SB) : PermFactor (a :: nil) (a :: nil)
     := permrel_cons a a nil nil (factorisoby_refl a) permrel_nil.
 
   (** The Jordan–Hölder theorem for finite groups: two composition series
@@ -208,4 +220,4 @@ Section FactorSecondIso.
   Theorem jordan_holder_factors (s1 s2 : CompositionSeries) : PermFactor (factors s1) (factors s2).
   Proof. exact (permrel_map _ _ jhiso_factoriso _ _ (jordan_holder_group s1 s2)). Defined. (* data: the permutation and the isomorphisms *)
 
-End FactorSecondIso.
+End FactorSecondIsoUA.

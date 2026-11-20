@@ -115,7 +115,6 @@ Proof.
 Qed.
 
 Section Kneser.
-  Context `{Funext}.
 
   (** The step when [f 0 <> 0]. *)
   Lemma kneser_step `{lem : ExcludedMiddle} `{ua : Univalence}

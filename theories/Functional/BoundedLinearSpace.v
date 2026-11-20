@@ -53,22 +53,20 @@ Section Space.
   Definition bl_norm `{lem : ExcludedMiddle} `{ua : Univalence}
       (A : BoundedLinear) : R := op_norm nE nF A.
 
-  Context `{Funext}.
-
-  Global Instance ishprop_isboundedlinear (A : E -> F) : IsHProp (IsBoundedLinear (K := K) nE nF A).
+  Global Instance ishprop_isboundedlinear `{Funext} (A : E -> F) : IsHProp (IsBoundedLinear (K := K) nE nF A).
   Proof.
     apply hprop_allpath. intros [a b] [a' b'].
     destruct (path_ishprop a a'), (path_ishprop b b').
     reflexivity.
   Qed.
 
-  Lemma path_bounded_linear (A B : BoundedLinear) (h : forall v : E, A v = B v) : A = B.
+  Lemma path_bounded_linear `{Funext} (A B : BoundedLinear) (h : forall v : E, A v = B v) : A = B.
   Proof.
     destruct A as [a ha], B as [b hb]. cbn in h.
     destruct (path_forall _ _ h). apply (ap (Build_BoundedLinear a)). exact (path_ishprop _ _).
   Qed.
 
-  Global Instance ishset_bl : IsHSet BoundedLinear.
+  Global Instance ishset_bl `{Funext} : IsHSet BoundedLinear.
   Proof.
     refine (@ishset_hrel_subpaths BoundedLinear (fun A B => forall v, A v = B v)
               (fun A v => idpath) _ path_bounded_linear).

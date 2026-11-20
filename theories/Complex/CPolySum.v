@@ -75,7 +75,7 @@ Proof.
 Qed.
 
 Lemma eval_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P n) (z : C)
+  (P : poly (R := C)) (n : nat) (hP : deg_lt P n) (z : C)
   : eval P z = sum_range (fun i => pcoeff P i * npow z i) n.
 Proof.
   revert P hP. srapply Quotient_ind_hprop. intros p hp.
@@ -83,7 +83,7 @@ Proof.
 Qed.
 
 Lemma eval_at_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (P : poly (R := C)) : eval P 0 = pcoeff P 0.
+  (P : poly (R := C)) : eval P 0 = pcoeff P 0.
 Proof.
   revert P. srapply Quotient_ind_hprop. intros [| a q].
   - reflexivity.

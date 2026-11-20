@@ -105,30 +105,30 @@ End Derivations.
 
 Section Equaliser.
 
-  Context {Sg : FolSig} (T : RegTheory Sg) `{Funext} {a b : rt_ob (Sg := Sg)} (f g : rfun T a b).
+  Context {Sg : FolSig} (T : RegTheory Sg) {a b : rt_ob (Sg := Sg)} (f g : rfun T a b).
 
   (** [{x̄ | ∃ȳ (γ(x̄, ȳ) ∧ γ'(x̄, ȳ))}], over representatives. *)
   Definition rt_eqz : rt_ob := (a.1; req_form f.1 g.1).
 
-  Definition rfun_eqz_incl : rfun T rt_eqz a
+  Definition rfun_eqz_incl `{Funext} : rfun T rt_eqz a
     := (rgraph (req_form f.1 g.1) tvar; rgraph_functional T (rd_req_dom T f.2)).
 
-  Definition rt_eqz_incl : rt_hom T rt_eqz a := class_of _ rfun_eqz_incl.
+  Definition rt_eqz_incl `{Funext} : rt_hom T rt_eqz a := class_of _ rfun_eqz_incl.
 
-  Lemma rt_eqz_square : rt_comp T rt_eqz_incl (class_of _ f) = rt_comp T rt_eqz_incl (class_of _ g).
+  Lemma rt_eqz_square `{Funext} : rt_comp T rt_eqz_incl (class_of _ f) = rt_comp T rt_eqz_incl (class_of _ g).
   Proof.
     exact (rt_eq_of_deriv T (rfun_comp T rfun_eqz_incl f) (rfun_comp T rfun_eqz_incl g)
              (rd_req_square T f.2)).
   Qed.
 
   (** [h] itself, into [ε], given [h ; γ ⊢ h ; γ']. *)
-  Definition rfun_eqz_med {d : rt_ob} (h : rfun T d a) (e : rderiv T (rcomp h.1 f.1) (rcomp h.1 g.1))
+  Definition rfun_eqz_med `{Funext} {d : rt_ob} (h : rfun T d a) (e : rderiv T (rcomp h.1 f.1) (rcomp h.1 g.1))
     : rfun T d rt_eqz
     := (h.1; rf_cod_change T h.2 (rd_req_mediate T f.2 h.2 e)).
 
   (** The inclusion is the graph of the variables, so the triangle and
       uniqueness are the right unit law, one way and the other. *)
-  Lemma rt_eqz_med_incl {d : rt_ob} (h : rfun T d a) (e : rderiv T (rcomp h.1 f.1) (rcomp h.1 g.1))
+  Lemma rt_eqz_med_incl `{Funext} {d : rt_ob} (h : rfun T d a) (e : rderiv T (rcomp h.1 f.1) (rcomp h.1 g.1))
     : rt_comp T (class_of _ (rfun_eqz_med h e)) rt_eqz_incl = class_of _ h.
   Proof.
     exact (rt_eq_of_deriv T (rfun_comp T (rfun_eqz_med h e) rfun_eqz_incl) h

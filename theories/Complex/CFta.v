@@ -29,7 +29,6 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CPath CPathIn
 Local Open Scope hierarchy_scope.
 
 Section Fta.
-  Context `{Funext}.
 
   (** * 1. The reciprocal of a polynomial with no root *)
 

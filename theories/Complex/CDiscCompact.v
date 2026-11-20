@@ -38,8 +38,6 @@ Qed.
 
 Section DiscCompact.
 
-  Context `{Funext}.
-
   #[local] Existing Instance open_R.
   #[local] Instance open_RR `{lem : ExcludedMiddle} `{ua : Univalence}
       : Open (R * R) := open_metric (max_dist Rdist Rdist).

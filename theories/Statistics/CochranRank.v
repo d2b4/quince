@@ -62,8 +62,6 @@ Qed.
 
 Section CochranRank.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   Theorem cochran_rank_idempotent `{lem : ExcludedMiddle} `{ua : Univalence}

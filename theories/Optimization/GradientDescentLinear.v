@@ -61,8 +61,6 @@ Example isplvec_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section GradientDescentLinear.
 
-  Context `{Funext}.
-
   Lemma dot_swap_sub `{ua : Univalence} {n : nat} (u x xs : fvec (R := R) n)
     : dot u (xs - x) = - dot u (x - xs).
   Proof. rewrite !dot_plus_r, !dot_neg_r. cring_paths. Qed.

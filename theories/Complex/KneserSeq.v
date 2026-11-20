@@ -97,8 +97,6 @@ Qed.
 
 Section Seq.
 
-  Context `{Funext}.
-
   Definition kneser_point `{lem : ExcludedMiddle} `{ua : Univalence}
       (P : poly (R := C)) (q : R) (c : R) (i : nat) : Type
     := {w : C & Cmod (eval P w) < pow q i * c}.

@@ -53,8 +53,6 @@ Local Open Scope hierarchy_scope.
 
 Section CourantFischer.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   (** * 1. The quadratic form in an eigenbasis *)

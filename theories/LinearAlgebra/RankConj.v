@@ -95,8 +95,6 @@ Qed.
 
 Section Conjugates.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   Lemma orthogonal_col_nonzero `{lem : ExcludedMiddle} `{ua : Univalence}

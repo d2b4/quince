@@ -78,8 +78,6 @@ Proof. exact (fst hf, islipschitzvec_mono L L' g h0 hL (snd hf)). Qed.
 
 Section Smooth.
 
-  Context `{Funext}.
-
   (** * 2. Young's inequality for the dot product *)
 
   Lemma dot_young `{lem : ExcludedMiddle} `{ua : Univalence}

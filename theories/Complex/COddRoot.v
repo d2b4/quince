@@ -67,7 +67,7 @@ Proof.
 Qed.
 
 Theorem R_odd_root `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (j : nat) (b : R) : {x : R & pow x (S (j + j)) = b}.
+  (j : nat) (b : R) : {x : R & pow x (S (j + j)) = b}.
 Proof.
   pose proof Rlt_0_1 as ho.
   pose proof (Rabs_le_bounds _ _ (Rle_refl (Rabs b))) as [b1 b2].
@@ -167,7 +167,7 @@ Defined. (* data: the test the search in [odd_degree_root] runs *)
 
 (** The sign change at [± N], found by a search, so the root is a value. *)
 Theorem odd_degree_root `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (P : poly (R := R)) (j : nat) (hP : IsMonicDeg P (S (j + j)))
+  (P : poly (R := R)) (j : nat) (hP : IsMonicDeg P (S (j + j)))
   : {x : R & eval P x = 0}.
 Proof.
   assert (Ne : merely {N : nat & ((0 < INR N) * (0 < eval P (INR N))

@@ -125,7 +125,7 @@ Qed.
 (** The Main Lemma with an exact maximum: no [eps], and [a O] replaced by any
     positive [b]. *)
 Theorem kneser_main_exact `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (m : nat) (b : R) (a : nat -> R) (hb : 0 < b)
+  (m : nat) (b : R) (a : nat -> R) (hb : 0 < b)
     (hpos : forall i, 0 ≤ a i) (han : a (S m) = 1)
   : {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S m)%nat * (pow r (S m) ≤ b)
       * (b / pow 3 (2 * (S m * S m))%nat ≤ a k * pow r k)%hierarchy
@@ -193,7 +193,7 @@ Qed.
 
 (** Geuvers, Wiedijk and Zwanenburg's Lemma 3, for degree [S n]. *)
 Theorem kneser_main `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) (eps : R) (a : nat -> R) (he : 0 < eps) (h0 : eps < a O)
+  (n : nat) (eps : R) (a : nat -> R) (he : 0 < eps) (h0 : eps < a O)
     (hpos : forall i, 0 ≤ a i) (hn : a (S n) = 1)
   : {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S n)%nat * (pow r (S n) < a O)
       * (a O / pow 3 (2 * (S n * S n))%nat - 2 * eps < a k * pow r k)%hierarchy

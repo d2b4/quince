@@ -107,7 +107,6 @@ Proof.
 Qed.
 
 Section Polynomials.
-  Context `{Funext}.
 
   Local Instance ishprop_C_derivable `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z : C)
     : IsHProp {l : C & C_derivable_pt_lim f z l}.

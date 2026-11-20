@@ -42,7 +42,7 @@ Local Open Scope hierarchy_scope.
 
 Section Limit.
 
-  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
+  Context {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
 
   Context {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
     {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R) `{!IsNormedModule F abs nF}
@@ -131,7 +131,7 @@ End Limit.
 (** * 2. Completeness *)
 
 Global Instance iscomplete_cmap `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {K : Type} `{IsRing K} (abs : K -> R)
+    {K : Type} `{IsRing K} (abs : K -> R)
   `{!IsAbsValue abs} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R) `{!IsNormedModule F abs nF}
   (cX : @IsCompact X (open_metric dX) ⊤) `{!IsComplete (norm_dist nF)}
@@ -140,7 +140,7 @@ Global Instance iscomplete_cmap `{lem : ExcludedMiddle} `{ua : Univalence}
 
 (** Lebl's 11.2.9, for any Banach module. *)
 Global Instance isbanachmodule_cmap `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {K : Type} `{IsRing K} (abs : K -> R)
+    {K : Type} `{IsRing K} (abs : K -> R)
   `{!IsAbsValue abs} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R) `{!IsNormedModule F abs nF}
   `{!IsComplete (norm_dist nF)} (cX : @IsCompact X (open_metric dX) ⊤)
@@ -155,14 +155,14 @@ Qed.
 
 (** The real [C(X)] is a real Banach space. *)
 Example isbanach_cmap_R `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (cX : @IsCompact X (open_metric dX) ⊤)
   : IsBanach (CMap dX Rabs) (sup_norm Rabs dX Rabs cX)
   := isbanachmodule_cmap Rabs dX Rabs cX.
 
 (** Lebl's 11.2.9: the complex [C(X)] is a complex Banach space. *)
 Example isbanachmodule_cmap_C `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (cX : @IsCompact X (open_metric dX) ⊤)
   : IsBanachModule (K := C) (CMap dX Cmod) Cmod (sup_norm Cmod dX Cmod cX)
   := isbanachmodule_cmap Cmod dX Cmod cX.
@@ -172,7 +172,7 @@ Definition compact_c_interval `{lem : ExcludedMiddle} `{ua : Univalence} (a b : 
   : @IsCompact _ (open_metric (sub_dist Rdist (closed_interval a b))) ⊤
   := compact_subspace Rdist (closed_interval a b) (compact_interval a b).
 
-Example isbanach_c_interval `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b : R)
+Example isbanach_c_interval `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
   : IsBanach (CMap (sub_dist Rdist (closed_interval a b)) Rabs)
       (sup_norm Rabs _ Rabs (compact_c_interval a b))
   := isbanach_cmap_R _ (compact_c_interval a b).

@@ -258,30 +258,30 @@ Definition rf_cod_change {Sg : FolSig} (T : RegTheory Sg) `{Funext} {m k : nat} 
 
 Section Pullback.
 
-  Context {Sg : FolSig} (T : RegTheory Sg) `{Funext} {a b c : rt_ob (Sg := Sg)}
+  Context {Sg : FolSig} (T : RegTheory Sg) {a b c : rt_ob (Sg := Sg)}
     (f : rfun T a c) (g : rfun T b c).
 
   (** [{(x̄, ȳ) | ∃z̄ (φ(x̄, z̄) ∧ γ(ȳ, z̄))}], over representatives. *)
   Definition rt_pb : rt_ob := ((b.1 + a.1)%nat; rpb_form f.1 g.1).
 
-  Definition rfun_pb1 : rfun T rt_pb a
+  Definition rfun_pb1 `{Funext} : rfun T rt_pb a
     := (rgraph (rpb_form f.1 g.1) (ovar b.1 a.1); rgraph_functional T (rd_pb_dom1 T f.2)).
 
-  Definition rfun_pb2 : rfun T rt_pb b
+  Definition rfun_pb2 `{Funext} : rfun T rt_pb b
     := (rgraph (rpb_form f.1 g.1) (bvar b.1 a.1); rgraph_functional T (rd_pb_dom2 T g.2)).
 
-  Definition rt_pb1 : rt_hom T rt_pb a := class_of _ rfun_pb1.
+  Definition rt_pb1 `{Funext} : rt_hom T rt_pb a := class_of _ rfun_pb1.
 
-  Definition rt_pb2 : rt_hom T rt_pb b := class_of _ rfun_pb2.
+  Definition rt_pb2 `{Funext} : rt_hom T rt_pb b := class_of _ rfun_pb2.
 
-  Lemma rt_pb_square
+  Lemma rt_pb_square `{Funext}
     : rt_comp T rt_pb1 (class_of _ f) = rt_comp T rt_pb2 (class_of _ g).
   Proof.
     exact (rt_eq_of_deriv T (rfun_comp T rfun_pb1 f) (rfun_comp T rfun_pb2 g) (rd_pb_square T f.2)).
   Qed.
 
   (** The pairing of [u] and [v], given [u ; φ ⊢ v ; γ]. *)
-  Definition rfun_pb_med {d : rt_ob} (u : rfun T d a) (v : rfun T d b)
+  Definition rfun_pb_med `{Funext} {d : rt_ob} (u : rfun T d a) (v : rfun T d b)
     (e : rderiv T (rcomp u.1 f.1) (rcomp v.1 g.1)) : rfun T d rt_pb
     := (rpair u.1 v.1; rf_cod_change T (rpair_functional T u.2 v.2) (rd_pb_mediate T f.2 u.2 v.2 e)).
 

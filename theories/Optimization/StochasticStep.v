@@ -81,8 +81,6 @@ Qed.
 
 Section StochasticStep.
 
-  Context `{Funext}.
-
   (** * 2. The squared distance after one step *)
 
   Lemma sgd_dist_identity `{lem : ExcludedMiddle} `{ua : Univalence}

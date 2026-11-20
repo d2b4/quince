@@ -42,7 +42,7 @@ Local Open Scope hierarchy_scope.
 
 Section Space.
 
-  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
+  Context {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
 
   Context {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
     {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R) `{!IsNormedModule F abs nF}.
@@ -213,27 +213,27 @@ End Space.
 (** * 3. Examples *)
 
 Example cmap_plus_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (f g : CMap dX Rabs) (x : X)
   : (f + g) x = f x + g x := idpath.
 
 Example cmap_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (v : R) (x : X)
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (v : R) (x : X)
   : cmap_const Rabs dX Rabs v x = v := idpath.
 
 Example cmap_sup_set_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (f : CMap dX Rabs) : cmap_sup_set Rabs f 0
   := tr (inl idpath).
 
 Example cmap_scalar_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (c : R) (f : CMap dX Rabs) (x : X)
   : scalar c f x = c * f x := idpath.
 
 (** The norm of the zero map is [0]. *)
 Example sup_norm_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (cX : @IsCompact X (open_metric dX) ⊤)
   : sup_norm Rabs dX Rabs cX 0 = 0
   := normed_norm_zero Rabs (sup_norm Rabs dX Rabs cX).

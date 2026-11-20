@@ -43,8 +43,6 @@ Local Open Scope hierarchy_scope.
 
 Section Cochran.
 
-  Context `{Funext}.
-
   (** * 1. Sums of matrices *)
 
   (** Non-negative terms whose sum is at most the [j]-th vanish off [j]. *)
@@ -157,8 +155,6 @@ Section Cochran.
 End Cochran.
 
 Section CochranOne.
-
-  Context `{Funext}.
 
   (** Theorem I: symmetric idempotent [A₁, …, A_k] summing to [I] have
       [Aᵢ Aⱼ = 0] for [i ≠ j]. *)

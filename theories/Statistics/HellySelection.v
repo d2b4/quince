@@ -39,7 +39,6 @@ Local Open Scope type_scope.
 (** * 1. The limit function *)
 
 Section Helly.
-  Context `{Funext}.
   Variables (F : nat -> R -> R) (M : R)
     (hm : forall n s t, s ≤ t -> F n s ≤ F n t).
 
@@ -188,7 +187,7 @@ Section Helly.
 End Helly.
 
 Theorem helly_selection `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (F : nat -> R -> R) (M : R)
+  (F : nat -> R -> R) (M : R)
   (hm : forall n s t, s ≤ t -> F n s ≤ F n t) (hb : forall n t, Rabs (F n t) ≤ M)
   : {φ : nat -> nat & increasing_index φ
       * {G : R -> R & (forall s t, s ≤ t -> G s ≤ G t)
@@ -210,7 +209,7 @@ Qed.
 (** For a constant sequence of constant functions, every grid limit, and
     so the limit function, is the constant. *)
 Example helly_limit_const `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (c M : R) (hc : Rabs c ≤ M) (t : R)
+  (c M : R) (hc : Rabs c ≤ M) (t : R)
   : helly_limit (fun _ _ => c) M (fun _ _ => hc) t = c.
 Proof.
   assert (g : forall j, helly_grid (fun _ _ => c) M (fun _ _ => hc) j = c).

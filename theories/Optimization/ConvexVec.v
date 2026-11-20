@@ -65,8 +65,6 @@ Example issupportedonvec_at {n : nat} (C : fvec (R := R) n -> HProp) (f : fvec n
 
 Section ConvexVec.
 
-  Context `{Funext}.
-
   (** * 2. Supported functions are convex *)
 
   Lemma combination_offsets `{ua : Univalence} {n : nat} (x y : fvec (R := R) n) (t : R)

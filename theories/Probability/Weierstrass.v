@@ -31,8 +31,6 @@ Local Open Scope hierarchy_scope.
 
 Section Weierstrass.
 
-  Context `{Funext}.
-
   (** * 1. Bounded continuous functions *)
 
   Lemma continuity_ab_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}

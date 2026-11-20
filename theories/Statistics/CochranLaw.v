@@ -94,7 +94,7 @@ Qed.
 
 (** [μᵀAᵢμ = Σ_t ν_{e t}²], [ν = Qᵀμ]. *)
 Lemma cochran_noncentral_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {k d : nat} (A : matrix (R := R) d d)
+    {k d : nat} (A : matrix (R := R) d d)
   (Q : matrix (R := R) d d) (b : Fin d -> Fin k) (i : Fin k)
   (hA : A = matrix_mult Q (matrix_mult (matrix_diag (fun j => kronecker k (b j) i))
                                        (matrix_transpose Q)))
@@ -222,7 +222,7 @@ Proof. destruct p. reflexivity. Qed.
 
 (** The noncentrality [μᵀAᵢμ] is [|m|²] for some [m] in [R^{rank Aᵢ}]. *)
 Corollary cochran_noncentrality `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {k d : nat} (A : Fin k -> matrix (R := R) d d)
+    {k d : nat} (A : Fin k -> matrix (R := R) d d)
   (hs : forall i, matrix_symmetric (A i))
   (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix d u v)
   (hr : sum_fin k (fun i => matrix_rank (A i)) = d) (mu : Fin d -> R) (i : Fin k)

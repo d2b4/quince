@@ -118,17 +118,17 @@ End Monic.
 
 Section Inclusion.
 
-  Context {Sg : FolSig} (T : RegTheory Sg) `{Funext} {n : nat} {p q : rform Sg n}.
+  Context {Sg : FolSig} (T : RegTheory Sg) {n : nat} {p q : rform Sg n}.
 
   (** [p(x̄) ∧ x̄ = x̄'] is an arrow [{x̄ | p} → {x̄ | q}] when [p ⊢ q]. *)
-  Definition rincl_functional (d : rderiv T p q) : RFunctional T p q (rid_form p)
+  Definition rincl_functional `{Funext} (d : rderiv T p q) : RFunctional T p q (rid_form p)
     := rf_cod_change T (rid_functional T p)
          (rd_cut _ _ _ (rf_dom T _ _ _ (rid_functional T p))
             (rd_cut _ _ _ (rd_and_snd T _ _) (rd_subst _ _ _ d))).
 
   (** And only then: [p ⊢ ∃x̄' (p(x̄) ∧ x̄ = x̄') ⊢ q(x̄)], replacing
       [x̄'] by [x̄] in [q(x̄')]. *)
-  Definition rd_incl_of_functional (fi : RFunctional T p q (rid_form p)) : rderiv T p q.
+  Definition rd_incl_of_functional `{Funext} (fi : RFunctional T p q (rid_form p)) : rderiv T p q.
   Proof.
     refine (rd_cut _ _ _ (rf_total T _ _ _ fi) (rd_exs_elim T n _ _ _)).
     exact (rd_cut _ _ _ (rd_and_intro T _ _ _ (rd_reqs_sym T (rd_and_snd T _ _))
@@ -136,7 +136,7 @@ Section Inclusion.
              (rd_replace T q (bvar n n) (ovar n n))).
   Defined. (* data: a derivation *)
 
-  Definition rfun_incl (d : rderiv T p q) : rfun T (n; p) (n; q) := (rid_form p; rincl_functional d).
+  Definition rfun_incl `{Funext} (d : rderiv T p q) : rfun T (n; p) (n; q) := (rid_form p; rincl_functional d).
 
   (** Butz's Lemma 6.2 (iii): the inclusion is monic. Composing with
       it is composing with the identity of [{x̄ | p}]. *)

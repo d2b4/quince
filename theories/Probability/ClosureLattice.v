@@ -37,7 +37,7 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The absolute value by polynomials *)
 
-Lemma abs_polyfun_approx `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (M e : R) (p : 0 < e)
+Lemma abs_polyfun_approx `{lem : ExcludedMiddle} `{ua : Univalence} (M e : R) (p : 0 < e)
   : merely {q : R -> R & (IsPolyFun q * forall t, Rabs t ≤ M -> Rabs (q t - Rabs t) < e)%type}.
 Proof.
   assert (cabs : forall t, continuity_pt Rabs t).
@@ -76,7 +76,7 @@ Qed.
 
 Section Lattice.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X_lattice : Open X := open_metric d.
   #[local] Existing Instance open_R.

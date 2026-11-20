@@ -45,7 +45,7 @@ Definition issig_isfinitemeasure `{lem : ExcludedMiddle} `{ua : Univalence}
   : _ <~> IsFiniteMeasure mu := ltac:(issig).
 
 Global Instance ishprop_isfinitemeasure `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{Measurable X}
+    {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> R)
   : IsHProp (IsFiniteMeasure mu)
   := istrunc_equiv_istrunc _ (issig_isfinitemeasure mu).
@@ -66,7 +66,7 @@ Section FiniteSums.
   Qed.
 
   Lemma isfinitemeasure_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} {I : Type} `{Finite I} (m : I -> (X -> HProp) -> R)
+      {I : Type} `{Finite I} (m : I -> (X -> HProp) -> R)
     (hm : forall i, IsFiniteMeasure (m i))
     : IsFiniteMeasure (fun U => fsum (fun i => m i U)).
   Proof.

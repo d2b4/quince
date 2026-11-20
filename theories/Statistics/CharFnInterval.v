@@ -36,7 +36,7 @@ Local Open Scope hierarchy_scope.
 
 Section Interval.
 
-  Context `{Funext} (M : R) (M0 : 0 ≤ M).
+  Context (M : R) (M0 : 0 ≤ M).
 
   Definition ucos_scale `{lem : ExcludedMiddle} `{ua : Univalence} : R := pi / ((M + 1) + (M + 1)).
 
@@ -193,8 +193,6 @@ End Interval.
 (** * 2. Examples *)
 
 Section Examples.
-
-  Context `{Funext}.
 
   Example ucos_scale_at `{lem : ExcludedMiddle} `{ua : Univalence}
       (M : R) : ucos_scale M = pi / ((M + 1) + (M + 1)) := idpath.

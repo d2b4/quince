@@ -43,7 +43,7 @@ Local Open Scope hierarchy_scope.
 
 Section SVDThin.
 
-  Context `{Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
+  Context (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
     (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
 
   #[local] Existing Instance R_decpaths.
@@ -145,7 +145,7 @@ Section SVDThin.
         * (forall i j : Fin r, (fin_to_nat i <= fin_to_nat j)%nat -> s j ≤ s i)
         * (A = matrix_mult B (matrix_mult (matrix_diag s) (matrix_transpose C))))%type.
 
-  Example is_thin_svd_zero {m n : nat} (B : matrix (R := R) m 0) (s : fvec 0)
+  Example is_thin_svd_zero `{Funext} {m n : nat} (B : matrix (R := R) m 0) (s : fvec 0)
     (C : matrix n 0) : is_thin_svd (fun _ _ => 0) B s C.
   Proof.
     refine ((((fun i => Empty_rec i, fun i => Empty_rec i), fun k => Empty_rec k),

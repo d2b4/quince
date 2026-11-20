@@ -39,25 +39,25 @@ From Quince.Algebra Require Import UAlgebra UAHom UACongruence UAQuotient
 
 Section ThirdIsomorphism.
 
-  Context `{Funext} {σ : Signature} (A : UAlgebra σ) (Φ Ψ : forall s, Relation (A s))
+  Context {σ : Signature} (A : UAlgebra σ) (Φ Ψ : forall s, Relation (A s))
     `{!IsCongruence A Φ} `{!IsCongruence A Ψ} (subrel : forall s x y, Ψ s x y -> Φ s x y).
 
   (** * 1. The surjection from the finer quotient *)
 
-  Definition third_map (s : ua_sort σ) : quotient_algebra A Ψ s -> quotient_algebra A Φ s
+  Definition third_map `{Funext} (s : ua_sort σ) : quotient_algebra A Ψ s -> quotient_algebra A Φ s
     := Quotient_rec (Ψ s) _ (qa_class Φ s) (fun x y r => qglue (subrel s x y r)).
 
-  Example third_map_class (s : ua_sort σ) (x : A s)
+  Example third_map_class `{Funext} (s : ua_sort σ) (x : A s)
     : third_map s (qa_class Ψ s x) = qa_class Φ s x := idpath.
 
-  Global Instance isuahom_third_map : IsUAHom third_map.
+  Global Instance isuahom_third_map `{Funext} : IsUAHom third_map.
   Proof.
     intro u. refine (fin_quotient_ind_hprop _ (fun i => Ψ (ua_dom u i)) _ _). intro a.
     refine (ap (third_map _) (qa_op_beta A Ψ u a) @ _).
     exact (qa_op_beta A Φ u a)^.
   Qed.
 
-  Global Instance issurj_third_map (s : ua_sort σ) : IsSurjection (third_map s).
+  Global Instance issurj_third_map `{Funext} (s : ua_sort σ) : IsSurjection (third_map s).
   Proof.
     apply BuildIsSurjection. refine (Quotient_ind_hprop (Φ s) _ _). intro x.
     exact (tr (qa_class Ψ s x; idpath)).
@@ -65,10 +65,10 @@ Section ThirdIsomorphism.
 
   (** * 2. The congruence on the finer quotient *)
 
-  Definition cong_quotient (s : ua_sort σ) : Relation (quotient_algebra A Ψ s)
+  Definition cong_quotient `{Funext} (s : ua_sort σ) : Relation (quotient_algebra A Ψ s)
     := cong_ker third_map s.
 
-  Global Instance iscongruence_cong_quotient
+  Global Instance iscongruence_cong_quotient `{Funext}
     : IsCongruence (quotient_algebra A Ψ) cong_quotient
     := iscongruence_cong_ker third_map.
 
@@ -82,14 +82,14 @@ Section ThirdIsomorphism.
 
   (** * 3. The third isomorphism theorem *)
 
-  Definition third_iso_map (s : ua_sort σ)
+  Definition third_iso_map `{Funext} (s : ua_sort σ)
     : quotient_algebra (quotient_algebra A Ψ) cong_quotient s -> quotient_algebra A Φ s
     := first_iso_surj_map third_map s.
 
-  Example third_iso_map_class (s : ua_sort σ) (x : A s)
+  Example third_iso_map_class `{Funext} (s : ua_sort σ) (x : A s)
     : third_iso_map s (qa_class cong_quotient s (qa_class Ψ s x)) = qa_class Φ s x := idpath.
 
-  Theorem third_isomorphism : IsUAIso third_iso_map.
+  Theorem third_isomorphism `{Funext} : IsUAIso third_iso_map.
   Proof. exact (first_isomorphism_surj third_map _). Qed.
 
 End ThirdIsomorphism.

@@ -6,8 +6,8 @@
     [probability_nonneg], needs neither), the complement of an event
     has probability [1 - P U], and the probability of a union is at
     most the sum. A finite measure of positive total mass, divided
-    by that mass, is a probability measure; under Funext and
-    [ExcludedMiddle] every point carries a Dirac probability measure.
+    by that mass, is a probability measure; under [ExcludedMiddle] and
+    Univalence every point carries a Dirac probability measure.
 
     Original; Folland, *Real Analysis*, sections 1.3 and 10.1, for the
     statements. The finite probability spaces of Probability/FiniteSpace
@@ -172,7 +172,7 @@ Section Dirac.
   Qed.
 
   Global Instance isprobabilitymeasure_dirac `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} `{Measurable X} : IsProbabilityMeasure dirac.
+    `{Measurable X} : IsProbabilityMeasure dirac.
   Proof.
     snapply Build_IsProbabilityMeasure; [snapply Build_IsFiniteMeasure |].
     - intros U _. exact (dirac_nonneg U).

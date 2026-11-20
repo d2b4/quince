@@ -206,7 +206,7 @@ End Expected.
 (** * 4. Examples *)
 
 (** Exact gradients have zero noise. *)
-Example sgd_noise_exact `{ua : Univalence} `{Funext} {Om : Type} {n : nat} (g : fvec (R := R) n -> fvec n)
+Example sgd_noise_exact `{ua : Univalence} {Om : Type} {n : nat} (g : fvec (R := R) n -> fvec n)
   (X : nat -> Om -> fvec n) (t : nat) (w : Om)
   : sgd_noise g X (fun t w => g (X t w)) t w = 0.
 Proof.

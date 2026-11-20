@@ -86,7 +86,7 @@ End CFunctionAlgebra.
 
 Section ContinuousComplex.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_Xc : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -128,7 +128,7 @@ End ContinuousComplex.
 (** * 3. The uniform closure *)
 
 Definition uniform_closure_C `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (A : (X -> C) -> HProp) (f : X -> C) : HProp
+    {X : Type} (A : (X -> C) -> HProp) (f : X -> C) : HProp
   := Build_HProp (forall e : R, 0 < e
                   -> merely {g : X -> C & (A g * forall x, Cmod (g x - f x) < e)%type}).
 
@@ -140,7 +140,7 @@ Definition real_part_alg {X : Type} (A : (X -> C) -> HProp) (u : X -> R) : HProp
 
 Section RealMembers.
 
-  Context `{Funext} {X : Type} (A : (X -> C) -> HProp) `{!IsCFunctionAlgebra A}.
+  Context {X : Type} (A : (X -> C) -> HProp) `{!IsCFunctionAlgebra A}.
 
   Global Instance isfunctionalgebra_real_part_alg `{ua : Univalence}
       : IsFunctionAlgebra (real_part_alg A).
@@ -192,7 +192,7 @@ End RealMembers.
 
 Section StoneWeierstrassComplex.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_Xs : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -236,14 +236,14 @@ Example real_part_alg_at {X : Type} (A : (X -> C) -> HProp) (u : X -> R)
   : real_part_alg A u = A (fun x => C_of_R (u x)) := idpath.
 
 Example uniform_closure_C_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (A : (X -> C) -> HProp) (f : X -> C)
+    {X : Type} (A : (X -> C) -> HProp) (f : X -> C)
   : uniform_closure_C A f
     = Build_HProp (forall e : R, 0 < e
                    -> merely {g : X -> C & (A g * forall x, Cmod (g x - f x) < e)%type})
   := idpath.
 
 Example continuous_complex_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+    {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (f : X -> C)
   : continuous_complex d f
     = forall (x : X) (e : R), 0 < e

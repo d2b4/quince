@@ -104,8 +104,6 @@ Qed.
 
 Section ZerosFactor.
 
-  Context `{Funext}.
-
   (** The zeros in a closed disc lie in a finite list. *)
   Theorem zeros_finite `{lem : ExcludedMiddle} `{ua : Univalence}
       (f f' : C -> C) (c w : C) (R0 r : R) (hrR : r < R0)
@@ -271,7 +269,7 @@ Section ZerosFactor.
 End ZerosFactor.
 
 (** Beck, Example 9.3.4: [z⁵ + z⁴ + z³ + z² + z + 1] has five zeros of modulus below [2]. *)
-Example zero_count_beck `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example zero_count_beck `{lem : ExcludedMiddle} `{ua : Univalence}
   : IsZeroCount (fun z => npow z 5 + (npow z 4 + npow z 3 + npow z 2 + z + 1)) 0 2 5.
 Proof.
   assert (lt23 : (2 : R) < 2 + 1) by (pose proof Rlt_0_1; linarith).

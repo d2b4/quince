@@ -45,8 +45,6 @@ Local Open Scope hierarchy_scope.
 
 Section EckartYoung.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   (** * 1. Orthonormal families *)

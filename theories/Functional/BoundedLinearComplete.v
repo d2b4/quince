@@ -39,7 +39,7 @@ Local Open Scope hierarchy_scope.
 
 Section Limit.
 
-  Context `{Funext} {K : Type} `{IsCommutativeRing K} (abs : K -> R) `{!IsAbsValue abs}.
+  Context {K : Type} `{IsCommutativeRing K} (abs : K -> R) `{!IsAbsValue abs}.
 
   Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E} `{Plus F, Zero F, Neg F, Scalar K F}
     (nE : E -> R) (nF : F -> R) `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF}.
@@ -170,7 +170,7 @@ End Limit.
 (** * 2. Completeness *)
 
 Global Instance iscomplete_bl `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {K : Type} `{IsCommutativeRing K} (abs : K -> R)
+    {K : Type} `{IsCommutativeRing K} (abs : K -> R)
   `{!IsAbsValue abs} {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E}
   `{Plus F, Zero F, Neg F, Scalar K F} (nE : E -> R) (nF : F -> R)
   `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF} `{!IsComplete (norm_dist nF)}
@@ -179,7 +179,7 @@ Global Instance iscomplete_bl `{lem : ExcludedMiddle} `{ua : Univalence}
 
 (** Axler's 6.47. *)
 Global Instance isbanachmodule_bl `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {K : Type} `{IsCommutativeRing K} (abs : K -> R)
+    {K : Type} `{IsCommutativeRing K} (abs : K -> R)
   `{!IsAbsValue abs} {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E}
   `{Plus F, Zero F, Neg F, Scalar K F} (nE : E -> R) (nF : F -> R)
   `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF} `{!IsComplete (norm_dist nF)}
@@ -194,4 +194,4 @@ Qed.
 
 (** [L(R, R)] is a real Banach space. *)
 Example isbanach_bl_R `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : IsBanach (BoundedLinear R Rabs Rabs) (bl_norm Rabs Rabs) := _.
+    : IsBanach (BoundedLinear R Rabs Rabs) (bl_norm Rabs Rabs) := _.

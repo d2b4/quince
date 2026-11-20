@@ -128,7 +128,9 @@ its statement or in the `Context` of its section.
   left as they are.
 - `Funext`, or `Univalence` without excluded middle, is bound the same
   way: in the `Context` of the section that uses it, or on the
-  declaration.
+  declaration. A declaration that takes `Univalence` does not also take
+  `Funext`, which Coq-HoTT's instance `Univalence_implies_Funext` gives,
+  so a caller need not supply both.
 - `scripts/check_assumptions.py` guards the rule: it fails a `Theorem`
   that takes `ExcludedMiddle` without using it (below).
 

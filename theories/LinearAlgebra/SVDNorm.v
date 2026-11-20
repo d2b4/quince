@@ -40,8 +40,6 @@ Local Open Scope hierarchy_scope.
 
 Section SVDNorm.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   (** * 1. The matrix of SVD data, and its two parts *)

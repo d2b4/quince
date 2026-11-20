@@ -63,8 +63,6 @@ Qed.
 
 Section Labels.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
   Context {k n : nat} (A : Fin k -> matrix (R := R) n n) (hi : forall i, idempotent (A i))
@@ -151,7 +149,7 @@ Section Labels.
       exact (sum_fin_ext k _ (fun _ => 0) (fun l => z l u (none l)) @ sum_fin_zero k).
   Qed.
 
-  Lemma cochran_weighted_symmetric (hs : forall i, matrix_symmetric (A i))
+  Lemma cochran_weighted_symmetric `{Funext} (hs : forall i, matrix_symmetric (A i))
     : matrix_symmetric cochran_weighted.
   Proof.
     apply path_forall; intro u; apply path_forall; intro v.
@@ -173,8 +171,6 @@ Example cochran_weighted_one `{Funext} {n : nat} (A : Fin 1 -> matrix (R := R) n
 (** * 3. The common basis *)
 
 Section CommonBasis.
-
-  Context `{Funext}.
 
   #[local] Existing Instance R_decpaths.
 

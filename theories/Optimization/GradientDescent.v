@@ -62,8 +62,6 @@ Example gd_iter_two `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section GradientDescent.
 
-  Context `{Funext}.
-
   Lemma gd_step_sub `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x z : fvec n)
     : gd_step L g x - z = scalar 1 (x - z) + scalar (- / L) (g x).
@@ -218,7 +216,7 @@ End GradientDescent.
 (** For [f x = L/2 |x|²], whose gradient is [L x], one step reaches
     the minimum. *)
 Example gd_step_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (L : R) (hL : 0 < L) (x : fvec (R := R) n)
+    {n : nat} (L : R) (hL : 0 < L) (x : fvec (R := R) n)
   : gd_step L (fun y => scalar L y) x = 0.
 Proof.
   apply path_forall; intro i. change (x i + - (/ L * (L * x i)) = 0).

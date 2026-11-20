@@ -43,7 +43,7 @@ Local Open Scope hierarchy_scope.
 
 Section Spectral.
 
-  Context `{Funext} (sqrt : R -> R) (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
+  Context (sqrt : R -> R) (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
 
   #[local] Existing Instance R_decpaths.
 
