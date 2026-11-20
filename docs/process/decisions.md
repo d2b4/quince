@@ -81,10 +81,8 @@ the owner" in the backlog.
 
 Conflicts found on recording: none. `docs/vision.md` has changed since
 `f72154cc` only in `776475f7`, and the five "Current" passages are
-still there. One to settle when folding: the gap "the audit's run time"
-was closed at `29ebc503`, before this decision, so change 7's condition
-may already hold; the relay says not to make it now, so it waits for
-the owner.
+still there. Change 7 was held back at first; the owner adopted it
+later the same day (below), to be folded in the same batch.
 
 The changes, as relayed:
 
@@ -199,6 +197,32 @@ Proposed:
 > a review finds counts as progress. They are agents' work, not peer
 > review; until people outside the project read and use the library,
 > Quince claims what Rocq checks and what its audits find, and no more.
+
+#### Change 7, adopted later on 2026-11-20
+
+Relayed by another session: "adopt change 7, now that the audit's
+run-time gap has closed (`29ebc503`)", folded in the same batch as
+changes 0 to 6.
+
+1. **The vision.** At the end of "How work is chosen", replace
+
+   > What matters is how much of the map is proved, what those theorems assume, and how well their statements hold up under audit.
+
+   with
+
+   > What matters is how much of the map is proved, what those theorems assume, how well their statements hold up under audit, and whether a theorem from a mapped subject's sources can be stated with the definitions the library has.
+
+2. **The audit.** Add one line to `docs/process/reviewing.md`, where the
+   audit's steps are: the audit tries to state one theorem from the
+   audited file's source using the library's definitions. If it cannot,
+   it files the missing definition as a gap.
+   - It writes no proof.
+   - It keeps no record beyond that gap.
+   - It is one small step per audit.
+
+Conflicts found on recording: none; the passage in item 1 is in
+`docs/vision.md` (wrapped over three lines), and "The audit" in
+`reviewing.md` lists the audit's steps.
 
 ### 2026-11-20: `StatsBook/` joins the import-layer check
 
