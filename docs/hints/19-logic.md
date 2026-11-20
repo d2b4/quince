@@ -6834,6 +6834,18 @@ results. For (x2) = (e4e6b): state L5-L6 with `h10_problem` and
 `mm_problem` from `H10Chain`; `mm_fractran_red` is the MM-to-FRACTRAN
 half.
 
+**Landed** (2026-11-20): (e4e6b), split (x2) above, as
+`Logic/H10Undecidable`. The reduction function of `self_halt_mm` uses
+`(mu_recognisable (mu_alg_of x)).1` rather than `mu_machine`, since
+`mu_recognisable` ends in `Qed`; `vpad_list_val` joins `vpad 1` and
+`list_val [x]`. `mu_self_halt_iff` reads self-halting as termination of
+`mu_alg_of x`. Also landed: `mm_undecidable`. For (e4a2b): compose
+`self_halt_h10` with `QPrimeH10`'s `h10_reduction`, or use
+`complete_decides_h10` with `decider_reduction` and
+`self_halt_not_decidable`. For (x3) = (e4e6c): `self_halt_mm`'s machine
+is opaque, so F4's route through `mu_code_compiles` needs `mu_machine`
+itself.
+
 ## Incompleteness and ordinal analysis (f1b)
 
 Continues the **Landed** paragraph of (f1).
