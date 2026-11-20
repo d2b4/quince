@@ -54,6 +54,13 @@ audited per five qualifying commits, in whichever batch comes next.
   Style and organisation are not errors here; the review covers them.
 - **What happens.** A small error is fixed in the batch; a larger one is
   recorded as a known defect with its ID. Either way it is logged.
+- **A theorem stated.** The audit also tries to state one theorem from
+  the audited file's source with the library's definitions, so that
+  the audit tests the library's breadth as well as its accuracy (owner,
+  2026-11-20). If it cannot, it files the missing definition as a gap,
+  an absent row in the concept map section where the definition
+  belongs. It writes no proof, keeps no record beyond that gap, and is
+  one small step per audit.
 - **The record.** One line per audit in
   [audit-log.md](../sources/audit-log.md): date, hash and count, file,
   source and locator read, verdict (no error, or the error's kind), and

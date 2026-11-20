@@ -60,13 +60,6 @@ folds it removes the line.
   `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
   the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
   plan of its own (or an owner decision on the layer table).
-- 2026-11-20: the owner's fixes of 2026-11-20 (morning), item 6, ask
-  `imports-and-layers.md` for one clause on why `scripts/check_standards.py`
-  does not check `StatsBook/`'s row. No reason is recorded: the line came
-  with the table in `7d00f734` (2026-10-17) without one, and every
-  `StatsBook/` file imports only within its row today. Either the owner
-  gives the reason, or `StatsBook` joins `LAYER_IMPORTS` (one line and a
-  test fixture, run by `make verify`) and the exception goes.
 
 ## Open work
 

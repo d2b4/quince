@@ -1,0 +1,2 @@
+standards: theories/StatsBook/Bayes.v (layer StatsBook) imports from Quince.Topology
+exit 1

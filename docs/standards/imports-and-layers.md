@@ -51,8 +51,9 @@ and `cfield_paths` (`Hierarchy/CRingTactic`, `Hierarchy/CFieldTactic`).
 
 ## Layer order
 
-Lower layers never import higher ones. The script enforces every row
-except `StatsBook/`.
+Lower layers never import higher ones. The script enforces every row,
+`StatsBook/`'s too: no reason for leaving it out was ever recorded
+(owner, 2026-11-20).
 
 | Layer (directory) | May import from |
 | --- | --- |

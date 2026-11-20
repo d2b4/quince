@@ -33,8 +33,8 @@ LICENSE_ALLOWED = r"MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0"
 
 # Layer rule (standards: imports-and-layers.md): every layer may import
 # HoTT, Hierarchy and its own directory; LAYER_IMPORTS lists the other
-# Quince directories each one may import. StatsBook and Experiments are
-# not checked here. A layer that may import Analysis may also import
+# Quince directories each one may import. Experiments is not checked
+# here; StatsBook is, since 2026-11-20 (owner). A layer that may import Analysis may also import
 # Numbers/Linarith, and no other file of Numbers (since 2026-10-18).
 LAYER_IMPORTS = {
     "Hierarchy": "", "Reals": "Combinatorics Numbers", "Combinatorics": "", "OrderTheory": "", "Categories": "Combinatorics",
@@ -63,6 +63,7 @@ LAYER_IMPORTS = {
     "AnalyticCombinatorics": "Combinatorics Numbers Algebra NumberTheory Reals Analysis LinearAlgebra Topology Measure Probability Complex Statistics",
     "Complexity": "Combinatorics Numbers Reals Analysis Algebra Topology Categories TypeTheory",
     "Logic": "Combinatorics OrderTheory Categories TypeTheory",
+    "StatsBook": "Combinatorics Reals Analysis",
 }
 
 # Kernel line (standards: kernel.md): the top-level directories, or root

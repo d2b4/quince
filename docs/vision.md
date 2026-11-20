@@ -15,16 +15,17 @@ can grow a large library that stays coherent and faithful to its
 sources, and what it takes to keep it that way.
 
 The proof assistant settles the first worry. Agents write more than
-anyone could review by hand, but Rocq checks every proof and rejects a
-wrong one whoever wrote it, which is what makes it reasonable to let
-agents work unattended. The harder questions are the ones Rocq cannot
-answer: whether a statement is the theorem it claims to be, and whether
-the definitions written in one session fit those written in the last.
-The foundations and the literature are there for these. Because the
-library starts from a small core, whatever a theorem uses is either
+anyone could review by hand, but Rocq checks every proof and, short of a
+bug in Rocq itself, rejects a wrong one whoever wrote it, which is what
+makes it reasonable to let agents work unattended. The harder questions
+are the ones Rocq cannot answer: whether a definition defines what its
+name says, whether a statement is the theorem it claims to be, and
+whether the definitions written in one session fit those written in the
+last. The foundations and the literature are there for these. Because
+the library starts from a small core, whatever a theorem uses is either
 built in the library or written into the formal text as an assumption,
-where it can be read. Because every result follows a published source,
-a later session can compare the statement with the source.
+where it can be read. Because every result follows a published source, a
+later session can compare the statement with the source.
 
 The library is meant to be used, and use is part of the test. It should
 be broad and useful, a platform for formal proof that a person or
@@ -32,6 +33,12 @@ another agent can build on. Here a theorem of learning theory rests on
 probability, which rests on measure theory and analysis, all over the
 same structures of order and algebra, and each such proof tests the work
 beneath it.
+
+A reader should not have to read a proof to trust it. To trust a
+theorem, a reader reads its statement, the definitions the statement
+names, and the assumptions it carries; Rocq checks the rest. The library
+keeps that part short and close to its source, because the scarce
+resource in checking is a person's attention, not machine time.
 
 ## One broad library
 
@@ -51,6 +58,13 @@ inductive types. agda-unimath and TypeTopology are better organized than
 either, but are written in Agda. Importing from all of them would give
 Quince several definitions of the same structure, and a theorem about
 one would not apply to the others.
+
+Most formal mathematics now lives in Lean, around Mathlib, and so do the
+libraries other agents are building, which extend Mathlib and defer to
+its design. Quince makes the same choice of one curated hierarchy in a
+different foundation, for the reasons under "Built on foundations". The
+cost is that Lean's tools and libraries do not carry over, and Quince's
+results do not reach Mathlib's users.
 
 So Quince proves each result again on one hierarchy. Every structure is
 defined once, as a class over an explicit carrier, and a lemma about
@@ -111,7 +125,11 @@ show those axioms consistent together.
 ## Drawn from the literature
 
 The mathematics in Quince is known mathematics, and Quince claims no
-result as new. What it adds is the formal proof.
+result as new. What it adds is a checked proof, on one hierarchy, that
+later work can use. A file is written here, following its source; when
+the proof follows an earlier formalization's route, the file names that
+work too. A claim that a result had no earlier formal proof is a search
+result, and it gives the date of the search.
 
 Some files are ported or adapted from earlier formal libraries and keep
 their licenses. Most had no proof to port: a session wrote the
@@ -126,8 +144,11 @@ assistant settles whether the proof proves the statement. It does not
 settle whether the statement is the theorem it is named after. An agent
 that is stuck can add a hypothesis, drop a case or use a narrower
 definition, prove the weaker statement, and cite the full theorem, and
-Rocq will accept it. This is the main risk in a library that machines
-grow.
+Rocq will accept it. An agent can also define a structure that differs
+from the standard one, and every theorem that names it inherits the
+difference. These are the main risks in a library that machines grow,
+and the second is the costlier, because one wrong definition spreads to
+every file built on it.
 
 To guard against it, a file names the work it follows, and a result it
 cites is stated as the source states it, or the file's header names each
@@ -164,10 +185,14 @@ above it, so the build grows no faster than the library
 There is evidence that an agent can do serious work in this foundation.
 Carranza, Liu, Riehl and Rijke report one that formalized π₃(S²) ≅ ℤ in
 agda-unimath, and they credit the libraries it could read (section 10 of
-the literature review). Quince asks a harder question: whether one
-library can hold together across many independent sessions. The reviews
-and audits are how the test is kept honest, and a defect that a review
-finds counts as progress.
+the literature review). Agents have since produced checked proofs at far
+larger scale in Lean. What is still open is whether such work can be
+read, navigated and built on, and Quince asks it as a question about one
+library: whether it can hold together across many independent sessions.
+The reviews and audits are how the test is kept honest, and a defect
+that a review finds counts as progress. They are agents' work, not peer
+review; until people outside the project read and use the library,
+Quince claims what Rocq checks and what its audits find, and no more.
 
 ## How work is chosen
 
@@ -190,5 +215,6 @@ A batch of work has made progress when it fills a gap in the map, fixes
 a known defect, corrects a statement or a citation that did not match
 its source, or finds an error in a review or an audit. The number of
 files is not a measure of progress. What matters is how much of the map
-is proved, what those theorems assume, and how well their statements
-hold up under audit.
+is proved, what those theorems assume, how well their statements hold up
+under audit, and whether a theorem from a mapped subject's sources can
+be stated with the definitions the library has.
