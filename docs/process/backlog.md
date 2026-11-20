@@ -18,6 +18,18 @@ maintain status columns. Pitfalls met while proving are in
   level goes. Next to try: compare `LebesgueBorel`'s `lebesgue` and
   `PlancherelL2`'s `L1L2` and `l1_l2_dense` before and after, or lower
   the levels at line 249 as the file's other uses of `cl ch` do.
+- 2026-11-19: `Differential/DiffeoOpen` keeps its `Section Classical`
+  (step (65) of the gap "The Dedekind cuts as the reals" left it out).
+  Moving `` `{!IsC1DiffeoOn U V g h Dg Dh} `` (whose `Funext` came from the
+  section's `ua`) onto `open_image_le_factor` and `lebesgue_vec_open_le`,
+  and writing `fvec (R := R) n` for the codomain of `g h` in the
+  `Context` (the moved binder had fixed it), compiles the file, but
+  `Differential/DiffeoIntegral`'s `integral_diffeo` then states its
+  `IsC1DiffeoOn` at the global levels of `R` (`R_cut_lt.u0`, with
+  `Rle.u0 = R.u0`), and `Differential/HalfChartIntegral` line 173 can no
+  longer use its hypothesis `hd` as the instance. Next to try: compare
+  `integral_diffeo`'s universes before and after, or give the moved
+  binder its levels from `IsC1DiffeoOn`'s own `About`.
 - 2026-11-18: `Analysis/Sequences.nat_add_1` and
   `Algebra/CauchyTuples.nat_add_one_r` state the same `n + 1 = S n`
   (`Core.nat_add n 1 = n.+1`), found while fixing S9-15; for the next

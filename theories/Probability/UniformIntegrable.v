@@ -42,61 +42,65 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section UniformIntegrable.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. The integral over the tail *)
 
   (** The set [{|f| > M}]. *)
-  Definition tail_set (f : X -> R) (M : R) : X -> HProp := level_gt (fun x => Rabs (f x)) M.
+  Definition tail_set `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M : R) : X -> HProp := level_gt (fun x => Rabs (f x)) M.
 
-  Example tail_set_at (f : X -> R) (M : R) (x : X)
+  Example tail_set_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (M : R) (x : X)
     : tail_set f M x = Build_HProp (M < Rabs (f x)) := idpath.
 
   (** [|f|] cut to [{|f| > M}], and its integral [E(|f|; |f| > M)]. *)
-  Definition tail_fun (f : X -> R) (M : R) (x : X) : R := Rabs (f x) * rind (tail_set f M) x.
+  Definition tail_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M : R) (x : X) : R := Rabs (f x) * rind (tail_set f M) x.
 
-  Definition tail_int (f : X -> R) (M : R) : R := integral mu (tail_fun f M).
+  Definition tail_int `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M : R) : R := integral mu (tail_fun f M).
 
-  Example tail_fun_at (f : X -> R) (M : R) (x : X)
+  Example tail_fun_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (M : R) (x : X)
     : tail_fun f M x = Rabs (f x) * rind (tail_set f M) x := idpath.
 
-  Example tail_int_at (f : X -> R) (M : R)
+  Example tail_int_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (M : R)
     : tail_int f M = integral mu (fun x => Rabs (f x) * rind (tail_set f M) x) := idpath.
 
-  Lemma measurable_tail_set (f : X -> R) `{!IsMeasurableMap f} (M : R)
+  Lemma measurable_tail_set `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsMeasurableMap f} (M : R)
     : is_measurable (tail_set f M).
   Proof. exact (measurable_real_gt (fun x => Rabs (f x)) M). Qed.
 
-  Global Instance integrable_tail_fun (f : X -> R) `{!IsIntegrable mu f} (M : R)
+  Global Instance integrable_tail_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) `{!IsIntegrable mu f} (M : R)
     : IsIntegrable mu (tail_fun f M).
   Proof.
     exact (integrable_mult_rind mu (fun x => Rabs (f x)) _ (measurable_tail_set f M)).
   Qed.
 
-  Lemma tail_fun_nonneg (f : X -> R) (M : R) (x : X) : 0 ≤ tail_fun f M x.
+  Lemma tail_fun_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M : R) (x : X) : 0 ≤ tail_fun f M x.
   Proof. exact (Rmult_le_pos _ _ (Rabs_pos _) (rind_nonneg _ x)). Qed.
 
-  Lemma tail_int_nonneg (f : X -> R) (M : R) : 0 ≤ tail_int f M.
+  Lemma tail_int_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (f : X -> R) (M : R) : 0 ≤ tail_int f M.
   Proof. exact (integral_nonneg mu _ (tail_fun_nonneg f M)). Qed.
 
-  Lemma tail_fun_le_abs (f : X -> R) (M : R) (x : X) : tail_fun f M x ≤ Rabs (f x).
+  Lemma tail_fun_le_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M : R) (x : X) : tail_fun f M x ≤ Rabs (f x).
   Proof.
     unfold tail_fun. pose proof (abs_mult_rind_le (Rabs (f x)) (tail_set f M) x) as b.
     rewrite Rabs_Rabsolu in b. exact (Rle_trans _ _ _ (Rle_abs _) b).
   Qed.
 
   (** [|f| ≤ M + |f| 1_{|f| > M}] for [M ≥ 0]. *)
-  Lemma abs_le_tail_fun (f : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
+  Lemma abs_le_tail_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
     : Rabs (f x) ≤ M + tail_fun f M x.
   Proof.
     unfold tail_fun. destruct (Rle_lt_dec (Rabs (f x)) M) as [l | l].
@@ -105,20 +109,23 @@ Section UniformIntegrable.
   Qed.
 
   (** The tail integral decreases in [M]. *)
-  Lemma tail_fun_mono (f : X -> R) (M M' : R) (h : M ≤ M') (x : X)
+  Lemma tail_fun_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (M M' : R) (h : M ≤ M') (x : X)
     : tail_fun f M' x ≤ tail_fun f M x.
   Proof.
     unfold tail_fun. apply Rmult_le_compat_l; [exact (Rabs_pos _) |].
     refine (rind_mono _ _ x _). intros a. exact (Rle_lt_trans _ _ _ h a).
   Qed.
 
-  Lemma tail_int_mono (f : X -> R) `{!IsIntegrable mu f} (M M' : R) (h : M ≤ M')
+  Lemma tail_int_mono `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (f : X -> R) `{!IsIntegrable mu f} (M M' : R) (h : M ≤ M')
     : tail_int f M' ≤ tail_int f M.
   Proof. exact (integral_mono mu _ _ (tail_fun_mono f M M' h)). Qed.
 
   (** One integrable function: its tail integrals tend to [0], by
       dominated convergence. *)
-  Lemma tail_fun_cv (f : X -> R) (x : X) : Un_cv (fun n => tail_fun f (INR n) x) 0.
+  Lemma tail_fun_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : X -> R) (x : X) : Un_cv (fun n => tail_fun f (INR n) x) 0.
   Proof.
     pose proof (archimedes (Rabs (f x))) as a. strip_truncations. destruct a as [N a].
     intros eps he. refine (tr (N; fun n hn => _)). unfold Rdist.
@@ -129,7 +136,8 @@ Section UniformIntegrable.
     rewrite e. assert (e' : (0 : R) - 0 = 0) by cring_paths. rewrite e', Rabs_R0. exact he.
   Qed.
 
-  Theorem tail_int_single (f : X -> R) `{!IsIntegrable mu f} (eps : R) (he : 0 < eps)
+  Theorem tail_int_single `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (f : X -> R) `{!IsIntegrable mu f} (eps : R) (he : 0 < eps)
     : merely {M : R & ((0 ≤ M) * (tail_int f M ≤ eps))%type}.
   Proof.
     pose proof (dominated_convergence mu (fun n => tail_fun f (INR n)) (fun n => _) (fun _ => 0)
@@ -144,16 +152,19 @@ Section UniformIntegrable.
 
   (** * 2. Uniformly integrable families *)
 
-  Class IsUniformlyIntegrable {I : Type} (u : I -> X -> R) := {
+  Class IsUniformlyIntegrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    {I : Type} (u : I -> X -> R) := {
     unif_integrable :: forall i, IsIntegrable mu (u i) ;
     unif_tail : forall eps, 0 < eps -> merely {M : R & forall i, tail_int (u i) M ≤ eps} }.
 
-  Global Instance ishprop_isuniformlyintegrable {I : Type} (u : I -> X -> R)
+  Global Instance ishprop_isuniformlyintegrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    {I : Type} (u : I -> X -> R)
     : IsHProp (IsUniformlyIntegrable u).
   Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsUniformlyIntegrable u)). Qed.
 
   (** The bound can be taken at a non-negative level. *)
-  Lemma unif_tail_nonneg {I : Type} (u : I -> X -> R) `{!IsUniformlyIntegrable u}
+  Lemma unif_tail_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    {I : Type} (u : I -> X -> R) `{!IsUniformlyIntegrable u}
     (eps : R) (he : 0 < eps)
     : merely {M : R & ((0 ≤ M) * forall i, tail_int (u i) M ≤ eps)%type}.
   Proof.
@@ -163,7 +174,8 @@ Section UniformIntegrable.
   Qed.
 
   (** A family dominated by one integrable function. *)
-  Theorem isuniformlyintegrable_dominated {I : Type} (u : I -> X -> R)
+  Theorem isuniformlyintegrable_dominated `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    {I : Type} (u : I -> X -> R)
     (mu_ : forall i, IsMeasurableMap (u i)) (g : X -> R) `{!IsIntegrable mu g}
     (hb : forall i x, Rabs (u i x) ≤ g x)
     : IsUniformlyIntegrable u.
@@ -183,13 +195,16 @@ Section UniformIntegrable.
   Qed.
 
   (** A family of one function repeated. *)
-  Global Instance isuniformlyintegrable_const {I : Type} (f : X -> R) `{!IsIntegrable mu f}
+  Global Instance isuniformlyintegrable_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{!IsMeasure mu}
+    {I : Type} (f : X -> R) `{!IsIntegrable mu f}
     : IsUniformlyIntegrable (fun _ : I => f)
     := isuniformlyintegrable_dominated _ (fun _ => _) (fun x => Rabs (f x)) (fun _ x => Rle_refl _).
 
   (** On a finite measure a uniformly integrable family is bounded in
       [L¹]: [E|u i| ≤ M μ(X) + 1]. *)
-  Theorem unif_integrable_l1_bound (hfin : mu ⊤ <> infty) {I : Type} (u : I -> X -> R)
+  Theorem unif_integrable_l1_bound `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (hfin : mu ⊤ <> infty) {I : Type} (u : I -> X -> R)
     `{!IsUniformlyIntegrable u}
     : merely {K : R & forall i, integral mu (fun x => Rabs (u i x)) ≤ K}.
   Proof.
@@ -206,7 +221,8 @@ Section UniformIntegrable.
   (** * 3. Conditional expectations *)
 
   (** On [{|g| > M}], [M ≥ 0], the sets [{g > M}] and [{g < -M}]. *)
-  Lemma tail_fun_split (g : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
+  Lemma tail_fun_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
     : tail_fun g M x = g x * rind (level_gt g M) x - g x * rind (level_lt g (- M)) x.
   Proof.
     unfold tail_fun. destruct (Rle_lt_dec (g x) M) as [l1 | a].
@@ -225,7 +241,8 @@ Section UniformIntegrable.
         [cring_paths | change (M < Rabs (g x)); rewrite (Rabs_pos_eq (g x) ltac:(linarith)); exact a].
   Qed.
 
-  Lemma tail_split_le (f g : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
+  Lemma tail_split_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
     : f x * rind (level_gt g M) x - f x * rind (level_lt g (- M)) x
       ≤ Rabs (f x) * rind (tail_set g M) x.
   Proof.
@@ -248,15 +265,16 @@ Section UniformIntegrable.
 
   Section CondExp.
 
-    Context (f : X -> R) `{!IsIntegrable mu f}
-      (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
-      (g : X -> R) (mg : @IsMeasurableMap X R G _ g) `{!IsIntegrable mu g}
-      (hg : forall A, G A -> integral mu (fun x => g x * rind A x)
-                             = integral mu (fun x => f x * rind A x)).
+    Context (f : X -> R) (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (g : X -> R).
 
     (** [E(|g|; |g| > M) ≤ E(|f|; |g| > M)] for [M ≥ 0], through the
         sets [{g > M}] and [{g < -M}] of [G]. *)
-    Theorem tail_int_cond_exp_le (M : R) (hM : 0 ≤ M)
+    Theorem tail_int_cond_exp_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsMeasure mu} `{!IsIntegrable mu f}
+      (mg : @IsMeasurableMap X R G _ g) `{!IsIntegrable mu g}
+      (hg : forall A, G A -> integral mu (fun x => g x * rind A x)
+                             = integral mu (fun x => f x * rind A x))
+      (M : R) (hM : 0 ≤ M)
       : tail_int g M ≤ integral mu (fun x => Rabs (f x) * rind (tail_set g M) x).
     Proof.
       pose proof (hg _ (measurable_real_gt (H := G) g M)) as ep.
@@ -272,23 +290,33 @@ Section UniformIntegrable.
     Qed.
 
     (** [E|g| ≤ E|f|]. *)
-    Theorem integral_abs_cond_exp_le
+    Theorem integral_abs_cond_exp_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsMeasure mu} `{!IsIntegrable mu f}
+      (mg : @IsMeasurableMap X R G _ g) `{!IsIntegrable mu g}
+      (hg : forall A, G A -> integral mu (fun x => g x * rind A x)
+                             = integral mu (fun x => f x * rind A x))
       : integral mu (fun x => Rabs (g x)) ≤ integral mu (fun x => Rabs (f x)).
     Proof.
       pose proof (integrable_mult_rind mu (fun x => Rabs (f x)) _ (measurable_tail_set g 0)).
       refine (Rle_trans _ _ _ (integral_mono mu _ (tail_fun g 0) _) _).
       - intros x. pose proof (abs_le_tail_fun g 0 (Rle_refl 0) x). linarith.
-      - refine (Rle_trans _ _ _ (tail_int_cond_exp_le 0 (Rle_refl 0)) (integral_mono mu _ _ _)).
+      - refine (Rle_trans _ _ _ (tail_int_cond_exp_le mg hg 0 (Rle_refl 0))
+                  (integral_mono mu _ _ _)).
         intros x. pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (f x)) (rind_le_one (tail_set g 0) x)).
         linarith.
     Qed.
 
     (** For [K ≤ c M]: [E(|g|; |g| > M) ≤ E(|f|; |f| > K) + c E|f|]. *)
-    Lemma tail_int_cond_exp_bound (K c M : R) (hc : 0 ≤ c) (hM : 0 ≤ M) (hK : K ≤ c * M)
+    Lemma tail_int_cond_exp_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsMeasure mu} `{!IsIntegrable mu f}
+      (mg : @IsMeasurableMap X R G _ g) `{!IsIntegrable mu g}
+      (hg : forall A, G A -> integral mu (fun x => g x * rind A x)
+                             = integral mu (fun x => f x * rind A x))
+      (K c M : R) (hc : 0 ≤ c) (hM : 0 ≤ M) (hK : K ≤ c * M)
       : tail_int g M ≤ tail_int f K + c * integral mu (fun x => Rabs (f x)).
     Proof.
       pose proof (integrable_mult_rind mu (fun x => Rabs (f x)) _ (measurable_tail_set g M)).
-      refine (Rle_trans _ _ _ (tail_int_cond_exp_le M hM) _).
+      refine (Rle_trans _ _ _ (tail_int_cond_exp_le mg hg M hM) _).
       refine (Rle_trans _ _ _ (integral_mono mu _ (fun x => tail_fun f K x + c * Rabs (g x)) _) _).
       - intros x. pose proof (Rmult_le_pos _ _ hc (Rabs_pos (g x))).
         pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (f x)) (rind_le_one (tail_set g M) x)).
@@ -301,7 +329,7 @@ Section UniformIntegrable.
             pose proof (Rmult_le_compat_l _ _ _ hc (Rlt_le_incl _ _ a')). linarith.
         + rewrite (rind_in (tail_set f K) x a). linarith.
       - rewrite (integral_plus mu _ _), (integral_scal mu c _).
-        pose proof (Rmult_le_compat_l _ _ _ hc integral_abs_cond_exp_le).
+        pose proof (Rmult_le_compat_l _ _ _ hc (integral_abs_cond_exp_le mg hg)).
         unfold tail_int. linarith.
     Qed.
 
@@ -310,7 +338,8 @@ Section UniformIntegrable.
   (** Durrett's Theorem 4.6.1: for integrable [f], conditional
       expectations [g i] of [f] given any sub-σ-algebras [G i] form a
       uniformly integrable family. *)
-  Theorem isuniformlyintegrable_cond_exp (f : X -> R) `{!IsIntegrable mu f} {I : Type}
+  Theorem isuniformlyintegrable_cond_exp `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (f : X -> R) `{!IsIntegrable mu f} {I : Type}
     (G : I -> (X -> HProp) -> Type) (sG : forall i, @IsSigmaAlgebra X (G i))
     (g : I -> X -> R) (mg : forall i, @IsMeasurableMap X R (G i) _ (g i))
     (ig : forall i, IsIntegrable mu (g i))
@@ -340,14 +369,16 @@ Section UniformIntegrable.
 
   (** * 4. Examples *)
 
-  Example isuniformlyintegrable_zero : IsUniformlyIntegrable (fun (_ : nat) (_ : X) => 0).
+  Example isuniformlyintegrable_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    : IsUniformlyIntegrable (fun (_ : nat) (_ : X) => 0).
   Proof.
     refine (isuniformlyintegrable_dominated _ (fun _ => _) (fun _ => 0) (fun _ x => _)).
     rewrite Rabs_R0. exact (Rle_refl 0).
   Qed.
 
   (** The functions [x ↦ c_i f x], [|c_i| ≤ 1], are uniformly integrable. *)
-  Example isuniformlyintegrable_scaled (f : X -> R) `{!IsIntegrable mu f} (c : nat -> R)
+  Example isuniformlyintegrable_scaled `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (f : X -> R) `{!IsIntegrable mu f} (c : nat -> R)
     (hc : forall i, Rabs (c i) ≤ 1)
     : IsUniformlyIntegrable (fun i x => c i * f x).
   Proof.
@@ -357,4 +388,4 @@ Section UniformIntegrable.
 
 End UniformIntegrable.
 
-End Classical.
+Arguments Build_IsUniformlyIntegrable {X H} mu {lem ua} I u unif_integrable unif_tail.

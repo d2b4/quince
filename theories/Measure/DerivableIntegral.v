@@ -40,11 +40,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   MeasurableReal Integral Integrable IntegralLinear DominatedConvergence.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section DerivableIntegral.
@@ -52,7 +47,8 @@ Section DerivableIntegral.
 
   (** * 1. Limits along sequences *)
 
-  Lemma limit_pt_seq (f : R -> R) (x0 l : R) (hl : limit_pt f x0 l) (u : nat -> R)
+  Lemma limit_pt_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (x0 l : R) (hl : limit_pt f x0 l) (u : nat -> R)
     (hu : forall n, u n <> x0) (cu : Un_cv u x0) : Un_cv (fun n => f (u n)) l.
   Proof.
     intros eps he. pose proof (hl eps he) as h. strip_truncations. destruct h as [d [hd h]].
@@ -63,7 +59,8 @@ Section DerivableIntegral.
   (** The converse, for sequences within [d] of [x0]: if the limit
       fails, countable choice picks a bad point within [min d (1/(n+1))]
       for each [n]. *)
-  Lemma limit_pt_of_seq `{HasTrChoice 0 nat} (f : R -> R) (x0 l d : R) (hd : 0 < d)
+  Lemma limit_pt_of_seq `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
+    (f : R -> R) (x0 l d : R) (hd : 0 < d)
     (h : forall u : nat -> R, (forall n, u n <> x0) -> (forall n, Rdist (u n) x0 < d) ->
          Un_cv u x0 -> Un_cv (fun n => f (u n)) l)
     : limit_pt f x0 l.
@@ -107,9 +104,10 @@ End DerivableIntegral.
 Section Integral.
 
   Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
-  Theorem derivable_integral (f f' : R -> X -> R) (th : R)
+  Theorem derivable_integral `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsMeasure mu}
+    (f f' : R -> X -> R) (th : R)
     (hf : forall s, IsIntegrable mu (f s))
     (hd : forall s x, derivable_pt_lim (fun u => f u x) s (f' s x))
     (g : X -> R) `{!IsIntegrable mu g} (delta : R) (hdelta : 0 < delta)
@@ -180,5 +178,3 @@ Section Integral.
   Qed.
 
 End Integral.
-
-End Classical.

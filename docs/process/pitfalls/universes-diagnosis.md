@@ -207,4 +207,6 @@ is written and when to add one.
   compiled so, and `Fourier/PlancherelL2` then failed at `l1_l2_dense`
   with "Cannot enforce" (backlog, 2026-11-19). Build the importers of
   `LebesgueBorel` (or run the full build) before landing such a file
-  (2026-11-19).
+  (2026-11-19). `Differential/DiffeoOpen` did the same to
+  `Differential/HalfChartIntegral`, through `integral_diffeo`, when its
+  `` `{!IsC1DiffeoOn ...} `` binder moved (2026-11-19).
