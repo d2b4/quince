@@ -1567,6 +1567,24 @@ derivative of `y ↦ bml_part_comp (Q y) (P · y)` is `bml_part_comp (A h)
 h)))`. The `update` there is the dependent one of `Hierarchy/Update`,
 over `fun b => BoundedMultilinear R nE nF (length (sp_blocks p b))`.
 
+**Landed (d2b3a), split 2026-11-20.** (d2b3) became (d2b3a), the term
+of one partition and its derivative, and (d2b3b), the formula.
+`Differential/FaaDiBrunoTerm` has `fdb_bml_term f Df Dg p x =
+bml_part_comp p (Dg j (f x)) (b ↦ Df |B_b| x)` and `fdb_bml_term_fderiv`:
+its derivative is `h ↦ bml_curry (fdb_bml_term (sp_new p) x + sum_fin j (b
+↦ fdb_bml_term (sp_ins p b) x)) h`; `fdb_bml_term_fderiv_tower` takes the
+hypotheses from towers of order `N + 1` for `n ≤ N`. A block of
+`sp_new p` or `sp_ins p b` has arity `length (list_map inl l)`, not
+`length l`; `list_fam_map_apply` moves a family `D : forall m, (Fin m ->
+X) -> Y` across it, and with `D m ws := Df (S m) x (fin_snoc ws h)` it
+also handles the block that gains the new element. In the proof, `apply
+ap` on `Q w = Q' w'` with `Q`, `Q'` bounded multilinear unifies the
+coercions and fails; `refine (ap (Dg j (f x)) (path_forall _ _ _))`
+works. For (d2b3b), (d2a)'s `fdb_level_succ` and the block-count shift
+are the plan; its sums are over `R` with `cring_paths`, so the bounded
+multilinear version needs them in an abelian group, and a derivative of
+a `list_sum`.
+
 **Checked against.** Hardy (2006), arXiv source, the introduction,
 Propositions 1–2 (section 2) and the proof of Proposition 1 (section 3); the Banach-space restatement and the
 inductive encoding are this hint's; the statements typechecked at
