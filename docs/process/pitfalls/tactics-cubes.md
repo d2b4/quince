@@ -91,8 +91,8 @@ arguments are given (2026-10-30):
 
 ## Inline terms: state them as lemmas
 
-- An argument proved inline that will not unify, or that makes `exact`
-  slow: state it as a lemma and pass its name (2026-10-29). Met as:
+- "Unable to unify", or `exact` slow or out of memory, at an argument
+  proved inline: state it as a lemma and pass its name (2026-10-29). Met as:
   `path_codepsh_pointwise` with `p @ q` inline, "Unable to unify
   `cat_idm ...` with `e.2`"; `pagree_mono` with an inclusion proved
   inside another definition; a path of codes left as an evar (25 s); a

@@ -153,4 +153,16 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S27-6.** Three files of section 27 import a module they do not use:
+`Functional/BoundedLinearSpace` imports `LinearAlgebra/LinearMap`,
+`Functional/OperatorNorm` imports `Reals/Order`, and `Functional/NormBall` imports
+`Reals/Derived`. Each file compiles without that one import, and its declarations'
+terms, printed with `Set Printing All`, name no constant of the module (so no instance
+of it is used either). `Reals/Order`'s `Rlt_neq` does appear in the terms of
+`BoundedLinearSpace` and `ContinuousMaps`, through `positivity`, so their imports of it
+stay. Gains three fewer modules in the files' subtrees. Built on:
+`BoundedLinearSpace` by `Functional/BoundedLinearComplete` and
+`Differential/InverseDeriv`; `OperatorNorm` by `BoundedLinearSpace`; `NormBall` by
+`Differential/InverseFunction`, `PicardLindelof` and `PicardUnique`. Fix, one batch:
+remove the three from their `Require Import` lines, then build the whole library and
+add any import a file further up then needs.
