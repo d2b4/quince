@@ -1,2 +1,2 @@
-standards: theories/Numbers/Bad.v declares an Axiom but is not in the axiom allow-list
+standards: theories/Numbers/Bad.v declares an Axiom, Parameter or Conjecture but is not in the axiom allow-list
 exit 1

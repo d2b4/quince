@@ -87,7 +87,7 @@ function extensionality and propositional resizing, so a reader sees in
 a statement what it rests on. Where a subject is developed from axioms,
 [standards/proofs.md](standards/proofs.md) lists them. These assumptions
 are audited, so a session cannot quietly add to them: `make verify`
-checks the axioms under every `Theorem`, fails when one rests on an
+checks the axioms under every `Theorem`, `Corollary` and `Proposition`, fails when one rests on an
 unfinished proof or on an axiom that is not on the allowed list, and
 counts the theorems that rest on each group.
 

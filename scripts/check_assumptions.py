@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The assumption audit (standards: proofs.md, "Axioms").
 
-Every `Theorem` declared in theories/ is audited, one shard per
+Every `Theorem`, `Corollary` and `Proposition` declared in theories/
+(each called a theorem below) is audited, one shard per
 top-level directory of theories/ (owner, 2026-11-18: a timeout keeps the
 shards that finished, and a new file shifts no boundary). For each
 directory D that declares a Theorem, audit/dune.inc, which this script
@@ -85,7 +86,9 @@ AUDIT_HEADER = """\
     committed. *)
 """
 
-THEOREM_RE = re.compile(r"^[ \t]*Theorem[ \t\n]+([A-Za-z_][\w']*)", re.M)
+# The declarations audited: a result stated as a Theorem, Corollary or
+# Proposition (review of 2026-11-18; a Lemma is a step towards one).
+THEOREM_RE = re.compile(r"^[ \t]*(?:Theorem|Corollary|Proposition)[ \t\n]+([A-Za-z_][\w']*)", re.M)
 AXIOM_LINE_RE = re.compile(r"^(\S+) :(?: |$)")
 
 

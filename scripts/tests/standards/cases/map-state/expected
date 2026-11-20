@@ -1,0 +1,3 @@
+standards: docs/concept-map/22-test.md:6 State cell is "present: `Numbers/Good` (`good`)", not one of absent, defect, partial, present; files go in the Sources cell
+standards: docs/concept-map/22-test.md:7 State cell is "done", not one of absent, defect, partial, present; files go in the Sources cell
+exit 1

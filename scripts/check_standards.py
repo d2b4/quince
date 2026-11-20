@@ -88,6 +88,8 @@ OUTSIDE_CORE = "scripts/kernel_outside_core.txt"
 
 # Concept-map rows and Sources cells (docs/concept-map.md, preamble).
 MAX_MAP_ROW = 500
+# The states a node may be in (docs/concept-map.md, preamble).
+MAP_STATES = {"present", "partial", "defect", "absent"}
 
 # One name, one statement (standards: naming.md).
 DECL_KW = (
@@ -121,16 +123,25 @@ DEFINED_RE = re.compile(r"\bDefined\.")
 DEFINED_COMMENT_RE = re.compile(r"Defined\." + SPACE + r"*\(\*")
 ADMITTED_RE = re.compile(r"^ *Admitted\.")
 PRE_QUINCE_RE = re.compile(r"theory_hott|stats_book/|y20[0-9][0-9]/m[0-9]")
-AXIOM_RE = re.compile(r"^ *Axiom ")
+# An assumption declared without proof, with any attribute or prefix
+# (`Monomorphic Axiom`, `#[local] Parameter`), on comment-stripped text
+# (review of 2026-11-18).
+AXIOM_RE = re.compile(
+    r"^[ \t]*(#\[[^\]]*\][ \t]*)?"
+    r"((Local|Global|Monomorphic|Polymorphic|Cumulative|NonCumulative|Private)\s+)*"
+    r"(Axioms?|Parameters?|Conjectures?)\s", re.M)
 TRAILING_RE = re.compile(SPACE + r"+$")
 LICENSE_RE = re.compile(r"^ *License: (" + LICENSE_ALLOWED + ")")
 APACHE_RE = re.compile(r"^ *License: Apache-2\.0")
 NOTICE_RE = re.compile(r"docs/sources/licenses/[A-Za-z0-9._-]+")
 CHANGES_RE = re.compile(r"^ *Changes:")
 CC_RE = re.compile(r"License: CC BY-SA 4.0")
+# A Stdlib import in either form, its words on one line or several
+# (review of 2026-11-18), on comment-stripped text.
 STDLIB_RE = re.compile(
     r"^\s*(From\s+(Stdlib|Coq|Corelib)\s+Require\b"
-    r"|Require\s+((Import|Export)\s+)?(Stdlib|Coq|Corelib)\.)")
+    r"|Require\s+((Import|Export)\s+)?(Stdlib|Coq|Corelib)\.)", re.M)
+SENTENCE_END_RE = re.compile(r"\.(\s|$)")
 
 
 def strip_comments(text):
@@ -318,13 +329,15 @@ class Checker:
         # No pre-Quince locations in headers or imports (stale provenance).
         if any(PRE_QUINCE_RE.search(l) for l in lines):
             self.report(f"{f} names a pre-Quince location")
+        code = strip_comments("\n".join(lines))
         # No Stdlib import, in either form.
-        for line in lines:
-            if STDLIB_RE.search(line):
-                self.report(f"{f} imports from Rocq's standard library: {line.strip()}")
+        for m in STDLIB_RE.finditer(code):
+            end = SENTENCE_END_RE.search(code, m.start(1))
+            sentence = code[m.start(1):end.start() + 1 if end else len(code)]
+            self.report(f"{f} imports from Rocq's standard library: {' '.join(sentence.split())}")
         # Axioms only in allow-listed files.
-        if any(AXIOM_RE.search(l) for l in lines) and f not in AXIOM_FILES:
-            self.report(f"{f} declares an Axiom but is not in the axiom allow-list")
+        if AXIOM_RE.search(code) and f not in AXIOM_FILES:
+            self.report(f"{f} declares an Axiom, Parameter or Conjecture but is not in the axiom allow-list")
         # No trailing whitespace.
         if any(TRAILING_RE.search(l) for l in lines):
             self.report(f"{f} has trailing whitespace")
@@ -455,6 +468,7 @@ class Checker:
         # what changed belongs in commit messages (owner, 2026-10-31).
         lines, _ = self.read_lines(md)
         section = ""
+        state_col = None
         for nr, row in enumerate(lines, 1):
             if row.startswith("## "):
                 section = row
@@ -463,20 +477,31 @@ class Checker:
             if (("Known defects" in section or "Open foundation gaps" in section)
                     and ("was fixed" in row or "Closed on" in row)):
                 self.report(f"{md}:{nr} says what was fixed or closed; delete the entry instead, and let the commit message record it")
+            if not row.startswith("|"):
+                state_col = None
             if not row.startswith("| ") or row.startswith("| -"):
                 continue
             if len(row) > MAX_MAP_ROW:
                 self.report(f"{md}:{nr} row has {len(row)} characters (limit {MAX_MAP_ROW})")
-            # The last cell, splitting on | outside backticks.
-            cell, last, bt = "", "", False
+            # The cells, splitting on | outside backticks.
+            cells, cell, bt = [], "", False
             for c in row:
                 if c == "`":
                     bt = not bt
                 if c == "|" and not bt:
-                    last, cell = cell, ""
+                    cells.append(cell.strip(" "))
+                    cell = ""
                 else:
                     cell += c
-            last = last.strip(" ")
+            cells = cells[1:]
+            # A table whose header has a State cell holds one of the
+            # four states in that column, and nothing else, since
+            # selection reads it (review of 2026-11-18).
+            if state_col is None and "State" in cells:
+                state_col = cells.index("State")
+            elif state_col is not None and state_col < len(cells) and cells[state_col] not in MAP_STATES:
+                self.report(f"{md}:{nr} State cell is \"{cells[state_col][:60]}\", not one of {', '.join(sorted(MAP_STATES))}; files go in the Sources cell")
+            last = cells[-1] if cells else ""
             if len(last) > MAX_MAP_ROW:
                 self.report(f"{md}:{nr} Sources cell has {len(last)} characters (limit {MAX_MAP_ROW})")
 

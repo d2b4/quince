@@ -3,4 +3,4 @@
 (rocq.theory
  (name Quince)
  (flags -noinit -indices-matter)
- (theories HoTT Stdlib))
+ (theories HoTT))

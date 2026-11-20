@@ -20,7 +20,8 @@ and its reason are in the file named.
   has a backlog entry ([proofs.md](../standards/proofs.md)).
 - No new `Axiom`, and no change to `audit/allowed-axioms.txt` without
   the owner's decision and the reason in the commit message.
-- The main theorem is a `Theorem`, so the assumption audit covers it,
+- The main theorem is a `Theorem`, `Corollary` or `Proposition`, so
+  the assumption audit covers it,
   and each declaration binds `ExcludedMiddle` and `Univalence` only
   where it uses them ([proofs.md](../standards/proofs.md), "What a
   theorem may assume").

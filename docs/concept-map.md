@@ -100,17 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**One checks batch** (owner, 2026-11-18).
-
-*Goal.* The checks catch what the review of 2026-11-18 found they miss.
-
-*What is left.* Each with a fixture in the checks' tests:
-`scripts/check_standards.py` catches `Monomorphic Axiom`, `Parameter`,
-`Conjecture` and multi-line Stdlib imports;
-`scripts/check_assumptions.py` also audits `Corollary` and
-`Proposition`; the concept map's State cells are validated; and
-`Stdlib` is removed from `theories/dune` if the build allows it.
-
 **The source ledger generated from the headers** (owner, 2026-11-19; a
 gap by the owner's answer of 2026-11-20).
 

@@ -44,8 +44,9 @@ The library is compiled with `-noinit`, so Rocq's `Init` prelude is not
 loaded and Stdlib's notions of `eq`, `nat`, and `list` conflict with
 Coq-HoTT's. No file imports from Rocq's standard library (`Stdlib`,
 `Coq` or `Corelib`), in the `From ... Require` form or the qualified
-`Require Import Stdlib.X` form, and the script rejects every such
-import. Ring and field identities are proved as paths by `cring_paths`
+`Require Import Stdlib.X` form, on one line or several, and the script
+rejects every such import. `theories/dune` does not put `Stdlib` on the
+load path either, so such an import also fails to build (2026-11-20). Ring and field identities are proved as paths by `cring_paths`
 and `cfield_paths` (`Hierarchy/CRingTactic`, `Hierarchy/CFieldTactic`).
 
 ## Layer order

@@ -1,0 +1,3 @@
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: From Stdlib Require Import Lia.
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: Require Import Stdlib.Psatz.
+exit 1

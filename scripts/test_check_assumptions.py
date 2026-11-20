@@ -24,6 +24,9 @@ Section S.
 End S.
 Theorem
   third : True.
+Corollary fourth : True.
+Proposition fifth : True.
+Remark not_audited : True.
 """
 
 OUTPUT = """\
@@ -68,7 +71,7 @@ Quince.A.no_reason
 def cases():
     yield ("theorems outside comments, in order",
            c.THEOREM_RE.findall(c.strip_comments(SOURCE)),
-           ["first", "second'", "third"])
+           ["first", "second'", "third", "fourth", "fifth"])
     blocks = c.parse_output(OUTPUT)
     yield ("one block per result", len(blocks), 3)
     yield ("an allowed set passes, an Admitted lemma fails",

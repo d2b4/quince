@@ -156,8 +156,9 @@ the constructive route is paused
 
 **The assumption audit.** `make verify` runs
 `scripts/check_assumptions.py`, which prints the assumptions of every
-`Theorem` of `theories/` (`audit/dune` generates the audit file in the
-build, so it is never committed) and fails when one rests on a name
+`Theorem`, `Corollary` and `Proposition` of `theories/` (the build
+generates the audit files, one per directory, so they are never
+committed) and fails when one rests on a name
 that `audit/allowed-axioms.txt` does not list: an `Admitted` reached,
 or an axiom outside the trust base. The allow-list holds the kernel's
 axioms; a change to it is a change to the trust base, and the commit
@@ -167,5 +168,6 @@ using it (its assumptions name `ExcludedMiddle.ExcludedMiddle` but not
 `audit/lem-exceptions.txt` with the reason, usually a statement naming
 a definition that uses excluded middle, since `Print Assumptions`
 follows the proof, not the statement. A headline result is stated as a
-`Theorem` so the audit covers it. Each run also prints how many
+`Theorem` (or `Corollary` or `Proposition`) so the audit covers it; a
+`Lemma` is not audited. Each run also prints how many
 theorems rest on each axiom group and how many on none.
