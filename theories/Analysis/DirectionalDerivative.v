@@ -88,8 +88,6 @@ Qed.
 
 Section Directional.
 
-  Context `{Funext}.
-
   Lemma add_scalar_zero `{ua : Univalence} {n : nat} (x v : fvec (R := R) n) : x + scalar 0 v = x.
   Proof. apply path_forall; intro i. change (x i + 0 * v i = x i). cring_paths. Qed.
 

@@ -72,14 +72,14 @@ Definition is_peak (u : nat -> R) (n : nat) : Type := forall m : nat, (n <= m)%n
 Example is_peak_const (c : R) (n : nat) : is_peak (fun _ => c) n := fun m _ => Rle_refl c.
 
 Global Instance ishprop_is_peak `{ua : Univalence}
-    `{Funext} (u : nat -> R) (n : nat) : IsHProp (is_peak u n).
+    (u : nat -> R) (n : nat) : IsHProp (is_peak u n).
 Proof. unfold is_peak. exact _. Qed.
 
 (** * 3. Monotone subsequences *)
 
 Section Monotone.
 
-  Context `{Funext} (u : nat -> R).
+  Context (u : nat -> R).
 
   (** With peaks beyond every [N], the peaks in order decrease. *)
   Section ManyPeaks.

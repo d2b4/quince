@@ -73,8 +73,6 @@ Qed.
 
 Section OpenSubsets.
 
-  Context `{Funext}.
-
   (** [U ⊓ f⁻¹ V] is open when [U] and [V] are and [f] is continuous at
       each point of [U]: continuity at [y] for the radius of [V] at
       [f y] gives the radius. *)
@@ -130,8 +128,6 @@ Section OpenSubsets.
 End OpenSubsets.
 
 Section PartialsOn.
-
-  Context `{Funext}.
 
   (** * 3. Continuous partials on an open set *)
 

@@ -76,8 +76,6 @@ Example in_box_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (x h y : 
 
 Section Increment.
 
-  Context `{Funext}.
-
   (** * 2. One variable *)
 
   Lemma mvt_bound `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -139,7 +137,7 @@ Section Increment.
       {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
   Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); cring_paths]. Qed.
 
-  Lemma embed_zero {n : nat} : embed (0 : fvec (R := R) n) = 0.
+  Lemma embed_zero `{Funext} {n : nat} : embed (0 : fvec (R := R) n) = 0.
   Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
 
   Lemma embed_scalar_basis `{ua : Univalence} {n : nat} (t : R) (j : Fin n)

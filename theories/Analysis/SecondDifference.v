@@ -43,8 +43,6 @@ Example plane_point_at {n : nat} (x : fvec (R := R) n) (i j : Fin n) (s t : R) (
 
 Section SecondDifference.
 
-  Context `{fe : Funext}.
-
   Lemma deriv_plane_s `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
     (s t l : R) (h : rpartial F (plane_point x i j s t) i l)

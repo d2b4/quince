@@ -40,8 +40,6 @@ Example line_point_at {n : nat} (x h : fvec (R := R) n) (t : R) (k : Fin n)
 
 Section LineDerivative.
 
-  Context `{fe : Funext}.
-
   (** * 1. The derivative along a line *)
 
   Lemma line_point_shift `{ua : Univalence} {n : nat} (x h : fvec (R := R) n) (t s : R)

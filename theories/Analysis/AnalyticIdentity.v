@@ -107,7 +107,7 @@ Qed.
 (** * 2. One variable *)
 
 (** Route step 3 for [φ]. *)
-Theorem analytic_identity_interval `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (φ : R -> R)
+Theorem analytic_identity_interval `{lem : ExcludedMiddle} `{ua : Univalence} (φ : R -> R)
   (hA : forall t0, 0 ≤ t0 -> t0 ≤ 1 -> merely {c : nat -> R & {s : R & prod (0 < s)
           (forall t, Rabs t < s -> infinite_sum (fun d => c d * pow t d) (φ (t0 + t)))}})
   (h0 : merely {ε : R & prod (0 < ε) (forall t, 0 ≤ t -> t < ε -> φ t = 0)})
@@ -174,7 +174,7 @@ Qed.
     segment from [b] to [x] and zero on a diamond about [b] is zero at
     [x]. *)
 Theorem analytic_identity_segment `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
+  {n : nat} (U : (Fin n -> R) -> Type)
   (f : (Fin n -> R) -> R) (hf : real_analytic_on U f) (b x : Fin n -> R)
   (hseg : forall t, 0 ≤ t -> t ≤ 1 -> U (fun i => b i + t * (x i - b i)))
   (ρ : R) (hρ : 0 < ρ)
@@ -204,7 +204,7 @@ Qed.
 
 (** H4: on a convex [U]. *)
 Theorem analytic_identity_convex `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
+  {n : nat} (U : (Fin n -> R) -> Type)
   (hU : forall y z, U y -> U z -> forall t, 0 ≤ t -> t ≤ 1 -> U (fun i => y i + t * (z i - y i)))
   (f : (Fin n -> R) -> R) (hf : real_analytic_on U f) (b : Fin n -> R) (hb : U b)
   (ρ : R) (hρ : 0 < ρ)

@@ -40,11 +40,11 @@ Local Open Scope hierarchy_scope.
 (** The second-order remainder [f (x + h) - f x - g · h - ½ hᵀ A h]. *)
 Definition taylor2_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
     {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
-  (A : matrix (R := R) n n) `{Funext} (h : fvec n) : R
+  (A : matrix (R := R) n n) (h : fvec n) : R
   := f (x + h) - f x - dot g h - quad_form A h / 2.
 
 Example taylor2_remainder_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+    {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
   (A : matrix (R := R) n n) (h : fvec n)
   : taylor2_remainder f x g A h = f (x + h) - f x - dot g h - dot h (matrix_apply A h) / 2
   := idpath.
@@ -52,8 +52,6 @@ Example taylor2_remainder_at `{lem : ExcludedMiddle} `{ua : Univalence}
 (** * 1. Quadratic forms of small matrices *)
 
 Section Taylor2.
-
-  Context `{fe : Funext}.
 
   Lemma quad_form_minus `{ua : Univalence} {n : nat} (A B : matrix (R := R) n n) (h : fvec n)
     : quad_form A h - quad_form B h = quad_form (fun i => A i - B i) h.

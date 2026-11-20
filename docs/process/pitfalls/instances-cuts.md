@@ -148,3 +148,10 @@ themselves. The other instance traps are in
   it; compare which declarations' `About` names `Univalence` before and
   after, and give each such one its own `` `{Funext} ``, as
   `DeepLearning/LinearAttention`'s `array_of_matrix_outer` (2026-11-20).
+- "Expected a single focused goal but 2 goals are focused" after
+  removing a section's `` `{Funext} `` (S15-18): a declaration with no
+  `ua` calls a lemma that takes `Funext` through `refine`, which leaves
+  the instance it cannot find as a goal instead of failing, so the build
+  reports the next tactic rather than "Could not find an instance". Give
+  the declaration its own `` `{Funext} ``, as `Analysis/PolyFun`'s
+  `polyfun_pow` (2026-11-20).

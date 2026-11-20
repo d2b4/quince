@@ -118,8 +118,6 @@ Qed.
 
 Section SecondOrder.
 
-  Context `{fe : Funext}.
-
   Lemma quad_form_scalar `{ua : Univalence} {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
     : quad_form A (scalar t v) = t * (t * quad_form A v).
   Proof.

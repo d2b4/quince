@@ -67,9 +67,7 @@ Proof. change (0 + u fin_last * v fin_last = u fin_last * v fin_last). cring_pat
 
 Section Gradient.
 
-  Context `{Funext}.
-
-  Lemma path_vec1 (u v : fvec (R := R) 1) (e : u fin_last = v fin_last) : u = v.
+  Lemma path_vec1 `{Funext} (u v : fvec (R := R) 1) (e : u fin_last = v fin_last) : u = v.
   Proof.
     apply path_forall; intros [[] | []]. exact e.
   Qed.

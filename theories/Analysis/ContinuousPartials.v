@@ -55,7 +55,7 @@ Definition ones (n : nat) : fvec (R := R) n := fun _ => 1.
 Example ones_at (n : nat) (j : Fin n) : ones n j = 1 := idpath.
 
 Lemma abs_sum_sq `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (h : fvec (R := R) n)
+    {n : nat} (h : fvec (R := R) n)
   : sum_fin n (fun j => Rabs (h j)) * sum_fin n (fun j => Rabs (h j))
     ≤ dot (ones n) (ones n) * dot h h.
 Proof.
@@ -70,8 +70,6 @@ Qed.
 (** * 3. Continuous partials give the gradient *)
 
 Section ContinuousPartials.
-
-  Context `{Funext}.
 
   Theorem continuous_partials_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)

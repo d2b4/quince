@@ -98,7 +98,7 @@ Qed.
 (** Over any instance of the commutative monoid [(R, +, 0)], so that it
     applies whichever instance the caller's [fsum] carries. *)
 Theorem limit_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} `{!IsCommutativeMonoid (A := R) plus zero} {X : Type} `{Finite X}
+  `{!IsCommutativeMonoid (A := R) plus zero} {X : Type} `{Finite X}
   (F : X -> R -> R) (L : X -> R) (x0 : R)
   (h : forall x, limit_pt (F x) x0 (L x))
   : limit_pt (fun y => fsum (fun x => F x y)) x0 (fsum L).

@@ -64,7 +64,7 @@ Example isstarshaped_full {n : nat} (x0 : fvec (R := R) n)
 
 Section Radial.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+  Context {n : nat} (U : fvec (R := R) n -> HProp)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   Lemma continuity_pt_radial_point `{lem : ExcludedMiddle} `{ua : Univalence}

@@ -50,7 +50,7 @@ Qed.
 (** * 2. Coordinates *)
 
 Lemma coord_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {n : nat} (v : fvec (R := R) n) (j : Fin n)
+  {n : nat} (v : fvec (R := R) n) (j : Fin n)
   : v j * v j ≤ dot v v.
 Proof.
   pose proof (cauchy_schwarz v (fbasis n j)) as h.
@@ -61,7 +61,7 @@ Qed.
 (** Cauchy-Schwarz for the coordinatewise sums, for the layers that do
     not import section 11. *)
 Lemma sum_fin_cauchy_schwarz `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) (a b : Fin n -> R)
+  (n : nat) (a b : Fin n -> R)
   : sum_fin n (fun j => a j * b j) * sum_fin n (fun j => a j * b j)
     ≤ sum_fin n (fun j => a j * a j) * sum_fin n (fun j => b j * b j).
 Proof. exact (cauchy_schwarz (n := n) a b). Qed.
@@ -80,7 +80,7 @@ Lemma matrix_bound_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof. exact (sum_fin_nonneg m _ (fun i => dot_self_nonneg (A i))). Qed.
 
 Theorem matrix_apply_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {m n : nat} (A : matrix (R := R) m n) (h : fvec n)
+  {m n : nat} (A : matrix (R := R) m n) (h : fvec n)
   : dot (matrix_apply A h) (matrix_apply A h) ≤ matrix_bound A * dot h h.
 Proof.
   refine (Rle_trans _ _ _ (sum_fin_le m _ (fun i => dot (A i) (A i) * dot h h)
@@ -89,7 +89,7 @@ Proof.
 Qed.
 
 Corollary linear_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {m n : nat} (L : fvec (R := R) n -> fvec (R := R) m)
+  {m n : nat} (L : fvec (R := R) n -> fvec (R := R) m)
   `{!IsModuleHom (R := R) L} (h : fvec n)
   : dot (L h) (L h) ≤ matrix_bound (matrix_of_hom L) * dot h h.
 Proof. rewrite (matrix_of_hom_apply L h). exact (matrix_apply_bound _ h). Qed.

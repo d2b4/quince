@@ -48,8 +48,6 @@ Qed.
 
 Section Line.
 
-  Context `{Funext}.
-
   Theorem bolzano_weierstrass `{lem : ExcludedMiddle} `{ua : Univalence}
       (u : nat -> R) (M : R) (hb : forall n, Rabs (u n) ≤ M)
     : {φ : nat -> nat & increasing_index φ * {l : R & Un_cv (fun k => u (φ k)) l}}.
@@ -68,7 +66,7 @@ End Line.
 
 (** * 3. In [R]ⁿ, coordinatewise *)
 
-Theorem bolzano_weierstrass_fvec `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Theorem bolzano_weierstrass_fvec `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   (w : nat -> fvec (R := R) n) (M : R) (hb : forall k i, Rabs (w k i) ≤ M)
   : {φ : nat -> nat & increasing_index φ
                       * {l : fvec (R := R) n & forall i, Un_cv (fun k => w (φ k) i) (l i)}}.

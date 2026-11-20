@@ -36,8 +36,6 @@ Local Open Scope hierarchy_scope.
 
 Section SecondPartials.
 
-  Context `{fe : Funext}.
-
   (** * 1. Small squares *)
 
   Lemma plane_point_offset `{ua : Univalence}

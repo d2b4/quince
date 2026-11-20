@@ -144,8 +144,6 @@ Qed.
 
 Section CoefficientBound.
 
-  Context `{Funext}.
-
   (** One term of a non-negative sum over one degree is at most the sum. *)
   Lemma msum_single_le `{lem : ExcludedMiddle} `{ua : Univalence}
       (n : nat) (F : (Fin n -> nat) -> R) (hF : forall β, 0 ≤ F β)

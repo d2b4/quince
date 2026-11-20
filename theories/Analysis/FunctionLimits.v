@@ -62,7 +62,7 @@ Definition limit_pt `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x0 
   := forall eps : R, 0 < eps -> near x0 (fun x => Rdist (f x) l < eps).
 
 Global Instance ishprop_limit_pt `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (f : R -> R) (x0 l : R) : IsHProp (limit_pt f x0 l).
+  (f : R -> R) (x0 l : R) : IsHProp (limit_pt f x0 l).
 Proof. unfold limit_pt, near. exact _. Qed.
 
 Lemma limit_const `{lem : ExcludedMiddle} `{ua : Univalence}

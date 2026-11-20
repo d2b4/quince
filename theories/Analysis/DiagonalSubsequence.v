@@ -34,7 +34,6 @@ Local Open Scope type_scope.
 (** * 1. The stages *)
 
 Section Diagonal.
-  Context `{Funext}.
   Variables (u : nat -> nat -> R) (M : R).
 
   (** The extraction that makes [u j] converge along [ψ]. *)
@@ -113,7 +112,7 @@ Section Diagonal.
 End Diagonal.
 
 Theorem diagonal_subsequence `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (u : nat -> nat -> R) (M : R)
+  (u : nat -> nat -> R) (M : R)
   (hb : forall j n, Rabs (u j n) ≤ M)
   : {φ : nat -> nat & increasing_index φ
       * {l : nat -> R & forall j, Un_cv (fun k => u j (φ k)) (l j)}}.
@@ -126,13 +125,13 @@ Qed.
 
 (** Stage [0] is the whole sequence. *)
 Example diagonal_stage_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (u : nat -> nat -> R) (M : R)
+  (u : nat -> nat -> R) (M : R)
   (hb : forall j n, Rabs (u j n) ≤ M) : diagonal_stage u M hb 0 5 = 5%nat.
 Proof. reflexivity. Qed.
 
 (** For sequences constant in [n], the limit at [j] is the constant. *)
 Example diagonal_limit_const `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (c : nat -> R) (M : R)
+  (c : nat -> R) (M : R)
   (hb : forall j (n : nat), Rabs (c j) ≤ M) (j : nat)
   : diagonal_limit (fun j _ => c j) M hb j = c j.
 Proof. exact (UL_sequence _ _ _ (diagonal_stage_converges _ M hb j) (Un_cv_const (c j))). Qed.

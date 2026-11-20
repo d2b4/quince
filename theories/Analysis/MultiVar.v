@@ -3,7 +3,7 @@
     monomial family [mdelta e_i] of [MultiDelta.v]. A power of the
     coordinates is a monomial: [(mvar^β)_γ = [β = γ]]
     ([mps_mpower_mvar]); so substituting the coordinates changes
-    nothing: [a ∘ (x_1, …, x_n) = a] ([mps_subst_var], under [Funext]).
+    nothing: [a ∘ (x_1, …, x_n) = a] ([mps_subst_var], under [Univalence]).
 
     Original, written in docs/hints/05-analysis.md, Power series (d),
     lemmas 6 and 7; T. Gantumur, MATH 580 Lecture Notes 2: The
@@ -94,7 +94,7 @@ Qed.
 (** * 2. Substituting the coordinates *)
 
 Theorem mps_subst_var `{ua : Univalence}
-  `{Funext} {n : nat} (a : (Fin n -> nat) -> R) (γ : Fin n -> nat)
+  {n : nat} (a : (Fin n -> nat) -> R) (γ : Fin n -> nat)
   : mps_subst n n a mvar γ = a γ.
 Proof.
   unfold mps_subst.

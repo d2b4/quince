@@ -4,7 +4,7 @@
     [|(a ∘ g)_γ| (θ s)^|γ| ≤ Σ_e (A)_e(ρ)] ([mps_subst_coef_le]), so
     [a ∘ g] is bounded at radius [θ s] ([mps_subst_bounded]). The bound
     is read off the sum of [A ∘ G] at [(θ s, …, θ s)] with
-    [MultiMajorant.mps_coef_bound], hence [Funext].
+    [MultiMajorant.mps_coef_bound], hence [ExcludedMiddle] and [Univalence].
 
     Original, written in docs/hints/05-analysis.md, Power series (d),
     lemma 8 ([mps_subst_bounded]).
@@ -28,7 +28,7 @@ Local Open Scope hierarchy_scope.
 
 Section Bounded.
 
-  Context `{Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (g G : Fin N -> (Fin n -> nat) -> R)
+  Context {N n : nat} (a A : (Fin N -> nat) -> R) (g G : Fin N -> (Fin n -> nat) -> R)
     (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0) (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ)
     (hθ1 : θ < 1) (ρ : Fin N -> R) (SA : R).
 

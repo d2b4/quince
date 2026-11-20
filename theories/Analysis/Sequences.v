@@ -1,6 +1,7 @@
 (** Convergent sequences of reals: [Un_cv u l] holds when for every
     positive [eps] there is, merely, an index past which every term is
-    within [eps] of [l]; a proposition under Funext. Constant sequences
+    within [eps] of [l]; a proposition, by the [Funext]
+    that [Univalence] gives. Constant sequences
     converge, convergence respects pointwise equality and shifts of the
     index both ways, a point within every positive distance of another
     equals it ([cond_eq]), and a limit is unique ([UL_sequence]).
@@ -52,7 +53,7 @@ Definition Un_cv `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : 
      -> merely {N : nat & forall n : nat, (N <= n)%nat -> Rdist (u n) l < eps}.
 
 Global Instance ishprop_Un_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (u : nat -> R) (l : R) : IsHProp (Un_cv u l).
+  (u : nat -> R) (l : R) : IsHProp (Un_cv u l).
 Proof. unfold Un_cv. exact _. Qed.
 
 Lemma Un_cv_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) : Un_cv (fun _ => c) c.

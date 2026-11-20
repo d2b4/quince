@@ -107,7 +107,7 @@ Qed.
 (** If [mhom a d x = 0] at every [x], then [a_α = 0] for every [α] of
     degree [d]. [Funext] identifies a multi-index with its split
     [fin_snoc (α ∘ inl) (α (inr tt))]. *)
-Lemma mhom_zero_coef `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Lemma mhom_zero_coef `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : forall (a : (Fin n -> nat) -> R) (d : nat), (forall x, mhom a d x = 0)
     -> forall α, mdeg α = d -> a α = 0.
 Proof.
@@ -133,7 +133,7 @@ Qed.
 (** G2: a power series in several variables whose sum vanishes on a
     diamond about [0] has every coefficient zero. *)
 Theorem mps_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {n : nat} (a : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
+  {n : nat} (a : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
   (hz : forall x, sum_fin n (fun i => Rabs (x i)) < s -> mps_sum a x 0)
   (α : Fin n -> nat)
   : a α = 0.
@@ -159,7 +159,7 @@ Qed.
 (** Two power series with the same sum on a diamond about [0] have the
     same coefficients. *)
 Corollary mps_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {n : nat} (a b : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
+  {n : nat} (a b : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
   (f : (Fin n -> R) -> R)
   (ha : forall x, sum_fin n (fun i => Rabs (x i)) < s -> mps_sum a x (f x))
   (hb : forall x, sum_fin n (fun i => Rabs (x i)) < s -> mps_sum b x (f x))

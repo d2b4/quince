@@ -159,8 +159,6 @@ Qed.
 
 Section Partial.
 
-  Context `{Funext}.
-
   Theorem mps_partial `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
     (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (i : Fin n)

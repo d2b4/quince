@@ -73,8 +73,6 @@ Example hasderivativeat_at {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) 
 
 Section Derivative.
 
-  Context `{Funext}.
-
   (** A remainder that vanishes is small. *)
   Lemma small_of_vanishing `{lem : ExcludedMiddle} `{ua : Univalence}
       {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)

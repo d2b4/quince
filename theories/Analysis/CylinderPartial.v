@@ -25,7 +25,7 @@ Local Open Scope hierarchy_scope.
 
 Section Partial.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+  Context {n : nat} (U : fvec (R := R) n -> HProp).
 
   (** For [c] with continuous partials [Dc] on the cylinder, and [Kc] its
       integral over the segment at each point of [U], the partial of [Kc] along

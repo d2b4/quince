@@ -28,8 +28,6 @@ Local Open Scope hierarchy_scope.
 
 Section ContinuityVec.
 
-  Context `{Funext}.
-
   (** Continuity at [x] is local: maps equal on a ball around [x]
       are continuous at [x] together. *)
   Lemma continuous_at_vec_local `{lem : ExcludedMiddle} `{ua : Univalence}

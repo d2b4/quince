@@ -218,7 +218,7 @@ Section Gauss.
 
   (** Artin's (2.7) on [(0, ∞)]. *)
   Theorem gauss_formula `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (x : R) (hx : 0 < x) : Un_cv (gauss_seq x) (gamma x hx).
+    (x : R) (hx : 0 < x) : Un_cv (gauss_seq x) (gamma x hx).
   Proof.
     rewrite <- (gamma_ext_eq x hx).
     refine (Trunc_rec _ (archimedes x)). intros [m hm].

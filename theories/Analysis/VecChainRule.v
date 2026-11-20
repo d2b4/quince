@@ -32,8 +32,6 @@ Local Open Scope hierarchy_scope.
 
 Section ChainRule.
 
-  Context `{Funext}.
-
   (** * 1. The increment of a differentiable map *)
 
   Lemma remainder_split `{ua : Univalence}

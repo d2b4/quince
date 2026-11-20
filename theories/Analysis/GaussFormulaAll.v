@@ -59,7 +59,7 @@ Section GaussFormulaAll.
       exact (CV_plus (fun _ => 1) _ 1 _ (Un_cv_const 1) (CV_scal _ _ _ Un_cv_inv_INR)).
   Qed.
 
-  Lemma gauss_formula_shift `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat)
+  Lemma gauss_formula_shift `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : forall x : R, gamma_regular x -> 0 < x + INR m -> Un_cv (gauss_seq x) (gamma_all x).
   Proof.
     induction m as [| m IH]; intros x h hm.
@@ -78,7 +78,7 @@ Section GaussFormulaAll.
 
   (** Artin's (2.7) at every regular point. *)
   Theorem gauss_formula_all `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (x : R) (h : gamma_regular x)
+    (x : R) (h : gamma_regular x)
     : Un_cv (gauss_seq x) (gamma_all x).
   Proof. exact (gauss_formula_shift (gamma_index x) x h (gamma_index_pos x)). Qed.
 

@@ -79,7 +79,7 @@ Section BoundedDifferences.
 
   Lemma bounded_splice `{lem : ExcludedMiddle} `{ua : Univalence}
       (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
-      `{Funext} (m : nat) (y y' : nat -> A)
+      (m : nat) (y y' : nat -> A)
     : Rabs (g (splice y y' m) - g y') ≤ sum_range c m.
   Proof.
     induction m as [| m IH].
@@ -95,7 +95,7 @@ Section BoundedDifferences.
 
   Lemma bounded_diff `{lem : ExcludedMiddle} `{ua : Univalence}
       (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
-      `{Funext} (y y' : nat -> A) : Rabs (g y - g y') ≤ sum_range c n.
+      (y y' : nat -> A) : Rabs (g y - g y') ≤ sum_range c n.
   Proof.
     rewrite (gn y (splice y y' n) (fun j l => (splice_below y y' n j l)^)).
     exact (bounded_splice gc n y y').
@@ -103,7 +103,7 @@ Section BoundedDifferences.
 
   Lemma bounded_abs `{lem : ExcludedMiddle} `{ua : Univalence}
       (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
-      `{Funext} (z0 : A) (y : nat -> A)
+      (z0 : A) (y : nat -> A)
     : Rabs (g y) ≤ Rabs (g (fun _ => z0)) + sum_range c n.
   Proof.
     pose proof (bounded_diff gc y (fun _ => z0)) as d.

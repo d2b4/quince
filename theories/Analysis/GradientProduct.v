@@ -32,16 +32,14 @@ Local Open Scope hierarchy_scope.
 
 Section GradientProduct.
 
-  Context `{Funext}.
-
   (** * 1. Pointwise equal maps and coordinates *)
 
-  Theorem grad_ext {n : nat} (f f' : fvec (R := R) n -> R) (x g : fvec n)
+  Theorem grad_ext `{Funext} {n : nat} (f f' : fvec (R := R) n -> R) (x g : fvec n)
     (e : forall y, f y = f' y) (hf : HasGradientAt f x g)
     : HasGradientAt f' x g.
   Proof. exact (transport (fun h => HasGradientAt h x g) (path_forall _ _ e) hf). Qed.
 
-  Theorem grad_gradient_ext {n : nat} (f : fvec (R := R) n -> R) (x g g' : fvec n)
+  Theorem grad_gradient_ext `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g g' : fvec n)
     (e : forall i, g i = g' i) (hf : HasGradientAt f x g)
     : HasGradientAt f x g'.
   Proof. exact (transport (HasGradientAt f x) (path_forall _ _ e) hf). Qed.

@@ -26,8 +26,6 @@ Local Open Scope hierarchy_scope.
 
 Section ContinuityDet.
 
-  Context `{Funext}.
-
   (** * 1. Products *)
 
   (** A finite product of real maps continuous at [x] is continuous at
@@ -68,7 +66,7 @@ End ContinuityDet.
 (** * 3. Examples *)
 
 Example continuous_at_vec_det_const `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n m : nat} (A : matrix (R := R) n n)
+    {n m : nat} (A : matrix (R := R) n n)
   (x : fvec (R := R) m)
   : continuous_at_vec (fun _ (_ : Fin 1) => det A) x
   := continuous_at_vec_det (fun _ => A) x (fun i => continuous_at_vec_const (A i) x).

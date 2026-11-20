@@ -48,16 +48,16 @@ Example cyl_over_point {n : nat} (U : fvec (R := R) n -> HProp) (x : fvec (R := 
 
 Section Basis.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
-  Lemma fbasis_cyl_inl (j : Fin n) : fbasis n.+1 (inl j) = cyl_point (fbasis n j) 0.
+  Lemma fbasis_cyl_inl `{Funext} (j : Fin n) : fbasis n.+1 (inl j) = cyl_point (fbasis n j) 0.
   Proof.
     apply path_forall; intros [l | []].
     - exact (kronecker_inl_inl l j).
     - exact (kronecker_inr_inl j).
   Qed.
 
-  Lemma fbasis_cyl_last : fbasis n.+1 (inr tt) = cyl_point 0 1.
+  Lemma fbasis_cyl_last `{Funext} : fbasis n.+1 (inr tt) = cyl_point 0 1.
   Proof.
     apply path_forall; intros [l | []].
     - exact (kronecker_inl_inr l).
@@ -76,7 +76,7 @@ Section Basis.
     linarith.
   Qed.
 
-  Lemma cyl_point_plus (x k : fvec (R := R) n) (t s : R)
+  Lemma cyl_point_plus `{Funext} (x k : fvec (R := R) n) (t s : R)
     : cyl_point (x + k) (t + s) = cyl_point x t + cyl_point k s.
   Proof. apply path_forall; intros [l | []]; reflexivity. Qed.
 
@@ -84,7 +84,7 @@ End Basis.
 
 Section Cylinder.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+  Context {n : nat} (U : fvec (R := R) n -> HProp).
 
   Lemma continuity_pt_cyl_point `{lem : ExcludedMiddle} `{ua : Univalence}
       (x : fvec (R := R) n) (i : Fin n.+1) (t0 : R)

@@ -24,9 +24,7 @@ Local Open Scope hierarchy_scope.
 
 Section IntegralRel.
 
-  Context `{Funext}.
-
-  Lemma is_integral_ext (f g : R -> R) (a b I : R) (e : forall t, f t = g t)
+  Lemma is_integral_ext `{Funext} (f g : R -> R) (a b I : R) (e : forall t, f t = g t)
     : is_integral f a b I -> is_integral g a b I.
   Proof. exact (transport (fun h => is_integral h a b I) (path_forall _ _ e)). Qed.
 
@@ -100,7 +98,7 @@ End IntegralRel.
 
 (** The integral of [0] over [[0, 1]]. *)
 Example is_integral_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : is_integral (fun _ => 0) 0 1 0.
+    : is_integral (fun _ => 0) 0 1 0.
 Proof.
   assert (h01 : (0 : R) ≤ 1) by linarith.
   pose proof (Riemann_integrable_const 0 0 1 h01) as p.

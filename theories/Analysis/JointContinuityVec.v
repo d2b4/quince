@@ -62,8 +62,6 @@ Example cont2_slice_snd_const `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section ComposeVec.
 
-  Context `{Funext}.
-
   Lemma cont2_compose_vec `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (h : fvec (R := R) n -> R) (Phi : R -> R -> fvec (R := R) n)
     (s0 t0 : R) (hPhi : forall i, cont2_at (fun s t => Phi s t i) s0 t0)

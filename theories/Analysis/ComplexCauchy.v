@@ -34,7 +34,7 @@ Definition C_cv `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> C) (l : C
      -> merely {N : nat & forall n : nat, (N <= n)%nat -> Cmod (u n - l) < eps}.
 
 Global Instance ishprop_C_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (u : nat -> C) (l : C) : IsHProp (C_cv u l).
+  (u : nat -> C) (l : C) : IsHProp (C_cv u l).
 Proof. unfold C_cv. exact _. Qed.
 
 Example C_cv_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) : C_cv (fun _ => c) c.

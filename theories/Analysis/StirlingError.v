@@ -1,5 +1,5 @@
 (** Stirling's formula with its error, under [ExcludedMiddle] and
-    [Funext]: for real [s > 0] there is [0 < θ < 1] with
+    [Univalence]: for real [s > 0] there is [0 < θ < 1] with
     [Γ (s + 1) = sˢ e⁻ˢ √(2πs) e^(θ/(12s))].
 
     The proof is the textbook one. Let
@@ -130,8 +130,6 @@ Proof.
     { cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ hN). }
     linarith.
 Qed.
-
-Context `{Funext}.
 
 (** [ln Γ (s + n + 1) - ln Γ (n + 1) - s ln n → 0], by Gauss's formula. *)
 Lemma stirling_gauss_cv `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)

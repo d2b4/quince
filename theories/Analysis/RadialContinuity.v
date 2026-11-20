@@ -43,7 +43,7 @@ Local Open Scope hierarchy_scope.
 
 Section Shift.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   Lemma radial_point_shift `{ua : Univalence} (x0 x k : fvec (R := R) n) (t t1 : R)
     : radial_point x0 (x + k) t
@@ -93,7 +93,7 @@ End Shift.
 
 Section Radial.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+  Context {n : nat} (U : fvec (R := R) n -> HProp)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   (** Continuity at a point, as a bound on distances. *)

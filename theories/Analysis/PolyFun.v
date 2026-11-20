@@ -47,9 +47,7 @@ Example polyfun_square_plus_one : IsPolyFun (fun x => x * x + 1)
 
 Section Closure.
 
-  Context `{Funext}.
-
-  Lemma polyfun_ext (f g : R -> R) (e : forall x, f x = g x) : IsPolyFun f -> IsPolyFun g.
+  Lemma polyfun_ext `{Funext} (f g : R -> R) (e : forall x, f x = g x) : IsPolyFun f -> IsPolyFun g.
   Proof. intros hf. exact (transport IsPolyFun (path_forall f g e) hf). Qed.
 
   Lemma polyfun_scal (c : R) (f : R -> R) : IsPolyFun f -> IsPolyFun (fun x => c * f x).
@@ -64,7 +62,7 @@ Section Closure.
       (f g : R -> R) : IsPolyFun f -> IsPolyFun g -> IsPolyFun (fun x => f x - g x).
   Proof. intros hf hg. exact (polyfun_plus _ _ hf (polyfun_opp g hg)). Qed.
 
-  Lemma polyfun_pow (f : R -> R) (n : nat) : IsPolyFun f -> IsPolyFun (fun x => pow (f x) n).
+  Lemma polyfun_pow `{Funext} (f : R -> R) (n : nat) : IsPolyFun f -> IsPolyFun (fun x => pow (f x) n).
   Proof.
     intros hf. induction n as [| n IH].
     - refine (polyfun_ext _ _ _ (polyfun_const 1)). intros x. exact (pow_0 _)^.
