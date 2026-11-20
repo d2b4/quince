@@ -1839,7 +1839,13 @@ on 2026-11-19: W5 and W6 landed as row (b1) in
 conversions `weil_spec_of_sol`, `weil_sol_of_spec`; the isomorphism's maps
 are `weil_pres_to` and `weil_pres_from`, and `isweilpresentation_weil_pres`
 needs no `Funext`, its nilpotency being `weil_spec_nilpotent` at the
-presented ring's generators. W7's truncated constants are row (b2). (2) W5, W6 and the
+presented ring's generators. W7's truncated constants landed
+2026-11-19 as row (b2) in `Algebra/WeilTruncated.v`, Kock p. 64. Departures:
+`weil_trunc_consts` is `nat_delta i (S (j + l))`, a Kronecker delta on
+`nat`, so the shifts `S a + p = S (a + p)` hold by conversion; every
+computation is `sum_fin_delta` (a sum against a delta picks out one
+value), and associativity needed no induction on `m`. The point in the
+presented ring is `rpres_trunc_spec`, `X^(i+1)`. (2) W5, W6 and the
 truncated polynomials: proposed `Algebra/WeilPresentation.v`; Kock
 p. 63, Myers p. 31. (3) W8, after "Finitely presented algebras": Kock
 p. 62 and III.1, p. 131.

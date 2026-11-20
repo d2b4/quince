@@ -281,6 +281,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/WeilAlgebra.v` | original over `Algebra/WeilStructure`; the Weil algebra `A × Aʳ` as a commutative ring under `Funext`, inclusion, augmentation, generators, decomposition, base change along a ring homomorphism; following Kock, 2nd ed. (2006), I.16, pp. 61–62 (`R ⊗ W := (Rⁿ, μ_R)`) |
 | `theories/Algebra/WeilAlgebraRec.v` | original over `Algebra/WeilAlgebra`; points over a ring homomorphism, the homomorphism a point gives and its uniqueness, nilpotency of a point's coordinates, the points of the zero constants; following Kock, 2nd ed. (2006), I.16, (16.3), pp. 62–63, without the unit coordinate |
 | `theories/Algebra/WeilPresentation.v` | original over `Algebra/RingPresentation` and `WeilAlgebraRec`; the presentation of a Weil algebra by `r` generators and `r · r` relations, its solutions the points, its ring isomorphic to the algebra by the two universal properties; Weil presentations and their augmentation; following Kock, 2nd ed. (2006), I.16, p. 63, without the unit generator, and Myers, arXiv 2205.15887v1, Definition 4.1.1 and Lemma 4.1.3, p. 31 |
+| `theories/Algebra/WeilTruncated.v` | original over `Algebra/WeilPresentation` and `RingPresentationFree`; the Kronecker delta on `nat` and its sums, the truncated constants `e_j e_l = e_(j+l+1)` a Weil structure, and `k[X]/(X^(m+2))` isomorphic to their algebra on `Fin (S m)` by the two universal properties; following Kock, 2nd ed. (2006), I.16, p. 64 |
 
 Notes:
 
