@@ -3644,7 +3644,11 @@ it meets `Ψ' = α Ψ`, `Ψ a = 1`.
   `matrix_apply_identity`), `Algebra/FreeModule.fbasis`.
 - `Analysis/FTC.FTC_Riemann`, `Analysis/Primitive`.
 
-Missing: L1–L8 and, from (g2a1), `picard_global`.
+Landed in `Differential/VariationalMatrix` (2026-11-20), with one change:
+(2.50) is stated with `RiemannInt` on `[a, t]`, integrable by continuity
+there (`variational_integrable`), not with `primitive`, which asks the
+integrand continuous on all of `R`, where `Ψ` is not known continuous off
+`[a, b]`.
 
 **Obstacles.**
 
@@ -3669,7 +3673,7 @@ scratch file outside the repository.
 ## Dependence on initial data (g3b4)
 
 Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b2a)" note).
-Blocked on (g2a) and (g3b3) ((g3b2b) is present), as the row says, and also on (g3a2) and
+Blocked on (g2a) ((g3b2b) and (g3b3) are present), as the row says, and also on (g3a2) and
 on Teschl's Theorem 2.9, which no row holds: the row's "needs" clause misses
 both. The split below carries Theorem 2.9 as the sub-node (g3b4a).
 
@@ -3799,7 +3803,7 @@ Test of (2.44), by hand: on `R`, `f (x) = x` (`L = 1`), `φ (t, s, x) = x e^{t -
   `Analysis/OpenVec.IsOpenVec`, `Differential/MeanValueIneq.lipschitz_near`,
   `Differential/FDerivEuclid.fderiv_iff_deriv`.
 
-Missing: (g2a), (g3a2), (g3b3), and all of L1–L7.
+Missing: (g2a), (g3a2), and all of L1–L7.
 
 **Obstacles.**
 
