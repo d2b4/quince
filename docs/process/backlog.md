@@ -80,10 +80,6 @@ folds it removes the line.
   transparent `Rinv`; `#[export] Typeclasses Opaque Rinv` in
   `Reals/Structure`, beside the `Hint Cut` list, may stop them. Try it
   when a batch touches them.
-- 2026-11-18: `Analysis/Sequences.nat_add_1` and
-  `Algebra/CauchyTuples.nat_add_one_r` state the same `n + 1 = S n`
-  (`Core.nat_add n 1 = n.+1`), found while fixing S9-15; for the next
-  review of section 5 or 9 to record as a duplicate.
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in

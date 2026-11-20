@@ -128,3 +128,35 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 - *Fix:* Waits: `Reals/Pow`. Drop `Order` from its `From Quince.Reals
   Require Import` line in the next batch that edits the file, and
   build the library.
+
+**S5-32: five finite-sum lemmas restated at `R`.**
+- `Analysis/MultiPowerSeries` states `sum_fin_scal_R` and
+  `sum_fin_nonneg_R`, `Analysis/MultiRecentre` `sum_fin_plus_R`, and
+  `Analysis/RealAnalytic` `sum_fin_le_R` and `sum_fin_const_R`. They are
+  `Combinatorics/FiniteSumRing`'s `sum_fin_mult_l` (reversed),
+  `sum_fin_nonneg`, `sum_fin_le`, `sum_fin_const` with
+  `Reals/Laws.INR_of_nat`, and `Combinatorics/FiniteSum.sum_fin_plus`, each
+  of which applies at `R` as stated.
+- Fixing it leaves one statement of each law; the power series files
+  of several variables (rows Power series (c) to (e3)) use them 18 times,
+  in `MultiPowerSeries`, `MultiRecentre`, `RealAnalytic`,
+  `MultiIdentity`, `MultiPartial` and `AnalyticIdentity`. 19 files import
+  `MultiPowerSeries`.
+- *Fix:* delete the five lemmas, rewrite their uses with the general
+  ones (`sum_fin_mult_l` gives `c * Σ = Σ c *`, so a use of
+  `sum_fin_scal_R` becomes its inverse), import
+  `Combinatorics/FiniteSumRing` where needed, and build the library.
+
+**S5-33: `n + 1 = S n` stated twice.**
+- `Analysis/Sequences.nat_add_1` and `Algebra/CauchyTuples.nat_add_one_r`
+  both state `(n + 1)%nat = S n`, by the kernel's `nat_add_succ_r` and
+  `nat_add_zero_r`. `Algebra/` may not import `Analysis/`, so the one
+  statement has to go below both.
+- 1,345 files import `Analysis/Sequences`; the move rebuilds them all
+  for no change of statement.
+- *Fix:* Waits: `Analysis/Sequences`. In the next batch that edits it,
+  move the lemma, named `nat_add_one_r`, to `Hierarchy/Fin` (loaded by
+  both files), delete both copies, rename the uses of `nat_add_1` in
+  `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
+  Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
+  the library.
