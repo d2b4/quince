@@ -16,11 +16,9 @@ is written and when to add one.
   `HasTrChoice 0 nat` that its environment holds, after a section `Context` such as `{X : Type}` or
   `` `{HasTrChoice 0 nat} `` moved onto a file's declarations: in a section the variable has one
   level for every lemma, on each declaration its own. Find the file by putting back halves of the
-  caller's changed dependencies and building only the caller; then put that file back
-  (`Measure/DerivableIntegral`, `Measure/CaratheodoryMeasure`, 2026-11-19; also
-  `Differential/DiffeoOpen`, whose moved `IsC1DiffeoOn` fails to unify in
-  `Differential/HalfChartIntegral`'s call of `integral_diffeo`, 2026-11-19 and 2026-11-20;
-  `DiffeoOpenEq` alone builds every caller, 2026-11-20).
+  caller's changed dependencies and building only the caller; then put that file back. A moved
+  class binder (`IsC1DiffeoOn` in `Differential/DiffeoOpen`) fails the same way at its callers'
+  unification (2026-11-20).
 
 ## Integrals and choice on `R`
 
@@ -44,9 +42,11 @@ is written and when to add one.
   `plancherel_damped_abs`), so that the outer integral's levels do not meet the inner term's, and
   join two inner instances through a common form (two uses of `smooth_re_average`, one with `^`)
   (2026-11-06).
-- A closed `Local Lemma` that lowers an `IsLp` merges the levels of its two hypotheses, and the
-  lowering cannot then be used on a record's fields. The same term as a `Local Notation` keeps them
-  apart (`islp_lower` in `Fourier/PlancherelL2`) (2026-11-06).
+- An `IsLp` wanted at another level: a lemma's statement fixes its output's levels at their lower
+  bounds, and a closed `Local Lemma` that lowers an `IsLp` merges the levels of its two hypotheses,
+  so the lowering cannot be used on a record's fields. Build it inline, as a `Local Notation`
+  (`islp_lower` in `Fourier/PlancherelL2`; over `islp_two_of_square` and `integrable_relevel`,
+  `ll` in `Fourier/GaussL2`) (2026-11-18).
 - `HasTrChoice 0 nat` at the wrong level. "Cannot enforce u = v because v < File.118 < u", with
   `` `{HasTrChoice 0 nat} `` in the section `Context`: the binder is rigid for the section; give
   each lemma its own. "Cannot infer the implicit parameter HasTrChoice0", with the one binder in
@@ -57,6 +57,16 @@ is written and when to add one.
   later, and `choice_relevel` can be too tight: pass `choice_lift (ch := ch)` (`Measure/ShearedPlane`);
   in a statement, `let _ : HasTrChoice 0 nat := choice_lift (ch := ch) in` makes instance search
   take the lifted one. `pose proof` shows the instance a `refine` hides (2026-11-06).
+- On the cuts (`Reals/Dedekind`), "The term "integrable_lift h IsIntegrable0" has type
+  "IsIntegrable@{...} lebesgue@{... R_cut_structure.u774 ...} h" while it is expected to have
+  type ...": a lemma's statement fixes `lebesgue`'s levels 2, 7 and 8 at the level of its choice's
+  truncation, and `integrable_lift` and `integrable_dilate` tie their input's to it as well, so a
+  rigid hypothesis cannot reach another lemma's. Pass `integrable_relevel h I (ch1 := ch)
+  (ch2 := choice_lift (ch := ch))`: the dilation reads the input at `ch1`'s levels and a
+  translation by `0` gives the output at `ch2`'s, which `choice_lift` lowers to what the next
+  lemma wants. In a monomorphic file the same lemmas clash instead on the ordering of a choice
+  level and an `IsIntegrable` level between two lemmas' fixed universes, and `Constraint a = b`
+  lines after the statements (with the proof `Admitted`) name the pair (2026-11-18).
 - A dilation of the `[0, ∞]` integral, "Could not find an instance for IsMeasurableMap fX", "Cannot
   enforce u <= v because v < u", or identical printed types later on: `∫ g(c x) dx = |c⁻¹| ∫ g`
   puts the left integral's σ-algebra strictly below the right's, and
@@ -83,10 +93,6 @@ is written and when to add one.
 - `measurable_compose f g` takes the measurabilities as implicit instances, not arguments;
   `pose proof` a non-instance such as `measurable_fst` first. Unifying `g o f` against a lambda can
   otherwise run to the memory cap (2026-10-24).
-- `lindeberg_clt` or `lindeberg_clt_weak` refusing `forall m k, IsMeasurableMap (F m k)`, "Universe
-  inconsistency", "Unable to satisfy ?H1 (preimage ...) <= H1 (preimage ...)", when built by
-  `measurable_real_mult` or `exact _`: `measurable_compose (f k) g` from the given `hm k` is
-  accepted (2026-11-02).
 - An induction applying its hypothesis to `h k ∘ g k`: `independent_seq_compose` moves
   independence a universe up. Fix the sequence and induct over the maps `h` (2026-10-21).
 - `continuous_mapping` on `w : weak_conv (fun n => law P (f n)) Q0` with `Q0` an arbitrary law, "The
@@ -96,11 +102,12 @@ is written and when to add one.
 - `measurable_select`, "Unable to unify" on two `Build_HProp (... = d)`, with levels from
   `measurable_fin_argmax`: pass `measurable_iff _ _ (measurable_fin_argmax ...) (fun x => (idmap,
   idmap))` (2026-11-04).
-- "cannot satisfy constraint `H1 (preimage ...) == H1 (preimage ...)`", outside the section that
-  declared the lemma, from `(mr := mr)` with `mr` a `pose proof (measurable_real_plus f g)`, where
-  the lemma's instance argument is `IsMeasurableMap (fun x => Re (h x))` and `Re (h x)` reduces to
-  `f x + g x`: the maps are convertible, the levels not. Pass `(mr := _)` with `mr` in context, and
-  resolution finds it (2026-11-14).
+- "Unable to satisfy ?H1 (preimage ...) <= H1 (preimage ...)", "cannot satisfy constraint `H1
+  (preimage ...) == H1 (preimage ...)`" or "Universe inconsistency" on an `IsMeasurableMap`
+  argument built by `measurable_real_plus`, `measurable_real_mult` or `exact _` (as for
+  `lindeberg_clt`'s `forall m k, IsMeasurableMap (F m k)`): the built map is convertible to the
+  wanted one, its levels are not. Build it by `measurable_compose` from the given measurabilities,
+  or keep it in context and pass `(mr := _)`, so that resolution finds it (2026-11-14).
 
 ## Generated σ-algebras
 
@@ -208,16 +215,3 @@ is written and when to add one.
   to unify; `emeasure_bot` or `emeasure_sigma_additive` on `measurable_generated F` ran the compile
   out of memory (status 137). Pass the σ-algebra explicitly, `issigmaalgebra_seq_small` or
   `@emeasure_sigma_additive _ (measurable_generated F) _ m U ...` (2026-11-13).
-- On the cuts (`Reals/Dedekind`), "The term "integrable_lift h IsIntegrable0" has type
-  "IsIntegrable@{...} lebesgue@{... R_cut_structure.u774 ...} h" while it is expected to have
-  type ...": a lemma's statement fixes `lebesgue`'s levels 2, 7 and 8 at the level of its choice's
-  truncation, and `integrable_lift` and `integrable_dilate` tie their input's to it as well, so a
-  rigid hypothesis cannot reach another lemma's. Pass `integrable_relevel h I (ch1 := ch)
-  (ch2 := choice_lift (ch := ch))` (`Measure/ShearedPlane`): the dilation reads the input at
-  `ch1`'s levels and a translation by `0` gives the output at `ch2`'s, which `choice_lift` lowers
-  to what the next lemma wants. In a monomorphic file the same lemmas clash instead on the
-  ordering of a choice level and an `IsIntegrable` level between two lemmas' fixed universes, and
-  `Constraint a = b` lines after the statements (with the proof `Admitted`) name the pair. For an
-  `IsLp` wanted at another level, build it inline (a notation over `islp_two_of_square` and
-  `integrable_relevel`, `Fourier/GaussL2`'s `ll`): a lemma's statement fixes its output's levels
-  at their lower bounds (2026-11-18).

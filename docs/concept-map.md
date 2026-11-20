@@ -120,3 +120,28 @@ backlog, and until then this gap is blocked.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
+**S1-14. Two lemmas restate `Hierarchy/DecField`'s power lemmas at one
+field.** `Analysis/ComplexSeries`' `Cnpow_neq_0` is `npow_nonzero` at
+`C`, and `Analysis/PowerSeriesTerms`' `pow_inv`, `pow (/ r) k = / pow r
+k` for `0 < r`, is `decfield_inv_npow` at `R` (with `pow := npow`)
+read backwards, under a stronger hypothesis. *Gain:* one statement per
+fact, found by one name. *Builds on it:* `Cnpow_neq_0` has nine uses in
+`Complex/CCoefficient`, `CAnalytic`, `CPrincipalPart`, `CRoot` and
+`CZeroOrder`; `pow_inv` has one, in `PowerSeriesTerms` itself, which
+860 files import. *Fix:* delete both, call `npow_nonzero` at each use of
+`Cnpow_neq_0`, and rewrite the one use of `pow_inv` with
+`(decfield_inv_npow r _ k)^`, its nonzero hypothesis from `0 < r`.
+Search the library for other restatements of the two `DecField` lemmas
+in the same batch.
+
+**S1-15. Two files are named by no map row.** `Hierarchy/FinOffset`
+(an index from its number, and the embedding of `Fin a` into `Fin b` at
+an offset) and `Hierarchy/LtOrEqOrderedRing` (a constructive ordered
+field as a strictly ordered ring under "`<` or `=`") appear in no
+Sources cell, though a row names the files its node landed in.
+*Gain:* the map lists every file, so a session finds them from the row.
+*Builds on it:* nothing; a map edit. *Fix:* add `FinOffset` to section
+32's Finite types (a) row and `LtOrEqOrderedRing` to section 1's
+Ordered algebra row, and check that every other file under `theories/`
+is named by some row, by a short loop over `git ls-files`.
+
