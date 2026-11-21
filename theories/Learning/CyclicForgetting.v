@@ -44,7 +44,9 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt.
-From Quince.Topology Require Import NearestPoint ProjectionProducts.
+From Quince.Topology Require Import NearestPoint.
+From Quince.Topology Require Import OrthoProjection.
+From Quince.Topology Require Import ProjectionProducts.
 From Quince.Learning Require Import SequentialRegression.
 
 Local Open Scope hierarchy_scope.
@@ -135,7 +137,7 @@ Section Forgetting.
       unfold g, v.
       change (cyc_op P (S T) (nat_iter n (cyc_op P (S T)) wstar))
         with (P T (proj_prod P T (nat_iter n (cyc_op P (S T)) wstar))).
-      rewrite (proj_idem _ P hP).
+      rewrite (nearest_map_idem dot (null_space (X T)) (P T) (hP T)).
       set (x := P T (proj_prod P T (nat_iter n (cyc_op P (S T)) wstar))).
       assert (e : x - x = 0) by (apply path_forall; intro i; change (x i - x i = 0); cring_paths).
       rewrite e. exact (dot_zero_l _). }

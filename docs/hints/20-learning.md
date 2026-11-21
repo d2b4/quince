@@ -2832,8 +2832,10 @@ differences from route (b):
   `proj_chain_cycles` and `sum_range_cycles` (each task `n` times in
   `n T`), proved there: `MDP/ChainPoissonBounds.sum_range_blocks` is in
   a layer `Learning/` may not import.
-- `proj_idem` and its kin take the submodule instance implicitly:
-  `proj_idem _ P hP`.
+- A projection's idempotence, linearity and Pythagoras are
+  `OrthoProjection`'s `nearest_map_idem`, `nearest_map_minus` and
+  `nearest_subspace_pythagoras`, given the subspace, the map and its
+  `IsNearest`: `nearest_map_idem dot (M m) (P m) (hP m)`.
 
 **Checked against.** Evron et al., arXiv 2205.09588v2, pp. 3–7, 10,
 20–21, 26–27 and 33–38 (text extracted from the PDF); the arithmetic of

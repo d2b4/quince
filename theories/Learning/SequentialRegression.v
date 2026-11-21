@@ -158,20 +158,10 @@ Section Forgetting.
   (** Each [P_m] commutes with negation, and so does the chain. *)
   Lemma proj_neg (m : nat) (u : fvec d) : P m (- u) = - P m u.
   Proof.
-    destruct (fst (nearest_subspace_iff (V := fvec (R := R) d) dot (null_space (X m)) _ _)
-                (hP m u)) as [hm hperp].
-    refine (nearest_unique dot _ (submodule_convex R _) _ _ _ (hP m (- u))
-              (snd (nearest_subspace_iff (V := fvec (R := R) d) dot (null_space (X m)) _ _)
-                 (_, _))).
-    - change (matrix_apply (X m) (- P m u) = 0).
-      change (matrix_apply (X m) (P m u) = 0) in hm.
-      rewrite (modulehom_neg (R := R) (matrix_apply (X m))), hm.
-      apply path_forall; intro i. change (- (0 : R) = 0). cring_paths.
-    - intros z hz.
-      assert (e : - u - - P m u = - (u - P m u)).
-      { apply path_forall; intro i. change (- u i - - P m u i = - (u i - P m u i)).
-        cring_paths. }
-      rewrite e, (inner_neg_l dot), (hperp z hz). cring_paths.
+    assert (e : - u = 0 - u) by (apply path_forall; intro i; change (- u i = 0 - u i); cring_paths).
+    rewrite e, (nearest_map_minus dot (null_space (X m)) (P m) (hP m)),
+      (nearest_subspace_of_mem dot (null_space (X m)) 0 _ (hP m 0) (subgroup_unit (null_space (X m)))).
+    apply path_forall; intro i. change (0 - P m u i = - P m u i). cring_paths.
   Qed.
 
   Lemma proj_chain_neg (tau : nat -> nat) (t : nat) (u : fvec d)

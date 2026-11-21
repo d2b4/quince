@@ -2,8 +2,11 @@
     space. The orthogonal complement of a subset [M] of a real inner
     product space is the subspace of vectors orthogonal to all of [M].
     A point [y] of a subspace [M] is nearest to [x] exactly when
-    [x - y] lies in the complement, and a decomposition [a + b] with
-    [a] in [M] and [b] in its complement is unique. In a Hilbert space,
+    [x - y] lies in the complement; then [y = x] when [x] lies in [M],
+    Pythagoras [‖x‖² = ‖y‖² + ‖x - y‖²] holds, and a map nearest at
+    every point is idempotent and commutes with subtraction. A
+    decomposition [a + b] with [a] in [M] and [b] in its complement is
+    unique. In a Hilbert space,
     for [M] closed, the nearest point of [NearestExists] gives the
     projection [ortho_proj x]: it lies in [M], [x - ortho_proj x] is
     orthogonal to [M], so [x] is [ortho_proj x + (x - ortho_proj x)],
@@ -13,7 +16,8 @@
 
     The projection inherits [NearestExists]'s section hypotheses,
     [ExcludedMiddle] and countable choice for families of sets
-    ([HasTrChoice 0 nat]); sections 1 to 3 use neither.
+    ([HasTrChoice 0 nat]); sections 1 to 3 use no choice and no
+    completeness.
 
     Original; the statements are the textbook ones (Kreyszig,
     Introductory Functional Analysis with Applications, sections 3.3
@@ -100,6 +104,54 @@ Section Complement.
       rewrite (p (z - y) (subgroup_op_inv M z y mz my)). exact (Rle_refl 0).
   Qed.
 
+  (** So [y = x] when [x] lies in [M], Pythagoras holds, and a map
+      nearest everywhere is idempotent and commutes with subtraction. *)
+
+  Lemma nearest_subspace_of_mem `{lem : ExcludedMiddle} `{ua : Univalence} (x y : V)
+      (h : IsNearest ip M x y) (mx : M x)
+    : y = x.
+  Proof. exact (nearest_unique ip M (submodule_convex R M) x y x h (nearest_self ip M x mx)). Qed.
+
+  Theorem nearest_subspace_pythagoras `{lem : ExcludedMiddle} `{ua : Univalence} (x y : V)
+      (h : IsNearest ip M x y)
+    : ip x x = ip y y + ip (x - y) (x - y).
+  Proof.
+    pose proof (snd (fst (nearest_subspace_iff x y) h) y (fst h)) as e.
+    rewrite (inner_plus_l ip), (inner_neg_l ip) in e.
+    rewrite (inner_minus_self ip x), (inner_sym ip x y) in *.
+    pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
+    apply Rle_antisym; linarith.
+  Qed.
+
+  Corollary nearest_subspace_le `{lem : ExcludedMiddle} `{ua : Univalence} (x y : V)
+      (h : IsNearest ip M x y)
+    : ip y y ≤ ip x x.
+  Proof.
+    pose proof (nearest_subspace_pythagoras x y h). pose proof (inner_self_nonneg ip (x - y)).
+    linarith.
+  Qed.
+
+  Lemma nearest_map_idem `{lem : ExcludedMiddle} `{ua : Univalence} (P : V -> V)
+      (hP : forall x, IsNearest ip M x (P x)) (x : V)
+    : P (P x) = P x.
+  Proof. exact (nearest_subspace_of_mem _ _ (hP (P x)) (fst (hP x))). Qed.
+
+  Lemma nearest_map_minus `{lem : ExcludedMiddle} `{ua : Univalence} (P : V -> V)
+      (hP : forall x, IsNearest ip M x (P x)) (x z : V)
+    : P (x - z) = P x - P z.
+  Proof.
+    refine (nearest_unique ip M (submodule_convex R M) _ _ _ (hP (x - z))
+              (snd (nearest_subspace_iff _ _) (_, fun w hw => _))).
+    - exact (subgroup_op_inv M _ _ (fst (hP x)) (fst (hP z))).
+    - pose proof (snd (fst (nearest_subspace_iff _ _) (hP x)) w hw) as e.
+      pose proof (snd (fst (nearest_subspace_iff _ _) (hP z)) w hw) as e'.
+      inner_expand ip. inner_expand ip.
+      rewrite (inner_plus_l ip), (inner_neg_l ip) in e, e'.
+      pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
+      pose proof (Rle_of_eq _ _ e'). pose proof (Rle_of_eq _ _ e'^).
+      apply Rle_antisym; linarith.
+  Qed.
+
   (** * 3. Orthogonal decompositions are unique *)
 
   Theorem orthogonal_decomposition_unique `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -181,10 +233,7 @@ Section Projection.
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) (mx : M x) : ortho_proj ip M kM x = x.
-  Proof.
-    refine (ortho_proj_unique ip M kM x x mx (fun z _ => _)).
-    rewrite (group_inv_r (op := plus) x). exact (inner_zero_l ip z).
-  Qed.
+  Proof. exact (nearest_subspace_of_mem ip M x _ (ortho_proj_nearest ip M kM x) mx). Qed.
 
   Example ortho_proj_zero `{lem : ExcludedMiddle} `{ua : Univalence}
       `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
@@ -197,7 +246,7 @@ Section Projection.
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) : ortho_proj ip M kM (ortho_proj ip M kM x) = (ortho_proj ip M kM) x.
-  Proof. exact (ortho_proj_of_mem ip M kM _ (ortho_proj_mem ip M kM x)). Qed.
+  Proof. exact (nearest_map_idem ip M (ortho_proj ip M kM) (ortho_proj_nearest ip M kM) x). Qed.
 
   (** * 5. Linearity *)
 
@@ -238,13 +287,7 @@ Section Projection.
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V)
     : ip x x = ip (ortho_proj ip M kM x) (ortho_proj ip M kM x) + ip (x - (ortho_proj ip M kM) x) (x - (ortho_proj ip M kM) x).
-  Proof.
-    pose proof (ortho_proj_perp ip M kM x _ (ortho_proj_mem ip M kM x)) as e.
-    rewrite (inner_plus_l ip), (inner_neg_l ip) in e.
-    rewrite (inner_minus_self ip x), (inner_sym ip x (ortho_proj ip M kM x)) in *.
-    pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
-    apply Rle_antisym; linarith.
-  Qed.
+  Proof. exact (nearest_subspace_pythagoras ip M x _ (ortho_proj_nearest ip M kM x)). Qed.
 
   Corollary ortho_proj_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
       `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
@@ -254,9 +297,7 @@ Section Projection.
   Proof.
     apply le_of_square_le; [exact (inner_norm_nonneg ip x) |].
     rewrite !(inner_norm_square ip).
-    pose proof (Rle_of_eq _ _ (ortho_proj_pythagoras ip M kM x)^).
-    pose proof (inner_self_nonneg ip (x - (ortho_proj ip M kM) x)).
-    linarith.
+    exact (nearest_subspace_le ip M x _ (ortho_proj_nearest ip M kM x)).
   Qed.
 
 End Projection.

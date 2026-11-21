@@ -13,8 +13,7 @@
     The projections are counted from [0], so the paper's [P_m] is
     [P (m-1)] here and Lemma 22a's factor [m] is [m + 1]. Each [P m] is
     any map with [IsNearest] onto a subspace [M m]; its linearity,
-    idempotence and Pythagoras are proved from [nearest_subspace_iff],
-    with no choice. The paper states Lemmas 22c–e for the operator norm
+    idempotence and Pythagoras hold for any such map, with no choice. The paper states Lemmas 22c–e for the operator norm
     of [Mⁿ - Mⁿ⁺¹]; they are stated here for each vector, which is what
     Theorem 11's proof uses. Lemma 22c is proved by Cauchy–Schwarz,
     [‖a‖² - ‖b‖² = ⟨a - b, a + b⟩ ≤ ‖a - b‖ ‖a + b‖ ≤ 2 ‖a - b‖], in
@@ -47,7 +46,9 @@ From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares CRingTact
   CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Subgroup Submodule Convex FreeModule.
+From Quince.Algebra Require Import Subgroup.
+From Quince.Algebra Require Import Submodule.
+From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import InnerProduct DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt SquareSums AbelSummation.
 From Quince.Topology Require Import InnerNorm Parallelogram NearestPoint OrthoProjection.
@@ -87,55 +88,10 @@ Section Products.
   Context (M : nat -> fvec (R := R) d -> HProp) `{hM : forall m, IsSubmodule (R := R) (M m)}
     (P : nat -> fvec d -> fvec d) (hP : forall m u, IsNearest dot (M m) u (P m u)).
 
-  Lemma proj_mem (m : nat) (u : fvec d) : M m (P m u).
-  Proof. exact (fst (fst (nearest_subspace_iff dot (M m) _ _) (hP m u))). Qed.
-
-  Lemma proj_perp (m : nat) (u z : fvec d) (hz : M m z) : dot (u - P m u) z = 0.
-  Proof. exact (snd (fst (nearest_subspace_iff dot (M m) _ _) (hP m u)) z hz). Qed.
-
-  Lemma proj_of_mem (m : nat) (u : fvec d) (hu : M m u) : P m u = u.
-  Proof.
-    exact (nearest_unique dot _ (submodule_convex R _) _ _ _ (hP m u) (nearest_self dot _ u hu)).
-  Qed.
-
-  Lemma proj_idem (m : nat) (u : fvec d) : P m (P m u) = P m u.
-  Proof. exact (proj_of_mem m _ (proj_mem m u)). Qed.
-
-  Lemma proj_minus (m : nat) (u v : fvec d) : P m (u - v) = P m u - P m v.
-  Proof.
-    refine (nearest_unique dot _ (submodule_convex R _) _ _ _ (hP m (u - v))
-              (snd (nearest_subspace_iff dot (M m) _ _) (_, _))).
-    - exact (subgroup_op (M m) _ _ (proj_mem m u) (subgroup_inv (M m) _ (proj_mem m v))).
-    - intros z hz.
-      assert (e : u - v - (P m u - P m v) = (u - P m u) - (v - P m v)).
-      { apply path_forall; intro i.
-        change (u i - v i - (P m u i - P m v i) = (u i - P m u i) - (v i - P m v i)).
-        cring_paths. }
-      rewrite e, (inner_plus_l dot), (inner_neg_l dot), (proj_perp m u z hz),
-        (proj_perp m v z hz).
-      cring_paths.
-  Qed.
-
-  (** Pythagoras: [‖u‖² = ‖P u‖² + ‖u - P u‖²]. *)
-  Lemma proj_pythagoras (m : nat) (u : fvec d)
-    : dot u u = dot (P m u) (P m u) + dot (u - P m u) (u - P m u).
-  Proof.
-    pose proof (proj_perp m u _ (proj_mem m u)) as e.
-    rewrite (inner_plus_l dot), (inner_neg_l dot) in e.
-    rewrite (inner_minus_self dot u), (inner_sym dot u (P m u)) in *.
-    pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
-    apply Rle_antisym; linarith.
-  Qed.
-
-  Lemma proj_norm_le (m : nat) (u : fvec d) : dot (P m u) (P m u) ≤ dot u u.
-  Proof.
-    pose proof (proj_pythagoras m u). pose proof (inner_self_nonneg dot (u - P m u)).
-    linarith.
-  Qed.
-
   Lemma residual_norm_le (m : nat) (u : fvec d) : dot (u - P m u) (u - P m u) ≤ dot u u.
   Proof.
-    pose proof (proj_pythagoras m u). pose proof (inner_self_nonneg dot (P m u)).
+    pose proof (nearest_subspace_pythagoras dot (M m) u _ (hP m u)).
+    pose proof (inner_self_nonneg dot (P m u)).
     linarith.
   Qed.
 
@@ -152,14 +108,14 @@ Section Products.
     : proj_prod m (u - v) = proj_prod m u - proj_prod m v.
   Proof.
     induction m as [|m IH]; [reflexivity|].
-    exact (ap (P m) IH @ proj_minus m _ _).
+    exact (ap (P m) IH @ nearest_map_minus dot (M m) (P m) (hP m) _ _).
   Qed.
 
   Lemma proj_prod_norm_le (j k : nat) (u : fvec d)
     : dot (proj_prod (j + k)%nat u) (proj_prod (j + k)%nat u) ≤ dot (proj_prod k u) (proj_prod k u).
   Proof.
     induction j as [|j IH]; [exact (Rle_refl _)|].
-    exact (Rle_trans _ _ _ (proj_norm_le _ _) IH).
+    exact (Rle_trans _ _ _ (nearest_subspace_le dot (M _) _ _ (hP _ _)) IH).
   Qed.
 
   (** Claim 24 and Lemma 16, with Pythagoras on each step:
@@ -181,7 +137,7 @@ Section Products.
     { refine (sum_range_ext _ (fun l => dot (proj_prod l u) (proj_prod l u)
                                         - dot (proj_prod (S l) u) (proj_prod (S l) u)) k
                 (fun l _ => _) @ sum_range_telescope _ k).
-      pose proof (proj_pythagoras l (proj_prod l u)) as p.
+      pose proof (nearest_subspace_pythagoras dot (M l) _ _ (hP l (proj_prod l u))) as p.
       change (dot (r l) (r l) = dot (proj_prod l u) (proj_prod l u)
                                 - dot (P l (proj_prod l u)) (P l (proj_prod l u))).
       unfold r; cbn. rewrite p. cring_paths. }
@@ -201,8 +157,8 @@ Section Products.
   Proof.
     set (w := proj_prod (S m) v).
     assert (e : v - P m v = (v - w) - P m (v - w)).
-    { rewrite (proj_minus m v w).
-      assert (hw : P m w = w) by exact (proj_idem m _).
+    { rewrite (nearest_map_minus dot (M m) (P m) (hP m) v w).
+      assert (hw : P m w = w) by exact (nearest_map_idem dot (M m) (P m) (hP m) _).
       rewrite hw. apply path_forall; intro i.
       change (v i - P m v i = (v i - w i) - (P m v i - w i)). cring_paths. }
     rewrite e. refine (Rle_trans _ _ _ (residual_norm_le m _) _).
@@ -322,7 +278,7 @@ Section Products.
   Example proj_prod_zero (m : nat) : proj_prod m 0 = 0.
   Proof.
     induction m as [|m IH]; [reflexivity|].
-    exact (ap (P m) IH @ proj_of_mem m 0 (subgroup_unit (M m))).
+    exact (ap (P m) IH @ nearest_subspace_of_mem dot (M m) 0 _ (hP m 0) (subgroup_unit (M m))).
   Qed.
 
 End Products.
