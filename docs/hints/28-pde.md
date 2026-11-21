@@ -1915,6 +1915,23 @@ coefficients: a plain `cbn` there takes 20 s, and `lazy` ran out of memory.
 `ck_inner_majorises`, `ck_majorises` (hypotheses: `F_j ≫ f_j`, `U_j ≥ 0` where
 `α_n = 0`, and `U` solves the system for `F`).
 
+**(f2) split and (f2a) landed** on 2026-11-21. The map splits (f2) into (f2a), the
+coefficients and step 7's bound, and (f2b), the sums (`ck_major_identity` and the
+derivative), which (g) now needs. `Analysis/MajorantScalar` works for any constants
+`c_1, c_2, c_3, x_1 (= 1 / ρ), m ≥ 0`: `ck_major_vof`, `ck_major_Xof`, `ck_major_rhs`
+(the right side for any sequence `W`), `ck_major_rhs_local` (reads `W` below `k` when
+`W_0 = 0`), `ck_major_w` through the truncations `ck_major_upto`, `ck_major_v`,
+`ck_major_X`, `ck_major_formal` (`w_k = c_1 X_k + c_2 (X w)_k + c_3 (w w)_k` at every
+`k`, `k = 0` included), `ck_major_v_succ`, `ck_major_trunc` (`w` cut after `N`),
+`ck_major_w_trunc`, `ck_major_w_nonneg`. `Analysis/MajorantScalarBound`:
+`ck_major_Xof_partial` (`Σ_(k ≤ N+1) X_k s^k ≤ s (x_1 + m Σ_(k ≤ N) W_k s^k)`),
+`ck_major_bound` (hypotheses `2 c_3 ω ≤ 1` and `2 (c_1 + c_2 ω) (x_1 + m ω) s ≤ ω`,
+written without division), `ck_major_bounded`, and `ck_major_coef M r ρ m n'` (the
+constants of step 6; test `2 v_2 = M / r` at `n' = 0`, `m = 1`, `ρ = 1`). For (f2b): the
+series of `w`, `v`, `X` converge for `|σ| < s` by `ck_major_bounded` and
+`Radius.abel_cv`; Mertens (`CauchyProduct.cauchy_product`) turns `ck_major_formal` into
+the identity of sums; `ps_derivative` gives `v' = w` from `ck_major_v_succ`.
+
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in
 exact rational arithmetic when the hint was written.

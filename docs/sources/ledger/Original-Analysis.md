@@ -148,6 +148,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/LogConvexWeak.v` |
 | `theories/Analysis/Majorant.v` |
 | `theories/Analysis/MajorantBound.v` |
+| `theories/Analysis/MajorantScalar.v` |
+| `theories/Analysis/MajorantScalarBound.v` |
 | `theories/Analysis/MajorantSubst.v` |
 | `theories/Analysis/MajorantSubstSum.v` |
 | `theories/Analysis/MeanValue.v` |
