@@ -77,3 +77,8 @@ is written and when to add one.
   build was killed. Generalize first: `revert l; generalize (of_Q (F :=
   F) q); intros a l; linarith`, as `Numbers/ArchimedeanRationals`'
   `of_Q_lt_plus_iff` does (2026-11-20).
+- `linarith`, "no certificate", on products spelled two ways: a
+  monomial is an atom up to its syntax, so `t * (t * A)` and `t * t * A`,
+  or `- (t * X) - - C` against `C - 2 * t * X`, are different. State the
+  wanted form, `assert (e : <hypothesis's side> = <goal's form>) by
+  cring_paths`, `rewrite e in h`, then `linarith` (2026-11-20).

@@ -5,8 +5,9 @@
     if [|f| ≤ c] on [[0, 1]] then [‖f(T) v‖ ≤ c ‖v‖] ([poly_op_bound]);
     two derivations of functions that agree on [[0, 1]] give one
     operator ([poly_op_agree]); and the Bernstein approximants obey
-    [‖B_n f (T) v‖ ≤ c ‖v‖] whenever [|f| ≤ c] on [[0, 1]]
-    ([bernstein_op_bound]).
+    [|B_n f| ≤ c] on [[0, 1]] ([bernstein_abs_le]) and
+    [‖B_n f (T) v‖ ≤ c ‖v‖] ([bernstein_op_bound]) whenever [|f| ≤ c] on
+    [[0, 1]].
 
     The proof compares [⟨f(T) v, v⟩] with the Bernstein sum
     [Σ_k f(k/n) ⟨binp_op n k v, v⟩], which lies between the bounds of
@@ -87,6 +88,26 @@ Proof.
     + pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ n0)) (INR_le _ _ hk)) as q.
       assert (e : INR (S m) * / INR (S m) = 1) by (cfield_paths; exact (Rlt_neq _ n0)).
       rewrite e in q. exact q.
+Qed.
+
+(** [|B_n f| ≤ c] on [[0, 1]] when [|f| ≤ c] there. *)
+Lemma bernstein_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (c : R)
+    (hc : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ c) (n : nat)
+  : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (bernstein f n x) ≤ c.
+Proof.
+  intros x x0 x1. unfold bernstein.
+  assert (ec : forall d, bin_expect x n (fun _ => d) = d).
+  { intro d. assert (e : forall k : nat, d = d * 1) by (intro; cring_paths).
+    rewrite (bin_expect_ext x n (fun _ => d) (fun _ => d * 1) e), (bin_expect_scal x n d (fun _ => 1)),
+      (bin_total x n).
+    cring_paths. }
+  apply Rabs_le.
+  - rewrite <- (ec (- c)). apply (bin_expect_le x x0 x1). intros k hk.
+    destruct (frac_unit k n hk) as [y0 y1].
+    pose proof (hc _ y0 y1). pose proof (Rabs_opp_le (f (INR k / INR n))). linarith.
+  - rewrite <- (ec c). apply (bin_expect_le x x0 x1). intros k hk.
+    destruct (frac_unit k n hk) as [y0 y1].
+    pose proof (hc _ y0 y1). pose proof (Rle_abs (f (INR k / INR n))). linarith.
 Qed.
 
 (** A number below [K / (n + 1)] for every [n] is at most [0]. *)
@@ -465,21 +486,7 @@ Section PolyOperatorBound.
   Corollary bernstein_op_bound (f : R -> R) (c : R)
       (hc : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ c) (n : nat) (v : V)
     : nrm (poly_op (bernstein_polyfun f n) T v) ≤ c * nrm v.
-  Proof.
-    apply poly_op_bound. intros x x0 x1. unfold bernstein.
-    assert (ec : forall d, bin_expect x n (fun _ => d) = d).
-    { intro d. assert (e : forall k : nat, d = d * 1) by (intro; cring_paths).
-      rewrite (bin_expect_ext x n (fun _ => d) (fun _ => d * 1) e), (bin_expect_scal x n d (fun _ => 1)),
-        (bin_total x n).
-      cring_paths. }
-    apply Rabs_le.
-    - rewrite <- (ec (- c)). apply (bin_expect_le x x0 x1). intros k hk.
-      destruct (frac_unit k n hk) as [y0 y1].
-      pose proof (hc _ y0 y1). pose proof (Rabs_opp_le (f (INR k / INR n))). linarith.
-    - rewrite <- (ec c). apply (bin_expect_le x x0 x1). intros k hk.
-      destruct (frac_unit k n hk) as [y0 y1].
-      pose proof (hc _ y0 y1). pose proof (Rle_abs (f (INR k / INR n))). linarith.
-  Qed.
+  Proof. exact (poly_op_bound _ c (bernstein_abs_le f c hc n) v). Qed.
 
   (** * 6. Examples *)
 

@@ -2129,6 +2129,19 @@ positive `binp_op n k`, and the variance `Σ_k ⟨binp_op n k (k/n − T) v,
 The bounds are pointwise (`‖f(T) v‖ ≤ c ‖v‖`), not on `op_norm`, so
 they need no `IsBoundedLinear` instance for `poly_op`.
 
+**Departures in (c)** (2026-11-20). Landed as
+`Functional/ContinuousCalculus` and `Functional/ContinuousCalculusMult`,
+over `IsHilbert V ip`. The calculus takes a function `f : R -> R` with
+`continuous_on f 0 1`, not an element of the `C(K, F)` space; `cfc` is
+the limit of `B_{n+1} f (T) v`. Every property comes from one estimate,
+`cfc_approx`: `‖cfc f v − p(T) v‖ ≤ e ‖v‖` when `|f − p| ≤ e` on
+`[0, 1]`, with `p` a Bernstein approximant (`bernstein_close`), closed
+by `le_of_eps_mult` (`X ≤ eps C` for all `eps > 0` gives `X ≤ 0`). The
+bound `cfc_bound` takes any `c` with `|f| ≤ c` on `[0, 1]`. Linearity in
+`f` is `cfc_plus` and `cfc_scal` (the latter from `cfc_mult` with a
+constant), and each `cfc f` is linear (`ismodulehom_cfc`). `cfc_unique`
+takes the hint's hypotheses.
+
 **Checked against.** Schnaubelt, 2025 notes, pp. 95–96 (text, and the
 proof of 4.11 read); Sørensen's log (text); Axler, p. 298 (text); the
 real route is this hint's suggestion; the statements typechecked at

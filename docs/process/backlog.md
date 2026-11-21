@@ -146,7 +146,11 @@ folds it removes the line.
   (`Diagrams/*`, `EquivGroupoids`, `Equiv/Relational`, `Functorish`,
   `Idempotents`) give total lines, where section 32's map counts
   non-blank lines and most later rows count the range's non-blank lines.
-  Fix one convention in `docs/sources/ledger.md` and recount.
+  Fix one convention in `docs/sources/ledger.md` and recount. Since
+  2026-11-20 `docs/standards/file-layout.md` fixes it (`wc -l` of the
+  module); the recount remains, e.g. `SyntheticHomotopy/BlakersMassey`
+  and `BlakersMasseyGBM` give 101 and 439 for a module of 634 lines
+  (audit of 2026-11-20).
 - 2026-10-23: a module of a kernel directory outside the closed core
   may itself import `WildCat` or `Categories`, above the kernel line
   (`Colimits/CoeqUnivProp` imports nine `WildCat` modules), and

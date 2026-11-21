@@ -31,7 +31,10 @@ is written and when to add one.
     arithmetic: `cbn in h |- *` on a ball of a normed space,
     `preimage u (ball (norm_dist nrm) x e) k` (`change` both to `nrm (x - u k) < e`), or
     `exact (normed_nonneg _)` on a goal `0 ≤ g c` for a norm `g c := nE (f c)` (name the
-    norm and the vector: `normed_nonneg (nrm := nE) (f c)`) (2026-11-20).
+    norm and the vector: `normed_nonneg (nrm := nE) (f c)`) (2026-11-20). A bare `cbn`
+    after `induction n; intros [| k]` on a goal `IsModuleHom (binp_op n k)` (a map defined
+    by a `Fixpoint` on two `nat`s) ran out of memory: give the map's name, `cbn [binp_op]`,
+    or prove each case by `exact` of the composite's instance (2026-11-20).
   - In a capped session, with the rocq server's `pet` grown (2 GB after a few `rocq_start`s):
     it counts against the cap. Stop this session's `pet` by its PID before `make verify`;
     the server starts a new one. If one audit shard grows past the cap, split its
