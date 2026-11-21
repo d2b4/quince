@@ -2,8 +2,10 @@
     the Riemann integral, and as a map [L²(0, 1) → L²(0, 1)]: for [γ]
     continuous on [R] and [0 ≤ x ≤ 1], [lint [γ] x] is the Riemann
     integral of [γ] over [[0, x]] ([lint_riemann]), so it has derivative
-    [γ x] at each [x] of [(0, 1)] ([derivable_lint]); and the class of
-    [lint g] is linear in [g] with norm at most [‖g‖] ([lint_l2_norm]).
+    [γ x] at each [x] of [(0, 1)] ([derivable_lint]); the class of a
+    continuous [f] has norm at most any bound of [|f|] on [[0, 1]]
+    ([l2i_class_norm_le]); and the class of [lint g] is linear in [g]
+    with norm at most [‖g‖] ([lint_l2_norm]).
 
     Written here, following J. K. Hunter, Notes on Partial Differential
     Equations (UC Davis, revised 2014-06-18), Example 3.59, p. 79: for
@@ -41,6 +43,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Analysis Require Import Integral.
+From Quince.Analysis Require Import IntegralLinear.
 From Quince.Analysis Require Import Primitive.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Algebra Require Import Module.
@@ -50,7 +53,6 @@ From Quince.Topology Require Import InnerNorm.
 From Quince.Measure Require Import Borel.
 From Quince.Measure Require Import MeasurableReal.
 From Quince.Measure Require Import Integral.
-From Quince.Measure Require Import IntegralLinear.
 From Quince.Measure Require Import AlmostEverywhere.
 From Quince.Measure Require Import IndicatorReal.
 From Quince.Measure Require Import LebesgueIntervals.
@@ -79,6 +81,26 @@ Section IndefiniteIntegralRiemann.
   Definition l2i_class `{lem : ExcludedMiddle} `{ua : Univalence}
       (f : R -> R) (hf : forall x, continuity_pt f x) : Lp mu 2
     := lp_class mu 2 (Build_LpFun mu 2 f (islp_interval_continuous 0 1 f hf)).
+
+  (** [‖[f]‖ ≤ K] when [|f| ≤ K] on [[0, 1]]. *)
+  Lemma l2i_class_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hf : forall x, continuity_pt f x) (K : R) (hK : 0 ≤ K)
+    (b : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ K)
+    : inner_norm (l2_qinner mu) (l2i_class f hf) ≤ K.
+  Proof.
+    pose proof (Rlt_le_incl _ _ Rlt_0_1) as h01.
+    unfold inner_norm, ip_norm. rewrite <- (sqrt_square K hK).
+    refine (sqrt_le_mono _ _ (inner_self_nonneg (l2_qinner mu) _) _).
+    assert (hff : forall x, continuity_pt (fun t => f t * f t) x)
+      by (intros x; exact (continuity_pt_mult _ _ x (hf x) (hf x))).
+    change (l2_inner mu f f ≤ K * K).
+    rewrite (l2_interval_riemann 0 1 f f hf hf (cont_integrable _ hff 0 1 h01)).
+    refine (Rle_trans _ _ _ (RiemannInt_le _ (fun _ => K * K) 0 1 _
+              (cont_integrable _ (continuity_pt_const (K * K)) 0 1 h01)
+              (fun y l u => sq_le_of_abs_le _ _ (b y l u))) _).
+    rewrite RiemannInt_const. assert (e : K * K * (1 - 0) = K * K) by cring_paths.
+    rewrite e. exact (Rle_refl _).
+  Qed.
 
   Theorem lint_riemann `{lem : ExcludedMiddle} `{ua : Univalence}
       (f : R -> R) (hf : forall x, continuity_pt f x) (x : R) (l : 0 ≤ x) (u : x ≤ 1)
@@ -130,25 +152,8 @@ Section IndefiniteIntegralRiemann.
   Theorem lint_l2_norm `{lem : ExcludedMiddle} `{ua : Univalence} (g : Lp mu 2)
     : inner_norm (l2_qinner mu) (lint_l2 g) ≤ inner_norm (l2_qinner mu) g.
   Proof.
-    set (K := inner_norm (l2_qinner mu) g).
-    assert (hK : 0 ≤ K) by exact (inner_norm_nonneg (l2_qinner mu) g).
-    unfold inner_norm, ip_norm.
-    rewrite <- (sqrt_square K hK).
-    refine (sqrt_le_mono _ _ (inner_self_nonneg (l2_qinner mu) _) _).
-    change (l2_inner mu (lint g) (lint g) ≤ K * K). rewrite l2_inner_at.
-    pose proof (continuity_pt_lint g) as cg.
-    pose proof (integrable_interval_continuous 0 1 (fun t => lint g t * lint g t)
-                  (fun t => continuity_pt_mult _ _ t (cg t) (cg t))).
-    pose proof (integrable_interval_continuous 0 1 (fun _ => K * K) (continuity_pt_const _)).
-    refine (Rle_trans _ _ _ (integral_mono mu _ (fun _ => K * K) (fun t => _)) _).
-    - exact (sq_le_of_abs_le _ _ (lint_bound g t)).
-    - pose proof (measurable_of_continuity_pt (fun _ : R => K * K) (continuity_pt_const _)).
-      rewrite (integral_interval 0 1 (fun _ => K * K)).
-      refine (transport (fun s => s ≤ _) (integral_ext _ (fun x => (K * K) * rind (ico 0 1) x)
-                (fun x => Rmult_comm _ _))^ _).
-      rewrite (integral_const_piece (K * K) 0 1 (Rlt_le_incl _ _ Rlt_0_1)).
-      assert (e : K * K * (1 - 0) = K * K) by cring_paths.
-      rewrite e. exact (Rle_refl _).
+    exact (l2i_class_norm_le (lint g) (continuity_pt_lint g) _
+             (inner_norm_nonneg (l2_qinner mu) g) (fun x _ _ => lint_bound g x)).
   Qed.
 
 End IndefiniteIntegralRiemann.

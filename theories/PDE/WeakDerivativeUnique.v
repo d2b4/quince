@@ -19,11 +19,10 @@
     functions are those of [PDE/WeakDerivative].
 
     Contents:
-    1. A bound by the supremum
-    2. Test functions are dense
-    3. Uniqueness of weak derivatives
-    4. Injectivity of [h1_class] and [h1_cmap]
-    5. Examples
+    1. Test functions are dense
+    2. Uniqueness of weak derivatives
+    3. Injectivity of [h1_class] and [h1_cmap]
+    4. Examples
 
     Layer: PDE.
 
@@ -52,7 +51,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Analysis Require Import Integral.
-From Quince.Analysis Require Import IntegralLinear.
 From Quince.Analysis Require Import Primitive.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Analysis Require Import PolyFun.
@@ -89,29 +87,7 @@ Section WeakDerivativeUnique.
 
   Local Notation mu := (interval_measure 0 1).
 
-  (** * 1. A bound by the supremum *)
-
-  (** [‖[f]‖ ≤ K] when [|f| ≤ K] on [[0, 1]]. *)
-  Lemma l2i_class_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : R -> R) (hf : forall x, continuity_pt f x) (K : R) (hK : 0 ≤ K)
-    (b : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ K)
-    : inner_norm (l2_qinner mu) (l2i_class f hf) ≤ K.
-  Proof.
-    pose proof (Rlt_le_incl _ _ Rlt_0_1) as h01.
-    unfold inner_norm, ip_norm. rewrite <- (sqrt_square K hK).
-    refine (sqrt_le_mono _ _ (inner_self_nonneg (l2_qinner mu) _) _).
-    assert (hff : forall x, continuity_pt (fun t => f t * f t) x)
-      by (intros x; exact (continuity_pt_mult _ _ x (hf x) (hf x))).
-    change (l2_inner mu f f ≤ K * K).
-    rewrite (l2_interval_riemann 0 1 f f hf hf (cont_integrable _ hff 0 1 h01)).
-    refine (Rle_trans _ _ _ (RiemannInt_le _ (fun _ => K * K) 0 1 _
-              (cont_integrable _ (continuity_pt_const (K * K)) 0 1 h01)
-              (fun y l u => sq_le_of_abs_le _ _ (b y l u))) _).
-    rewrite RiemannInt_const. assert (e : K * K * (1 - 0) = K * K) by cring_paths.
-    rewrite e. exact (Rle_refl _).
-  Qed.
-
-  (** * 2. Test functions are dense *)
+  (** * 1. Test functions are dense *)
 
   (** A continuous [f] vanishing at [0] and [1] is uniformly within [3 r]
       of a test function on [[0, 1]]: a polynomial within [r] of [f]
@@ -194,7 +170,7 @@ Section WeakDerivativeUnique.
     apply (inner_self_zero (l2_qinner mu)). exact (zc w).
   Qed.
 
-  (** * 3. Uniqueness of weak derivatives *)
+  (** * 2. Uniqueness of weak derivatives *)
 
   Theorem weak_deriv_unique `{lem : ExcludedMiddle} `{ua : Univalence} (u v v' : Lp mu 2)
     (d : IsWeakDeriv u v) (d' : IsWeakDeriv u v')
@@ -218,7 +194,7 @@ Section WeakDerivativeUnique.
     - intros [c e]. exact (transport (fun u' => IsWeakDeriv u' v) e^ (weak_deriv_h1 c v)).
   Qed.
 
-  (** * 4. Injectivity of [h1_class] and [h1_cmap] *)
+  (** * 3. Injectivity of [h1_class] and [h1_cmap] *)
 
   (** The constant of [(c, g)] is [⟨h1_class (c, g) − ∫₀ˣ g, 1⟩]. *)
   Lemma h1_const_inner `{lem : ExcludedMiddle} `{ua : Univalence} (p : H1)
@@ -253,7 +229,7 @@ Section WeakDerivativeUnique.
 
 End WeakDerivativeUnique.
 
-(** * 5. Examples *)
+(** * 4. Examples *)
 
 (** A weak derivative of a constant is zero. *)
 Example weak_deriv_const_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
