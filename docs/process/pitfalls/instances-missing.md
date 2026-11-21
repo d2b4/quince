@@ -51,6 +51,9 @@ are in [instances-cuts.md](instances-cuts.md).
   `IsRing R`, `IsAbsValue Rabs` and the rest, even with `Topology/Hilbert` and
   `LinearAlgebra/EuclideanNorm` imported, while `isnormed_inner dot` typechecks: declare
   `#[local] Instance isnormed_V : IsNormed V nV := isnormed_inner dot.` in the section.
+  The same list, with every instance an `ismetric_norm_dist Rabs nE` needs, when the file
+  does not import `Functional/NormedInstances` (`IsAbsValue Rabs`) or `Reals/Structure`
+  (`R_ring`): add the import (2026-11-20).
   `npow_mult_distrib` at `C`, `IsCommutativeMonoid mult 1`: `CRoot.C_mult_commonoid`,
   local to `CRoot` and `ComplexExp`. `sum_range_add` at `C`, no `IsSemiRing C`:
   `CPolySum.C_sum_shift` takes off the first term without it. `fold_range_add` over a

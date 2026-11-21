@@ -13,13 +13,12 @@ is written and when to add one.
   child of this session's dune: the theories are built and the audit is running, so run
   `verify.py`, which finishes it. A change under `Numbers/` cost one 124 and then 7 minutes
   (2026-11-19).
-- Before 2026-11-20 the audit was one action, restarted whole after a timeout, and a plain
-  `dune build` ran it too, since the root had no `dune` file and its default alias was
-  every target. Now each top-level directory of `theories/` is a shard with its own rule
-  (`audit/dune`), a plain build skips them, and a timeout keeps the shards that finished:
-  `verify.py` once more finishes the rest. One shard alone is
-  `opam exec --switch=. -- dune build -j1 audit/AssumptionsD.out`; the 28 took 230 s in
-  all, TypeTheory the longest at 52 s (2026-11-20).
+- `verify.py` exits 124 while the assumption audit runs: each top-level directory of
+  `theories/` is a shard with its own rule (`audit/dune`), which a plain `dune build`
+  skips, and a timeout keeps the shards that finished, so `verify.py` once more finishes
+  the rest. One shard alone is `opam exec --switch=. -- dune build -j1
+  audit/AssumptionsD.out`; the 28 took 230 s in all, TypeTheory the longest at 52 s
+  (2026-11-20).
 - `_build/default/audit/AssumptionsD.out` with an old mtime after a change: dune's shared
   cache hard-links an identical output. Ask `dune build -j1 audit/AssumptionsD.out`, not
   the mtime (2026-10-30).
@@ -28,7 +27,11 @@ is written and when to add one.
     a hang in that file, stopped by the memory cap. Do not rerun it; compile truncated
     copies under `systemd-run ... MemoryMax=2G` to find the sentence, or step to it with
     `rocq_start` from a preamble. The cause is usually a search that does not end (see
-    "Instance search: searches that do not end") (2026-11-07).
+    "Instance search: searches that do not end"), or a step that unfolds the reals'
+    arithmetic: `cbn in h |- *` on a ball of a normed space,
+    `preimage u (ball (norm_dist nrm) x e) k` (`change` both to `nrm (x - u k) < e`), or
+    `exact (normed_nonneg _)` on a goal `0 ≤ g c` for a norm `g c := nE (f c)` (name the
+    norm and the vector: `normed_nonneg (nrm := nE) (f c)`) (2026-11-20).
   - In a capped session, with the rocq server's `pet` grown (2 GB after a few `rocq_start`s):
     it counts against the cap. Stop this session's `pet` by its PID before `make verify`;
     the server starts a new one. If one audit shard grows past the cap, split its
@@ -88,31 +91,8 @@ is written and when to add one.
   dune instead: build the files alone and read the errors, and send
   dune's errors to a log with `> LOG 2>&1` (not `2>&1 > LOG`, which
   leaves them on the terminal) (2026-11-19).
-- In the classical-block rewrite, an error inside an inner `Context` is
-  printed as `UNDEFINED EVARS` or "Could not find an instance … ?lem"
-  at the whole `Context` command, not at the binder; under
-  `hierarchy_scope` almost any binder over `R` needs `lem` and `ua`
-  (`0`, minus, `Rabs`, the order go through `R_structure`).
-  Bind the hypotheses the message names at the start of that
-  section's `Context` (2026-11-19).
 - A commit message written with `cat > msg <<EOF` loses every backticked
   span (`{lem: command not found`), since an unquoted heredoc runs
   command substitution; the commit is already made, and a pushed one
   cannot be amended. Quote the delimiter (`<<'EOF'`) and add the plan
   with a second command, or write the message with Python (2026-11-19).
-- A build killed ("Command got signal KILL") at a `cbn in h |- *` on a
-  ball in a normed space's metric, `preimage u (ball (norm_dist nrm) x e)
-  k`: `cbn` unfolds the norm's real arithmetic without end. `change` the
-  hypothesis and the goal to the inequality `nrm (x - u k) < e` instead
-  (`Functional/NormEquivRn`, 2026-11-20).
-- A build killed ("Command got signal KILL") at `exact (normed_nonneg _)`
-  for a goal `0 ≤ basis_norm c`, a norm defined as `nE (f c)`: the
-  unifier unfolds the real arithmetic looking for the norm. Name it:
-  `normed_nonneg (nrm := nE) (f c)` (`Functional/NormFinBasis`,
-  2026-11-20).
-- "Could not find an instance for the following existential variables:
-  ?H : Plus R ... ?IsAbsValue0 : IsAbsValue Rabs" at `is_lim_metric_iff
-  (norm_dist nE) (IsMetric0 := ismetric_norm_dist Rabs nE)`: the file
-  does not import `Functional/NormedInstances` (for `IsAbsValue Rabs`)
-  or `Reals/Structure` (for `R_ring`). The error lists every instance,
-  not only the missing ones (`Functional/NormFinBasis`, 2026-11-20).

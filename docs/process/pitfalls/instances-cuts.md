@@ -10,7 +10,11 @@ themselves. The other instance traps are in
 - "Could not find an instance for `IsCommutativeMonoid plus 0`", or UNDEFINED EVARS for
   `Zero R`, `One R`, `Neg R` and `IsRing R` from `sum_fin_plus` or `ring_distr_r`, in a
   section over only `` `{Funext} ``: the reals' ring instances take `Univalence`. Add
-  `` `{ua : Univalence} `` to the section's `Context` (2026-11-20).
+  `` `{ua : Univalence} `` to the section's `Context` (2026-11-20). An error inside an
+  inner `Context` is printed at the whole command, as `UNDEFINED EVARS` or "Could not
+  find an instance … ?lem", not at the binder; under `hierarchy_scope` almost any binder
+  over `R` (`0`, minus, `Rabs`, the order) needs `lem` and `ua`: bind them at the start
+  of that `Context` (2026-11-19).
 - "Could not find an instance for "Measurable R"" (or "Funext", or
   UNDEFINED EVARS for `lem` and `ua`) at an inner section's `Context`
   line, though no identifier of the `Context` takes the hypotheses: the
