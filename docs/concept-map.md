@@ -100,21 +100,41 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**The source ledger generated from the headers** (owner, 2026-11-19; a
-gap by the owner's answer of 2026-11-20).
+**The source ledger generated from the headers** (owner, 2026-11-19;
+the owner's answer of 2026-11-20, evening: option (b), notes dropped).
 
-*Goal.* Each header is the single source of its file's provenance
-(source, pinned commit, license and kind), and a script in `make
-verify` generates the ledger from the headers or checks it against
-them, so that a rename or a move costs no ledger edit. No row of the
-ledger's licensing content is lost.
+*Goal.* Each header is the single source of its file's provenance,
+and a script in `make verify` generates the ledger's tables from the
+headers, so that a rename or a move costs no ledger edit.
 
-*What is left.* The trial found that every row's licensing content
-can be checked against its header, and `scripts/check_standards.py`
-now does that. Generating the ledger from the headers would put a
-provenance line, or the notes as well, into every header. That
-waits on the owner's answer to the question of 2026-11-20 in the
-backlog, and until then this gap is blocked.
+*Asked.* Each file's header gains a short provenance line: source,
+module, commit, upstream lines, kind. A script in `make verify`
+generates the ledger's tables from those lines. The ledger's notes are
+dropped, not kept by file; git keeps them. It is a mechanical change
+over the 3,331 files under `theories/`, by
+[entry/mechanical-change.md](process/entry/mechanical-change.md), with
+that file count as the owner's go-ahead: a committed script, and at
+most two batches. The batch that lands it restates the rules that
+describe a ledger row and its notes (the standing goal in `GOAL.md`,
+[file-layout.md](standards/file-layout.md),
+[ledger.md](sources/ledger.md), the porting entry), since a new file
+then gets a provenance line, not a hand-written row.
+
+*Done so far.* `scripts/check_standards.py` checks every row's
+licensing content against its header, and fails a rename until the
+row's path is edited.
+
+**One definition of a chart** (owner, 2026-11-20, evening: option
+(b)).
+
+*Goal.* Section 24's `Chart.IsChart` becomes a definition for section
+23's `Differential/ModelChart.IsModelChart` at `fvec n` (its case
+`E = fvec n` now, by `ischart_modelchart` and `modelchart_ischart`), and
+the uses of its fields are renamed in the 67 files that import `Chart`
+or `Atlas`. A mechanical change that alters only source text, by
+[entry/mechanical-change.md](process/entry/mechanical-change.md), with
+that file count as the owner's go-ahead. Restating `IsSmoothAtlas` as
+the Banach atlas (the question's option (c)) is not asked.
 
 ## Known defects, in the order the process takes them
 

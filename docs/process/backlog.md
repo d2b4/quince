@@ -17,40 +17,6 @@ wait. The answer arrives relayed and is recorded by
 [decisions.md](decisions.md), "When a decision arrives"; the batch that
 folds it removes the line.
 
-- 2026-11-20: "The source ledger generated from the headers" (concept
-  map, open foundation gaps) waits on the owner. The trial found 3,331
-  files under `theories/`, all of them in a ledger row. A header has no
-  place for a row's upstream line count, port kind or pinned commit,
-  nor for its note: about 1.6 MB of text across 3,325 rows, a median
-  of 527 characters a file, much of it repeating the header's prose. A
-  check now in `scripts/check_standards.py` compares the ledger with
-  the tree and the headers, so a rename fails `make verify` until its
-  row's path is edited. Options: (a) stop at the check: no header
-  changes, and a rename costs that one-line ledger edit; (b) add a
-  short provenance line (source, module, commit, upstream lines, kind)
-  to each of the 3,331 headers and generate the ledger's tables from
-  them, leaving the notes in the ledger keyed by file: one full rebuild
-  (about 20 minutes), and a rename still moves a note's key; (c) as
-  (b), and also move each note into its header: header text grows by
-  about 1.6 MB, and the per-source files keep only URL, licence, route
-  and commit. (b) and (c) are mechanical changes of more than twenty
-  files that alter only source text (`entry/mechanical-change.md`,
-  guard rails 1 and 3), so they need the owner's go-ahead with this
-  file count.
-- 2026-11-20: one definition of a chart. Section 23's (h1b) landed
-  `Differential/ModelChart.IsModelChart`, charts onto any space `E`,
-  and section 24's `Chart.IsChart` is its case `E = fvec n`
-  (`ischart_modelchart`, `modelchart_ischart`, a definitional round
-  trip). Section 24's 67 files that import `Chart` or `Atlas` still use
-  `IsChart`, its field names and `IsSmoothAtlas` (smoothness by
-  partials). Options: (a) keep both, with the agreement pair as now: no
-  further cost, two classes with the same fields; (b) make `IsChart` a
-  notation or definition for `IsModelChart (openE := open_fvec n)` and
-  rename its fields' uses: a mechanical change over those 67 files
-  that alters only source text, one full rebuild; (c) as (b), and also
-  state `IsSmoothAtlas` as `Differential/BanachAtlas.IsBanachAtlas` at
-  `R`ⁿ: needs smoothness by partials to give a Fréchet tower (the
-  converse of section 23's (c5)), a proof batch before the sweep.
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an

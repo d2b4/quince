@@ -1487,7 +1487,7 @@ Theorem hahn_banach_prime
   part `Re ψ` and sets `φ f = Re-ext f − i · Re-ext (i f)`. The Banach
   algebra row needs it, to separate points of a complex Banach space.
 
-**Split.** (b1) steps 1–2; (b2) steps 3–5 and the complex case. One
+**Split.** (b1) steps 1–2; (b2) steps 3–5; (b3) the complex case. One
 batch each, after section 12's prime filter class.
 
 **Landed (b1), 2026-11-20.** `Functional/HahnBanachFinite`. Departures
@@ -1507,6 +1507,33 @@ from the proposed shapes:
 For (b2), `prime_filter_above` takes `extension_set` and
 `extension_set_meet` as they stand. The `(V -> R) -> HProp`
 operations are `Hierarchy/Subsets`' instances.
+
+**Landed (b2), 2026-11-20.** `Functional/HahnBanachPrime`. The row
+was split again: (b2) the real case, (b3) the complex case. Departures
+from the proposed shapes:
+
+- `ultra_set` and `ultra_limit` take `h` and `hE` as above, with no
+  `psi` on `submodule_carrier U` (as in (b1)); the instance argument
+  `IsBoundedLatticeHom h` is a section variable.
+- Step 5 does not use complements of the Boolean algebra, so
+  `isbooleanalgebra_subset` was not needed (it was not searched for).
+  The large sets' laws are `ultra_mono`, `ultra_meet`, `ultra_prop` (a
+  constant set `{_ | P}` large gives `P`) and `ultra_cases` (a set or
+  its `complement` is large), from the homomorphism's laws and
+  excluded middle.
+- Linearity is `ultra_limit_linear`, through McShane's
+  `eq_zero_of_abs_le_mult`, which carries a spurious `c` and `0 ≤ c`.
+- `hc : 0 ≤ c` is kept out of the section of `ultra_limit`: `linarith`
+  uses every hypothesis in context, so with `hc` there it entered
+  `ultra_set_bound` and made `ultra_limit` depend on it.
+
+For (b3): a complex normed space, `IsNormedModule (K := C) V Cmod nrm`
+(`Functional/NormedInstances` has the instance for `C` itself), has to
+be read as a real one (scalars through `R → C`) before
+`hahn_banach_prime` applies to `Re ∘ ψ`; then `φ f = Φ f − i Φ (i f)`
+is complex linear, and `|φ f| ≤ c ‖f‖` needs a unit `w` with
+`w φ f = |φ f|`. The prime filter hypothesis is then on the subsets of
+`V → R` for the real reading.
 
 **Checked against.** Axler, pp. 178–180 (text); the route is from
 memory; Luxemburg and Pincus not read; the statements typechecked at
