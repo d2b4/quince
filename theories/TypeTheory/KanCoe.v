@@ -11,11 +11,11 @@
     Original, following Orton and Pitts, "Axioms for modelling cubical
     type theory in a topos", LMCS 14(4:23) (2018), arXiv 1712.04864v4,
     Theorem 5.12, (5.21), page 13: the composite in [Π] first fills from
-    the point [a1] with the empty partial element,
-    [f1 := fill e α1 p ⊥ elim∅ a1]; Angiuli, Brunerie, Coquand, Harper,
-    Hou and Licata, "Syntax and models of Cartesian cubical type theory",
-    MSCS 31(4) (2021), Definition 1, page 431, where the ends are any
-    dimension terms.
+    the point [a1], which lies over the end [ē], with the empty partial
+    element, [f1 := fill ē α1 p ⊥ elim∅ a1]; Angiuli, Brunerie, Coquand,
+    Harper, Hou and Licata, "Syntax and models of Cartesian cubical type
+    theory", MSCS 31(4) (2021), Definition 1, page 431, where the ends are
+    any dimension terms.
 
     Contents:
     1. Empty families

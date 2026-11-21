@@ -373,7 +373,7 @@ Klop, CWI Note CS-N8701 (1987), section 1, and Fiore, Plotkin and Turi, LICS 199
 | `theories/TypeTheory/KanCwF.v` | matches | the same; Bezem, Coquand and Huber, Theorem 4, p. 118 | `A1 = A` and `(Aσ)τ = A(στ)` with Kan structures |
 | `theories/TypeTheory/KanFill.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Lemma 5.10, (5.14)–(5.16), p. 11, text | the connections of their filler, and the diagonal composite used instead, named |
 | `theories/TypeTheory/KanSigma.v` | matches | the same, Theorem 5.11, (5.19), p. 12; Bezem, Coquand and Huber, Theorem 6, p. 120, text | fill in `A`, compose in `B` over the filler |
-| `theories/TypeTheory/KanCoe.v` | matches | the same, Theorem 5.12, (5.21), p. 13 | `f1 := fill e α1 p ⊥ elim∅ a1` |
+| `theories/TypeTheory/KanCoe.v` | matches | the same, Theorem 5.12, (5.21), p. 13 | `f1 := fill ē α1 p ⊥ elim∅ a1` (the bar, lost in the PDF text, restored by the audit of 2026-11-21) |
 | `theories/TypeTheory/KanPiApp.v` | matches | the same; Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 4.2, p. 46 | `f2 u i := f u i (f1 i)` |
 | `theories/TypeTheory/KanPiValue.v` | matches | the same, (5.21)–(5.23), p. 13; Bezem, Coquand and Huber, Theorem 5 and its proof, pp. 118–119, text | the family over `f : I − x → K` with its naturality (1) |
 | `theories/TypeTheory/KanPiTerm.v` | matches | the same | the same |
