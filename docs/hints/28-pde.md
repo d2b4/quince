@@ -652,6 +652,20 @@ of each `ũ_j` from the data on sums (G2 in `n'` variables), and a majorant of `
 no constant terms that converges at a point `y`, for `ck_system_of_sums`, then
 `ck_coef_unique`.
 
+**(g4b) landed** on 2026-11-21. `Analysis/MultiSliceScale`: `mps_deriv_zero_fam`,
+`mps_sum_slice` (at `x_n = 0` a family sums to what its slice sums to, from
+`MultiIdentity.mhom_snoc`), `mps_sum_scale_le` (no constant term: the sum at `λ z` is at
+most `λ` times the sum at `z`), `mdelta_cases`. `PDE/CauchyKowalevskiUnique`, for any slot
+map `σ`, `|(f_j)_β| r^|β| ≤ M` (no `f_j (0) = 0`), families `v_j` with `|(v_j)_α| t^|α| ≤ C`
+and functions `u_j`, `p_ij` with the sums, `rpartial`, (40) and the data on
+`Σ |x_i| < t`: `ck_unique_slice` (`mps_identity` in `n'` variables),
+`ck_unique_deriv_sum` (`mps_partial` at `e = t / 2` and `uniqueness_limite`),
+`ck_unique_inner_low`, `ck_unique_inner_small` (`mps_abs_cv` at `(c_0, …, c_0)`, then
+`mps_sum_scale_le`) and `cauchy_kowalevski_unique` (`ck_system_of_sums` with the
+majorants `|f_j|`, `|I (v)|` and `θ = 1 / 2`, then `ck_coef_unique`). For (g4c): step 11;
+the uniqueness half of the general case can reuse `cauchy_kowalevski_unique` directly,
+since it already allows any `f_j (0)`.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`

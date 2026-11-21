@@ -173,6 +173,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiPowerSeries.v` |
 | `theories/Analysis/MultiPowerSum.v` |
 | `theories/Analysis/MultiRecentre.v` |
+| `theories/Analysis/MultiSliceScale.v` |
 | `theories/Analysis/MultiSubst.v` |
 | `theories/Analysis/MultiSubstBound.v` |
 | `theories/Analysis/MultiSubstSum.v` |
@@ -688,6 +689,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiMajorantSystem.v` |
 | `theories/PDE/CauchyKowalevskiRadius.v` |
 | `theories/PDE/CauchyKowalevskiSums.v` |
+| `theories/PDE/CauchyKowalevskiUnique.v` |
 | `theories/PDE/CauchyKowalevskiZero.v` |
 | `theories/PDE/DirichletClassical.v` |
 | `theories/PDE/DirichletElliptic.v` |
