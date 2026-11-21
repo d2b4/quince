@@ -560,6 +560,22 @@ Missing, and what replaces each here:
 - (f) Later: agreement with `C_c^∞ ((0, 1))` test functions, and
   `H¹₀` as the closure of `C_c^∞ ((0, 1))`: step 9. Locators: van Neerven,
   Remark 11.5 (p. 379); H–N, Definition 10.23 (p. 265).
+  - (f) landed in five files. Smoothness of one variable is
+    `Analysis/SmoothFun.IsSmoothFun f := forall n, IsCn n f`, with
+    `IsCn (S n) f` a derivative everywhere that is `Cⁿ`; each closure
+    (products, reciprocals, affine substitution) is one induction on
+    `n`, so no Leibniz formula is needed. `C_c^∞ ((0, 1))` is
+    `PDE/SmoothTest.IsSmoothTest φ φ'`, vanishing off `[δ, 1 − δ]`.
+    Density in `L²` (`smooth_test_dense`) is step 9's route: a polynomial
+    times `PDE/SmoothPlateau.cutoff_plateau`, which is 1 on
+    `[2δ, 1 − 2δ]`; it lives in `PDE/` because the smooth step's sign
+    lemmas are in `Differential/SmoothBump`. Agreement
+    (`weak_deriv_smooth_iff`) goes through du Bois-Reymond with Hunter's
+    bump `η`, taken from density as a smooth test function within `1/2`
+    of `1`; `γ − (⟨γ, 1⟩ / ⟨η, 1⟩) η` has a smooth test primitive
+    (`stest_primitive`, by `null_derivative_loc`). The closure is
+    `PDE/SobolevH10Closure.h10_closure`, stated with `ε` and the metric
+    of `h1_inner`.
 
 Row 2 needs (a)–(d). (e) and (f) can wait.
 

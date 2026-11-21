@@ -206,6 +206,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/SecondPartials.v` |
 | `theories/Analysis/Sequences.v` |
 | `theories/Analysis/Series.v` |
+| `theories/Analysis/SmoothFun.v` |
 | `theories/Analysis/SmoothStep.v` |
 | `theories/Analysis/Sqrt.v` |
 | `theories/Analysis/SquareSums.v` |
@@ -668,10 +669,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
 | `theories/PDE/IntegrationByParts.v` |
 | `theories/PDE/Poincare.v` |
+| `theories/PDE/SmoothPlateau.v` |
+| `theories/PDE/SmoothTest.v` |
 | `theories/PDE/SobolevH1.v` |
 | `theories/PDE/SobolevH10.v` |
+| `theories/PDE/SobolevH10Closure.v` |
 | `theories/PDE/SobolevH1Complete.v` |
 | `theories/PDE/SobolevH1Dense.v` |
 | `theories/PDE/SobolevH1Embedding.v` |
 | `theories/PDE/WeakDerivative.v` |
+| `theories/PDE/WeakDerivativeSmooth.v` |
 | `theories/PDE/WeakDerivativeUnique.v` |
