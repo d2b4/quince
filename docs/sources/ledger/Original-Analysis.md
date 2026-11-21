@@ -147,7 +147,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/LogConvexUnique.v` |
 | `theories/Analysis/LogConvexWeak.v` |
 | `theories/Analysis/Majorant.v` |
+| `theories/Analysis/MajorantBound.v` |
 | `theories/Analysis/MajorantSubst.v` |
+| `theories/Analysis/MajorantSubstSum.v` |
 | `theories/Analysis/MeanValue.v` |
 | `theories/Analysis/MonotoneContinuity.v` |
 | `theories/Analysis/MonotoneConvergence.v` |
@@ -337,6 +339,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complexity/WeakCbv.v` |
 | `theories/Complexity/WeakCbvMeasures.v` |
 | `theories/Differential/ActionDerivative.v` |
+| `theories/Differential/AnalyticOde.v` |
 | `theories/Differential/Atlas.v` |
 | `theories/Differential/BallRetract.v` |
 | `theories/Differential/BanachAtlas.v` |

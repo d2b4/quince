@@ -1886,6 +1886,20 @@ applies) and `ode_ps_coef_nonneg`. Tested: `a = (1, 0, …)` gives `c 1 = 1`; fo
 `ExcludedMiddle` on section 3 (Quince's `Inv R` needs it). `ps_power_sum`, `ps_subst_sum`,
 `ps_power_trunc_le` and the bounds of step 3 are left to (c).
 
+**(c) landed** on 2026-11-21, by step 3 as planned. `Analysis/MajorantBound`:
+`cauchy_coef_trunc_le`, `ps_power_trunc_le`, `ode_ps_partial_step`, `ode_ps_partial_bound`,
+`ode_ps_geom_partial_le` (partial sums of the geometric majorant's solution at
+`r / (4 M)` are at most `r / 2`) and `ode_ps_coef_bounded`. `Analysis/MajorantSubstSum`:
+`ps_power_sum` (Mertens and induction) and `ps_subst_sum` in the general form above, with
+`Σ C_n yⁿ = ρ` and `|t| ≤ θ y`, `θ < 1`, on the route of section 5's `mps_subst_sum`.
+`Differential/AnalyticOde`: `analytic_ode_cv`, `analytic_ode_zero`,
+`analytic_ode_solution` (`|u (t)| ≤ r / 2` and `u' (t) = f (u (t))` for `|t| < r / (4 M)`,
+with `u` and `f` given as functions with their series) and `analytic_ode_unique`
+(among power series `c'` with `c'_0 = 0`, `ps_bounded c' s` and `v' = f (v)` on
+`|t| < s`). Uniqueness takes the majorant `|c'|` at `y = s q`, `q = r / (8 K + 2 r)`, so
+that `Σ |c'_n| yⁿ ≤ 4 K q < r`, and gets the derived series' sum as a function with
+`LEM` on `|x| < s`, for `ps_derivative`.
+
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in
 exact rational arithmetic when the hint was written.
