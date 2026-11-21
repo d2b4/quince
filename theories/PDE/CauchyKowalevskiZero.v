@@ -4,7 +4,8 @@
     [u = ck_coef σ f] and its first derivatives converge on the diamond [Σ |x_i| < ε],
     [ε = s / (2 (n' + 1) + 2)]; there their sums [u_j (x)], [p_ij (x)] satisfy
     [∂_i u_j = p_ij], the equation (40) [∂_n u_j (x) = f_j (x, u (x), ∂' u (x))], and the
-    data [u_j (x', 0) = 0] ([cauchy_kowalevski_zero]).
+    data [u_j (x', 0) = 0] ([cauchy_kowalevski_zero]); its coefficients are bounded at the
+    radius [ε] ([cauchy_kowalevski_zero_bounded]).
 
     Written here, following T. Gantumur, MATH 580 Lecture Notes 2: The
     Cauchy–Kovalevskaya theorem (McGill, 2011), Theorem 18, p. 9, existence for
@@ -290,6 +291,16 @@ Section Zero.
     destruct (ps_bounded_sum_fun _ s (ck_major_coef_deriv_bounded M r ρ m n' hM hρ hr ω s hω
                 (Rlt_le_incl _ _ hs) hc3 hξ)) as [w hw].
     exact (ck_zero_of w v hw hv).
+  Qed.
+
+  (** Gantumur's (29) at the radius [ε]: the coefficients of the formal solution are
+      bounded there, [|(u_j)_α| ε^|α| ≤ C]. *)
+  Theorem cauchy_kowalevski_zero_bounded
+    : {C : R & forall j α, Rabs (u j α) * pow ε (mdeg α) ≤ C}.
+  Proof.
+    destruct (ps_bounded_sum_fun _ s (ck_major_coef_bounded M r ρ m n' hM hρ hr ω s hω
+                (Rlt_le_incl _ _ hs) hc3 hξ)) as [v hv].
+    exact (_; ck_zero_coef_bound v hv).
   Qed.
 
 End Zero.

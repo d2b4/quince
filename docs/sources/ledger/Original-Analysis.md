@@ -176,6 +176,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiSliceScale.v` |
 | `theories/Analysis/MultiSubst.v` |
 | `theories/Analysis/MultiSubstBound.v` |
+| `theories/Analysis/MultiSubstConst.v` |
 | `theories/Analysis/MultiSubstSum.v` |
 | `theories/Analysis/MultiSumExchange.v` |
 | `theories/Analysis/MultiVar.v` |
@@ -684,10 +685,13 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
 | `theories/PDE/CauchyKowalevskiFormal.v` |
+| `theories/PDE/CauchyKowalevskiGeneral.v` |
 | `theories/PDE/CauchyKowalevskiMajorant.v` |
 | `theories/PDE/CauchyKowalevskiMajorantFamily.v` |
 | `theories/PDE/CauchyKowalevskiMajorantSystem.v` |
 | `theories/PDE/CauchyKowalevskiRadius.v` |
+| `theories/PDE/CauchyKowalevskiShift.v` |
+| `theories/PDE/CauchyKowalevskiShiftBound.v` |
 | `theories/PDE/CauchyKowalevskiSums.v` |
 | `theories/PDE/CauchyKowalevskiUnique.v` |
 | `theories/PDE/CauchyKowalevskiZero.v` |

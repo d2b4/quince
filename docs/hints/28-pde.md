@@ -666,6 +666,21 @@ majorants `|f_j|`, `|I (v)|` and `θ = 1 / 2`, then `ck_coef_unique`). For (g4c)
 the uniqueness half of the general case can reuse `cauchy_kowalevski_unique` directly,
 since it already allows any `f_j (0)`.
 
+**(g4c) landed** on 2026-11-21. `Analysis/MultiSubstConst`: `mps_subst_const`
+(`(a ∘ g)_γ = a_0` at degree `0`, with no hypothesis on `g`). `PDE/CauchyKowalevskiShift`,
+over a slot map `σ` and the slot `zn` with `σ zn = ck_z (inr tt)`: `ck_shift_c`, `ck_shift`
+(`T`), `ck_shift_major`, `ck_shift_f` (`f̃_j = f_j ∘ T + (− c_j) · 1`), `ck_shift_f0`.
+`CauchyKowalevskiShiftBound`: `ck_shift_f_bound` (`|(f̃_j)_β| (s_0 / 2)^|β| ≤ 2 M`,
+`s_0 = r / (2 (N + 1) (1 + M))`, by `mps_subst_coef_le` at `(s_0, …, s_0)` and
+`mps_abs_cv`), `ck_shift_f_sum` (`mps_subst_sum` at `θ = 1 / 2`, then uniqueness of the
+sum). `CauchyKowalevskiZero.cauchy_kowalevski_zero_bounded` and
+`CauchyKowalevskiRadius.cauchy_kowalevski_zero_radius_bounded` export the coefficient bound
+at `ε` that `cauchy_kowalevski_unique` needs. `PDE/CauchyKowalevskiGeneral`:
+`ck_lift_small` (from `ck_unique_inner_small` and `mps_majorises_sum_le`: near `0` every
+argument of `f̃_j` is at most `s_0 / 2`), `ck_lift_eq`, and `cauchy_kowalevski`, which
+states the radius as an existential `ε`. For (e) and (h1): `cauchy_kowalevski` takes
+`σ` an equivalence and `|(f_j)_β| r^|β| ≤ M`, with no condition on `f_j (0)`.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`

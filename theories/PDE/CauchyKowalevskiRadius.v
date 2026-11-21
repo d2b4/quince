@@ -5,7 +5,8 @@
     the hypotheses of [CauchyKowalevskiZero.cauchy_kowalevski_zero]
     ([ck_radius_rho_pos], [ck_radius_aM], [ck_radius_xi]), so the formal solution solves
     (40) with zero data on the diamond [Σ |x_i| < s / (2 (n' + 1) + 2)]
-    ([cauchy_kowalevski_zero_radius]).
+    ([cauchy_kowalevski_zero_radius]), with coefficients bounded at that radius
+    ([cauchy_kowalevski_zero_radius_bounded]).
 
     Written here, following T. Gantumur, MATH 580 Lecture Notes 2: The
     Cauchy–Kovalevskaya theorem (McGill, 2011), Theorem 18, p. 9, existence for
@@ -100,6 +101,26 @@ Section Constants.
     refine (Rmult_lt_0_compat _ _ _ hD). linarith.
   Qed.
 
+  (** The hypothesis [hξ] of [cauchy_kowalevski_zero] at [ω = M]. *)
+  Lemma ck_radius_hxi
+    : 2 * ((M + M) * (1 / ρ + INR m * M) * s) ≤ M * (r - INR n' * INR m * ρ * M).
+  Proof.
+    pose proof ck_radius_aM as hA.
+    set (A := INR n' * INR m * ρ * M) in *.
+    assert (e : 2 * ((M + M) * (1 / ρ + INR m * M) * s)
+                = 4 * M * ((1 / ρ + INR m * M) * s)) by cring_paths.
+    rewrite e, ck_radius_xi.
+    assert (h : 0 ≤ M * (r - 3 * A)).
+    { refine (Rmult_le_pos _ _ (Rlt_le_incl _ _ hM) _). linarith. }
+    assert (e2 : M * (r - A) = 4 * M * (r / 6) + M * (r - 3 * A) / 3).
+    { clearbody A. cfield_paths.
+      split; intros p; [assert (q : (0:R) < 6) by linarith|assert (q : (0:R) < 3) by linarith];
+        rewrite p in q; linarith. }
+    rewrite e2.
+    pose proof (Rmult_le_pos _ _ h (Rlt_le_incl _ _ (Rinv_pos 3 ltac:(linarith)))).
+    change (M * (r - 3 * A) / 3) with (M * (r - 3 * A) * / 3). linarith.
+  Qed.
+
 End Constants.
 
 (** * 2. The theorem with the radius from [M] and [r] *)
@@ -137,19 +158,18 @@ Section Radius.
               (ck_radius_s_pos M r n' m hM hr) _ _ f hf0 hfM).
     - linarith.
     - linarith.
-    - set (A := INR n' * INR m * ρ * M) in *.
-      assert (e : 2 * ((M + M) * (1 / ρ + INR m * M) * s)
-                  = 4 * M * ((1 / ρ + INR m * M) * s)) by cring_paths.
-      rewrite e, (ck_radius_xi M r n' m hM hr).
-      assert (h : 0 ≤ M * (r - 3 * A)).
-      { refine (Rmult_le_pos _ _ (Rlt_le_incl _ _ hM) _). linarith. }
-      assert (e2 : M * (r - A) = 4 * M * (r / 6) + M * (r - 3 * A) / 3).
-      { clearbody A. cfield_paths.
-        split; intros p; [assert (q : (0:R) < 6) by linarith|assert (q : (0:R) < 3) by linarith];
-          rewrite p in q; linarith. }
-      rewrite e2.
-      pose proof (Rmult_le_pos _ _ h (Rlt_le_incl _ _ (Rinv_pos 3 ltac:(linarith)))).
-      change (M * (r - 3 * A) / 3) with (M * (r - 3 * A) * / 3). linarith.
+    - exact (ck_radius_hxi M r n' m hM hr).
+  Qed.
+
+  (** The coefficients of that solution are bounded at the radius [ε]. *)
+  Theorem cauchy_kowalevski_zero_radius_bounded
+    : {C : R & forall j α, Rabs (u j α) * pow ε (mdeg α) ≤ C}.
+  Proof.
+    pose proof (ck_radius_aM M r n' m hM hr) as hA.
+    refine (cauchy_kowalevski_zero_bounded σ M r ρ hM (ck_radius_rho_pos M r n' m hM hr)
+              (ck_radius_rho_le M r n' m hM hr) _ M s (Rlt_le_incl _ _ hM)
+              (ck_radius_s_pos M r n' m hM hr) _ (ck_radius_hxi M r n' m hM hr) f hf0 hfM);
+      linarith.
   Qed.
 
 End Radius.
