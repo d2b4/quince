@@ -603,12 +603,15 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/ContinuousMaps.v` |
 | `theories/Functional/ContinuousMapsComplete.v` |
 | `theories/Functional/ContinuousNormed.v` |
+| `theories/Functional/DiscInverse.v` |
+| `theories/Functional/DiscInverseSeries.v` |
 | `theories/Functional/FredholmClosedRange.v` |
 | `theories/Functional/FredholmInjective.v` |
 | `theories/Functional/FredholmLowerBound.v` |
 | `theories/Functional/FredholmSelfAdjoint.v` |
 | `theories/Functional/FredholmSeparated.v` |
 | `theories/Functional/FredholmSurjective.v` |
+| `theories/Functional/GelfandFormula.v` |
 | `theories/Functional/HahnBanachComplex.v` |
 | `theories/Functional/HahnBanachFinite.v` |
 | `theories/Functional/HahnBanachPrime.v` |

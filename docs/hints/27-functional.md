@@ -2457,6 +2457,29 @@ Departures from step 5 and the shapes above:
   `spectral_radius_approx` (a point of `σ(a)` within `ε` of `r(a)`)
   and `pow_diff_le` (`rⁿ⁺¹ − tⁿ⁺¹ ≤ (n + 1) rⁿ (r − t)`).
 - The lower bound is on p. 54 of the notes, not p. 53.
+- `spectrum_moduli` is the shapes' set of moduli; the name `radius_set`
+  is `Analysis/Radius`'s.
+
+**Row (d), split 2026-11-21** into (d1), Gelfand's formula, and (d2),
+Banach-valued contour integrals (Shapiro's Definition 6.12), which the
+holomorphic calculus of the next row still needs.
+
+**Row (d1), landed 2026-11-21** as `Functional/DiscInverse`,
+`Functional/DiscInverseSeries` and `Functional/GelfandFormula`.
+Departures from step 5:
+- No contour integral in `A`: in `w = 1/z`, `G w = (1 − w a)⁻¹`
+  (`disc_inverse`) is invertible for `|w| r(a) < 1` (`disc_invertible`),
+  and for each bounded functional `φ`, `φ ∘ G` is holomorphic there
+  (`disc_inverse_deriv`).
+- Its coefficients about `0` are `φ(aⁿ)`: the scalar series
+  `Σ φ(aⁿ) wⁿ` sums to `φ (G w)` for `|w| ‖a‖ < 1`
+  (`disc_inverse_series`), and `C_ps_unique` matches it with
+  `holomorphic_analytic`'s expansion. `cauchy_estimate` on `|w| = 1/R₀`
+  bounds them by `M R₀ⁿ`, with `M` from `Ccircle_bounded` applied to
+  `‖G‖` (`disc_inverse_circle_bound`), the same for every `φ`.
+- A norming functional at `aⁿ` gives `‖aⁿ‖ ≤ M R₀ⁿ` (`gelfand_upper`),
+  so the bound takes `HasPrimeFilters`. No `n`-th roots and no limit.
+
 
 **Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (text, and
 p. 51 rendered); the statements typechecked at `05b6a89`.
