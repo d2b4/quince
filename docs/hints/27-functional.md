@@ -2481,7 +2481,38 @@ Departures from step 5:
   so the bound takes `HasPrimeFilters`. No `n`-th roots and no limit.
 
 
-**Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (text, and
+**Row (d2), split 2026-11-21** into (d2a), the integral on an interval
+(Definition 6.12, Lemma 6.13, Claim 6.14), and (d2b), contour integrals
+(Definition 6.16, Lemma 6.17).
+
+**Row (d2a), landed 2026-11-21** as `Functional/BanachRiemann`,
+`Functional/BanachIntegral`, `Functional/BanachIntegralFunctional` and
+`Analysis/RiemannSumLimit`. Departures from Definition 6.12:
+- The sums are on `n + 1` equal pieces with left endpoints
+  (`vec_riemann_seq`), and the map is taken uniformly continuous on
+  `[a, b]` (`vec_uniform_continuity_ab`), not "integrable" by the
+  oscillation sum; no Heine–Cantor for `V`-valued maps is proved.
+- Cauchy by refinement: the sums on `p + 1` and `q + 1` pieces are each
+  within `(b − a) e` of the sum on `(p + 1)(q + 1)` pieces
+  (`vec_riemann_sum_refine`), so no general partitions are needed.
+- `has_vec_integral` is the limit relation, unique; `vec_integral`
+  takes `a ≤ b` and the modulus.
+- Lemma 6.13's forward direction is `has_vec_integral_functional`
+  against section 25's `C_has_integral`, for `|φ x| ≤ K ‖x‖`; it uses
+  `riemann_sum_converges` (real sums on equal pieces converge to the
+  Darboux integral). The converse is not proved.
+- Claim 6.14 is only the bound `‖∫ f‖ ≤ (b − a) M`.
+
+**Row (d2b), next.** Along a path `γ : [a, b] → C` with derivative
+`γ'`, `∫_γ f := ∫_{[a, b]} γ'(t) f(γ(t))` (Definition 6.16, p. 50),
+using `has_vec_integral` on `t ↦ scalar (γ' t) (f (γ t))`; its uniform
+continuity has to come from that of `γ'` and of `f` on the image. Lemma
+6.17 (ML) is `has_vec_integral_bound` with `M = sup ‖f ∘ γ‖ · sup |γ'|`
+when `L(γ)` is taken as `(b − a) sup |γ'|`; with the exact length it
+needs `∫ |γ'|`, which the equal-pieces integral does not give directly.
+Section 25's paths (`Complex/CPath`, `CPathIntegral`) give the shapes.
+
+**Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (pp. 49–50 for (d2a), p. 49 rendered) (text, and
 p. 51 rendered); the statements typechecked at `05b6a89`.
 
 ## Gelfand duality for commutative C*-algebras

@@ -195,6 +195,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/RealsUncountable.v` |
 | `theories/Analysis/Reciprocal.v` |
 | `theories/Analysis/RiemannSum.v` |
+| `theories/Analysis/RiemannSumLimit.v` |
 | `theories/Analysis/RisingProduct.v` |
 | `theories/Analysis/RobbinsSiegmundPath.v` |
 | `theories/Analysis/Rolle.v` |
@@ -580,6 +581,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigSystem.v` |
 | `theories/Functional/BanachAlgebra.v` |
+| `theories/Functional/BanachIntegral.v` |
+| `theories/Functional/BanachIntegralFunctional.v` |
+| `theories/Functional/BanachRiemann.v` |
 | `theories/Functional/BanachSpectrum.v` |
 | `theories/Functional/BinomialOperator.v` |
 | `theories/Functional/BoundedForm.v` |
