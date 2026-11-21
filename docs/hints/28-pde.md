@@ -487,9 +487,28 @@ Missing, and what replaces each here:
     write `Lp (interval_measure 0 1) 2`, so no instance has to be named
     again. `derivable_lint` goes through `Analysis/Primitive.primitive`
     and `derivable_pt_lim_local`, on `(0, 1)` only.
-- (b) `H¹ (0, 1)` as a Hilbert space and `H¹ ⊂ C [0, 1]`, with the two
-  `Topology/` lemmas: steps 3–4. Locators: Hunter, Definition 3.23 (p. 58),
-  (4.13) (p. 99); H–N, Theorem 10.25 (p. 266).
+- (b) `H¹ (0, 1)` as a Hilbert space and `H¹ ⊂ C [0, 1]`: steps 3–4.
+  Locators: Hunter, Definition 3.23 (p. 58), (4.13) (p. 99); H–N, Theorem
+  10.25 (p. 266).
+  - (b) landed in `PDE/SobolevH1`, `PDE/SobolevH1Complete` and
+    `PDE/SobolevH1Embedding`, under the names proposed above, with
+    `h1_class p = scalar (fst p) l2i_one + lint_l2 (snd p)` (linear by the
+    module laws; `h1_class_fun` says it is the class of `h1_fun p`),
+    `h1_const_le_norm` (`|c| ≤ 2 ‖p‖₁`), `h1_class_norm_le`,
+    `h1_der_norm_le`, and `h1_cmap_sup_le` for (10.32). Completeness is
+    proved directly, coordinate by coordinate, as in
+    `Measure/L2Complex.ishilbert_l2c`; neither `Topology/` lemma was
+    needed, so both move to (c), which uses them. Every lemma carries
+    `HasTrChoice 0 nat`, not only completeness: `interval_measure`'s
+    `IsMeasure` instance needs it, so the files bind it as a section
+    `Context`, as (a2) does.
+  - Not done: `h1_cmap_injective`. `h1_cmap p = h1_cmap q` gives
+    `fst p = fst q` and `lint (snd p − snd q) = 0` on `[0, 1]`, and
+    concluding `snd p = snd q` needs that classes orthogonal to every
+    `χ_[0, x)` vanish, which is du Bois-Reymond in `L²` (step 7), or the
+    integration by parts of step 6 against `[γ]`. Prove it in (d).
+- (c) also proves the two `Topology/` lemmas listed under sub-node (b)
+  above, `ishilbert_submodule` and `iscomplete_equiv_inner`.
 - (c) `H¹₀` and the Poincaré inequality: step 5. Locators: Hunter, Example 4.8
   (p. 97), Theorem 4.9 (p. 98), Corollary 4.10 (p. 99); van Neerven, Theorem
   11.43 (p. 411); H–N, Definition 10.23 (p. 265).

@@ -99,3 +99,8 @@ is written and when to add one.
   command substitution; the commit is already made, and a pushed one
   cannot be amended. Quote the delimiter (`<<'EOF'`) and add the plan
   with a second command, or write the message with Python (2026-11-19).
+- `python3 scripts/prune_imports.py DIR` run from a plain shell reports
+  every file as "does not build before pruning" and removes nothing: it
+  calls `dune` from `PATH`, which on a machine with several opam
+  switches is not this repository's. Run it as `opam exec --switch=. --
+  python3 scripts/prune_imports.py DIR` (2026-11-21).
