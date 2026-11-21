@@ -2164,9 +2164,22 @@ distribution function (`WeakConverse.continuity_grid`), through the
 ramps `ψ k = ramp (s k) (s k + d)`, whose differences form a partition
 of unity on `[0, 1]`.
 
-Not done: uniqueness of the representing measure, and the version
-without `L 1 = 1` (scale by `L 1`, or use the Dirac measure when
-`L 1 = 0`).
+Not done: the version without `L 1 = 1` (scale by `L 1`, or use the
+Dirac measure when `L 1 = 0`).
+
+**Uniqueness, row (b), landed 2026-11-20** as
+`Probability/DistributionUnique` and `Functional/RieszMarkovUnique`.
+The rays `is_ray` are a π-system generating the Borel sets (an open
+interval is the union of `ray_le (b − 1/(n+1))` less `ray_le a`, an
+open set the union of `RealGrid.grid_piece`s), so
+`measure_eq_of_distribution` follows from
+`MeasureUnique.measure_unique_choice`. For `0 ≤ t < b ≤ 1`,
+`1_{x ≤ t} ≤ ramp t b (clamp 0 1 x) ≤ 1_{x ≤ b}`, which with
+right-continuity gives equal distribution functions on `[0, 1)`
+(`riesz_markov_distribution`); the measures are not determined above
+`1` or below `0`, since the clamp moves that mass to the ends, so
+`riesz_markov_unique` asks full mass on `[0, 1]` (`F t = 0` for
+`t < 0`, `F 1 = 1`), which `rm_measure L` has.
 
 **Row (d1), landed 2026-11-20** as `Functional/SpectralMeasure`. For a
 unit vector `v`, `spec_fun v` is `f ↦ ⟨cfc f hc v, v⟩`, defined by cases
@@ -2178,8 +2191,10 @@ of `f` needed (Quince has no continuity lemma for `sqrt`).
 
 **Row (d2)** follows van Neerven's proof of Theorem 9.16 (pp. 317–318):
 the measures `P_{x,y}` by polarisation need uniqueness in the
-Riesz–Markov row (two laws agreeing on continuous functions have equal
-distribution functions, through ramps), and then Proposition 9.17,
+Riesz–Markov row, now row (b); a sum such as `μ_{x+y} + μ_{x−y}` is
+not a probability measure, but its normalisation by
+`‖x + y‖² + ‖x − y‖²` is a convex combination of two, so
+`riesz_markov_unique` applies to it. Then Proposition 9.17,
 a bounded bilinear form as an operator, by the Riesz representation in
 the Hilbert space.
 

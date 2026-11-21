@@ -627,6 +627,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/ProductBanach.v` |
 | `theories/Functional/ProductNorm.v` |
 | `theories/Functional/RieszMarkov.v` |
+| `theories/Functional/RieszMarkovUnique.v` |
 | `theories/Functional/SelfAdjoint.v` |
 | `theories/Functional/SelfAdjointDefect.v` |
 | `theories/Functional/SpectralCompact.v` |

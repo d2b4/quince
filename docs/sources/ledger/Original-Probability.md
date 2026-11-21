@@ -156,6 +156,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/DiffEntropy.v` |
 | `theories/Probability/DistributionFunction.v` |
 | `theories/Probability/DistributionQuantile.v` |
+| `theories/Probability/DistributionUnique.v` |
 | `theories/Probability/DoobMartingale.v` |
 | `theories/Probability/DoobProcess.v` |
 | `theories/Probability/Etemadi.v` |
