@@ -583,7 +583,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BanachAlgebra.v` |
 | `theories/Functional/BanachIntegral.v` |
 | `theories/Functional/BanachIntegralFunctional.v` |
+| `theories/Functional/BanachPathIntegral.v` |
 | `theories/Functional/BanachRiemann.v` |
+| `theories/Functional/BanachScalarUniform.v` |
 | `theories/Functional/BanachSpectrum.v` |
 | `theories/Functional/BinomialOperator.v` |
 | `theories/Functional/BoundedForm.v` |
