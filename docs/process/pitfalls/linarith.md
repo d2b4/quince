@@ -15,18 +15,26 @@ is written and when to add one.
   beta` first. Over `R`, `Rle` is `Rlt x y + (x = y)`, and the goal that
   `left` (or `apply inl`) leaves on `x ≤ y` is not one it reads: `assert
   (h : x < y) by linarith` and give `exact (inl h)` (2026-11-17).
-- `linarith`, "no certificate", with one term spelled two ways (atoms).
-  Atoms are compared up to beta and conversion only when their heads are
-  the same, so these are two atoms each: a `set` variable and the term it
-  names (a hypothesis proved or destructed after `set (y := e)` still
-  names `e`, and `fold y in h` can miss it); one term with binder types
-  `fp_outcome (sign_space n)` and `Fin n -> Bool`; `fun j : Fin n` and the
-  `fun j : (fix Fin ...) n` that `cbn` leaves in a `dot` or `sum_fin`
-  (`cring_paths` too); a sum over `R` whose monoid instance differs
-  between the `set` variable and the hypothesis. `set (x := ...) in *`
-  after the `destruct`, or `unfold x in h` on the hypothesis that names
-  it, then `change (... x ...) in h` on the other spelling (`change (/ c
-  x ≤ S) in q`), and `change` instead of `cbn` (2026-11-19).
+- `linarith`, "no certificate", on a goal that is plainly linear, with
+  one term spelled two ways: each spelling is its own atom. Atoms are
+  compared up to beta and conversion only when their heads are the
+  same, and a monomial is an atom up to its syntax. Cases met: a `set`
+  variable and the term it names (a hypothesis proved or destructed
+  after `set (y := e)` still names `e`, and `fold y in h` can miss it);
+  binder types `fp_outcome (sign_space n)` against `Fin n -> Bool`, or
+  `fun j : Fin n` against the `fun j : (fix Fin ...) n` that `cbn`
+  leaves in a `dot` or `sum_fin` (`cring_paths` too); a sum over `R`
+  whose monoid instance differs between two hypotheses; a vector
+  difference `dot (u - v) (u - v)` from a lemma on `fvec n` against one
+  from a matrix row (`matrix n n` is `Fin n -> fvec n`, so the row
+  elaborates `plus` at `forall _ : Fin n, R`; `Set Printing All` shows
+  it); `t * (t * A)` against `t * t * A`, or `- (t * X) - - C` against
+  `C - 2 * t * X`. Fixes: `set (x := ...) in *` after the `destruct`, or
+  `unfold x in h`, then `change (... x ...) in h` on the other spelling,
+  and `change` instead of `cbn`; for products, `assert (e : <one form> =
+  <the other>) by cring_paths` and `rewrite e in h`; for convertible
+  terms, close the step with `exact` or `refine` on the lemma, which
+  unifies up to conversion (2026-11-20).
 - `linarith`, "no certificate", on an inverse: `/ (x * y)` is not `/ x * /
   y`, and `x * / x` is not `1`, since an inverse of a term with atoms is one
   atom. Products are distributed over sums. Give such facts as hypotheses,
@@ -62,23 +70,9 @@ is written and when to add one.
   hypothesis in the context, so the section gave the lemma each of them.
   When such a hypothesis leaves a `Context`, bind it on the lemma as well,
   or the lemma loses a binder its callers pass (2026-11-19).
-- `linarith: no certificate` on a goal that is plainly linear, where a
-  vector difference appears both in a hypothesis from a lemma about
-  `fvec n` and in one built from a matrix row (`matrix n n` is
-  `Fin n -> fvec n`, so its rows elaborate `plus` at `forall _ : Fin n, R`):
-  the two `dot (u - v) (u - v)` are different atoms, though convertible.
-  `Set Printing All` shows the type arguments. Close the step with
-  `exact`/`refine` on the lemma, which unifies up to conversion, as
-  `LipschitzC1.rows_bounded_near` does (2026-11-20).
-- **`linarith` hangs, or a build is killed for memory, on a hypothesis
-  with `of_Q q` for a variable `q`.** `linarith` reads `of_Q c` as the
-  rational constant `c` and computes with it, so an opaque `q` runs
-  away; even `of_Q q < x + y ⊢ of_Q q - y < x` timed out, and the file's
-  build was killed. Generalize first: `revert l; generalize (of_Q (F :=
-  F) q); intros a l; linarith`, as `Numbers/ArchimedeanRationals`'
-  `of_Q_lt_plus_iff` does (2026-11-20).
-- `linarith`, "no certificate", on products spelled two ways: a
-  monomial is an atom up to its syntax, so `t * (t * A)` and `t * t * A`,
-  or `- (t * X) - - C` against `C - 2 * t * X`, are different. State the
-  wanted form, `assert (e : <hypothesis's side> = <goal's form>) by
-  cring_paths`, `rewrite e in h`, then `linarith` (2026-11-20).
+- `linarith` hangs, or the build is killed for memory (status 137), on
+  a hypothesis with `of_Q q` for a variable `q`: it reads `of_Q c` as
+  the rational constant `c` and computes with it, so an opaque `q` runs
+  away, even on `of_Q q < x + y ⊢ of_Q q - y < x`. Generalize first:
+  `revert l; generalize (of_Q (F := F) q); intros a l; linarith`
+  (2026-11-20).

@@ -129,3 +129,59 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
+
+**S17-15: three facts of the face `z = r` stated in two files each.**
+- `TypeTheory/UnivCompType` proves again, under other names, three
+  lemmas on `cap_sieve` and `dim_inst`: `end_wk_path` is
+  `KanCapRead.cap_read_map`, `end_holds` is `KanCapRead.cap_read_holds`,
+  and `end_cap_holds` is `GlueIcomProblem.eq_face_holds`. Neither of
+  `UnivCompType` and `KanCapRead` loads the other, and `GlueIcomProblem`
+  and `UnivCompType` share only files below `cap_sieve`'s.
+- Fixing it leaves one lemma per statement in the file that defines
+  `cap_sieve`. `UnivCompType` has 17 importers; `cap_read_map` and
+  `cap_read_holds` are used in five and four files.
+- *Fix:* move `cap_read_map`, `cap_read_holds` and `eq_face_holds` into
+  `TypeTheory/KanStructure` after `cap_sieve_pull`, keeping their names
+  and statements (`cap_read_holds` may be proved as `eq_face_holds` at
+  `r' = r`, since `KanCoe.cap_inst_holds` is above `KanStructure`);
+  delete them from `KanCapRead` and `GlueIcomProblem` (with its
+  `Arguments eq_face_holds` line), delete `end_wk_path`, `end_holds`
+  and `end_cap_holds` from `UnivCompType` and rename their uses there.
+  `KanStructure` has 129 importers, so build the library.
+
+**S17-16: `ext_along e · ext_along e⁻¹ = id` stated twice.**
+- `TypeTheory/CwFGluePiCond.ext_along_pV` and
+  `TypeTheory/CwFPiMapsWk.ext_along_sect` have the same statement and
+  proof, about `CwFPiMaps.ext_along`; neither file loads the other.
+- Fixing it states the fact once, beside the definition; each copy has
+  one use in its own file.
+- *Fix:* put `ext_along_pV` in `TypeTheory/CwFPiMaps` after
+  `ext_along_q` (in its section; it does not use `P`, so its arguments
+  stay `M` and `e`), delete both copies, and rename the use of
+  `ext_along_sect` in `CwFPiMapsWk`. `CwFPiMaps` has 21 importers.
+
+**S17-17: transport in a family over a set stated twice.**
+- `TypeTheory/Reducibility.transport_el_loop` and `transport_el_path`
+  state `PresheafPiData.transport_El_loop` and `transport_El_any`, for
+  `U : HSet` and `El : U -> HSet`; neither file loads the other. Each is
+  `transport2 El (path_ishprop l l') w` of the kernel.
+- `Reducibility` has three importers; its copies are used in
+  `Reducibility`, `ReducibilityCwF`, `ReducibilityPi` and
+  `ReducibilityLam`. `PresheafPiData` has 124 importers and keeps its
+  lemmas.
+- *Fix:* delete the two lemmas from `Reducibility` and write their uses
+  as `transport2 El (path_ishprop _ _) _` (the loop at `idpath`), in
+  those four files; no import changes.
+
+**S17-18: `subst (lam_app s t) σ` stated in two sections.**
+- `Complexity/ScottEncoding.subst_lam_app` and
+  `TypeTheory/LambdaBetaEta.subst_lam_app_tm` state the same equation
+  for the λ-signature of `TypeTheory/Binding`; `Complexity/` may import
+  `TypeTheory/`, not the reverse.
+- `subst_lam_app` is used on about twenty lines of `Complexity/`
+  (`ScottEncoding`, `NPHardness`, `LComputable`, `ComplexityClasses`),
+  the other twice in `LambdaBetaEta`.
+- *Fix:* move `subst_lam_app` into `TypeTheory/Substitution`, the first
+  file with both `subst` and `lam_app`, under `Funext` as now; delete
+  both copies and rename the two uses in `LambdaBetaEta`. Three files
+  change, and `Substitution` has 350 importers, so build the library.
