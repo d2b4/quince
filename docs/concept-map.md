@@ -129,3 +129,49 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
+
+**S20-9: three imports nothing uses, in two Adam files.**
+- `Learning/AdamMoment` imports `Reals/Order`; `Learning/AdamMomentPeriod`
+  imports `Reals/Archimedean` and `Learning/AdamMomentCycle`. Each file
+  compiles without the line, and none of the three modules supplies a
+  name, notation or instance the file uses.
+- Two files import `Learning/AdamMoment`, none `AdamMomentPeriod`, so
+  the fix rebuilds little; waiting costs a wrong dependency edge, from
+  `AdamMomentPeriod` onto `AdamMomentCycle`.
+- *Fix:* delete the three import lines and build the two files and
+  their importers.
+
+**S20-10: `Learning/AdamMomentCycle` is 536 lines and splits by subject.**
+- Its section 1 (the moments inside a cycle, `adam_cycle_moments`,
+  `adam_cycle_start`) and its sections 2 and 3 (one round's move, from
+  `adam_cycle_rate`, and one cycle, `adam_lambda` to
+  `adam_cycle_progress`) are separate steps of the proof of Theorem 2,
+  over twice the line guideline together.
+- Two files import it, so the split rebuilds little; each later edit of
+  either step rereads the whole file.
+- *Fix:* move sections 2 and 3, the local lemmas only they use and the
+  `Example` on `adam_lambda` into a new `Learning/AdamMomentRound.v`
+  that imports `AdamMomentCycle`, with its own header and ledger row;
+  import it where `adam_cycle_progress` or `adam_lambda` is used, and
+  update the map row of "Adam does not converge (b)".
+
+**S20-11: the facts of a nearest point of a subspace, proved twice.**
+- `Topology/ProjectionProducts` section 2 (`proj_mem`, `proj_perp`,
+  `proj_of_mem`, `proj_idem`, `proj_minus`, `proj_pythagoras`,
+  `proj_norm_le`) proves them for a map `P` with `IsNearest dot (M m) u
+  (P m u)` on `fvec d`; `Topology/OrthoProjection` proves the same
+  (`ortho_proj_mem`, `_perp`, `_of_mem`, `_idem`, `_pythagoras`,
+  `_norm_le`) for its `ortho_proj` on a Hilbert space. Both follow from
+  `nearest_subspace_iff`, which needs only an inner product, so one set
+  of statements about `IsNearest ip M x y` gives both.
+- `OrthoProjection` has 142 importers (`scripts/importers.py`);
+  `ProjectionProducts` one, `Learning/CyclicForgetting`. Every further
+  projection argument on a concrete space would otherwise prove them a
+  third time.
+- *Fix:* in `OrthoProjection` section 2, after `nearest_subspace_iff`,
+  state for `y` nearest to `x` in `M` (any inner product): `y = x` when
+  `M x`, Pythagoras, `ip y y ≤ ip x x`, and for a map `P` nearest
+  everywhere, `P (P x) = P x` and `P (x - z) = P x - P z`; prove
+  `ortho_proj_of_mem`, `_idem`, `_pythagoras` and `_norm_le` from them,
+  delete `ProjectionProducts`' `proj_*` lemmas and use the general ones
+  there and in `CyclicForgetting`, and build the library.

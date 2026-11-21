@@ -194,3 +194,7 @@ are in [instances-cuts.md](instances-cuts.md).
   `open_fvec n`, not a class, so search does not see `c`. Pass it by name,
   `modelchart_left (IsModelChart := c) x u`; a lemma's `{c : !IsChart ...}`
   binder is likewise given as `(c := atlas_chart i)` (2026-11-20).
+- "UNDEFINED EVARS: ?X==[...] |- Top (R -> HProp)" (or `Bottom`) for
+  `mu ⊤` in a statement or a class field: the lattice operations on
+  predicates come from `Hierarchy/Subsets`, which `Measure/` files load
+  but do not re-export. Import `Quince.Hierarchy.Subsets` (2026-11-20).
