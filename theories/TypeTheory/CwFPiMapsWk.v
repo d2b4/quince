@@ -46,10 +46,6 @@ Section Generic.
     : ext_along M e^ = (tymor Δ e).1.
   Proof. destruct e. reflexivity. Qed.
 
-  Lemma ext_along_sect {Δ : C} {X X' : Ty Δ} (e : X = X')
-    : cat_comp (ext_along M e) (ext_along M e^) = cat_id _.
-  Proof. destruct e. exact (id_left _). Qed.
-
   (** Two composites of weakenings over the same map agree along the path of their types. *)
   Lemma weaken_comp_swap {Θ Ξ Ξ' Ω : C} (u : hom Θ Ξ) (v : hom Ξ Ω) (u' : hom Θ Ξ')
     (v' : hom Ξ' Ω) (Y : Ty Ω) (r : cat_comp u v = cat_comp u' v')
@@ -134,7 +130,7 @@ Section PiWk.
       refine (pi_map_lam_along M Q B (ty_subst_comp Ty s v A)^ _ _ @ _).
       exact (pi_map_lam_path M Q B _ r g' G idpath). }
     refine (_ @ ap (fun h => cat_comp _ h.1) eG^).
-    cbn. rewrite assoc, (ext_along_sect M). exact (id_left _)^.
+    cbn. rewrite assoc, (ext_along_pV M). exact (id_left _)^.
   Qed.
 
 End PiWk.

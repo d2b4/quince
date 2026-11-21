@@ -74,12 +74,7 @@ Proof.
   exact (ap (cat_comp _) (pm_inst_rho_inv P t)).
 Qed.
 
-(** [e · e⁻¹ = id] on comprehensions, and a path of types cancelled on the left. *)
-Lemma ext_along_pV `{Funext} {C : PreCategory} (M : CwF C) {Δ : C} {Y Y' : cwf_ty M Δ}
-  (e : Y = Y')
-  : cat_comp (ext_along M e) (ext_along M e^) = cat_id _.
-Proof. destruct e. exact (id_left _). Qed.
-
+(** A path of types cancelled on the left. *)
 Lemma tymor_cancel `{Funext} {C : PreCategory} (M : CwF C) {Δ Θ : C} {Y Y' : cwf_ty M Δ}
   (e : Y = Y') (f g : hom (cwf_ext M Δ Y') Θ)
   (E : cat_comp (iso_mor (idtoiso (C := ty_precategory M Δ) e)).1 f

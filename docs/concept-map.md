@@ -130,17 +130,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S17-16: `ext_along e · ext_along e⁻¹ = id` stated twice.**
-- `TypeTheory/CwFGluePiCond.ext_along_pV` and
-  `TypeTheory/CwFPiMapsWk.ext_along_sect` have the same statement and
-  proof, about `CwFPiMaps.ext_along`; neither file loads the other.
-- Fixing it states the fact once, beside the definition; each copy has
-  one use in its own file.
-- *Fix:* put `ext_along_pV` in `TypeTheory/CwFPiMaps` after
-  `ext_along_q` (in its section; it does not use `P`, so its arguments
-  stay `M` and `e`), delete both copies, and rename the use of
-  `ext_along_sect` in `CwFPiMapsWk`. `CwFPiMaps` has 21 importers.
-
 **S17-17: transport in a family over a set stated twice.**
 - `TypeTheory/Reducibility.transport_el_loop` and `transport_el_path`
   state `PresheafPiData.transport_El_loop` and `transport_El_any`, for

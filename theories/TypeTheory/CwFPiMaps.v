@@ -66,6 +66,11 @@ Section PiMaps.
     : total_tm_fmor M (ext_along e) (cwf_total_el M Δ X) = cwf_total_el M Δ X'.
   Proof. destruct e. exact (total_tm_fmor_id M _ _). Qed.
 
+  (** [e · e⁻¹ = id] on comprehensions. *)
+  Lemma ext_along_pV {Δ : C} {X X' : Ty Δ} (e : X = X')
+    : cat_comp (ext_along e) (ext_along e^) = cat_id _.
+  Proof. destruct e. exact (id_left _). Qed.
+
   Context {Γ : C} {A : Ty Γ} (B : Ty (cwf_ext M Γ A)).
 
   (** [v · g], over [v · σ]. *)
