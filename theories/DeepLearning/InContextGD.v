@@ -26,11 +26,10 @@
     [i = 1, …, N]; here they run over [i < N].
 
     Contents:
-    1. Block matrices and vectors
-    2. The linear self-attention layer
-    3. The loss and its gradient
-    4. Proposition 1
-    5. Examples
+    1. The linear self-attention layer
+    2. The loss and its gradient
+    3. Proposition 1
+    4. Examples
 
     Layer: DeepLearning.
 
@@ -54,63 +53,7 @@ Local Open Scope list_scope.
 Section InContext.
   Context `{ua : Univalence}.
 
-  (** * 1. Block matrices and vectors *)
-
-  Lemma fin_app_plus {a b : nat} (u u' : fvec (R := R) a) (v v' : fvec (R := R) b)
-    : fin_app a b u v + fin_app a b u' v' = fin_app a b (u + u') (v + v').
-  Proof.
-    apply path_forall; refine (fin_split_ind a b _ (fun i => _) (fun j => _)).
-    - change (fin_app a b u v (fin_l a b i) + fin_app a b u' v' (fin_l a b i)
-              = fin_app a b (u + u') (v + v') (fin_l a b i)).
-      rewrite !fin_app_l. reflexivity.
-    - change (fin_app a b u v (fin_r a b j) + fin_app a b u' v' (fin_r a b j)
-              = fin_app a b (u + u') (v + v') (fin_r a b j)).
-      rewrite !fin_app_r. reflexivity.
-  Qed.
-
-  Lemma fin_app_scalar {a b : nat} (c : R) (u : fvec (R := R) a) (v : fvec (R := R) b)
-    : scalar c (fin_app a b u v) = fin_app a b (scalar c u) (scalar c v).
-  Proof.
-    apply path_forall; refine (fin_split_ind a b _ (fun i => _) (fun j => _)).
-    - change (c * fin_app a b u v (fin_l a b i)
-              = fin_app a b (scalar c u) (scalar c v) (fin_l a b i)).
-      rewrite !fin_app_l. reflexivity.
-    - change (c * fin_app a b u v (fin_r a b j)
-              = fin_app a b (scalar c u) (scalar c v) (fin_r a b j)).
-      rewrite !fin_app_r. reflexivity.
-  Qed.
-
-  Lemma fin_app_zero {a b : nat} : fin_app a b (0 : fvec (R := R) a) (0 : fvec (R := R) b) = 0.
-  Proof.
-    apply path_forall; refine (fin_split_ind a b _ (fun i => _) (fun j => _)).
-    - exact (fin_app_l a b _ _ i).
-    - exact (fin_app_r a b _ _ j).
-  Qed.
-
-  (** The square matrix of side [a + b] with blocks [[A, B], [C, D]]. *)
-  Definition block {a b : nat} (A : matrix (R := R) a a) (B : matrix (R := R) a b)
-    (C : matrix (R := R) b a) (D : matrix (R := R) b b) : matrix (a + b) (a + b)
-    := fin_app a b (fun i => fin_app a b (A i) (B i)) (fun j => fin_app a b (C j) (D j)).
-
-  (** A block matrix against a vector in two blocks. *)
-  Lemma block_apply {a b : nat} (A : matrix (R := R) a a) (B : matrix (R := R) a b)
-    (C : matrix (R := R) b a) (D : matrix (R := R) b b) (u : fvec (R := R) a)
-    (v : fvec (R := R) b)
-    : matrix_apply (block A B C D) (fin_app a b u v)
-      = fin_app a b (matrix_apply A u + matrix_apply B v) (matrix_apply C u + matrix_apply D v).
-  Proof.
-    apply path_forall; refine (fin_split_ind a b _ (fun i => _) (fun j => _)).
-    - change (dot (block A B C D (fin_l a b i)) (fin_app a b u v)
-              = fin_app a b (matrix_apply A u + matrix_apply B v)
-                  (matrix_apply C u + matrix_apply D v) (fin_l a b i)).
-      unfold block. rewrite !fin_app_l, dot_app. reflexivity.
-    - change (dot (block A B C D (fin_r a b j)) (fin_app a b u v)
-              = fin_app a b (matrix_apply A u + matrix_apply B v)
-                  (matrix_apply C u + matrix_apply D v) (fin_r a b j)).
-      unfold block. rewrite !fin_app_r, dot_app. reflexivity.
-  Qed.
-
-  (** * 2. The linear self-attention layer *)
+  (** * 1. The linear self-attention layer *)
 
   (** One head of linear self-attention, softmax omitted, keys and values
       from the context tokens [e i], [i < N] (their (6), p. 13):
@@ -191,7 +134,7 @@ Section InContext.
       change (yz l + c * L l = yz l - (- c * L l)). cring_paths.
   Qed.
 
-  (** * 3. The loss and its gradient *)
+  (** * 2. The loss and its gradient *)
 
   (** A sum of functions has the sum of their gradients. *)
   Lemma array_grad_sum_range `{lem : ExcludedMiddle} {s : list nat}
@@ -238,7 +181,7 @@ Section InContext.
              (array_grad_sum_range _ _ W N (fun i => sq_loss_grad W (x i) (y i)))).
   Qed.
 
-  (** * 4. Proposition 1 *)
+  (** * 3. Proposition 1 *)
 
   (** Their (3): one gradient step [ΔW = -η ∇L(W_0)]. *)
   Definition icl_delta `{lem : ExcludedMiddle} {nx ny : nat} (x : nat -> fvec (R := R) nx)
@@ -280,13 +223,7 @@ Section InContext.
     change (- (- matrix_apply W0 xz j - D j) = matrix_apply W0 xz j + D j). cring_paths.
   Qed.
 
-  (** * 5. Examples *)
-
-  (** The top-left block of [block A B C D] is [A]. *)
-  Example block_top_left {a b : nat} (A : matrix (R := R) a a) (B : matrix (R := R) a b)
-    (C : matrix (R := R) b a) (D : matrix (R := R) b b) (i j : Fin.Fin a)
-    : block A B C D (fin_l a b i) (fin_l a b j) = A i j.
-  Proof. unfold block. rewrite !fin_app_l. reflexivity. Qed.
+  (** * 4. Examples *)
 
   (** The bottom-left block of [W_V] is [W_0]. *)
   Example icl_value_bottom_left {nx ny : nat} (W0 : matrix (R := R) ny nx)

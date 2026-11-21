@@ -2618,7 +2618,8 @@ with these departures. The weights are named `icl_key` and
 `array_grad_sum_range`). `icl_loss` is `(1/N) Σ ½ ‖·‖²`, the paper's
 `(1/2N) Σ ‖·‖²` with the half inside the sum. `fin_app_plus`,
 `fin_app_scalar` and `fin_app_zero` carry the vector operations
-through the blocks.
+through the blocks. They, `block` and `block_apply` are
+`LinearAlgebra/BlockVector`'s since 2026-11-21 (S21-12).
 
 **Checked against.** von Oswald et al. pp. 3–4 and 13 (rendered
 pages); the statements typechecked at `1d100d5`, with proofs

@@ -129,16 +129,3 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
-
-
-**S21-12: `DeepLearning/InContextGD` (324 lines) has a part on block matrices that splits by subject.**
-- Its part 1, `fin_app_plus`, `fin_app_scalar`, `fin_app_zero`,
-  `block` and `block_apply` (about 55 lines), is linear algebra on
-  vectors in two blocks, not in-context learning, and is stated at the
-  reals.
-- Built on it: `InContextPrecond`.
-- *Fix:* move part 1 to `LinearAlgebra/BlockVector` (23 importers),
-  over its section's commutative ring, adding its import of
-  `Algebra/MatrixRing` (`block_apply`'s proof needs only
-  `BlockVector.dot_app` and `FinBlocks`); `InContextGD` and
-  `InContextPrecond` use it from there.
