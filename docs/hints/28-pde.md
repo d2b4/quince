@@ -1874,6 +1874,18 @@ rows (a) to (i), in this list's order. (a) is `Analysis/Majorant`: `ps_majorises
 `ps_majorises_abs_cv` and `ps_majorises_cv` (convergence at `|x| ≤ ρ` with the sum bounded
 by the majorant's). The proposed `ps_power`, `ps_subst` and `ode_ps_coef` are (b)'s.
 
+**(b) landed** on 2026-11-21 as `Analysis/MajorantSubst`: `ps_power` (by recursion on `k`
+with `cauchy_coef`, `ps_power c 0 = (1, 0, 0, …)`), `ps_power_ext` (for every `m ≤ n` at
+once, as the induction needs), `ps_power_low`, `ps_power_majorises`; `ps_subst`,
+`ps_subst_ext`, `ps_subst_majorises`; `ode_ps_coef`, defined through the truncations
+`ode_ps_upto a n` (the first `n + 1` coefficients, `0` beyond), with `ode_ps_coef_succ`
+(`c (n + 1) = ps_subst a c n / (n + 1)`), `ode_ps_coef_step`, `ode_ps_coef_majorises`
+(by strong induction, comparing truncations so that the global `ps_subst_majorises`
+applies) and `ode_ps_coef_nonneg`. Tested: `a = (1, 0, …)` gives `c 1 = 1`; for
+`u' = 1 + u²`, `c 1 = 1`, `c 2 = 0`, `3 c 3 = 1`. The division by `n + 1` puts
+`ExcludedMiddle` on section 3 (Quince's `Inv R` needs it). `ps_power_sum`, `ps_subst_sum`,
+`ps_power_trunc_le` and the bounds of step 3 are left to (c).
+
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in
 exact rational arithmetic when the hint was written.

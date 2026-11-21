@@ -147,6 +147,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/LogConvexUnique.v` |
 | `theories/Analysis/LogConvexWeak.v` |
 | `theories/Analysis/Majorant.v` |
+| `theories/Analysis/MajorantSubst.v` |
 | `theories/Analysis/MeanValue.v` |
 | `theories/Analysis/MonotoneContinuity.v` |
 | `theories/Analysis/MonotoneConvergence.v` |
