@@ -153,16 +153,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S24-10: `Reals/Dist.Rdist_lt_of_bounds` proved again.**
-- `Differential/IntegralCurveExists.dist_lt_of_bounds` states
-  `s - h < w → w < s + h → Rdist w s < h`, which is
-  `Reals/Dist.Rdist_lt_of_bounds` with its variables renamed.
-- Two files import `IntegralCurveExists` (`IntegralCurveGlue`,
-  `MaximalFlow`), and nothing outside the file uses the copy.
-- *Fix:* delete `dist_lt_of_bounds` and use `Rdist_lt_of_bounds` at its
-  two uses, in `integral_curves_agree_near`; the file already imports
-  `Reals/Dist`.
-
 **S24-11: `StokesManifold` binds `IsHSet M`, which its half atlas gives.**
 - `Differential/StokesManifold`'s section context takes `` `{IsHSet M} ``,
   so `stokes_manifold` and every theorem of the file carry it, beside

@@ -126,9 +126,6 @@ Section IntegralCurveExists.
 
   (** * 4. Uniqueness *)
 
-  Lemma dist_lt_of_bounds (w s h : R) (h1 : s - h < w) (h2 : w < s + h) : Rdist w s < h.
-  Proof. unfold Rdist. apply Rabs_def1; linarith. Qed.
-
   Context (X : vector_field psi Vc) (a b : R).
 
   (** Along an integral curve through the centre of the chart field's ball, for a while the
@@ -177,7 +174,7 @@ Section IntegralCurveExists.
     pose proof (Rmin_l k1 k2) as m1. pose proof (Rmin_r k1 k2) as m2.
     set (Hh := Rmin k1 k2 / 2) in *.
     assert (inI : forall w, s - Hh ≤ w -> w ≤ s + Hh -> prod (Rdist w s < k1) (Rdist w s < k2)).
-    { intros w w1 w2. split; apply dist_lt_of_bounds; linarith. }
+    { intros w w1 w2. split; apply Rdist_lt_of_bounds; linarith. }
     assert (dX : forall (gk : R -> M) (hk : IsIntegralCurve psi Vc X a b gk) (kk : R)
                    (hkk : forall w, Rdist w s < kk
                           -> (a < w) * (w < b) * (0 < bt.1 (gk w)) * (nV (phi i (gk w) - c) < d))
@@ -191,7 +188,7 @@ Section IntegralCurveExists.
                  (fun v => phi i (g1 v)) (fun v => phi i (g2 v))
                  (fun w j w1 w2 => dX g1 h1 k1 hk1 w j (fst (inI w w1 w2)))
                  (fun w j w1 w2 => dX g2 h2 k2 hk2 w j (snd (inI w w1 w2)))
-                 (ap (phi i) e) (snd (hk1 s (dist_lt_of_bounds s s k1 ltac:(linarith) ltac:(linarith)))))).
+                 (ap (phi i) e) (snd (hk1 s (Rdist_lt_of_bounds s s k1 ltac:(linarith) ltac:(linarith)))))).
     intros [h' [ph' hh']].
     refine (Rmin Hh h'; (Rmin_glb_lt _ _ 0 pH ph', fun w hw => _)).
     pose proof (Rmin_l Hh h') as n1. pose proof (Rmin_r Hh h') as n2.
@@ -238,28 +235,28 @@ Section IntegralCurveExists.
         refine (Trunc_functor (-1) _ (integral_curves_agree_near s ltac:(linarith) ltac:(linarith) es)).
         intros [h [ph hh]]. pose proof (Rhalf_lt_self h ph) as hh2.
         refine (h / 2; (Rdiv_pos _ 2 ph Rlt_0_2, fun w w0 w1 _ => hh w _)).
-        apply dist_lt_of_bounds; linarith.
+        apply Rdist_lt_of_bounds; linarith.
       + intros s s0 s1 hb. apply integral_curves_agree_limit; [linarith | linarith|].
         intros dl pd. pose proof (Rhalf_lt_self dl pd). pose proof (Rdiv_pos dl 2 pd Rlt_0_2).
         pose proof (Rmax_l t0 (s - dl / 2)). pose proof (Rmax_r t0 (s - dl / 2)).
         assert (q : s - dl / 2 < s) by linarith.
         pose proof (Rmax_lub_lt _ _ _ s0 q).
         refine (tr (Rmax t0 (s - dl / 2); (_, hb _ (Rmax_l _ _) _))); [|assumption].
-        apply dist_lt_of_bounds; linarith.
+        apply Rdist_lt_of_bounds; linarith.
     - assert (ht' : t ≤ t0) by linarith.
       refine (interval_induction_back (fun s => g1 s = g2 s) t t0 ht' e0 _ _ t (Rle_refl t) ht').
       + intros s s0 s1 es.
         refine (Trunc_functor (-1) _ (integral_curves_agree_near s ltac:(linarith) ltac:(linarith) es)).
         intros [h [ph hh]]. pose proof (Rhalf_lt_self h ph) as hh2.
         refine (h / 2; (Rdiv_pos _ 2 ph Rlt_0_2, fun w w0 w1 _ => hh w _)).
-        apply dist_lt_of_bounds; linarith.
+        apply Rdist_lt_of_bounds; linarith.
       + intros s s0 s1 hb. apply integral_curves_agree_limit; [linarith | linarith|].
         intros dl pd. pose proof (Rhalf_lt_self dl pd). pose proof (Rdiv_pos dl 2 pd Rlt_0_2).
         pose proof (Rmin_l t0 (s + dl / 2)). pose proof (Rmin_r t0 (s + dl / 2)).
         assert (q : s < s + dl / 2) by linarith.
         pose proof (Rmin_glb_lt _ _ _ s1 q).
         refine (tr (Rmin t0 (s + dl / 2); (_, hb _ _ (Rmin_l _ _)))); [|assumption].
-        apply dist_lt_of_bounds; linarith.
+        apply Rdist_lt_of_bounds; linarith.
   Qed.
 
 End IntegralCurveExists.
