@@ -665,6 +665,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumNonempty.v` |
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
+| `theories/PDE/DirichletClassical.v` |
+| `theories/PDE/DirichletGreen.v` |
+| `theories/PDE/DirichletRegular.v` |
 | `theories/PDE/DirichletWeak.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |

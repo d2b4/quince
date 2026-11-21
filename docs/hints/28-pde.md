@@ -823,6 +823,17 @@ not operators); sub-node (c) adds the continuous-coefficient case.
     (b), where `dirichlet_weak_derivative` computes it.
 - (b) Regularity and the Green function: steps 4–6. Locators: van Neerven,
   pp. 410–411 and Problem 11.19 (p. 432); H–N, p. 258.
+  - (b) landed in `PDE/DirichletRegular`, `PDE/DirichletGreen` and
+    `PDE/DirichletClassical`. Departures: no `orthogonal_one_span`; the
+    difference `d = u' − (m · 1 − ∫₀ˣ f)` is orthogonal to `1`, so to itself,
+    inside `dirichlet_weak_derivative`. The explicit `dirichlet_solution` of
+    "Obstacles" is there too, but deriving the formula from it by
+    `dirichlet_weak_unique` fails with a universe inconsistency between the two
+    statements. The Green formula holds for every `f ∈ L²`, with
+    `k (x, y) = min (x, y) − x y`, whose class is `∫₀ʸ (χ_[0, x) − x)`: one
+    `lint_by_parts`, no density. `dirichlet_classical` states the derivatives
+    of `h1_fun u` on `(0, 1)` (van Neerven's `C² (D) ∩ C (D̄)`), with no `U`
+    on `R`; `classical_is_weak` assumes `U`, `U'` differentiable on all of `R`.
 - (c) A non-symmetric equation by Lax–Milgram: step 7. Locators: Hunter,
   (4.20) (p. 102), Theorems 4.21 and 4.22 (pp. 103, 105); van Neerven,
   Theorem 11.64 (p. 428).

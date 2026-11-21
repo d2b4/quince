@@ -80,6 +80,12 @@ is written and when to add one.
   lemmas' constraints. Rescale only the numerator, `(Y₁/m)/(Y₂/n) = (Y₁/(m/n))/Y₂`, which holds
   everywhere since `/0 = 0` (2026-11-04).
 
+- `L²(0, 1)` and `H10` (`PDE/`), "Universe inconsistency. Cannot enforce R_cut_structure.u774 = …"
+  when a lemma whose statement fixes `interval_measure`'s levels (`dirichlet_weak_unique`) is
+  applied to an element built by a `Definition` in another file (`dirichlet_solution`): each
+  statement orders the measure's levels differently. Prove the fact inline instead, testing the
+  hypothesis on elements built inside the proof (`dirichlet_weak_derivative`) (2026-11-21).
+
 ## Measurable maps on `R`
 
 - `IsMeasurableMap` of a map `R → R`, "Cannot enforce u <= v because v < ... < u", or `f` and `f ∘
