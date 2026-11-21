@@ -209,6 +209,16 @@ folds it removes the line.
   global Lipschitz bound from its compact support. The (g3b4) hint's step 3
   says this; a row for whichever route is chosen, in section 23 before
   (g3b4), would unblock it.
+- 2026-11-20: The Frobenius theorem, section 24, is blocked. Its hint's
+  step 2 (vanishing brackets give commuting flows, Michor 3.16) needs the
+  flow's derivative in the initial value for fields on an open set of
+  `R`ⁿ, which is (g3b4), blocked (the line above); `Differential/Flow`
+  has flows only for fields Lipschitz on all of `R`ⁿ. The global
+  version (Michor 3.20) also needs Vector fields on manifolds (d). A
+  row for commuting flows of `C¹` fields Lipschitz on all of `R`ⁿ, by
+  `DifferentiableDependence` and uniqueness of the variational
+  equation, could be split out first, but the local theorem still
+  needs flows on an open set.
 - 2026-11-20: The divergence theorem, section 24, is blocked. Its row
   needs the Hodge star or a unit normal (Sjamaar, sections 2.4 and 8.3,
   per the hint), which no row holds and no candidate in

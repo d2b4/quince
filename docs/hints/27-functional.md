@@ -1173,6 +1173,18 @@ proposed above, with the multilinearity from `Tensor/MultilinearExpand`
 `path_bounded_linear abs nE nF A B h`, give `A` and `B`: with `_` the
 coercion `bl_map ?A x` does not unify.
 
+**Landed (b3a), 2026-11-20.** `Functional/NormEquivRn`. Departures from
+the route above: step 4 is not needed, since
+`Topology/CompactMin.compact_attains_min` gives an attained minimum on a
+compact set of a metric space (under `ExcludedMiddle`); the unit sphere
+`euclid_sphere` is compact by `heine_borel_euclid`, its closedness by
+`open_metric_iff` and the reverse triangle inequality. An empty sphere
+(`n = 0`) is handled by `LEM` on its inhabitation, not by cases on `n`.
+The upper constant is `Σⱼ nrm eⱼ + 1`, so that it is positive. The map
+row was split: (b3b), step 6 (spaces with a basis), is left.
+Pitfall: `cbn in hk |- *` on a goal `preimage u (ball (norm_dist nrm) x e) k`
+ran until the build was killed; `change` to the unfolded inequality works.
+
 ## Hahn–Banach (a)
 
 **Statements.**

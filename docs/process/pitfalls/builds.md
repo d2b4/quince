@@ -100,3 +100,8 @@ is written and when to add one.
   command substitution; the commit is already made, and a pushed one
   cannot be amended. Quote the delimiter (`<<'EOF'`) and add the plan
   with a second command, or write the message with Python (2026-11-19).
+- A build killed ("Command got signal KILL") at a `cbn in h |- *` on a
+  ball in a normed space's metric, `preimage u (ball (norm_dist nrm) x e)
+  k`: `cbn` unfolds the norm's real arithmetic without end. `change` the
+  hypothesis and the goal to the inequality `nrm (x - u k) < e` instead
+  (`Functional/NormEquivRn`, 2026-11-20).
