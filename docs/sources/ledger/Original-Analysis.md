@@ -680,6 +680,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/HeatCoefficients.v` |
 | `theories/PDE/HeatContinuity.v` |
 | `theories/PDE/HeatDecay.v` |
+| `theories/PDE/HeatDirichlet.v` |
 | `theories/PDE/HeatEnergy.v` |
 | `theories/PDE/HeatInitial.v` |
 | `theories/PDE/HeatSine.v` |

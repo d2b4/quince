@@ -1277,6 +1277,16 @@ type T while it is expected to have type T"; `pitfalls/universes-diagnosis.md`, 
 `integral_reflect`). That entry's remedy is to compute on the two halves `[−π, 0)` and
 `[0, π)`; for an `L²` `G` this needs the reflection on a half interval, which no file has.
 
+**(f2) split and (f2a) landed** on 2026-11-21 as `PDE/HeatDirichlet`. It is `PDE/HeatEnergy`
+on `[0, π]` with every hypothesis restricted to `0 ≤ x ≤ π` (two-sided derivatives at the
+ends). Integrating `u · u_t` by parts with `u_t` as the derivative of `u_x` (from `heq` on
+`[0, π]`) needs only the slice continuity of `u_t` from `cont2_at`, where `u · u_xx` would
+need `u_xx` continuous on a neighbourhood of each end; the boundary term is `0` by
+`u = 0` at both ends. (f2b) remains: the odd extension and its vanishing cosine
+coefficients (blocked as above); with it, `heat_dirichlet_sine` gives existence and
+`heat_dirichlet_unique` uniqueness once `L²` attainment on the circle is turned into the
+energy of the difference on `[0, π]` tending to `0`.
+
 **Faults in the source.**
 
 - H&N, p. 162, display before "Thus, the solution operator":

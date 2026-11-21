@@ -54,13 +54,12 @@ folds it removes the line.
 
 ## Open work
 
-- 2026-11-21: Section 28, The heat equation on an interval (f2): the cosine coefficients
+- 2026-11-21: Section 28, The heat equation on an interval (f2b): the cosine coefficients
   of an odd `2π`-periodic `G ∈ L²` vanish, but `integral_circle_reflect` cannot prove it:
   its two integrals sit at strictly ordered universe levels, so `−∫ h = ∫ h` does not
   give `∫ h = 0` (`docs/hints/28-pde.md`, "(f) split and (f1) landed"). Tried in
   `Fourier/TrigParity`'s batch and dropped. A route: reflection of the Lebesgue integral
-  on `[0, π)` onto `[−π, 0)`, or a reflection lemma whose two sides share one level. Not a
-  blocker of the energy half of (f2).
+  on `[0, π)` onto `[−π, 0)`, or a reflection lemma whose two sides share one level.
 - 2026-11-21: `|y| ≤ 1 + y²` is stated twice, as `Probability/NormalTrig.abs_le_dom`
   and `Probability/MarkovIntegral.abs_le_one_plus_square` (found by `Search` while
   writing `PDE/HeatCoefficients`, which uses the second). For the next review of
