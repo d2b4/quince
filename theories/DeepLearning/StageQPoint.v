@@ -51,6 +51,7 @@ From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRing
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import VectorRangeSum.
 From Quince.Analysis Require Import Exp Ln IteratedLog IteratedLogRecip.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages BlockProjection
   StageTildes StageBlocks StageChecks StageDecomp StageH StageMargins StageResidual.
@@ -101,17 +102,6 @@ Proof.
                  = - sum_range (fun l => iter_ln (S l) t) n + - ln (iter_ln n t)) by cring_paths.
       rewrite q, exp_plus, he, exp_Ropp, (exp_ln _ hn).
       cfield_paths. split; apply Rlt_neq; assumption.
-Qed.
-
-(** [⟨v, Σ_{l<n} f l⟩ = Σ_{l<n} ⟨v, f l⟩]. *)
-Lemma dot_sum_range `{ua : Univalence}
-    {d : nat} (v : fvec (R := R) d) (f : nat -> fvec (R := R) d)
-  (n : nat) : dot v (sum_range f n) = sum_range (fun l => dot v (f l)) n.
-Proof.
-  induction n as [|n IH].
-  - exact (dot_zero_r v).
-  - change (dot v (sum_range f n + f n) = sum_range (fun l => dot v (f l)) n + dot v (f n)).
-    rewrite dot_plus_r, IH. reflexivity.
 Qed.
 
 Lemma dot_h_sum `{lem : ExcludedMiddle} `{ua : Univalence}

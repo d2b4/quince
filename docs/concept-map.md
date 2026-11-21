@@ -131,24 +131,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   the library.
 
 
-**S21-10: a vector sum read at one coordinate stated twice; `dot` over a range sum in an implicit-bias file.**
-- `DeepLearning/StageResidual.vec_sum_range_at` and
-  `DeepLearning/InContextPrecond.sum_range_at` both state
-  `sum_range f N t = sum_range (fun i => f i t) N` for `f : nat -> fvec n`.
-- `InContextPrecond` (in-context learning) imports
-  `DeepLearning/StageQPoint`, and with it the implicit-bias chain, only
-  for `StageQPoint.dot_sum_range`, `dot v (sum_range f n) = sum_range
-  (fun l => dot v (f l)) n`, a fact about vectors.
-- Built on them: `StageDecomposition` and `StageLogLog` use
-  `vec_sum_range_at`; `StageGradSplit` uses `dot_sum_range`.
-- *Fix:* a new file `LinearAlgebra/VectorRangeSum` (`DotProduct`,
-  `FreeModule` and `RangeSum` are each imported by over 600 files, so
-  not there) holding `vec_sum_range_at` and `dot_sum_range`; delete
-  the three old declarations, import the new file in `StageResidual`,
-  `StageQPoint`, `StageGradSplit`, `StageDecomposition`, `StageLogLog`
-  and `InContextPrecond`, rename `sum_range_at` to `vec_sum_range_at`
-  there, and drop `InContextPrecond`'s import of `StageQPoint`.
-
 **S21-11: `matrix_apply` linear in the matrix, proved in `DeepLearning/` and again as a special case in `LinearAlgebra/`.**
 - `DeepLearning/LinearAttention` proves `matrix_apply_mat_plus`,
   `_scalar`, `_neg`, `_zero`, the outer product `outer` and

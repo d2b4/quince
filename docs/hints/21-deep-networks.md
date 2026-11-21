@@ -2769,9 +2769,9 @@ End InContextPreconditioned.
 `InContextGD`, follows the route. Tokens are `ahn_token x c`; one
 layer is `ahn_layer_step` (the label moves by
 `-(1/N) Σ_i c_i ⟨x_i, A x⟩`), from `lin_attn_values` (values
-`(0, v_i)` under any keys) and `sum_range_at` (a vector sum read at a
+`(0, v_i)` under any keys) and `vec_sum_range_at` (a vector sum read at a
 coordinate). `ahn_forward_gd` uses `dot_transpose_apply` and
-`StageQPoint.dot_sum_range`. `(i < N)%nat` needs
+`dot_sum_range`; both sum lemmas are `LinearAlgebra/VectorRangeSum`'s. `(i < N)%nat` needs
 `Spaces.Nat.Core`.
 
 **Checked against.** Ahn et al., arXiv 2306.00297v2, pp. 3–5 and 33–34,

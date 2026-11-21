@@ -52,7 +52,9 @@ From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRing
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import EuclideanNorm.
+From Quince.LinearAlgebra Require Import VectorRangeSum.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Optimization Require Import GradientDescent.
 From Quince.Analysis Require Import IteratedLog IteratedLogStep IteratedLogError.
@@ -70,14 +72,6 @@ Section VecSum.
 
   Local Notation vec := (fvec (R := R) d).
   Local Notation nrm := (inner_norm (V := vec) dot).
-
-  Lemma vec_sum_range_at (f : nat -> vec) (n : nat) (j : Fin d)
-    : sum_range f n j = sum_range (fun m => f m j) n.
-  Proof.
-    induction n as [|n IH]; [reflexivity|].
-    change (sum_range f n j + f n j = sum_range (fun m => f m j) n + f n j).
-    rewrite IH. reflexivity.
-  Qed.
 
   (** The triangle inequality over [Σ_{m<n}]. *)
   Lemma nrm_sum_range `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> vec) (n : nat)

@@ -43,8 +43,11 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum FinBlocks CRingTactic.
 From Quince.Reals Require Import Axioms Laws.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
-From Quince.LinearAlgebra Require Import DotProduct BlockVector.
-From Quince.DeepLearning Require Import LinearAttention InContextGD StageQPoint.
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import BlockVector.
+From Quince.LinearAlgebra Require Import VectorRangeSum.
+From Quince.DeepLearning Require Import LinearAttention.
+From Quince.DeepLearning Require Import InContextGD.
 
 Local Open Scope hierarchy_scope.
 
@@ -104,14 +107,6 @@ Section InContextPreconditioned.
     - reflexivity.
   Qed.
 
-  (** A sum of vectors, read at one coordinate. *)
-  Lemma sum_range_at {n : nat} (f : nat -> fvec (R := R) n) (N : nat) (t : Fin.Fin n)
-    : sum_range f N t = sum_range (fun i => f i t) N.
-  Proof.
-    induction N as [|N IH]; [reflexivity|].
-    exact (ap (fun r => r + f N t) IH).
-  Qed.
-
   Lemma ahn_value_apply (x : fvec (R := R) dx) (c : R)
     : matrix_apply (block 0 0 0 (identity_matrix 1)) (ahn_token x c)
       = fin_app dx 1 0 (fun _ => c).
@@ -149,7 +144,7 @@ Section InContextPreconditioned.
     - change (cz + / INR N * lin_attn (fun i => ahn_token (x i) (c i)) (fun i _ => c i) N
                                 (- fin_app dx 1 (matrix_apply A xz) 0) t
               = cz - / INR N * sum_range (fun i => c i * dot (x i) (matrix_apply A xz)) N).
-      unfold lin_attn. rewrite sum_range_at.
+      unfold lin_attn. rewrite vec_sum_range_at.
       assert (e : sum_range (fun i => scalar (dot (ahn_token (x i) (c i))
                                                 (- fin_app dx 1 (matrix_apply A xz) 0))
                                             (fun _ : Fin.Fin 1 => c i) t) N

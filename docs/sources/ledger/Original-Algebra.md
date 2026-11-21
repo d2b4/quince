@@ -163,6 +163,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/Symmetric.v` |
 | `theories/LinearAlgebra/SymmetricIdempotent.v` |
 | `theories/LinearAlgebra/TraceBounds.v` |
+| `theories/LinearAlgebra/VectorRangeSum.v` |
 | `theories/LinearAlgebra/VectorSpace.v` |
 | `theories/Tensor/AffineLayer.v` |
 | `theories/Tensor/Alternating.v` |

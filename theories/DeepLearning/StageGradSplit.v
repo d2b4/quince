@@ -50,6 +50,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import VectorRangeSum.
 From Quince.Analysis Require Import IteratedLog IteratedLogRecip.
 From Quince.Optimization Require Import GradientDescent.
 From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStages

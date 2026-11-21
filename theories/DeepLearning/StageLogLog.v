@@ -47,7 +47,9 @@ From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRing
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import EuclideanNorm.
+From Quince.LinearAlgebra Require Import VectorRangeSum.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Exp Ln IteratedLog.
 From Quince.Optimization Require Import Smooth GradientDescent.
