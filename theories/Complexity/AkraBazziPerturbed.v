@@ -53,8 +53,11 @@ From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral.
-From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma LeightonLemma2
-  AkraBazziPerturbedSteps AkraBazzi.
+From Quince.Complexity Require Import Asymptotic.
+From Quince.Complexity Require Import AkraBazziExponent.
+From Quince.Complexity Require Import LeightonLemma.
+From Quince.Complexity Require Import AkraBazziPerturbedSteps.
+From Quince.Complexity Require Import AkraBazzi.
 
 Local Open Scope hierarchy_scope.
 

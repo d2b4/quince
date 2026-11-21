@@ -32,7 +32,12 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Combinatorics Require Import NatDivModLaws.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Positivity.
+From Quince.Reals Require Import Derived.
+From Quince.Reals Require Import Inequalities.
+From Quince.Reals Require Import Abs.
+From Quince.Reals Require Import MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Topology Require Import FilterConstructions.

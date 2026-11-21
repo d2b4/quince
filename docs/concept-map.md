@@ -154,19 +154,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S18-11: imports nothing in the file uses, in five Complexity files.**
-- `Complexity/AkraBazziTheorem1`, `MasterTheorem`, `MasterCase1` and
-  `MasterCase2` import `Reals/Order`, and `Complexity/AkraBazziPerturbed`
-  imports `Complexity/LeightonLemma2`; no `.glob` of theirs references a
-  declaration of the module, and neither module declares an instance,
-  notation, hint or tactic. Scratch copies of `AkraBazziTheorem1`,
-  `MasterTheorem` and `AkraBazziPerturbed` without the import compile.
-- No file imports the five, so the fix rebuilds only them.
-- *Fix:* drop `Order` from the four `From Quince.Reals Require Import`
-  lines and `LeightonLemma2` from `AkraBazziPerturbed`'s Complexity
-  line, writing each changed import line one module per line; build the
-  five files and the library.
-
 **S18-12: the Cook–Levin row blocked twice in the backlog.**
 - `docs/process/backlog.md` has the lines of 2026-11-17 and 2026-11-19
   for section 18's Cook–Levin row, both saying it needs a Turing

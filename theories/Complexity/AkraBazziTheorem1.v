@@ -38,7 +38,10 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations RangeSum CFieldTactic.
-From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
+From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Positivity.
+From Quince.Reals Require Import Derived.
+From Quince.Reals Require Import Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral.
 From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma AkraBazzi
