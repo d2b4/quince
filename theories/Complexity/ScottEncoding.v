@@ -4,8 +4,8 @@
     abstraction, the encodings are injective (their trees read back),
     and the size of an encoded string is between its length and nine
     times its length plus four, so a polynomial bound in one is one in
-    the other. Under Funext, substitution commutes with application
-    and leaves the encodings and weakened closed terms unchanged.
+    the other. Under Funext, substitution leaves the encodings and
+    weakened closed terms unchanged.
 
     Original, following Gäher and Kunze, "Mechanising complexity theory:
     the Cook-Levin theorem in Coq", ITP 2021, p. 5: first-order
@@ -165,15 +165,6 @@ Example lam_tree_wk0_id : lam_tree (wk0 (n := 2) lam_id) = lt_abs (lt_var 0) := 
 Section Subst.
 
   Context `{Funext}.
-
-  (** Substitution commutes with application. With abstraction it does
-      so by computation. *)
-  Lemma subst_lam_app {m n : nat} (s t : Ter m) (σ : Fin m -> Ter n)
-    : subst (lam_app s t) σ = lam_app (subst s σ) (subst t σ).
-  Proof.
-    refine (ap (top (Sg := lam_sig) true) (path_forall _ _ _)).
-    intros [[[] | []] | []]; reflexivity.
-  Qed.
 
   Lemma subst_enc_bool_at {m n : nat} (b : Bool) (σ : Fin m -> Ter n)
     : subst (enc_bool_at b) σ = enc_bool_at b.

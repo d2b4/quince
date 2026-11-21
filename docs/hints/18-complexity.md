@@ -1520,7 +1520,8 @@ Under `nat_scope`, `A + B` and `A * B` between types need `%type`.
 encodings at every scope, `enc_bool_at` and `enc_list_at`; their
 trees, decoding and injectivity; the size bounds
 `length x <= tsize (enc_list x) <= 9 * length x + 4`; under Funext,
-`subst_lam_app`, `subst_enc_list_at` and `subst_wk0`) and
+`subst_lam_app` (since moved to `TypeTheory/Substitution`),
+`subst_enc_list_at` and `subst_wk0`) and
 `Complexity/LComputable` (`IsLComputableIn` with the program an
 abstraction `λ s`, so composition is a run inside an argument and needs
 no decomposition of a run; `lcomputable_id`, `lcomputable_mono`,

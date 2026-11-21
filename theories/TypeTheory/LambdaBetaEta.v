@@ -36,12 +36,6 @@ From Quince.TypeTheory Require Import Binding Substitution SyntaxMonad SyntaxCon
 
 (** * 1. Application and abstraction under substitution *)
 
-Lemma subst_lam_app_tm `{Funext} {m n : nat} (s t : Tm lam_sig m) (σ : Fin m -> Tm lam_sig n)
-  : subst (lam_app s t) σ = lam_app (subst s σ) (subst t σ).
-Proof.
-  unfold lam_app. cbn. apply ap. apply path_forall. intros [i | i]; reflexivity.
-Qed.
-
 (** Under [λ] the substitution is lifted past the bound variable. *)
 Example subst_lam_abs {m n : nat} (b : Tm lam_sig (S m)) (σ : Fin m -> Tm lam_sig n)
   : subst (lam_abs b) σ = lam_abs (subst b (lift_sub 1 σ))
@@ -81,13 +75,13 @@ Section Stable.
     (σ : Fin m -> Tm lam_sig n)
     : (subst (lam_app (lam_abs b) a) σ = lam_app (lam_abs (subst b (lift_sub 1 σ))) (subst a σ))
       * (subst (inst b a) σ = inst (subst b (lift_sub 1 σ)) (subst a σ)).
-  Proof. exact (subst_lam_app_tm _ _ σ, subst_inst b a σ). Qed.
+  Proof. exact (subst_lam_app _ _ σ, subst_inst b a σ). Qed.
 
   Lemma subst_eta_redex {m n : nat} (c : Tm lam_sig m) (σ : Fin m -> Tm lam_sig n)
     : subst (lam_abs (lam_app (rename c fin_incl) (tvar var0))) σ
       = lam_abs (lam_app (rename (subst c σ) fin_incl) (tvar var0)).
   Proof.
-    refine (ap lam_abs (subst_lam_app_tm (m := S m) _ _ (lift_sub 1 σ) @ _)).
+    refine (ap lam_abs (subst_lam_app (m := S m) _ _ (lift_sub 1 σ) @ _)).
     apply (ap (fun u => lam_app u _)).
     exact (subst_rename c fin_incl _ @ (rename_subst c σ fin_incl)^).
   Qed.

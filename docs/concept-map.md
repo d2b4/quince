@@ -129,16 +129,3 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
-
-**S17-18: `subst (lam_app s t) σ` stated in two sections.**
-- `Complexity/ScottEncoding.subst_lam_app` and
-  `TypeTheory/LambdaBetaEta.subst_lam_app_tm` state the same equation
-  for the λ-signature of `TypeTheory/Binding`; `Complexity/` may import
-  `TypeTheory/`, not the reverse.
-- `subst_lam_app` is used on about twenty lines of `Complexity/`
-  (`ScottEncoding`, `NPHardness`, `LComputable`, `ComplexityClasses`),
-  the other twice in `LambdaBetaEta`.
-- *Fix:* move `subst_lam_app` into `TypeTheory/Substitution`, the first
-  file with both `subst` and `lam_app`, under `Funext` as now; delete
-  both copies and rename the two uses in `LambdaBetaEta`. Three files
-  change, and `Substitution` has 350 importers, so build the library.

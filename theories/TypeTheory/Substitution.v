@@ -15,7 +15,8 @@
     fusion lemmas, renaming or substituting after renaming or
     substituting, are proved once for every signature; each lifts to
     binders by induction on their number. Instantiating the innermost
-    variable, as a β-step does, commutes with substitution.
+    variable, as a β-step does, commutes with substitution. For the
+    λ-calculus, substitution commutes with application.
 
     Original, following Altenkirch, Chapman and Uustalu, "Monads need
     not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Definition
@@ -27,6 +28,7 @@
     2. Fusion with renaming
     3. The relative monad laws
     4. Instantiation
+    5. Application in the λ-calculus
 
     Layer: TypeTheory.
 
@@ -216,6 +218,16 @@ Section Substitution.
 End Substitution.
 
 Arguments subst {Sg m} t {n} σ.
+
+(** * 5. Application in the λ-calculus *)
+
+(** Substitution commutes with application. With abstraction it does
+    so by computation. *)
+Lemma subst_lam_app `{Funext} {m n : nat} (s t : Tm lam_sig m) (σ : Fin m -> Tm lam_sig n)
+  : subst (lam_app s t) σ = lam_app (subst s σ) (subst t σ).
+Proof.
+  unfold lam_app. cbn. apply ap. apply path_forall. intros [i | i]; reflexivity.
+Qed.
 
 (** [(x x)[λy. y]] is [(λy. y) (λy. y)]. *)
 Example inst_self_apply
