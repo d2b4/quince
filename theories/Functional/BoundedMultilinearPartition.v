@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets List Update Operations Notations Ring CRingTactic
   OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Combinatorics Require Import ListNoDup SetPartition FiniteSum.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Tensor Require Import Multilinear.

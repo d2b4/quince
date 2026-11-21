@@ -37,7 +37,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations.
 From Quince.Reals Require Import Axioms Abs.
 From Quince.Algebra Require Import Module.
 From Quince.Functional Require Import Normed NormedInstances BoundedMultilinearSpace

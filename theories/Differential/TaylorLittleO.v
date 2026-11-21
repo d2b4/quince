@@ -38,9 +38,8 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Group CRingTactic
   CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Inequalities Abs Pow.
-From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import TaylorPoly.
-From Quince.Algebra Require Import Module ModuleHom Bilinear.
+From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedMultilinear
   BoundedMultilinearSpace BoundedMultilinearCurry.
 From Quince.Differential Require Import FDeriv FDerivChain MeanValueCurve MeanValueIneq TaylorCurve

@@ -18,7 +18,6 @@
     License: MIT (this repository's LICENSE). Written here. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Topology Require Import Metric CompleteMetric Contraction.
 

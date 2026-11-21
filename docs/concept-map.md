@@ -142,22 +142,3 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
-
-**S23-10: eleven imports that nothing in their file uses.**
-- In seven of the 35 files section 23's present rows gained since its
-  last review: `Topology/ContractionIter` (`Notations`),
-  `Differential/IvpTwoSided` (`Operations`, `OrderedRing`,
-  `Derivatives`, `RealMetric`), `Differential/Flow` (`RealMetric`),
-  `Differential/DerivTowerSymmetric` (`Notations`),
-  `Differential/DerivTowerOn` (`Notations`), `Differential/TaylorLittleO`
-  (`Linarith`, `Bilinear`) and `Functional/BoundedMultilinearPartition`
-  (`Reals/Order`). Each file compiles against the built tree without its
-  listed imports, its `.glob` references them only in the import
-  lines, and every declaration prints the same without them. Only
-  one-line `Require Import` commands were tested; names on a command
-  continued onto a second line were not.
-- Gains: each file imports what it uses
-  ([imports-and-layers.md](standards/imports-and-layers.md)). At most
-  three files import any of the seven, so the fix rebuilds little.
-- *Fix:* one batch: delete the eleven names from their import lines,
-  build the seven files and their importers, and run `make verify`.

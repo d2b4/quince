@@ -37,7 +37,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives ChainRule.
-From Quince.Topology Require Import RealMetric InnerNorm Hilbert.
+From Quince.Topology Require Import InnerNorm Hilbert.
 From Quince.Differential Require Import PicardMap PicardGlobal IvpTwoSided.
 
 Local Open Scope hierarchy_scope.

@@ -27,13 +27,13 @@
     License: MIT (this repository's LICENSE). Written here. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives ChainRule.
-From Quince.Topology Require Import RealMetric InnerNorm Hilbert.
+From Quince.Analysis Require Import ChainRule.
+From Quince.Topology Require Import InnerNorm Hilbert.
 From Quince.Differential Require Import PicardMap PicardBounds PicardDependence PicardGlobal.
 
 Local Open Scope hierarchy_scope.
