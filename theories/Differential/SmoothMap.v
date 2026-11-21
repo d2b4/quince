@@ -36,7 +36,7 @@ From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas.
+From Quince.Differential Require Import CkOn SmoothOn SmoothLocal ModelChart Chart Atlas.
 
 Local Open Scope hierarchy_scope.
 
@@ -83,7 +83,7 @@ Section Compose.
       `{AM : !IsSmoothAtlas Uc phi psi Vc}
       (F : M -> N) (cF : IsContinuous F) (i : I) (O : N -> HProp)
     (oO : is_open O) : IsOpenVec (Vc i ⊓ preimage (psi i) (preimage F O)).
-  Proof. exact (chart_open_image (IsChart := atlas_chart i) _ (cF O oO)). Qed.
+  Proof. exact (modelchart_open_image (IsModelChart := atlas_chart i) _ (cF O oO)). Qed.
 
   (** Near [y], read through a chart [j] of [N] at [F (ψᵢ y)]: on
       [Vcᵢ ∩ ψᵢ⁻¹ F⁻¹ Uc'ⱼ], [g ∘ F ∘ ψᵢ] is [g ∘ ψ'ⱼ] after the reading
@@ -92,7 +92,7 @@ Section Compose.
       `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N) (i : I) (j : J) {X : Type} (g : N -> X)
     (y : fvec (R := R) n) (hy : (Vc i ⊓ preimage (psi i) (preimage F (Uc' j))) y)
     : g (psi' j (phi' j (F (psi i y)))) = g (F (psi i y)).
-  Proof. exact (ap g (chart_left (IsChart := atlas_chart j) _ (snd hy))). Qed.
+  Proof. exact (ap g (modelchart_left (IsModelChart := atlas_chart j) _ (snd hy))). Qed.
 
   (** A smooth function after a smooth map is smooth. *)
   Theorem issmoothfunction_compose `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -105,12 +105,12 @@ Section Compose.
     pose proof (atlas_cover (F (psi i y))) as hj. strip_truncations. destruct hj as [j uj].
     set (W := Vc i ⊓ preimage (psi i) (preimage F (Uc' j))).
     assert (oW : IsOpenVec W)
-      by exact (smoothmap_domain_open F (fst hF) i _ (chart_open_dom (IsChart := atlas_chart j))).
+      by exact (smoothmap_domain_open F (fst hF) i _ (modelchart_open_dom (IsModelChart := atlas_chart j))).
     refine (tr (W; (oW, (u, uj), fun _ h => fst h, _))).
     refine (issmoothon_ext W _ _ (fun z hz => smoothmap_read F i j f z hz) _).
     refine (issmoothon_compose W oW (Vc' j) (atlas_open_cod Uc' phi' psi' Vc' j)
               (fun z => phi' j (F (psi i z))) (fun z => f (psi' j z)) _ (snd hF i j) (hf j)).
-    intros z hz. exact (chart_maps_to (IsChart := atlas_chart j) _ (snd hz)).
+    intros z hz. exact (modelchart_maps_to (IsModelChart := atlas_chart j) _ (snd hz)).
   Qed.
 
   Context (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) p) (psi'' : L -> fvec (R := R) p -> P)
@@ -131,9 +131,9 @@ Section Compose.
     set (A := Vc i ⊓ preimage (psi i) (preimage F (Uc' j))).
     set (D := Vc i ⊓ preimage (psi i) (preimage (fun x => G (F x)) (Uc'' k))).
     assert (oUk : is_open (Uc'' k))
-      by exact (chart_open_dom (IsChart := atlas_chart k)).
+      by exact (modelchart_open_dom (IsModelChart := atlas_chart k)).
     assert (oAj : IsOpenVec A)
-      by exact (smoothmap_domain_open F (fst hF) i _ (chart_open_dom (IsChart := atlas_chart j))).
+      by exact (smoothmap_domain_open F (fst hF) i _ (modelchart_open_dom (IsModelChart := atlas_chart j))).
     assert (oDk : IsOpenVec D)
       by exact (smoothmap_domain_open F (fst hF) i _ (fst hG _ oUk)).
     assert (oW : IsOpenVec (A ⊓ D))
@@ -143,12 +143,12 @@ Section Compose.
     refine (issmoothon_ext (A ⊓ D) _ _
               (fun z hz => smoothmap_read F i j (fun x => phi'' k (G x) l) z (fst hz)) _).
     refine (issmoothon_compose (A ⊓ D) oW (Vc' j ⊓ preimage (psi' j) (preimage G (Uc'' k)))
-              (chart_open_image (IsChart := atlas_chart j) _ (fst hG _ oUk))
+              (modelchart_open_image (IsModelChart := atlas_chart j) _ (fst hG _ oUk))
               (fun z => phi' j (F (psi i z))) (fun z => phi'' k (G (psi' j z)) l) _
               (fun l' => issmoothon_subset A (A ⊓ D) (fun _ h => fst h) _ (snd hF i j l'))
               (snd hG j k l)).
     intros z hz. split.
-    - exact (chart_maps_to (IsChart := atlas_chart j) _ (snd (fst hz))).
+    - exact (modelchart_maps_to (IsModelChart := atlas_chart j) _ (snd (fst hz))).
     - exact (transport (fun x => Uc'' k (G x)) (smoothmap_read F i j idmap z (fst hz))^
                (snd (snd hz))).
   Qed.

@@ -33,7 +33,8 @@ From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import SmoothOn SmoothLocal Forms FormSums
-  ClosedForms Chart Atlas Tangent ManifoldForm FormChart SmoothForm ChartExtDeriv ManifoldExtDeriv.
+  ClosedForms ModelChart Atlas Tangent ManifoldForm FormChart SmoothForm ChartExtDeriv
+  ManifoldExtDeriv.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -176,7 +177,7 @@ Section Closed.
   Proof.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     rewrite (mform_d_chart Uc phi psi Vc w hw hs i p u X).
-    set (y := phi i p). set (hy := chart_maps_to (IsChart := atlas_chart i) p u).
+    set (y := phi i p). set (hy := modelchart_maps_to (IsModelChart := atlas_chart i) p u).
     refine (ap10 (ext_deriv_vanish (Vc i) (oV i) (cform w i) (fun z v hz => _) _
                     (isformderivon_chart w hs i) y hy) _).
     rewrite (chart_form_on Uc phi psi Vc w i z hz v). exact (e _ _).

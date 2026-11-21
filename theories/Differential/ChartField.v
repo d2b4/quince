@@ -42,7 +42,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives PartialIncrement.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal Chart Atlas SmoothBump
+From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal ModelChart Atlas
+  SmoothBump
   ClosedBall ChartBump ChartExtend Tangent ChartDerivation TangentChart TangentBasis SmoothInv
   VectorField.
 
@@ -116,11 +117,11 @@ Section ChartField.
 
   (** The chart derivation at [ψᵢ y] is the partial at [y]. *)
   Lemma chart_derivation_read (i : I) (y : V) (vy : Vc i y) (j : Fin n) (g : smooth_function psi Vc)
-    : (chart_derivation Uc phi psi Vc i (psi i y) (chart_maps_from (IsChart := atlas_chart i) y vy) j).1 g
+    : (chart_derivation Uc phi psi Vc i (psi i y) (modelchart_maps_from (IsModelChart := atlas_chart i) y vy) j).1 g
       = chart_partial Uc phi psi Vc g i y vy j.
   Proof.
     refine (chart_partial_eq Uc phi psi Vc g i _ _ j _ _).
-    exact (transport (fun w => rpartial _ w j _) (chart_right (IsChart := atlas_chart i) y vy)^
+    exact (transport (fun w => rpartial _ w j _) (modelchart_right (IsModelChart := atlas_chart i) y vy)^
              (chart_partial_spec Uc phi psi Vc g i y vy j)).
   Qed.
 
@@ -141,19 +142,19 @@ Section ChartField.
       cring_paths. }
     pose proof (rpartial_mult _ _ y k _ _
                   (chart_partial_spec Uc phi psi Vc (chart_bump_sf i c r sB) i y vy k) hcoord) as h.
-    pose proof (chart_maps_from (IsChart := atlas_chart i) y vy) as uy.
+    pose proof (modelchart_maps_from (IsModelChart := atlas_chart i) y vy) as uy.
     refine (rpartial_local _ _ y k _ d pd _ (transport (rpartial _ y k) _ h)).
     - intros q hq. pose proof (hd q hq) as vq.
-      pose proof (chart_maps_from (IsChart := atlas_chart i) _ vq) as uq.
+      pose proof (modelchart_maps_from (IsModelChart := atlas_chart i) _ vq) as uq.
       change (chart_bump Uc phi i c r (psi i (y + q)) * ((y + q) j - c j)
               = chart_extend Uc phi i c r (fun z => z j - c j) (psi i (y + q))).
       rewrite (chart_bump_on Uc phi i c r _ uq), (chart_extend_on Uc phi i c r _ _ uq).
-      rewrite (chart_right (IsChart := atlas_chart i) _ vq). reflexivity.
+      rewrite (modelchart_right (IsModelChart := atlas_chart i) _ vq). reflexivity.
     - change (chart_partial Uc phi psi Vc (chart_bump_sf i c r sB) i y vy k * (y j - c j)
               + chart_bump Uc phi i c r (psi i y) * fbasis n j k
               = chart_partial Uc phi psi Vc (chart_bump_sf i c r sB) i y vy k * (y j - c j)
                 + ball_bump c r y * fbasis n j k).
-      rewrite (chart_bump_on Uc phi i c r _ uy), (chart_right (IsChart := atlas_chart i) y vy).
+      rewrite (chart_bump_on Uc phi i c r _ uy), (modelchart_right (IsModelChart := atlas_chart i) y vy).
       reflexivity.
   Qed.
 
@@ -161,11 +162,11 @@ Section ChartField.
   Theorem chart_field_coeff (X : vector_field psi Vc) (i : I) (c : V) (r : R)
       (sB : subset (vec_closed_ball c r) (Vc i)) (y : V) (hy : vec_open_ball c r y) (vy : Vc i y)
     (j : Fin n)
-    : tangent_space_chart Uc phi psi Vc i (psi i y) (chart_maps_from (IsChart := atlas_chart i) y vy)
+    : tangent_space_chart Uc phi psi Vc i (psi i y) (modelchart_maps_from (IsModelChart := atlas_chart i) y vy)
         (vector_field_at psi Vc X (psi i y)) j
       = chart_field X i c r sB y j.
   Proof.
-    set (u := chart_maps_from (IsChart := atlas_chart i) y vy).
+    set (u := modelchart_maps_from (IsModelChart := atlas_chart i) y vy).
     set (a := tangent_space_chart Uc phi psi Vc i (psi i y) u (vector_field_at psi Vc X (psi i y))).
     set (db := fun k => chart_partial Uc phi psi Vc (chart_bump_sf i c r sB) i y vy k).
     pose proof (vector_field_chart Uc phi psi Vc X i (psi i y) u (chart_coord Uc phi psi Vc i c r sB j))
@@ -193,7 +194,7 @@ Section ChartField.
       = sum_fin n (fun j => chart_field X i c r sB y j * chart_partial Uc phi psi Vc f i y vy j).
   Proof.
     rewrite (vector_field_chart Uc phi psi Vc X i (psi i y)
-               (chart_maps_from (IsChart := atlas_chart i) y vy) f).
+               (modelchart_maps_from (IsModelChart := atlas_chart i) y vy) f).
     apply sum_fin_ext; intro j.
     rewrite chart_derivation_read, (chart_field_coeff X i c r sB y hy vy j). reflexivity.
   Qed.

@@ -37,7 +37,7 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Topology Require Import Space Interior FilterLimit Metric RealMetric ProductTopology.
 From Quince.Analysis Require Import Sequences OpenVec OpenSubsets CylinderIntegral Sqrt.
-From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap ClosedBall.
+From Quince.Differential Require Import CkOn SmoothOn ModelChart Chart Atlas SmoothMap ClosedBall.
 
 Local Open Scope hierarchy_scope.
 
@@ -121,7 +121,7 @@ Section Atlas.
     : mcyl_phi phi i (mcyl_psi psi i z) = z.
   Proof.
     apply path_forall; intros [l | []].
-    - exact (ap10 (chart_right (IsChart := atlas_chart i) (fun q => z (inl q)) vz) l).
+    - exact (ap10 (modelchart_right (IsModelChart := atlas_chart i) (fun q => z (inl q)) vz) l).
     - reflexivity.
   Qed.
 
@@ -137,7 +137,7 @@ Section Atlas.
     pose proof (Rhalf_pos _ pr) as pd. set (d := r / 2) in *.
     set (O := Uc i ⊓ preimage (phi i) (vec_open_ball (phi i p) d)).
     assert (oO : is_open O).
-    { exact (chart_open_preimage (IsChart := atlas_chart i) _ (isopenvec_open_ball _ d)). }
+    { exact (modelchart_open_preimage (IsModelChart := atlas_chart i) _ (isopenvec_open_ball _ d)). }
     refine (tr (prod_subset O (ball Rdist t d); (open_prod_subset _ _ oO (open_ball Rdist t d), _, _))).
     - refine ((up, _), ball_center Rdist t d pd).
       change (dot (phi i p - phi i p) (phi i p - phi i p) < d * d).
@@ -162,7 +162,7 @@ Section Atlas.
   Proof.
     intros z [vz oz]. pose proof (oO _ oz) as b. strip_truncations.
     destruct b as [[[P oP] [Q oQ]] [[hp hq] s]].
-    pose proof (chart_open_image (IsChart := atlas_chart i) P oP) as oa.
+    pose proof (modelchart_open_image (IsModelChart := atlas_chart i) P oP) as oa.
     pose proof (isopenvec_meet _ _ (isopenvec_cyl_over _ oa) (isopenvec_last (n := n) Q oQ) z
                   ((vz, hp), hq)) as c.
     refine (Trunc_functor (-1) _ c). intros [r [pr h]]. refine (r; (pr, fun k hk => _)).
@@ -173,15 +173,15 @@ Section Atlas.
       `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I)
     : IsChart (mcyl_Uc Uc i) (mcyl_phi phi i) (mcyl_psi psi i) (mcyl_Vc Vc i).
   Proof.
-    snapply Build_IsChart.
+    snapply Build_IsModelChart.
     - pose proof (continuous_fst (X := M) (Y := R)) as cf.
-      exact (continuous_preimage (f := fst) _ (chart_open_dom (IsChart := atlas_chart i))).
+      exact (continuous_preimage (f := fst) _ (modelchart_open_dom (IsModelChart := atlas_chart i))).
     - exact (isopenvec_cyl_over _ (atlas_open_cod Uc phi psi Vc i)).
-    - intros [p t] u. change (Vc i (phi i p)). exact (chart_maps_to (IsChart := atlas_chart i) p u).
+    - intros [p t] u. change (Vc i (phi i p)). exact (modelchart_maps_to (IsModelChart := atlas_chart i) p u).
     - intros z v. change (Uc i (psi i (fun q => z (inl q)))).
-      exact (chart_maps_from (IsChart := atlas_chart i) _ (v : Vc i (fun q => z (inl q)))).
+      exact (modelchart_maps_from (IsModelChart := atlas_chart i) _ (v : Vc i (fun q => z (inl q)))).
     - intros [p t] u.
-      exact (path_prod' (chart_left (IsChart := atlas_chart i) p (u : Uc i p)) idpath).
+      exact (path_prod' (modelchart_left (IsModelChart := atlas_chart i) p (u : Uc i p)) idpath).
     - exact (mcyl_right i).
     - exact (mcyl_image_open i).
     - exact (mcyl_preimage_open i).

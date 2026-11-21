@@ -35,7 +35,8 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Continuity Derivatives Reciprocal.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Differential Require Import Chart Atlas SmoothBump ClosedBall ChartBump ChartExtend
+From Quince.Differential Require Import ModelChart Atlas SmoothBump ClosedBall ChartBump
+  ChartExtend
   ChartDerivation TangentChart VectorField CurveChain ChartField.
 
 Local Open Scope hierarchy_scope.
@@ -147,7 +148,7 @@ Section IntegralCurve.
     refine (transport (derivable_pt_lim _ t) _
               (derivable_pt_lim_near _ _ t _ (eq t pos) _ d)).
     - pose proof (chart_bump_pos_dom i c r _ pos) as ut.
-      unfold chart_field. rewrite (chart_left (IsChart := atlas_chart i) _ ut).
+      unfold chart_field. rewrite (modelchart_left (IsModelChart := atlas_chart i) _ ut).
       destruct (read t pos) as [e1 e2]. change (bt.1 (gam t) = ball_bump c r (phi i (gam t))) in e1.
       change (0 + ((X.1 Y).1 (gam t) * bt.1 (gam t) - Y.1 (gam t) * (X.1 bt).1 (gam t))
                   / (bt.1 (gam t) * bt.1 (gam t))

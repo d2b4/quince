@@ -103,14 +103,11 @@ reading lists of sections 22–32, with proof ideas, are under
 **One definition of a chart** (owner, 2026-11-20, evening: option
 (b)).
 
-*Goal.* Section 24's `Chart.IsChart` becomes a definition for section
-23's `Differential/ModelChart.IsModelChart` at `fvec n` (its case
-`E = fvec n` now, by `ischart_modelchart` and `modelchart_ischart`), and
-the uses of its fields are renamed in the 67 files that import `Chart`
-or `Atlas`. A mechanical change that alters only source text, by
-[entry/mechanical-change.md](process/entry/mechanical-change.md), with
-that file count as the owner's go-ahead. Restating `IsSmoothAtlas` as
-the Banach atlas (the question's option (c)) is not asked.
+*What is left.* `Chart.IsChart` is a definition for `IsModelChart` at
+`open_fvec n`, and every use of its fields is renamed. The one-off
+`scripts/chart_fields.py` is deleted by the change's last batch
+([entry/mechanical-change.md](process/entry/mechanical-change.md), "The
+rule"), which also fixes any use a reader finds the rename got wrong.
 
 ## Known defects, in the order the process takes them
 

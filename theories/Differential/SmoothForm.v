@@ -37,7 +37,8 @@ From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Tensor Require Import Multilinear Alternating MultilinearExpand Wedge.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothSum Forms Pullback Chart
+From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothSum Forms Pullback
+  ModelChart
   Atlas SmoothMap ChartDerivation ChartJacobian ManifoldForm ManifoldFormPullback FormChart.
 
 Local Open Scope hierarchy_scope.
@@ -277,10 +278,10 @@ Section SmoothForm.
       = sum_fin n (fun j => v fin_zero j * (chart_gradient Uc phi psi Vc) f i j y).
   Proof.
     pose proof (chart_form_differential Uc phi psi Vc f i (psi i y)
-                  (chart_maps_from (IsChart := atlas_chart i) y hy) v) as h.
-    revert h. generalize (chart_maps_to (IsChart := atlas_chart i) (psi i y)
-                            (chart_maps_from (IsChart := atlas_chart i) y hy)).
-    rewrite (chart_right (IsChart := atlas_chart i) y hy). intros hz h.
+                  (modelchart_maps_from (IsModelChart := atlas_chart i) y hy) v) as h.
+    revert h. generalize (modelchart_maps_to (IsModelChart := atlas_chart i) (psi i y)
+                            (modelchart_maps_from (IsModelChart := atlas_chart i) y hy)).
+    rewrite (modelchart_right (IsModelChart := atlas_chart i) y hy). intros hz h.
     rewrite h. apply ap. apply path_forall. intro j.
     rewrite (chart_gradient_on Uc phi psi Vc f i j y hz). reflexivity.
   Qed.

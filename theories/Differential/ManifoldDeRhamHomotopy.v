@@ -29,7 +29,7 @@ From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import CylinderIntegral.
-From Quince.Differential Require Import Forms Pullback ClosedForms Chart Atlas SmoothMap
+From Quince.Differential Require Import Forms Pullback ClosedForms ModelChart Atlas SmoothMap
   ChartJacobian ManifoldForm ManifoldFormPullback FormChart ManifoldExtDeriv ManifoldClosedForms
   ManifoldDeRham ManifoldDeRhamPullback CylinderOp CylinderExact CylinderAtlas CylinderField
   ManifoldCylinderOp.
@@ -68,7 +68,7 @@ Section Exact.
     : chart_form Uc phi psi Vc (pb e w) i y v
       = pullback (fun x => cyl_point x e) (fun _ => cyl_jacobian) (cformX w i) y v.
   Proof.
-    assert (hu : Uc i (psi i y)) by exact (chart_maps_from (IsChart := atlas_chart i) y hy).
+    assert (hu : Uc i (psi i y)) by exact (modelchart_maps_from (IsModelChart := atlas_chart i) y hy).
     assert (hd : read_dom psi Vc UcX (ins e) i i y) by exact (hy, hu).
     refine (chart_form_pullback Uc phi psi Vc UcX phiX psiX VcX (ins e) (hins e) w i i y hd v @ _).
     unfold pullback.
@@ -91,7 +91,7 @@ Section Exact.
     destruct k as [| k].
     - intros p v. pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
       rewrite (mform_chart_read Uc phi psi Vc _ i p u v).
-      pose proof (chart_maps_to (IsChart := atlas_chart i) p u) as hy.
+      pose proof (modelchart_maps_to (IsModelChart := atlas_chart i) p u) as hy.
       rewrite (chart_form_sub Uc phi psi Vc _ _ i _ hy _),
         (chart_form_ins w 1 i _ hy), (chart_form_ins w 0 i _ hy).
       exact (ap10 (cylinder_exact (Vc i) (oV i) _ (hE i) (hC i) (phi i p) hy) _).

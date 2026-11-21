@@ -29,7 +29,7 @@ From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FiniteT
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec OpenSubsets.
-From Quince.Differential Require Import CkOn FormSums Chart Atlas SmoothMap Tangent
+From Quince.Differential Require Import CkOn FormSums ModelChart Atlas SmoothMap Tangent
   ChartDerivation TangentMap TangentBasis.
 
 Local Open Scope hierarchy_scope.
@@ -85,21 +85,21 @@ Section ChartJacobian.
       (hF : IsSmoothMap psi Vc Uc' phi' F) (i : I) (j : J) : IsOpenVec (read_dom i j).
   Proof.
     exact (smoothmap_domain_open Uc phi psi Vc F (fst hF) i (Uc' j)
-             (chart_open_dom (IsChart := atlas_chart j))).
+             (modelchart_open_dom (IsModelChart := atlas_chart j))).
   Qed.
 
   Lemma read_map_into `{lem : ExcludedMiddle} `{ua : Univalence}
       `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
       (i : I) (j : J) : MapsInto (read_dom i j) (Vc' j) (read_map i j).
-  Proof. intros y hy. exact (chart_maps_to (IsChart := atlas_chart j) _ (snd hy)). Qed.
+  Proof. intros y hy. exact (modelchart_maps_to (IsModelChart := atlas_chart j) _ (snd hy)). Qed.
 
   (** The point of [p] lies in the domain of the reading. *)
   Lemma read_dom_point `{lem : ExcludedMiddle} `{ua : Univalence}
       `{AM : !IsSmoothAtlas Uc phi psi Vc} (i : I) (j : J) (p : M) (u : Uc i p) (u' : Uc' j (F p))
     : read_dom i j (phi i p).
   Proof.
-    refine (chart_maps_to (IsChart := atlas_chart i) p u, _).
-    exact (transport (fun q => Uc' j (F q)) (chart_left (IsChart := atlas_chart i) p u)^ u').
+    refine (modelchart_maps_to (IsModelChart := atlas_chart i) p u, _).
+    exact (transport (fun q => Uc' j (F q)) (modelchart_left (IsModelChart := atlas_chart i) p u)^ u').
   Qed.
 
   (** The Jacobian of the reading; [0] off its domain. *)
@@ -143,14 +143,14 @@ Section ChartJacobian.
       (g : smooth_function psi' Vc') (i : I) (j : J) (p : M) (u : Uc i p)
     (u' : Uc' j (F p)) (k : Fin n)
     : chart_partial Uc phi psi Vc (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g) i (phi i p)
-        (chart_maps_to (IsChart := atlas_chart i) p u) k
+        (modelchart_maps_to (IsModelChart := atlas_chart i) p u) k
       = sum_fin m (fun l =>
           chart_partial Uc' phi' psi' Vc' g j (phi' j (F p))
-            (chart_maps_to (IsChart := atlas_chart j) (F p) u') l
+            (modelchart_maps_to (IsModelChart := atlas_chart j) (F p) u') l
           * (read_jacobian hF) i j (phi i p) l k).
   Proof.
     pose proof (read_dom_point i j p u u') as hy.
-    pose proof (chart_left (IsChart := atlas_chart i) p u) as e.
+    pose proof (modelchart_left (IsModelChart := atlas_chart i) p u) as e.
     refine (rpartial_compose_value (read_dom i j) (read_dom_open hF i j) (Vc' j)
               (atlas_open_cod Uc' phi' psi' Vc' j) (read_map i j) (fun z => g.1 (psi' j z))
               (read_map_into i j) (snd hF i j) (g.2 j) (phi i p) hy k _ _ _
@@ -176,14 +176,14 @@ Section ChartJacobian.
     apply path_tangent_space; intro g.
     change (sum_fin n (fun k => v k * chart_partial Uc phi psi Vc
                                         (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g)
-                                        i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) k)
+                                        i (phi i p) (modelchart_maps_to (IsModelChart := atlas_chart i) p u) k)
             = sum_fin m (fun l => sum_fin n (fun k => (read_jacobian hF) i j (phi i p) l k * v k)
                 * chart_partial Uc' phi' psi' Vc' g j (phi' j (F p))
-                    (chart_maps_to (IsChart := atlas_chart j) (F p) u') l)).
+                    (modelchart_maps_to (IsModelChart := atlas_chart j) (F p) u') l)).
     transitivity (sum_fin n (fun k => sum_fin m (fun l =>
                     (read_jacobian hF) i j (phi i p) l k * v k
                     * chart_partial Uc' phi' psi' Vc' g j (phi' j (F p))
-                        (chart_maps_to (IsChart := atlas_chart j) (F p) u') l))).
+                        (modelchart_maps_to (IsModelChart := atlas_chart j) (F p) u') l))).
     - apply sum_fin_ext; intro k.
       rewrite (chart_partial_after hF g i j p u u' k), sum_fin_mult_l.
       apply sum_fin_ext; intro l. cring_paths.

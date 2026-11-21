@@ -31,7 +31,7 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec.
 From Quince.Tensor Require Import IteratedPartialsOpen.
-From Quince.Differential Require Import CkOn CkOnCompose FormSums Chart Atlas Tangent.
+From Quince.Differential Require Import CkOn CkOnCompose FormSums ModelChart Atlas Tangent.
 
 Local Open Scope hierarchy_scope.
 
@@ -95,7 +95,7 @@ Section ChartDerivation.
       `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (j : Fin n)
     : tangent_space psi Vc p.
   Proof.
-    pose proof (chart_maps_to (IsChart := atlas_chart i) p u) as v.
+    pose proof (modelchart_maps_to (IsModelChart := atlas_chart i) p u) as v.
     exists (fun f => chart_partial f i (phi i p) v j). split.
     - intros f g a b hfg. apply chart_partial_eq.
       exact (derivable_pt_lim_plus _ _ _ _ _
@@ -104,7 +104,7 @@ Section ChartDerivation.
     - intros f g hfg. apply chart_partial_eq.
       pose proof (rpartial_mult _ _ _ j _ _ (chart_partial_spec f i (phi i p) v j)
                     (chart_partial_spec g i (phi i p) v j)) as h.
-      cbn beta in h. rewrite (chart_left (IsChart := atlas_chart i) p u) in h.
+      cbn beta in h. rewrite (modelchart_left (IsModelChart := atlas_chart i) p u) in h.
       refine (transport (rpartial _ _ j) _ h). cring_paths.
   Defined. (* computes: the Example chart_derivation_at *)
 
@@ -112,7 +112,7 @@ Section ChartDerivation.
       `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (j : Fin n)
     (f : smooth_function psi Vc)
     : (chart_derivation i p u j).1 f
-      = chart_partial f i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) j
+      = chart_partial f i (phi i p) (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j
     := idpath.
 
 End ChartDerivation.

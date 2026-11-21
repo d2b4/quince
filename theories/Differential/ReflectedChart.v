@@ -26,7 +26,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Differential Require Import CkOn SmoothOn Chart Atlas TransitionJacobian Orientation
+From Quince.Differential Require Import CkOn SmoothOn ModelChart Chart Atlas TransitionJacobian
+  Orientation
   ReflectCoord.
 
 Local Open Scope hierarchy_scope.
@@ -106,30 +107,30 @@ Section ReflectedAtlas.
     apply tr. exists e. exact (he, fun k hk => h _ (hb k hk)).
   Qed.
 
-  Global Instance ischart_reflected `{lem : ExcludedMiddle} `{ua : Univalence}
+  Definition ischart_reflected `{lem : ExcludedMiddle} `{ua : Univalence}
       `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s) (p : I * Bool)
     : IsChart (reflected_dom p) (reflected_phi p) (reflected_psi p) (reflected_cod p).
   Proof.
     destruct p as [i b]. pose proof (atlas_chart (Uc := Uc) (phi := phi) (psi := psi) (Vc := Vc) i) as ci.
-    snapply Build_IsChart.
-    - exact (chart_open_preimage (IsChart := ci) _ (isopenvec_sign_part hs (i, b))).
+    snapply Build_IsModelChart.
+    - exact (modelchart_open_preimage (IsModelChart := ci) _ (isopenvec_sign_part hs (i, b))).
     - exact (isopenvec_reflect_coord r b _ (isopenvec_sign_part hs (i, b))).
     - intros x [ux hx]. change (sign_part (i, b) (refl b (refl b (phi i x)))).
       rewrite (reflect_coord_reflect_coord r). exact hx.
-    - intros y hy. refine (chart_maps_from (IsChart := ci) _ (fst hy), _).
+    - intros y hy. refine (modelchart_maps_from (IsModelChart := ci) _ (fst hy), _).
       change (sign_part (i, b) (phi i (psi i (refl b y)))).
-      rewrite (chart_right (IsChart := ci) _ (fst hy)). exact hy.
+      rewrite (modelchart_right (IsModelChart := ci) _ (fst hy)). exact hy.
     - intros x [ux hx]. change (psi i (refl b (refl b (phi i x))) = x).
-      rewrite (reflect_coord_reflect_coord r). exact (chart_left (IsChart := ci) x ux).
+      rewrite (reflect_coord_reflect_coord r). exact (modelchart_left (IsModelChart := ci) x ux).
     - intros y hy. change (refl b (phi i (psi i (refl b y))) = y).
-      rewrite (chart_right (IsChart := ci) _ (fst hy)). exact (reflect_coord_reflect_coord r b y).
+      rewrite (modelchart_right (IsModelChart := ci) _ (fst hy)). exact (reflect_coord_reflect_coord r b y).
     - intros O oO.
       pose proof (isopenvec_reflect_coord r b _ (isopenvec_meet _ _ (isopenvec_sign_part hs (i, b))
-                                             (chart_open_image (IsChart := ci) O oO))) as hU.
+                                             (modelchart_open_image (IsModelChart := ci) O oO))) as hU.
       exact (isopenvec_iff _ _ (fun y hy => (fst hy, snd (snd hy)))
                (fun y hy => (fst hy, (fst (fst hy), snd hy))) hU).
     - intros W oW.
-      pose proof (chart_open_preimage (IsChart := ci) (sign_part (i, b) ⊓ preimage (refl b) W)
+      pose proof (modelchart_open_preimage (IsModelChart := ci) (sign_part (i, b) ⊓ preimage (refl b) W)
                     (isopenvec_meet _ _ (isopenvec_sign_part hs (i, b)) (isopenvec_reflect_coord r b W oW))) as ho.
       refine (transport is_open _ ho).
       apply path_forall; intro x. apply path_iff_hprop.
@@ -145,7 +146,7 @@ Section ReflectedAtlas.
   Proof.
     pose proof (atlas_cover (Uc := Uc) (phi := phi) (psi := psi) (Vc := Vc) x) as h.
     strip_truncations. destruct h as [i ux]. apply tr.
-    pose proof (chart_maps_to (IsChart := atlas_chart i) x ux) as v.
+    pose proof (modelchart_maps_to (IsModelChart := atlas_chart i) x ux) as v.
     destruct (sign_of_square _ (fst hs i _ v)) as [b e].
     exact ((i, b); (ux, (v, e))).
   Qed.

@@ -28,7 +28,7 @@ From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Analysis Require Import OpenVec.
 From Quince.Topology Require Import Space Subspace.
-From Quince.Differential Require Import Chart VecInsert VecPrepend
+From Quince.Differential Require Import ModelChart Chart VecInsert VecPrepend
   PrependAlternating HalfSpace HalfAtlas HalfBoundary.
 
 Local Open Scope hierarchy_scope.
@@ -204,7 +204,7 @@ Section Chart.
     exact (fprepend_zero_fdrop _ (fst (boundary_point_chart Uc phi psi Vc c.1 p.1 u) p.2)).
   Qed.
 
-  Global Instance ischart_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+  Definition ischart_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
       {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
       (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
       (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
@@ -212,7 +212,7 @@ Section Chart.
     : IsChart (boundary_dom Uc phi c) (boundary_phi Uc phi c) (boundary_psi Uc phi psi Vc c) (boundary_cod Uc phi Vc c).
   Proof.
     pose proof (hatlas_chart c.1) as hc.
-    snapply Build_IsChart.
+    snapply Build_IsModelChart.
     - intros p up. exact (tr (Uc c.1; (hchart_open_dom, up, fun q hq => hq))).
     - exact (isopenhalf_slice _ hchart_open_cod).
     - intros p u. change (Vc c.1 (fprepend 0 (boundary_phi Uc phi c p))).

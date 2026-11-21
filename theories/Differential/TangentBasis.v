@@ -40,7 +40,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Sequences Derivatives PartialIncrement.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas SmoothBump ClosedBall ChartBump
+From Quince.Differential Require Import CkOn CkOnCompose ModelChart Atlas SmoothBump
+  ClosedBall ChartBump
   ChartExtend Tangent ChartDerivation TangentChart.
 
 Local Open Scope hierarchy_scope.
@@ -64,7 +65,7 @@ Section TangentBasis.
     (f : smooth_function psi Vc)
     : (chart_vector i p u v).1 f
       = sum_fin n (fun j => v j * chart_partial Uc phi psi Vc f i (phi i p)
-                                    (chart_maps_to (IsChart := atlas_chart i) p u) j)
+                                    (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j)
     := idpath.
 
   Lemma chart_vector_plus `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -111,8 +112,8 @@ Section TangentBasis.
     : (chart_derivation Uc phi psi Vc i p u k).1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j)
       = ball_bump (phi i p) rho (phi i p) * fbasis n j k.
   Proof.
-    pose proof (chart_left (IsChart := atlas_chart i) p u) as lp.
-    set (vp := chart_maps_to (IsChart := atlas_chart i) p u).
+    pose proof (modelchart_left (IsModelChart := atlas_chart i) p u) as lp.
+    set (vp := modelchart_maps_to (IsModelChart := atlas_chart i) p u).
     set (c := phi i p) in *.
     set (bb := (chart_bump Uc phi i c rho; chart_bump_smooth Uc phi psi Vc i c rho sB)
                : smooth_function psi Vc).
@@ -133,11 +134,11 @@ Section TangentBasis.
         change (dot ((c + q) - c) ((c + q) - c) ≤ rho * rho). rewrite e.
         exact (Rlt_le_incl _ _ hq). }
       pose proof (sB _ bq) as vq.
-      pose proof (chart_maps_from (IsChart := atlas_chart i) _ vq) as uq.
+      pose proof (modelchart_maps_from (IsModelChart := atlas_chart i) _ vq) as uq.
       change ((chart_bump Uc phi i c rho (psi i (c + q))) * ((c + q) j - c j)
               = chart_extend Uc phi i c rho (fun y => y j - c j) (psi i (c + q))).
       rewrite (chart_bump_on Uc phi i c rho _ uq), (chart_extend_on Uc phi i c rho _ _ uq).
-      rewrite (chart_right (IsChart := atlas_chart i) _ vq). reflexivity.
+      rewrite (modelchart_right (IsModelChart := atlas_chart i) _ vq). reflexivity.
     - change (chart_partial Uc phi psi Vc bb i c vp k * (c j - c j)
               + chart_bump Uc phi i c rho p * fbasis n j k = ball_bump c rho c * fbasis n j k).
       rewrite (chart_bump_on Uc phi i c rho p u). change (phi i p) with c. cring_paths.
@@ -152,7 +153,7 @@ Section TangentBasis.
       (i : I) (p : M) (u : Uc i p) : IsEquiv (chart_vector i p u).
   Proof.
     pose proof (open_ball_inside (Vc i) (atlas_open_cod Uc phi psi Vc i) (phi i p)
-                  (chart_maps_to (IsChart := atlas_chart i) p u)) as hr.
+                  (modelchart_maps_to (IsModelChart := atlas_chart i) p u)) as hr.
     strip_truncations. destruct hr as [r [pr sV]].
     assert (prho : 0 < r / 2) by exact (Rhalf_pos _ pr).
     assert (hrho : r / 2 * (r / 2) < r * r).
@@ -173,9 +174,9 @@ Section TangentBasis.
       pose proof (derivation_chart_expand Uc phi psi Vc i p u r rho pr prho hrho sV X f) as e.
       change (sum_fin n (fun j => X.1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j) / B
                 * chart_partial Uc phi psi Vc f i (phi i p)
-                    (chart_maps_to (IsChart := atlas_chart i) p u) j) = X.1 f).
+                    (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j) = X.1 f).
       transitivity (/ B * sum_fin n (fun j => chart_partial Uc phi psi Vc f i (phi i p)
-                    (chart_maps_to (IsChart := atlas_chart i) p u) j
+                    (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j
                     * X.1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j))).
       + rewrite sum_fin_mult_l. apply sum_fin_ext; intro j. cfield_paths. repeat split; positivity.
       + refine (ap (fun s => / B * s) e^ @ _). change (/ B * (B * X.1 f) = X.1 f).

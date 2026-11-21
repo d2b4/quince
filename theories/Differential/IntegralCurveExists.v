@@ -39,7 +39,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Continuity Derivatives.
 From Quince.Topology Require Import Space FilterLimit InnerNorm.
-From Quince.Differential Require Import Chart Atlas ClosedBall ChartBump BumpCover VectorField
+From Quince.Differential Require Import ModelChart Chart Atlas ClosedBall ChartBump BumpCover
+  VectorField
   PicardBox PicardLocal IntervalInduction InverseFunctionRn CurveChain LipschitzC1 ChartField
   IntegralCurve.
 
@@ -56,7 +57,7 @@ Theorem ishset_atlas `{lem : ExcludedMiddle} `{ua : Univalence} {M : Type} `{Ope
 Proof.
   apply istrunc_S. intros x y.
   pose proof (atlas_cover x) as cx. strip_truncations. destruct cx as [i u].
-  pose proof (chart_left (IsChart := atlas_chart i)) as cl.
+  pose proof (modelchart_left (IsModelChart := atlas_chart i)) as cl.
   assert (key : forall (z : M) (p : x = z),
              p = (cl x u)^ @ ap (psi i) (ap (phi i) p) @ cl z (transport (Uc i) p u)).
   { intros z p. destruct p. cbn. rewrite concat_p1. exact (concat_Vp _)^. }
@@ -90,7 +91,7 @@ Section IntegralCurveExists.
                      (fun _ => chart_field Uc phi psi Vc X i (phi i q) r sB)}}}}}%type.
   Proof.
     refine (Trunc_rec _ (atlas_cover q)). intros [i u].
-    pose proof (chart_maps_to (IsChart := atlas_chart i) q u) as vc.
+    pose proof (modelchart_maps_to (IsModelChart := atlas_chart i) q u) as vc.
     refine (Trunc_rec _ (atlas_open_cod Uc phi psi Vc i _ vc)). intros [r0 [pr0 hr0]].
     destruct (small_radius r0 pr0) as [r [pr rr]].
     assert (sB : subset (vec_closed_ball (phi i q) r) (Vc i)).
@@ -118,7 +119,7 @@ Section IntegralCurveExists.
               (picard_lindelof_local _ oU _ cf lf 0 (phi i p) (ball_region_center _ d 0 pd))).
     intros [T0 [Y [[pT [Y0 dY]] gY]]].
     refine (T0; ((fun s => psi i (Y s)); (pT, _, _))).
-    - cbn beta. rewrite Y0. exact (chart_left (IsChart := atlas_chart i) p u).
+    - cbn beta. rewrite Y0. exact (modelchart_left (IsModelChart := atlas_chart i) p u).
     - refine (integral_curve_of_chart Uc phi psi Vc X i (phi i p) r sB (- T0) T0 Y
                 (fun t t1 t2 => sW _ (gY t ltac:(linarith) ltac:(linarith))) _).
       intros t j t1 t2. exact (dY t j ltac:(linarith) ltac:(linarith)).
@@ -197,7 +198,7 @@ Section IntegralCurveExists.
       as ew.
     destruct (inI w ltac:(linarith) ltac:(linarith)) as [q1 q2].
     destruct (hk1 w q1) as [[[_ _] p1] _]. destruct (hk2 w q2) as [[[_ _] p2] _].
-    exact (chart_phi_inj (Uc i) (phi i) (psi i) (Vc i) (IsChart0 := atlas_chart i) _ _
+    exact (chart_phi_inj (Uc i) (phi i) (psi i) (Vc i) (c := atlas_chart i) _ _
              (chart_bump_pos_dom Uc phi i c r _ p1) (chart_bump_pos_dom Uc phi i c r _ p2) ew).
   Qed.
 

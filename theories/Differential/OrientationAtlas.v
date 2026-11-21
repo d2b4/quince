@@ -34,7 +34,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
 From Quince.Topology Require Import Space.
-From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap ChartJacobian
+From Quince.Differential Require Import CkOn SmoothOn ModelChart Chart Atlas SmoothMap ChartJacobian
   TransitionJacobian Orientation ReflectCoord ReflectedChart.
 
 Local Open Scope hierarchy_scope.
@@ -121,14 +121,14 @@ Section OrientationAtlas.
   Local Lemma reflected_dom_isopen `{lem : ExcludedMiddle} `{ua : Univalence}
       `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
       (q : I * Bool) : is_open (rU q).
-  Proof. exact (chart_open_dom (IsChart := (ischart_reflected Uc phi psi Vc s r hs) q)). Qed.
+  Proof. exact (modelchart_open_dom (IsModelChart := (ischart_reflected Uc phi psi Vc s r hs) q)). Qed.
 
   Theorem issmoothmap_reflected_to `{lem : ExcludedMiddle} `{ua : Univalence}
       `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
       : IsSmoothMap psi Vc rU rP idmap.
   Proof.
     refine (fun V oV => oV, fun i q a => _).
-    pose proof (chart_open_image (IsChart := atlas_chart i) _ (reflected_dom_isopen hs q)) as oU.
+    pose proof (modelchart_open_image (IsModelChart := atlas_chart i) _ (reflected_dom_isopen hs q)) as oU.
     exact (issmoothon_mult _ oU _ _ (issmoothon_const _ oU (fl (snd q) a))
              (issmoothon_subset _ _ (fun y hy => (fst hy, fst (snd hy))) _ (atlas_smooth i (fst q) a))).
   Qed.
@@ -138,8 +138,8 @@ Section OrientationAtlas.
       : IsSmoothMap rG rV Uc phi idmap.
   Proof.
     refine (fun V oV => oV, fun p j a => _).
-    pose proof (chart_open_image (IsChart := (ischart_reflected Uc phi psi Vc s r hs) p) _
-                  (chart_open_dom (IsChart := atlas_chart j))) as oU.
+    pose proof (modelchart_open_image (IsModelChart := (ischart_reflected Uc phi psi Vc s r hs) p) _
+                  (modelchart_open_dom (IsModelChart := atlas_chart j))) as oU.
     exact ((reflected_read_smooth Uc phi psi Vc r) p j a _ oU (fun y hy => (fst (fst hy), snd hy))).
   Qed.
 

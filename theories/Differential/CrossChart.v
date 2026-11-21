@@ -31,7 +31,8 @@ From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenSubsets.
 From Quince.Tensor Require Import Multilinear Alternating AlternatingDet.
 From Quince.Measure Require Import Borel MeasurableReal IndicatorReal
   Integrable VecSigma LebesgueVec.
-From Quince.Differential Require Import CkOn CkOnCompose Forms Pullback Chart Atlas SmoothMap
+From Quince.Differential Require Import CkOn CkOnCompose Forms Pullback ModelChart Atlas
+  SmoothMap
   ChartJacobian ManifoldForm ManifoldFormPullback FormChart SmoothForm Orientation
   C1Diffeo DiffeoIntegral ChartIntegral.
 
@@ -54,7 +55,7 @@ Section Inverse.
       (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
     : G (psi' j (read_map psi phi' F i j y)) = psi i y.
   Proof.
-    unfold read_map. rewrite (chart_left (IsChart := atlas_chart j) _ (snd hy)). exact (hGF _).
+    unfold read_map. rewrite (modelchart_left (IsModelChart := atlas_chart j) _ (snd hy)). exact (hGF _).
   Qed.
 
   Lemma cross_map_inv `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -63,7 +64,7 @@ Section Inverse.
     : read_map psi' phi G j i (read_map psi phi' F i j y) = y.
   Proof.
     unfold read_map at 1. rewrite (cross_back i j y hy).
-    exact (chart_right (IsChart := atlas_chart i) y (fst hy)).
+    exact (modelchart_right (IsModelChart := atlas_chart i) y (fst hy)).
   Qed.
 
   Lemma cross_dom_swap `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -73,7 +74,7 @@ Section Inverse.
   Proof.
     refine (read_map_into psi Vc Uc' phi' psi' Vc' F i j y hy, _).
     change (Uc i (G (psi' j (read_map psi phi' F i j y)))).
-    rewrite (cross_back i j y hy). exact (chart_maps_from (IsChart := atlas_chart i) y (fst hy)).
+    rewrite (cross_back i j y hy). exact (modelchart_maps_from (IsModelChart := atlas_chart i) y (fst hy)).
   Qed.
 
 End Inverse.

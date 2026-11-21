@@ -36,7 +36,7 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Tensor Require Import Multilinear Alternating.
-From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ChartDerivation
+From Quince.Differential Require Import ModelChart Atlas SmoothMap Tangent ChartDerivation
   TangentBasis ChartJacobian ManifoldForm ManifoldFormPullback Forms Pullback.
 
 Local Open Scope hierarchy_scope.
@@ -55,7 +55,7 @@ Section FormChart.
       `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k) (i : I) : form n k
     := fun y v => match LEM (Vc i y) _ with
        | inl hy => w (psi i y) (fun a => chart_vector Uc phi psi Vc i (psi i y)
-                                           (chart_maps_from (IsChart := atlas_chart i) y hy) (v a))
+                                           (modelchart_maps_from (IsModelChart := atlas_chart i) y hy) (v a))
        | inr _ => 0
        end.
 
@@ -65,7 +65,7 @@ Section FormChart.
     (hy : Vc i y) (v : Fin k -> fvec (R := R) n)
     : chart_form w i y v
       = w (psi i y) (fun a => chart_vector Uc phi psi Vc i (psi i y)
-                                (chart_maps_from (IsChart := atlas_chart i) y hy) (v a)).
+                                (modelchart_maps_from (IsModelChart := atlas_chart i) y hy) (v a)).
   Proof.
     unfold chart_form. destruct (LEM (Vc i y) _) as [hy' | ny]; [|destruct (ny hy)].
     rewrite (path_ishprop hy' hy). reflexivity.
@@ -86,10 +86,10 @@ Section FormChart.
     (v : Fin k -> fvec (R := R) n)
     : chart_form w i (phi i p) v = w p (fun a => chart_vector Uc phi psi Vc i p u (v a)).
   Proof.
-    rewrite (chart_form_on w i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) v).
-    generalize (chart_maps_from (IsChart := atlas_chart i) (phi i p)
-                  (chart_maps_to (IsChart := atlas_chart i) p u)).
-    generalize (chart_left (IsChart := atlas_chart i) p u).
+    rewrite (chart_form_on w i (phi i p) (modelchart_maps_to (IsModelChart := atlas_chart i) p u) v).
+    generalize (modelchart_maps_from (IsModelChart := atlas_chart i) (phi i p)
+                  (modelchart_maps_to (IsModelChart := atlas_chart i) p u)).
+    generalize (modelchart_left (IsModelChart := atlas_chart i) p u).
     generalize (psi i (phi i p)). intros q e. destruct e. intro u'.
     rewrite (path_ishprop u' u). reflexivity.
   Qed.
@@ -102,7 +102,7 @@ Section FormChart.
     : chart_form (mform_differential psi Vc f) i (phi i p) v
       = sum_fin n (fun j => v fin_zero j
           * chart_partial Uc phi psi Vc f i (phi i p)
-              (chart_maps_to (IsChart := atlas_chart i) p u) j).
+              (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j).
   Proof. exact (chart_form_point _ i p u v). Qed.
 
   (** * 2. A form on the chart's image *)
@@ -113,7 +113,7 @@ Section FormChart.
     (i : I) : IsFormOn (Vc i) (chart_form w i).
   Proof.
     intros y hy.
-    set (u := chart_maps_from (IsChart := atlas_chart i) y hy).
+    set (u := modelchart_maps_from (IsModelChart := atlas_chart i) y hy).
     set (cv := chart_vector Uc phi psi Vc i (psi i y) u).
     destruct (hw (psi i y)) as [mw aw].
     assert (e : chart_form w i y = fun v => w (psi i y) (fun a => cv (v a))).
@@ -155,13 +155,13 @@ Section Pullback.
           (chart_form Uc' phi' psi' Vc' w j) y v.
   Proof.
     destruct hy as [hy hu].
-    set (u := chart_maps_from (IsChart := atlas_chart i) y hy).
+    set (u := modelchart_maps_from (IsModelChart := atlas_chart i) y hy).
     rewrite (chart_form_on Uc phi psi Vc _ i y hy v).
     unfold pullback, read_map.
     rewrite (chart_form_point Uc' phi' psi' Vc' w j (F (psi i y)) hu).
     refine (ap (w (F (psi i y))) (path_forall _ _ _)). intro a.
     refine (tangent_map_chart_vector Uc phi psi Vc Uc' phi' psi' Vc' F hF i j (psi i y) u hu (v a) @ _).
-    rewrite (chart_right (IsChart := atlas_chart i) y hy). reflexivity.
+    rewrite (modelchart_right (IsModelChart := atlas_chart i) y hy). reflexivity.
   Qed.
 
 End Pullback.
@@ -221,7 +221,7 @@ Section Determined.
   Proof.
     pose proof (atlas_cover p) as hi. strip_truncations. destruct hi as [i u].
     rewrite (mform_chart_read a i p u), (mform_chart_read b i p u).
-    exact (h i _ (chart_maps_to (IsChart := atlas_chart i) p u) _).
+    exact (h i _ (modelchart_maps_to (IsModelChart := atlas_chart i) p u) _).
   Qed.
 
 End Determined.

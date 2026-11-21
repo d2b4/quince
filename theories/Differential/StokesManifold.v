@@ -36,7 +36,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Topology Require Import Space Subspace FilterLimit Hausdorff Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable VecSigma LebesgueVec.
-From Quince.Differential Require Import Chart Atlas Forms ManifoldForm FormChart SmoothForm Orientation
+From Quince.Differential Require Import ModelChart Atlas Forms ManifoldForm FormChart
+  SmoothForm Orientation
   ChartIntegral PartitionIntegral PartitionExists ManifoldIntegral VecPrepend DetFirstRow HalfSpace HalfAtlas
   HalfBoundary HalfOrientation HalfForm HalfBump HalfPartition HalfInterior HalfChartIntegral
   HalfPartitionIntegral HalfIntegral HalfFormDeriv HalfAtlasExtDeriv LabelSum ChartSum BoundaryChart BoundaryAtlas BoundaryOrientation
@@ -144,7 +145,7 @@ Section StokesManifold.
     strip_truncations. destruct c as [c u].
     rewrite (boundary_form_chart Uc phi psi Vc a ha c p u X),
       (boundary_form_chart Uc phi psi Vc b hb c p u X).
-    exact (e c.1 _ _ (chart_maps_to (IsChart := ischart_boundary Uc phi psi Vc c) p u)).
+    exact (e c.1 _ _ (modelchart_maps_to (IsModelChart := ischart_boundary Uc phi psi Vc c) p u)).
   Qed.
 
   (** * 2. Forms in one chart *)
@@ -240,7 +241,7 @@ Section StokesManifold.
     strip_truncations. destruct c as [c u].
     assert (z : bform w hw p v = 0).
     { exact (boundary_form_chart Uc phi psi Vc w hw c p u v
-             @ hz c.1 _ _ (chart_maps_to (IsChart := ischart_boundary Uc phi psi Vc c) p u)). }
+             @ hz c.1 _ _ (modelchart_maps_to (IsModelChart := ischart_boundary Uc phi psi Vc c) p u)). }
     rewrite z. change (0 * 0 = 0 :> R). cring_paths.
   Qed.
 

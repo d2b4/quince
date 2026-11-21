@@ -31,7 +31,8 @@ From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing
 From Quince.Tensor Require Import Multilinear Alternating WedgeOne.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Topology Require Import Space Subspace Compact FilterLimit.
-From Quince.Differential Require Import SmoothOn SmoothLocal Chart Atlas Forms Pullback VecInsert VecPrepend
+From Quince.Differential Require Import SmoothOn SmoothLocal ModelChart Atlas Forms Pullback
+  VecInsert VecPrepend
   PrependAlternating HalfSpace HalfJacobian HalfAtlas HalfBoundary HalfOrientation HalfForm
   BoundaryChart BoundaryAtlas BoundaryOrientation ChartJacobian TransitionJacobian Tangent
   TangentBasis ManifoldForm FormChart SmoothForm SmoothMap ManifoldExtDeriv ChartIntegral
@@ -190,7 +191,7 @@ Section BoundaryForm.
     rewrite (boundary_reading_transition Uc phi psi Vc w hw c d (chi c p)
                (read_dom_point bdom chi theta cod bdom idmap c d p u u')).
     unfold transition_map, read_map.
-    rewrite (chart_left (IsChart := ischart_boundary Uc phi psi Vc c) p u).
+    rewrite (modelchart_left (IsModelChart := ischart_boundary Uc phi psi Vc c) p u).
     refine (ap (boundary_reading Uc phi w d (chi d p)) (path_forall _ _ _)). intro a.
     exact (tangent_space_chart_transition bdom chi theta cod hid c d p u u' (X a))^.
   Qed.
@@ -251,8 +252,8 @@ Section BoundaryForm.
   Proof.
     pose proof (atlas_chart (IsSmoothAtlas := issmoothatlas_boundary Uc phi psi Vc) c) as hc.
     rewrite (chart_form_on bdom chi theta cod _ c t ht v).
-    rewrite (boundary_form_chart w hw c (theta c t) (chart_maps_from (IsChart := hc) t ht)).
-    unfold boundary_read. rewrite (chart_right (IsChart := hc) t ht).
+    rewrite (boundary_form_chart w hw c (theta c t) (modelchart_maps_from (IsModelChart := hc) t ht)).
+    unfold boundary_read. rewrite (modelchart_right (IsModelChart := hc) t ht).
     refine (ap (boundary_reading Uc phi w c t) (path_forall _ _ _)). intro a.
     exact (tchart_chart_vector c _ _ _ (v a)).
   Qed.
@@ -266,7 +267,7 @@ Section BoundaryForm.
     strip_truncations. destruct c as [c u].
     set (cv := tchart c p u).
     destruct (isformon_boundary_reading Uc phi psi Vc w hw c (chi c p)
-                (chart_maps_to (IsChart := ischart_boundary Uc phi psi Vc c) p u)) as [mw aw].
+                (modelchart_maps_to (IsModelChart := ischart_boundary Uc phi psi Vc c) p u)) as [mw aw].
     assert (e : boundary_form w hw p = fun X => boundary_reading Uc phi w c (chi c p) (fun a => cv (X a))).
     { apply path_forall; intro X. exact (boundary_form_chart w hw c p u X). }
     rewrite e. clear e. split.
@@ -292,7 +293,7 @@ Section BoundaryForm.
     refine (Trunc_functor (-1) _ (hs c.1 (fprepend 0 t) ht)).
     intros [W [F [[oW wt] [[_ sF] eF]]]].
     assert (oV : IsOpenVec (cod c ⊓ (fun s => W (fprepend 0 s))))
-      by exact (isopenvec_meet _ _ (chart_open_cod (IsChart := ischart_boundary Uc phi psi Vc c))
+      by exact (isopenvec_meet _ _ (modelchart_open_cod (IsModelChart := ischart_boundary Uc phi psi Vc c))
                   (isopenvec_slice W oW)).
     refine (cod c ⊓ (fun s => W (fprepend 0 s)); (oV, (ht, wt), fun s hs' => fst hs', _)).
     refine (issmoothon_ext _ (fun s => F (fprepend 0 s) (fun a => fprepend 0 (v a))) _ _ _).
@@ -331,7 +332,7 @@ Section BoundaryForm.
     rewrite (boundary_form_chart w hw c p u X).
     unfold boundary_read, boundary_reading.
     refine (hK c.1 _ _ _ _).
-    - exact (chart_maps_to (IsChart := ischart_boundary Uc phi psi Vc c) p u).
+    - exact (modelchart_maps_to (IsModelChart := ischart_boundary Uc phi psi Vc c) p u).
     - rewrite (boundary_phi_slice Uc phi psi Vc c p u).
       rewrite (hchart_left (IsHalfChart := hatlas_chart c.1) p.1 u). exact np.
   Qed.

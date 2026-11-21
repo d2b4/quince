@@ -41,7 +41,8 @@ From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Differential Require Import Chart Atlas SmoothOn SmoothBump ClosedBall ChartBump
+From Quince.Differential Require Import ModelChart Atlas SmoothOn SmoothBump ClosedBall
+  ChartBump
   ChartExtend Tangent ChartDerivation Hadamard.
 
 Local Open Scope hierarchy_scope.
@@ -103,8 +104,8 @@ Section TangentChart.
     - pose proof (chart_ball_sub Uc phi psi Vc i c rho sB z b) as uz.
       assert (wz : vec_open_ball c r (phi i z)).
       { strip_truncations. destruct b as [y [k e]]. rewrite <- e.
-        rewrite (chart_right (IsChart := atlas_chart i) y (sB y k)). exact (sBW y k). }
-      pose proof (hdec _ wz) as d. rewrite (chart_left (IsChart := atlas_chart i) z uz) in d.
+        rewrite (modelchart_right (IsModelChart := atlas_chart i) y (sB y k)). exact (sBW y k). }
+      pose proof (hdec _ wz) as d. rewrite (modelchart_left (IsModelChart := atlas_chart i) z uz) in d.
       change (phi i p) with c in d.
       assert (es : sum_fin n (fun j => chart_extend Uc phi i c rho (fun y => y j - c j) z
                                        * chart_extend Uc phi i c rho (g j) z)
@@ -128,13 +129,13 @@ Section TangentChart.
     (X : tangent_space psi Vc p) (f : smooth_function psi Vc)
     : ball_bump (phi i p) rho (phi i p) * X.1 f
       = sum_fin n (fun j => chart_partial Uc phi psi Vc f i (phi i p)
-                              (chart_maps_to (IsChart := atlas_chart i) p u) j
+                              (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j
                             * X.1 (chart_coord i (phi i p) rho
                                      (fun y k => sV y (closed_ball_sub_open_ball _ rho r hrho y k))
                                      j)).
   Proof.
-    pose proof (chart_left (IsChart := atlas_chart i) p u) as lp.
-    set (vp := chart_maps_to (IsChart := atlas_chart i) p u).
+    pose proof (modelchart_left (IsModelChart := atlas_chart i) p u) as lp.
+    set (vp := modelchart_maps_to (IsModelChart := atlas_chart i) p u).
     set (c := phi i p).
     set (sB := fun y k => sV y (closed_ball_sub_open_ball c rho r hrho y k)).
     pose proof (issmoothon_subset (Vc i) (vec_open_ball c r) sV _ (f.2 i)) as hfW.

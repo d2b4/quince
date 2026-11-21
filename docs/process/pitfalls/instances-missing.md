@@ -114,7 +114,7 @@ are in [instances-cuts.md](instances-cuts.md).
 - Class arguments left as evars or fixed wrongly, because search runs before
   unification has fixed them: goals `IsGroup ?op ?e ?inv` from `generated_rec` or a lemma
   over a group action at `subgroup_act Q act`; "Cannot infer the implicit parameter
-  IsSmoothAtlas of atlas_chart" from `chart_open_image (IsChart := atlas_chart j) _ cl`,
+  IsSmoothAtlas of atlas_chart" from `modelchart_open_image (IsModelChart := atlas_chart j) _ cl`,
   whose `_` is solved only by unfolding `closed`; a long `Unable to unify` from
   `filter_meet _ _` or `filter_imply` at a hypothesis `filter_image f F P`, whose image
   filter is taken as the class's `F`; `cring_paths` failing about unequal lists after
@@ -184,3 +184,9 @@ are in [instances-cuts.md](instances-cuts.md).
   `(IsNormed1 := hV (inr tt)) (IsNormed2 := hW) (IsNormed3 := hD)`, and
   the `IsBilinear` argument too (`Differential/FDerivMultilinear`,
   2026-11-20).
+- "Unable to satisfy the following constraints: ?IsModelChart" from
+  `modelchart_left x u` with a chart `c : IsChart Uc phi psi Vc` in context:
+  `Differential/Chart.IsChart` is a definition for `IsModelChart` at
+  `open_fvec n`, not a class, so search does not see `c`. Pass it by name,
+  `modelchart_left (IsModelChart := c) x u`; a lemma's `{c : !IsChart ...}`
+  binder is likewise given as `(c := atlas_chart i)` (2026-11-20).

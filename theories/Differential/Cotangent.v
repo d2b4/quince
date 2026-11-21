@@ -33,7 +33,7 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Differential Require Import Chart Atlas Tangent ChartDerivation TangentBasis.
+From Quince.Differential Require Import ModelChart Atlas Tangent ChartDerivation TangentBasis.
 
 Local Open Scope hierarchy_scope.
 
@@ -248,7 +248,7 @@ Section CotangentChart.
     (f : smooth_function psi Vc) (j : Fin n)
     : cotangent_space_chart i p u (differential psi Vc p f) j
       = chart_partial Uc phi psi Vc f i (phi i p)
-          (chart_maps_to (IsChart := atlas_chart i) p u) j
+          (modelchart_maps_to (IsModelChart := atlas_chart i) p u) j
     := idpath.
 
 End CotangentChart.

@@ -32,7 +32,7 @@ From Quince.Topology Require Import Space Metric InnerNorm Compact CompactBox Eu
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenVec.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal IndicatorReal Integrable VecSigma
   LebesgueVec BoxContinuous.
-From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ManifoldForm
+From Quince.Differential Require Import CkOn CkOnCompose ModelChart Chart Atlas ManifoldForm
   SmoothForm ChartIntegral.
 
 Local Open Scope hierarchy_scope.
@@ -113,12 +113,12 @@ End CompactSupport.
 
 Lemma compact_chart_image {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
   (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
-  `{!IsChart Uc phi psi Vc} (K : M -> HProp) (cK : IsCompact K) (sK : subset K Uc)
+  `{ch : !IsChart Uc phi psi Vc} (K : M -> HProp) (cK : IsCompact K) (sK : subset K Uc)
   : @IsCompact _ (open_fvec n) (subset_image phi K).
 Proof.
   intros J U oU c.
   refine (Trunc_functor (-1) _ (cK J (fun j => Uc ⊓ preimage phi (U j))
-            (fun j => chart_open_preimage _ (oU j)) _)).
+            (fun j => modelchart_open_preimage (IsModelChart := ch) _ (oU j)) _)).
   - intros [l hl]. refine (l; fun y ky => _). strip_truncations. destruct ky as [x [kx p]].
     destruct p. refine (Trunc_functor (-1) _ (hl x kx)). intros [j [ij [_ u]]]. exact (j; (ij, u)).
   - intros x kx. refine (Trunc_functor (-1) _ (c (phi x) (tr (x; (kx, idpath))))).
@@ -142,13 +142,13 @@ Section ChartTop.
   Proof.
     pose proof (atlas_chart i) as ci.
     refine (integrable_rind_compact (Vc i) _ _ (atlas_open_cod Uc phi psi Vc i)
-              (subset_image (phi i) K) (compact_chart_image _ _ _ _ K cK sK) _ _).
+              (subset_image (phi i) K) (compact_chart_image _ _ _ _ (ch := ci) K cK sK) _ _).
     - exact (isckon_continuous _ (atlas_open_cod Uc phi psi Vc i) 0 _
                (issmoothon_isckon _ _ (hs i _) 1)).
     - intros y ky. strip_truncations. destruct ky as [x [kx p]]. destruct p.
-      exact (chart_maps_to x (sK x kx)).
+      exact (modelchart_maps_to (IsModelChart := ci) x (sK x kx)).
     - intros y hy nk. refine (chart_top_out Uc phi psi Vc u K hu i y _).
-      intro k. apply nk. refine (tr (psi i y; (k, chart_right y hy))).
+      intro k. apply nk. refine (tr (psi i y; (k, modelchart_right (IsModelChart := ci) y hy))).
   Qed.
 
 End ChartTop.

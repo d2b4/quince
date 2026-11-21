@@ -28,7 +28,7 @@ From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import Determinant DetMult.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import OpenVec OpenSubsets PartialIncrement.
-From Quince.Differential Require Import CkOn FormPartials FormSums Chart
+From Quince.Differential Require Import CkOn FormPartials FormSums ModelChart
   Atlas SmoothMap ChartJacobian.
 
 Local Open Scope hierarchy_scope.
@@ -72,7 +72,7 @@ Section TransitionJacobian.
   Lemma transition_dom_self `{lem : ExcludedMiddle} `{ua : Univalence}
       `{A : !IsSmoothAtlas Uc phi psi Vc}
       (i : I) (y : fvec (R := R) n) (hy : Vc i y) : transition_dom i i y.
-  Proof. exact (hy, chart_maps_from (IsChart := atlas_chart i) y hy). Qed.
+  Proof. exact (hy, modelchart_maps_from (IsModelChart := atlas_chart i) y hy). Qed.
 
   (** A point of the overlap of [i] and [j] goes into the overlap of [j] and
       any chart containing it. *)
@@ -81,8 +81,8 @@ Section TransitionJacobian.
       (i j k : I) (y : fvec (R := R) n) (hj : transition_dom i j y)
     (hk : transition_dom i k y) : transition_dom j k (transition_map i j y).
   Proof.
-    refine (chart_maps_to (IsChart := atlas_chart j) _ (snd hj), _).
-    refine (transport (Uc k) (chart_left (IsChart := atlas_chart j) _ (snd hj))^ (snd hk)).
+    refine (modelchart_maps_to (IsModelChart := atlas_chart j) _ (snd hj), _).
+    refine (transport (Uc k) (modelchart_left (IsModelChart := atlas_chart j) _ (snd hj))^ (snd hk)).
   Qed.
 
   (** * 2. The identity and the chain rule *)
@@ -97,7 +97,7 @@ Section TransitionJacobian.
               (transition_jacobian_spec i i y (transition_dom_self i y hy) l k)
               (rpartial_coord l y k)).
     intros z hz. unfold transition_map, read_map.
-    exact (ap (fun x => x l) (chart_right (IsChart := atlas_chart i) z hz)).
+    exact (ap (fun x => x l) (modelchart_right (IsModelChart := atlas_chart i) z hz)).
   Qed.
 
   (** [Jᵢₖ y = Jⱼₖ (τᵢⱼ y) · Jᵢⱼ y]. *)
@@ -117,7 +117,7 @@ Section TransitionJacobian.
                 (transition_jacobian_spec i k y hk l c)).
       intros z hz. unfold transition_map, read_map. cbn.
       refine (ap (fun q => phi k q l) _).
-      exact (chart_left (IsChart := atlas_chart j) _ (snd (fst hz)))^. }
+      exact (modelchart_left (IsModelChart := atlas_chart j) _ (snd (fst hz)))^. }
     exact (rpartial_compose_value U oU (transition_dom j k) (transition_dom_open j k)
              (transition_map i j) (fun z => transition_map j k z l)
              (fun z hz => transition_dom_next i j k z (fst hz) (snd hz))

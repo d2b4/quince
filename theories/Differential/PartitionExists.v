@@ -28,7 +28,7 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact Interior.
 From Quince.Measure Require Import Borel MeasurableReal IndicatorReal Integrable
   IntegralLinear VecSigma LebesgueVec.
-From Quince.Differential Require Import Chart Atlas ManifoldForm
+From Quince.Differential Require Import ModelChart Atlas ManifoldForm
   BumpCover Partition LabelSum ChartIntegral CompactIntegrable ChartSum PartitionIntegral.
 
 Local Open Scope hierarchy_scope.
@@ -130,7 +130,7 @@ Section Exists.
            * (forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1))%type}.
   Proof.
     pose proof (smooth_partition_of_unity Uc phi psi Vc Uc
-                  (fun i => chart_open_dom (IsChart := atlas_chart i)) atlas_cover) as c.
+                  (fun i => modelchart_open_dom (IsModelChart := atlas_chart i)) atlas_cover) as c.
     strip_truncations. destruct c as [rho [[[_ _] hb] hr]].
     pose (Z := fun (N : nat) (y : M) => Build_HProp
                  ((forall m, (N <= m)%nat -> rho m y = 0)

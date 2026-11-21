@@ -32,7 +32,7 @@ From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import Integral CylinderIntegral.
 From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import VecInsert.
-From Quince.Differential Require Import Forms Chart Atlas Tangent TangentMap
+From Quince.Differential Require Import Forms ModelChart Atlas Tangent TangentMap
   TangentBasis ManifoldForm FormChart ManifoldExtDeriv ManifoldClosedForms
   ClosedForms VecPrepend CylinderSmooth CylinderOp CylinderAtlas CylinderField.
 
@@ -57,7 +57,7 @@ Section Readings.
     intro p.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     set (cv := tangent_space_chart Uc phi psi Vc i p u).
-    destruct (h i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u)) as [mw aw].
+    destruct (h i (phi i p) (modelchart_maps_to (IsModelChart := atlas_chart i) p u)) as [mw aw].
     set (r := chart_form Uc phi psi Vc w i (phi i p)) in *.
     assert (e : w p = fun X => r (fun a => cv (X a))).
     { apply path_forall; intro X. exact (mform_chart_read Uc phi psi Vc w i p u X). }
@@ -174,7 +174,7 @@ Section Operator.
     apply hprop_allpath. intros [r hr] [s hs]. apply path_sigma_hprop. cbn.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     pose proof (cyl_integrable (Vc i) _ (cyl_smooth_continuous (Vc i) (oV i) _ (snd (hE th hth i) (cyl_slot (comps i p u X))))
-                  (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u)) as q.
+                  (phi i p) (modelchart_maps_to (IsModelChart := atlas_chart i) p u)) as q.
     rewrite <- (mcyl_integrand_chart th i p u X) in q.
     exact (is_integral_unique _ 0 1 _ _ q hr hs).
   Qed.
@@ -188,7 +188,7 @@ Section Operator.
     destruct (cyl_op_exists (Vc i) (oV i) _ (hE th hth i)) as [kap hk].
     exists (kap (phi i p) (comps i p u X)).
     rewrite (mcyl_integrand_chart th i p u X).
-    exact (hk _ (chart_maps_to (IsChart := atlas_chart i) p u) _).
+    exact (hk _ (modelchart_maps_to (IsModelChart := atlas_chart i) p u) _).
   Qed.
 
   Definition mcyl_value `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -218,13 +218,13 @@ Section Operator.
   Proof.
     intros y hy v.
     rewrite (chart_form_on Uc phi psi Vc (mcyl_op th hth) i y hy v).
-    set (u := chart_maps_from (IsChart := atlas_chart i) y hy).
+    set (u := modelchart_maps_from (IsModelChart := atlas_chart i) y hy).
     set (X := fun a => chart_vector Uc phi psi Vc i (psi i y) u (v a)).
     pose proof (mcyl_op_spec th hth (psi i y) X) as s.
     rewrite (mcyl_integrand_chart th i (psi i y) u X) in s.
     assert (ec : (fun a => tangent_space_chart Uc phi psi Vc i (psi i y) u (X a)) = v).
     { apply path_forall; intro a. exact (eissect (chart_vector Uc phi psi Vc i (psi i y) u) (v a)). }
-    rewrite ec, (chart_right (IsChart := atlas_chart i) y hy) in s.
+    rewrite ec, (modelchart_right (IsModelChart := atlas_chart i) y hy) in s.
     exact s.
   Qed.
 

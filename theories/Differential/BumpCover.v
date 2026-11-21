@@ -39,7 +39,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenSubsets.
 From Quince.Topology Require Import Space Base FilterLimit Compact Interior RealMetric
   RealContinuous EuclideanCompact Lindelof.
-From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ChartBump ClosedBall.
+From Quince.Differential Require Import CkOn CkOnCompose ModelChart Atlas ChartBump
+  ClosedBall.
 
 Local Open Scope hierarchy_scope.
 
@@ -70,18 +71,18 @@ Section BumpCover.
   Proof.
     apply open_of_neighborhood. intros x hx.
     pose proof (atlas_cover x) as c. strip_truncations. destruct c as [i u].
-    pose proof (chart_open_cod (IsChart := atlas_chart i)) as oV.
+    pose proof (modelchart_open_cod (IsModelChart := atlas_chart i)) as oV.
     pose proof (isopenvec_preimage (Vc i) (fun t : fvec (R := R) 1 => O (t fin_last))
                   (fun y (_ : Fin 1) => f (psi i y)) oV (isopenvec_cylinder fin_last O oO)
                   (fun y vy => isckon_continuous _ oV 0 _ (issmoothon_isckon _ _ (hf i) 1) y vy))
       as oW.
     refine (tr (Uc i ⊓ preimage (phi i) (Vc i ⊓ preimage (fun y (_ : Fin 1) => f (psi i y))
                                            (fun t => O (t fin_last)));
-                (chart_open_preimage (IsChart := atlas_chart i) _ oW,
-                 (u, (chart_maps_to (IsChart := atlas_chart i) x u, _)), _))).
-    - exact (transport (fun w => O (f w)) (chart_left (IsChart := atlas_chart i) x u)^ hx).
+                (modelchart_open_preimage (IsModelChart := atlas_chart i) _ oW,
+                 (u, (modelchart_maps_to (IsModelChart := atlas_chart i) x u, _)), _))).
+    - exact (transport (fun w => O (f w)) (modelchart_left (IsModelChart := atlas_chart i) x u)^ hx).
     - intros z hz. destruct hz as [uz [_ hz]].
-      exact (transport (fun w => O (f w)) (chart_left (IsChart := atlas_chart i) z uz) hz).
+      exact (transport (fun w => O (f w)) (modelchart_left (IsModelChart := atlas_chart i) z uz) hz).
   Qed.
 
   (** * 2. Bumps in an open set *)
@@ -123,9 +124,9 @@ Section BumpCover.
     : merely {f : M -> R & (IsBumpIn psi Vc O f * (0 < f x))%type}.
   Proof.
     pose proof (atlas_cover x) as c. strip_truncations. destruct c as [i u].
-    pose proof (chart_open_image (IsChart := atlas_chart i) O oO (phi i x)
-                  (chart_maps_to (IsChart := atlas_chart i) x u,
-                   transport O (chart_left (IsChart := atlas_chart i) x u)^ hx)) as e.
+    pose proof (modelchart_open_image (IsModelChart := atlas_chart i) O oO (phi i x)
+                  (modelchart_maps_to (IsModelChart := atlas_chart i) x u,
+                   transport O (modelchart_left (IsModelChart := atlas_chart i) x u)^ hx)) as e.
     strip_truncations. destruct e as [r0 [pr0 hr0]].
     destruct (small_radius r0 pr0) as [r [pr rr]].
     assert (sB : forall y, vec_closed_ball (phi i x) r y -> (Vc i ⊓ preimage (psi i) O) y).

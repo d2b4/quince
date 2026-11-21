@@ -28,7 +28,7 @@ From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import Derivatives CylinderIntegral.
-From Quince.Differential Require Import Chart Atlas FormSums Tangent ChartDerivation
+From Quince.Differential Require Import ModelChart Atlas FormSums Tangent ChartDerivation
   TangentMap TangentBasis ChartJacobian CylinderOp CylinderAtlas.
 
 Local Open Scope hierarchy_scope.
@@ -58,7 +58,7 @@ Section Field.
     : psiX i (phiX i (p, t) + scalar s (fbasis n.+1 last)) = (p, t + s).
   Proof.
     refine (path_prod' _ _).
-    - refine (_ @ chart_left (IsChart := atlas_chart i) p u). apply ap.
+    - refine (_ @ modelchart_left (IsModelChart := atlas_chart i) p u). apply ap.
       apply path_forall; intro q.
       rewrite fbasis_cyl_last. change (phi i p q + s * 0 = phi i p q). cring_paths.
     - rewrite fbasis_cyl_last. change (t + s * 1 = t + s). cring_paths.
@@ -140,7 +140,7 @@ Section Field.
     : read_map psi phiX (ins e) i i y = cyl_point y e.
   Proof.
     change (cyl_point (phi i (psi i y)) e = cyl_point y e).
-    rewrite (chart_right (IsChart := atlas_chart i) y hy). reflexivity.
+    rewrite (modelchart_right (IsModelChart := atlas_chart i) y hy). reflexivity.
   Qed.
 
   Theorem mcyl_read_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}

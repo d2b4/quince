@@ -33,7 +33,8 @@ From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import SmoothLocal Forms FormPartials Pullback ExtDeriv
-  Chart Atlas SmoothMap Tangent ChartDerivation TangentMap TangentBasis ChartJacobian ManifoldForm
+  ModelChart Atlas SmoothMap Tangent ChartDerivation TangentMap TangentBasis ChartJacobian
+  ManifoldForm
   ManifoldFormPullback FormChart SmoothForm ChartExtDeriv.
 
 Local Open Scope hierarchy_scope.
@@ -110,7 +111,7 @@ Section ManifoldExtDeriv.
     rewrite (chart_ext_deriv_transition Uc phi psi Vc hid w hw hs i j (phi i p)
                (read_dom_point Uc phi psi Vc Uc idmap i j p u u')).
     unfold pullback, read_map.
-    rewrite (chart_left (IsChart := atlas_chart i) p u).
+    rewrite (modelchart_left (IsModelChart := atlas_chart i) p u).
     refine (ap (chart_ext_deriv Uc phi psi Vc w hs j (phi j p)) (path_forall _ _ _)). intro a.
     exact (tangent_space_chart_transition Uc phi psi Vc hid i j p u u' (X a))^.
   Qed.
@@ -197,8 +198,8 @@ Section ManifoldExtDeriv.
     : chart_form Uc phi psi Vc (mform_d Uc phi psi Vc w hw hs) i y v = chart_ext_deriv Uc phi psi Vc w hs i y v.
   Proof.
     rewrite (chart_form_on Uc phi psi Vc _ i y hy v).
-    rewrite (mform_d_chart Uc phi psi Vc w hw hs i (psi i y) (chart_maps_from (IsChart := atlas_chart i) y hy)).
-    unfold mform_d_read. rewrite (chart_right (IsChart := atlas_chart i) y hy).
+    rewrite (mform_d_chart Uc phi psi Vc w hw hs i (psi i y) (modelchart_maps_from (IsModelChart := atlas_chart i) y hy)).
+    unfold mform_d_read. rewrite (modelchart_right (IsModelChart := atlas_chart i) y hy).
     refine (ap (chart_ext_deriv Uc phi psi Vc w hs i y) (path_forall _ _ _)). intro a.
     exact (eissect (chart_vector Uc phi psi Vc i _ _) (v a)).
   Qed.
@@ -218,7 +219,7 @@ Section ManifoldExtDeriv.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     set (cv := tangent_space_chart Uc phi psi Vc i p u).
     destruct (isformon_chart_ext_deriv Uc phi psi Vc w hw hs i (phi i p)
-                (chart_maps_to (IsChart := atlas_chart i) p u)) as [mw aw].
+                (modelchart_maps_to (IsModelChart := atlas_chart i) p u)) as [mw aw].
     assert (e : mform_d Uc phi psi Vc w hw hs p
                 = fun X => chart_ext_deriv Uc phi psi Vc w hs i (phi i p) (fun a => cv (X a))).
     { apply path_forall; intro X. exact (mform_d_chart Uc phi psi Vc w hw hs i p u X). }
@@ -274,7 +275,7 @@ Section ManifoldExtDeriv.
       exact ((fun y hy => h0 y hy @ (chart_form_mform_d Uc phi psi Vc) w hw hs i y hy v, hp), hc). }
     exact (ap10 (ext_deriv_ext_deriv_on (Vc i) (atlas_open_cod Uc phi psi Vc i) _ _
                    (isformpartialson_chart_partials Uc phi psi Vc w hs i 2) _ hQ (phi i p)
-                   (chart_maps_to (IsChart := atlas_chart i) p u)) _).
+                   (modelchart_maps_to (IsModelChart := atlas_chart i) p u)) _).
   Qed.
 
   (** * 5. Functions *)

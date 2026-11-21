@@ -34,7 +34,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Subsets RangeS
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
-From Quince.Differential Require Import SmoothLocal Chart Atlas.
+From Quince.Differential Require Import SmoothLocal ModelChart Atlas.
 
 Local Open Scope hierarchy_scope.
 
@@ -87,7 +87,7 @@ Section LocalSum.
   Proof.
     intro i. apply issmoothon_local. intros y vy.
     pose proof (hf (psi i y)) as h. strip_truncations. destruct h as [O [g [[[oO hx] hg] hfg]]].
-    refine (tr (Vc i ⊓ preimage (psi i) O; (chart_open_image (IsChart := atlas_chart i) O oO,
+    refine (tr (Vc i ⊓ preimage (psi i) O; (modelchart_open_image (IsModelChart := atlas_chart i) O oO,
                                              (vy, hx), fun z hz => fst hz, _))).
     refine (issmoothon_ext _ (fun z => g (psi i z)) _ (fun z hz => (hfg _ (snd hz))^) _).
     exact (issmoothon_subset (Vc i) _ (fun z hz => fst hz) _ (hg i)).

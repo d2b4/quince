@@ -31,7 +31,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Topology Require Import Space Subspace Base FilterLimit.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas VecInsert VecPrepend
+From Quince.Differential Require Import CkOn SmoothOn SmoothLocal ModelChart Atlas VecInsert
+  VecPrepend
   HalfSpace HalfAtlas HalfBoundary BoundaryChart.
 
 Local Open Scope hierarchy_scope.
@@ -73,7 +74,7 @@ Section BoundaryAtlas.
       pose proof (ischart_boundary Uc phi psi Vc c) as hc.
       pose proof (ischart_boundary Uc phi psi Vc d) as hd.
       assert (oDm : IsOpenVec (cod c ⊓ preimage (theta c) (dom d)))
-        by exact (chart_open_image _ (chart_open_dom (IsChart := hd))).
+        by exact (modelchart_open_image (IsModelChart := hc) _ (modelchart_open_dom (IsModelChart := hd))).
       assert (oV : IsOpenVec ((cod c ⊓ preimage (theta c) (dom d))
                               ⊓ (fun s => W (fprepend 0 s))))
         by exact (isopenvec_meet _ _ oDm (isopenvec_slice W oW)).

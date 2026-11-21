@@ -37,7 +37,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import OpenVec.
 From Quince.Topology Require Import Space FilterLimit Compact Hausdorff.
-From Quince.Differential Require Import Chart Atlas SmoothOn SmoothLocal SmoothBump ClosedBall.
+From Quince.Differential Require Import ModelChart Chart Atlas SmoothOn SmoothLocal SmoothBump
+  ClosedBall.
 
 Local Open Scope hierarchy_scope.
 
@@ -56,7 +57,7 @@ Section ChartBump.
   Proof.
     intros J V oV cov.
     pose proof (cK J (fun j => Vc i ⊓ preimage (psi i) (V j))
-                  (fun j => chart_open_image (IsChart := atlas_chart i) _ (oV j))
+                  (fun j => modelchart_open_image (IsModelChart := atlas_chart i) _ (oV j))
                   (fun y k => Trunc_functor (-1) (fun jv => (jv.1; (sK y k, jv.2)))
                                 (cov (psi i y) (tr (y; (k, idpath)))))) as a.
     strip_truncations. destruct a as [l a]. refine (tr (l; _)).
@@ -87,7 +88,7 @@ Section ChartBump.
     : subset (chart_ball i c r) (Uc i).
   Proof.
     intros z hz. strip_truncations. destruct hz as [y [k p]]. destruct p.
-    exact (chart_maps_from (IsChart := atlas_chart i) y (sB y k)).
+    exact (modelchart_maps_from (IsModelChart := atlas_chart i) y (sB y k)).
   Qed.
 
   (** * 2. The bump *)
@@ -132,7 +133,7 @@ Section ChartBump.
     apply ball_bump_zero.
     destruct (Rle_lt_dec (dot (phi i z - c) (phi i z - c)) (r * r)) as [h | h];
       [|exact (Rlt_le_incl _ _ h)].
-    destruct (hz (tr (phi i z; (h, chart_left (IsChart := atlas_chart i) z u)))).
+    destruct (hz (tr (phi i z; (h, modelchart_left (IsModelChart := atlas_chart i) z u)))).
   Qed.
 
   Lemma chart_bump_pos `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -154,13 +155,13 @@ Section ChartBump.
   Proof.
     intro j. apply issmoothon_local. intros y vy.
     destruct (LEM (Uc i (psi j y)) _) as [u | nu].
-    - pose proof (chart_open_image (IsChart := atlas_chart j) _
-                    (chart_open_dom (IsChart := atlas_chart i))) as oV.
+    - pose proof (modelchart_open_image (IsModelChart := atlas_chart j) _
+                    (modelchart_open_dom (IsModelChart := atlas_chart i))) as oV.
       refine (tr (_; (oV, (vy, u), fun z hz => fst hz, _))).
       refine (issmoothon_ext _ _ _ (fun z hz => (chart_bump_on i c r _ (snd hz))^)
                 (issmoothon_compose _ oV _ isopenvec_full (fun z => phi i (psi j z))
                    (ball_bump c r) (fun _ _ => tt) (atlas_smooth j i) (ball_bump_smooth c r _))).
-    - pose proof (chart_open_image (IsChart := atlas_chart j) (complement (chart_ball i c r))
+    - pose proof (modelchart_open_image (IsModelChart := atlas_chart j) (complement (chart_ball i c r))
                     (chart_ball_closed i c r sB)) as oV.
       refine (tr (_; (oV, (vy, fun k => nu (chart_ball_sub i c r sB _ k)), fun z hz => fst hz, _))).
       exact (issmoothon_ext _ _ _ (fun z hz => (chart_bump_zero i c r _ (snd hz))^)

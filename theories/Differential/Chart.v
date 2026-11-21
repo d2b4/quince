@@ -6,9 +6,10 @@
     transition map [φⱼ ∘ ψᵢ] on [Vcᵢ ∩ ψᵢ⁻¹(Ucⱼ)], which is open
     ([chart_transition_open]); it maps into the transition domain the
     other way round ([chart_transition_into]), and the two transitions
-    are inverse ([chart_transition_inv]). A chart is a chart onto the
-    model space [Rⁿ] of Differential/ModelChart, with [IsOpenVec] as its
-    open sets ([ischart_modelchart], [modelchart_ischart]).
+    are inverse ([chart_transition_inv]). [IsChart] is defined as a
+    chart onto the model space [Rⁿ] of Differential/ModelChart, with
+    [IsOpenVec] as its open sets ([open_fvec]), so its fields are
+    [IsModelChart]'s ([ischart_modelchart], [modelchart_ischart]).
 
     Original, following Michor, *Topics in Differential Geometry* (AMS
     Graduate Studies in Mathematics 93, 2008), 1.1 (p. 1), with the
@@ -39,32 +40,34 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Charts *)
 
+(** [Rⁿ] with its open sets [IsOpenVec]. *)
+Definition open_fvec (n : nat) : Open (fvec (R := R) n) := fun U => IsOpenVec U.
+
 (** [φ] maps the open [Uc] of [M] onto the open [Vc] of [Rⁿ], with
-    inverse [ψ]; open subsets of [Uc] and of [Vc] correspond. *)
-Class IsChart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp) (phi : M -> fvec (R := R) n)
-  (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp) := {
-  chart_open_dom : is_open Uc ;
-  chart_open_cod : IsOpenVec Vc ;
-  chart_maps_to : forall x, Uc x -> Vc (phi x) ;
-  chart_maps_from : forall y, Vc y -> Uc (psi y) ;
-  chart_left : forall x, Uc x -> psi (phi x) = x ;
-  chart_right : forall y, Vc y -> phi (psi y) = y ;
-  chart_open_image : forall O, is_open O -> IsOpenVec (Vc ⊓ preimage psi O) ;
-  chart_open_preimage : forall W, IsOpenVec W -> is_open (Uc ⊓ preimage phi W) }.
+    inverse [ψ]; open subsets of [Uc] and of [Vc] correspond. It is a
+    chart onto the model space [Rⁿ] of Differential/ModelChart, with
+    the open sets [IsOpenVec], and its fields are [IsModelChart]'s
+    ([modelchart_open_dom] to [modelchart_open_preimage]). A
+    definition and no class: a chart is passed by name, as
+    [(IsModelChart := c)]. *)
+Definition IsChart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
+  (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
+  : Type
+  := IsModelChart (openE := open_fvec n) Uc phi psi Vc.
 
 Section Charts.
 
   Context {M : Type} `{Open M} {n : nat}.
 
   Lemma chart_phi_inj (Uc : M -> HProp) (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M)
-    (Vc : fvec (R := R) n -> HProp) `{!IsChart Uc phi psi Vc}
+    (Vc : fvec (R := R) n -> HProp) `{c : !IsChart Uc phi psi Vc}
     (x x' : M) (ux : Uc x) (ux' : Uc x') (p : phi x = phi x') : x = x'.
-  Proof. exact ((chart_left x ux)^ @ ap psi p @ chart_left x' ux'). Qed.
+  Proof. exact (@modelchart_phi_inj _ _ _ (open_fvec n) Uc phi psi Vc c x x' ux ux' p). Qed.
 
   Lemma chart_psi_inj (Uc : M -> HProp) (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M)
-    (Vc : fvec (R := R) n -> HProp) `{!IsChart Uc phi psi Vc}
+    (Vc : fvec (R := R) n -> HProp) `{c : !IsChart Uc phi psi Vc}
     (y y' : fvec (R := R) n) (vy : Vc y) (vy' : Vc y') (p : psi y = psi y') : y = y'.
-  Proof. exact ((chart_right y vy)^ @ ap phi p @ chart_right y' vy'). Qed.
+  Proof. exact (@modelchart_psi_inj _ _ _ (open_fvec n) Uc phi psi Vc c y y' vy vy' p). Qed.
 
   (** * 2. Transitions *)
 
@@ -74,53 +77,45 @@ Section Charts.
 
   (** The domain [Vcᵢ ∩ ψᵢ⁻¹(Ucⱼ)] of the transition [φⱼ ∘ ψᵢ] is open. *)
   Lemma chart_transition_open : IsOpenVec (Vi ⊓ preimage psii Uj).
-  Proof. exact (chart_open_image (IsChart := ci) Uj (chart_open_dom (IsChart := cj))). Qed.
+  Proof.
+    exact (modelchart_open_image (IsModelChart := ci) Uj
+             (modelchart_open_dom (IsModelChart := cj))).
+  Qed.
 
   Lemma chart_transition_into
     : MapsInto (Vi ⊓ preimage psii Uj) (Vj ⊓ preimage psij Ui) (fun y => phij (psii y)).
   Proof.
     intros y [vy uy]. split.
-    - exact (chart_maps_to (IsChart := cj) _ uy).
-    - change (Ui (psij (phij (psii y)))). rewrite (chart_left (IsChart := cj) _ uy).
-      exact (chart_maps_from (IsChart := ci) y vy).
+    - exact (modelchart_maps_to (IsModelChart := cj) _ uy).
+    - change (Ui (psij (phij (psii y)))). rewrite (modelchart_left (IsModelChart := cj) _ uy).
+      exact (modelchart_maps_from (IsModelChart := ci) y vy).
   Qed.
 
   Lemma chart_transition_inv (y : fvec (R := R) n) (hy : (Vi ⊓ preimage psii Uj) y)
     : phii (psij (phij (psii y))) = y.
   Proof.
     destruct hy as [vy uy].
-    rewrite (chart_left (IsChart := cj) (psii y) uy). exact (chart_right (IsChart := ci) y vy).
+    rewrite (modelchart_left (IsModelChart := cj) (psii y) uy).
+    exact (modelchart_right (IsModelChart := ci) y vy).
   Qed.
 
 End Charts.
 
 (** * 3. Charts onto a model space *)
 
-(** [Rⁿ] with its open sets [IsOpenVec]. *)
-Definition open_fvec (n : nat) : Open (fvec (R := R) n) := fun U => IsOpenVec U.
-
 (** A chart onto [Rⁿ] is a chart onto the model space [Rⁿ] with the open
-    sets [IsOpenVec], and conversely: the fields are the same. *)
+    sets [IsOpenVec], and conversely, by definition. *)
 Definition ischart_modelchart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
   (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
   (c : IsChart Uc phi psi Vc)
   : IsModelChart (openE := open_fvec n) Uc phi psi Vc
-  := Build_IsModelChart _ _ _ (open_fvec n) _ _ _ _
-       (chart_open_dom (IsChart := c)) (chart_open_cod (IsChart := c))
-       (chart_maps_to (IsChart := c)) (chart_maps_from (IsChart := c))
-       (chart_left (IsChart := c)) (chart_right (IsChart := c))
-       (chart_open_image (IsChart := c)) (chart_open_preimage (IsChart := c)).
+  := c.
 
 Definition modelchart_ischart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
   (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
   (c : IsModelChart (openE := open_fvec n) Uc phi psi Vc)
   : IsChart Uc phi psi Vc
-  := Build_IsChart _ _ _ _ _ _ _
-       (modelchart_open_dom (IsModelChart := c)) (modelchart_open_cod (IsModelChart := c))
-       (modelchart_maps_to (IsModelChart := c)) (modelchart_maps_from (IsModelChart := c))
-       (modelchart_left (IsModelChart := c)) (modelchart_right (IsModelChart := c))
-       (modelchart_open_image (IsModelChart := c))
-       (modelchart_open_preimage (IsModelChart := c)).
+  := c.
 
 (** * 4. Examples *)
 
@@ -130,7 +125,7 @@ Definition ischart_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : @IsChart (fvec (R := R) n) (open_fvec n) n (fun _ => Build_HProp Unit) idmap idmap
       (fun _ => Build_HProp Unit).
 Proof.
-  snapply Build_IsChart.
+  snapply Build_IsModelChart.
   - exact isopenvec_full.
   - exact isopenvec_full.
   - intros; exact tt.
@@ -143,7 +138,7 @@ Defined. (* computes: the Example ischart_id_left *)
 
 Example ischart_id_left `{lem : ExcludedMiddle} `{ua : Univalence}
     (n : nat) (x : fvec (R := R) n)
-  : @chart_left _ (open_fvec n) n _ _ _ _ (ischart_id n) x tt = idpath
+  : modelchart_left (IsModelChart := ischart_id n) x tt = idpath
   := idpath.
 
 (** Read as a chart onto a model space and back, a chart is itself, by

@@ -37,7 +37,7 @@ From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space Base.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Differential Require Import CkOn SmoothOn Chart.
+From Quince.Differential Require Import CkOn SmoothOn ModelChart Chart.
 
 Local Open Scope hierarchy_scope.
 
@@ -89,7 +89,7 @@ Section Smooth.
   Lemma atlas_open_cod `{lem : ExcludedMiddle} `{ua : Univalence}
     `{A : !IsSmoothAtlas Uc phi psi Vc}
     (i : I) : IsOpenVec (Vc i).
-  Proof. exact (chart_open_cod (IsChart := atlas_chart i)). Qed.
+  Proof. exact (modelchart_open_cod (IsModelChart := atlas_chart i)). Qed.
 
   Lemma issmoothfunction_const `{lem : ExcludedMiddle} `{ua : Univalence}
     `{A : !IsSmoothAtlas Uc phi psi Vc}
@@ -128,7 +128,7 @@ Section Smooth.
     (f : M -> R) (i j : I) (y : fvec (R := R) n)
     (hy : (Vc i ⊓ preimage (psi i) (Uc j)) y)
     : f (psi j (phi j (psi i y))) = f (psi i y).
-  Proof. exact (ap f (chart_left (IsChart := atlas_chart j) (psi i y) (snd hy))). Qed.
+  Proof. exact (ap f (modelchart_left (IsModelChart := atlas_chart j) (psi i y) (snd hy))). Qed.
 
 End Smooth.
 
