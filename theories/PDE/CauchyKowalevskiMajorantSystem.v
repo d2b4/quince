@@ -110,6 +110,24 @@ Section MajorantSystem.
     - pose proof (ck_weight_ge_1 σ ρ hρ hρ1 i). linarith.
   Qed.
 
+  (** [I (U)] has no constant terms, since [v_0 = v_1 = 0]. *)
+  Lemma ck_major_inner_low (i : Fin N) (δ : Fin (S n') -> nat) (hδ : Nat.Core.lt (mdeg δ) 1)
+    : ck_inner σ (fun _ : Fin m => U) i δ = 0.
+  Proof.
+    refine (mhom_zero_coef (S n') _ (mdeg δ) _ δ idpath).
+    revert hδ. generalize (mdeg δ). intros [| d] hd1 x;
+      [| destruct (Nat.Core.not_lt_zero_r _ (Nat.Core.leq_pred' hd1))].
+    unfold ck_inner. destruct (σ i) as [l | k | l k].
+    - unfold mvar. rewrite mhom_mdelta, mdeg_munit. reflexivity.
+    - change (mhom U 0 x = 0). unfold ck_major_U. rewrite mhom_mlin.
+      assert (v0 : ck_major_coef M r ρ m n' 0 = 0) by reflexivity.
+      rewrite v0. cring_paths.
+    - change (mhom (mps_deriv (S n') (inl l) U) 0 x = 0). unfold ck_major_U.
+      rewrite mhom_deriv_mlin.
+      assert (v1 : ck_major_coef M r ρ m n' 1 = 0) by (unfold ck_major_coef; cbn; cring_paths).
+      rewrite v1. cring_paths.
+  Qed.
+
   (** [|L (z)| ≤ Σ |z_i|], since [0 < ρ ≤ 1]. *)
   Lemma ck_L_le (z : Fin (S n') -> R) : Rabs (L z) ≤ sum_fin (S n') (fun i => Rabs (z i)).
   Proof.
@@ -216,20 +234,7 @@ Section MajorantSystem.
       - intros _ β. rewrite (Rabs_right _ (ck_major_F_nonneg β)). apply Rle_refl.
       - intros i. apply ck_inner_majorises. intros k β.
         rewrite (Rabs_right _ (ck_major_U_nonneg β)). apply Rle_refl.
-      - (* No constant terms in [I (U)]: [v_0 = v_1 = 0]. *)
-        intros i δ hδ. refine (mhom_zero_coef (S n') _ (mdeg δ) _ δ idpath).
-        revert hδ. generalize (mdeg δ). intros [| d] hd1 x;
-          [| destruct (Nat.Core.not_lt_zero_r _ (Nat.Core.leq_pred' hd1))].
-        unfold ck_inner. destruct (σ i) as [l | k | l k].
-        + unfold mvar. rewrite mhom_mdelta, mdeg_munit. reflexivity.
-        + change (mhom U 0 x = 0). unfold ck_major_U. rewrite mhom_mlin.
-          assert (v0 : ck_major_coef M r ρ m n' 0 = 0) by reflexivity.
-          rewrite v0. cring_paths.
-        + change (mhom (mps_deriv (S n') (inl l) U) 0 x = 0). unfold ck_major_U.
-          rewrite mhom_deriv_mlin.
-          assert (v1 : ck_major_coef M r ρ m n' 1 = 0)
-            by (unfold ck_major_coef; cbn; cring_paths).
-          rewrite v1. cring_paths.
+      - exact ck_major_inner_low.
       - intros l. unfold y. linarith.
       - linarith.
       - linarith.

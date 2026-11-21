@@ -630,6 +630,17 @@ with `G` zero in degree 0 and convergent at a point `y` with `s_0 ≤ θ y_l`; e
 `ρ`, `ω`, `s` from `M`, `r` (step 7) and to prove the equation by `ck_system_of_sums`'s
 converse direction (G1 and `mps_subst_sum` with `F ≫ f`, `I (U) ≫ I (u)`).
 
+**(g3) landed** on 2026-11-21 as `PDE/CauchyKowalevskiZero`: `mps_majorised_cv`,
+`mps_sum_fun` (a sum function on a diamond, by `LEM`), `ck_arg`, `ck_zero_cv`,
+`ck_zero_deriv_cv`, `ck_zero_coef_bound` (Gantumur's (29) for `u` at `ε`, from
+`mps_coef_bound` on `U`), `ck_zero_of` and `cauchy_kowalevski_zero`: on
+`Σ |x_i| < ε = s / (2 (n' + 1) + 2)` the formal solution sums to `u_j`, `∂_i u_j` exists as
+`rpartial` (by `mps_partial`), (40) holds with `f_j`'s value the sum of its series at
+`ck_arg`, and `u_j (x', 0) = 0`. `CauchyKowalevskiMajorantSystem` now exports
+`ck_major_inner_low` (no constant terms in `I (U)`). For (g4): `ρ`, `ω`, `s` are still
+hypotheses; step 7's choice (`ρ = r / (r + 3 n' m M)`, `ω = M`,
+`σ_0 = r² / (6 (r + m M (r + 3 n')))`) must be shown to meet them, then steps 10–11.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
