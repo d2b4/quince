@@ -4904,8 +4904,9 @@ is `~ NatDivides u v`, from `Combinatorics/NatDivides`.
 **Landed** (2026-11-17): (e4b3), as `Logic/DioSingleList` (`sum_dbl`,
 `sum_sq`, `pairs_eq`, `nat_sq_list`, `npoly`, `np_eval`, `npoly_size`,
 `nsingle`, `ns_sem`, `dc_pair`, `dcs_single`, `dcs_single_spec`,
-`dcs_single_size`, `drel_nsingle`, `np_ubound`, `np_fin`, `ns_fin`,
-`ns_fin_spec`, `drel_single_elem`). `npoly` has unknowns and
+`dcs_single_size`, `drel_nsingle`) and `Logic/DioSingleFin`
+(`np_ubound`, `np_fin`, `ns_fin`, `ns_fin_spec`, `drel_single_elem`).
+`npoly` has unknowns and
 parameters in ℕ; `np_fin n` sends an unknown not below `n` to `0`, so
 `up_eval (np_fin n p) w ν = np_eval p (vext w) ν` holds with no bound
 (`up_eval_np_fin`). An index below `n` reaches `Fin n` by
@@ -6824,7 +6825,8 @@ Departures from L1-L4: H10 is `QPrimeH10`'s `h10` over `h10_problem`
 compose with `complete_decides_h10` directly; `up_close` lands in
 `dpoly (m + 0)` (`dp_eval_up_close` reads it with `fin_app m 0 w
 fin0_nat`). The chain goes through DIO_ELEM as the source's does, since
-`Logic/DioSingleList` (`dcs_single_spec`, `ns_fin_spec`) has landed:
+`Logic/DioSingleList` (`dcs_single_spec`) and `Logic/DioSingleFin`
+(`ns_fin_spec`) have landed:
 `dioelem_problem` and `diosingle_problem` are `hexists` over unknowns
 `nat → nat`, and `ds_close` with `ds_close_iff` is the last link. A
 FRACTRAN instance carries `fr_regular`, as in Figure 1. Reductions are

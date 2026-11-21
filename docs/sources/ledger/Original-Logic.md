@@ -46,6 +46,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/DioPell.v` |
 | `theories/Logic/DioPow.v` |
 | `theories/Logic/DioSingle.v` |
+| `theories/Logic/DioSingleFin.v` |
 | `theories/Logic/DioSingleList.v` |
 | `theories/Logic/Diophantine.v` |
 | `theories/Logic/ExtensionSquare.v` |

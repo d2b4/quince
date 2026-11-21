@@ -38,7 +38,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Fin FinBlocks.
 From Quince.Combinatorics Require Import NatPrime.
 From Quince.Logic Require Import SyntheticComputability Diophantine DioLogic DioFun
-  DioElem DioElemNormal DioSingle DioSingleList Fractran DioFractran Minsky
+  DioElem DioElemNormal DioSingle DioSingleList DioSingleFin Fractran DioFractran Minsky
   MinskyFractran MinskyFractranHalt DioMinsky QPrimeH10.
 
 Local Open Scope nat_scope.

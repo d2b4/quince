@@ -130,18 +130,3 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S19-11: `Logic/DioSingleList` is over the line guideline and splits by subject.**
-- The file has 333 lines (guideline 250) in five numbered parts; part 5,
-  "Unknowns cut down to [Fin n] (Proposition 4.5)", from `np_ubound` to
-  `drel_single_elem` (about 90 lines), uses parts 1–4 only through
-  `npoly`, `np_eval`, `nsingle`, `ns_sem` and `drel_nsingle`, and nothing
-  in parts 1–4 uses it.
-- Three files import `DioSingleList` (`scripts/importers.py`); of part 5's
-  names only `ns_fin` and `ns_fin_spec` are used outside it, by
-  `Logic/H10Chain`.
-- *Fix:* move part 5 to a new `Logic/DioSingleFin.v` with its own header
-  (Larchey-Wendling and Forster, LMCS 18:1 (2022), Proposition 4.5, as the
-  header cites it now, the header's Proposition 4.5 text moving with it), importing
-  `DioSingleList`; add `DioSingleFin` to `Logic/H10Chain`'s import line;
-  update the map row that names `drel_single_elem` or `ns_fin`; regenerate
-  the ledger and build the library.
