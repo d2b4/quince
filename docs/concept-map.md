@@ -100,14 +100,7 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**One definition of a chart** (owner, 2026-11-20, evening: option
-(b)).
-
-*What is left.* `Chart.IsChart` is a definition for `IsModelChart` at
-`open_fvec n`, and every use of its fields is renamed. The one-off
-`scripts/chart_fields.py` is deleted by the change's last batch
-([entry/mechanical-change.md](process/entry/mechanical-change.md), "The
-rule"), which also fixes any use a reader finds the rename got wrong.
+None open.
 
 ## Known defects, in the order the process takes them
 
