@@ -88,23 +88,21 @@ arguments are given (2026-10-30):
   `?ρ`: use named holes `?[pb]` filled by `exact` of a term `pose`d
   before. `path_fill_line` after `path_fill_subst`: give the families,
   with `isnaturalel_restrict (cube_wk n) (isnaturalel_push σ xn)`.
+- `match goal` on `cpsh_mor_elem` binding the outer `cpsh_mor`: pass
+  the morphisms.
 
 ## Inline terms: state them as lemmas
 
-- "Unable to unify", or `exact` slow or out of memory, at an argument
-  proved inline: state it as a lemma and pass its name (2026-10-29). Met as:
-  `path_codepsh_pointwise` with `p @ q` inline, "Unable to unify
-  `cat_idm ...` with `e.2`"; `pagree_mono` with an inclusion proved
-  inside another definition; a path of codes left as an evar (25 s); a
-  `pose` of `path_forall` with `t`'s type left open, which ran out of
-  memory (state it with `assert`). `match goal` on `cpsh_mor_elem` picks
-  the outer `cpsh_mor`: pass the morphisms.
-- `exact` timing out at 30 s on a lemma about `PresheafGlueFibre.unglue`
-  stated with `(unglue_map w).1`: restate it with `(ungl w).1`, proved by
-  `exact` of the first. One `exact (p^ @ ap F (t.2 _ _ _ _ _ h _ e q) @
-  (lemma ...)^)` through a restricted tube: split with `refine (_ @ _)`
-  and give the restricted problem, `genel_restrict (cube_lift h) x`,
-  `tube_restrict h t` (2026-10-29).
+- "Unable to unify", or `exact` slow, timing out at 30 s or out of
+  memory, at an argument proved inline (a path `p @ q`, an inclusion, a
+  path of codes left as an evar, a `pose` of `path_forall` with its type
+  left open): state it as a lemma, or by `assert`, and pass its name. A
+  statement through a projection that elaborates slowly, as
+  `(unglue_map w).1`, is restated with the short form `(ungl w).1` and
+  proved by `exact` of the first; a long `exact (p^ @ ap F ... @ ...)`
+  through a restricted tube is split with `refine (_ @ _)`, giving the
+  restricted problem (`genel_restrict (cube_lift h) x`,
+  `tube_restrict h t`) (2026-10-29).
 - `genel_restrict h x` equal to a line only pointwise, with congruence
   lemmas seeming needed to rewrite under it: none is; state the lemma at
   any `x'` with a pointwise path, then `path_forall` twice and `destruct`

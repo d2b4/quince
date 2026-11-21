@@ -107,7 +107,7 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 | `theories/Complex/CSeriesAlgebra.v` | matches | none | cites no work |
 | `theories/Complex/CPowerRemainder.v` | matches | the same, Theorem 8.1.2, p. 121, rendered | cites the theorem whose proof the bound serves; the bound is the file's own |
 | `theories/Complex/CPowerDerivative.v` | overstated, reworded | the same, Theorem 8.1.2, p. 121, rendered | named the radius difference but not that the derived series' sum is a hypothesis, nor that its radius is only bounded below. Header, ledger and map row (b) now do; the rest is row (b2) |
-| `theories/Complex/CIntegral.v` | differs, says so | the same, (4.1), p. 60, and Proposition 4.1.8 (a), (d), p. 63, rendered | the header names (d) on an interval, along a path in `CPathPrimitive` |
+| `theories/Complex/CIntegral.v` | differs, says so | the same, (4.1), p. 60, and Proposition 4.1.8 (a), (d), p. 63, rendered | the header names (a) and (d) on an interval, along a path in `CPathIntegral` and `CPathPrimitive` |
 | `theories/Complex/CPath.v` | differs, says so | the same, section 4.1, p. 60, rendered | the header names C¹ without a nonzero derivative |
 | `theories/Complex/CPathIntegral.v` | differs, says so | the same, Definition 4.1.1, p. 60, Proposition 4.1.8 (a)–(c), p. 63, rendered | the header names the one integral over the pieces and (b) missing; (b) is now row (c2) |
 | `theories/Complex/CPathPrimitive.v` | differs, says so | the same, Proposition 4.1.8 (d), p. 63, Theorem 4.2.5 and Corollary 4.2.7, p. 65, rendered | the header names `F` differentiable only on the path and the bound `M` for the maximum |

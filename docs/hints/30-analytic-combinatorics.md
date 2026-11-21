@@ -78,7 +78,7 @@ Three more facts shape the last four hints.
   (`Topology/FilterConstructions.eventually` can), and the limit-law
   row may import `Statistics/LevyContinuity`. `theories/AnalyticCombinatorics/` holds only a README.
 
-## Formal power series
+## Formal power series (landed: route record)
 
 **Statements.** All from F&S appendix A.5, pp. 730–731; A.5 numbers only
 equation (11), so the other locators are page and paragraph.
@@ -383,7 +383,7 @@ unification or is `0`: name `g`, or `rewrite (lemma f 0); [| reflexivity]`.
 declarations named were found by `git grep` at `1fdfd005`; nothing was
 typechecked.
 
-## Combinatorial classes (a)
+## Combinatorial classes (a) (landed: route record)
 
 **Statements.** F&S chapter I.
 

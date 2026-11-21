@@ -8,7 +8,8 @@
     in Complex Analysis, edition 1.6 (August 2025), section 4.1, equation
     (4.1) (p. 60) and Proposition 4.1.8 (a) and (d) (p. 63), read in the
     authors' PDF on the rendered pages. The book takes [g] continuous, and
-    states (d) along a path; CPathPrimitive states it there. The proof of
+    states (a) and (d) along a path; here they are on an interval, and
+    CPathIntegral states (a) along a path, CPathPrimitive (d). The proof of
     the bound is this file's: [u = conj I / |I|] turns [|I|] into the real
     integral of [Re (u g)], and [Re (u g) ≤ |g|] pointwise.
 
