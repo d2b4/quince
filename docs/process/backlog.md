@@ -54,6 +54,10 @@ folds it removes the line.
 
 ## Open work
 
+- 2026-11-21: `|y| ≤ 1 + y²` is stated twice, as `Probability/NormalTrig.abs_le_dom`
+  and `Probability/MarkovIntegral.abs_le_one_plus_square` (found by `Search` while
+  writing `PDE/HeatCoefficients`, which uses the second). For the next review of
+  section 6 (`MarkovIntegral`) or 22 and 26 (`NormalTrig`) to record as a known defect.
 - 2026-11-20: section 23's "Infinite-dimensional geometry (h2)" (Fréchet
   spaces) is blocked. It needs a seminorm class that `IsNormedModule`
   (`Functional/Normed`) refines, and the hint (`docs/hints/23-calculus.md`,

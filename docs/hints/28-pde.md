@@ -1169,7 +1169,7 @@ other map section lists the heat equation.
    `integral_circle_reflect`, reflection of a periodic integrand, as a
    starting point).
 
-Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a) and (b) are present.
+Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a), (b) and (c1) are present.
 
 **(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
 `PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
@@ -1200,6 +1200,20 @@ three siblings; `heat_dom_summable`). The derivative in `t` is taken on `[t/2, t
 `heat_sol_x_cont2` and `heat_sol_xx_cont2` came with `heat_sol_cont2` and
 `heat_sol_t_cont2` at no cost. (c) should take `a = fourier_coef f`, bounded by Bessel,
 and use `series_value_eq` to identify sums.
+
+**(c) split and (c1) landed** on 2026-11-21. (c1) is `Fourier/UniformTrigSeries`
+(`fourier_coef_trig_sum`: the coefficient `n` of `trig_sum b M` is `b n` for `n < M`
+and `0` beyond; `trig_series b x = series_value (fun k => b k * trig k x)`, continuous
+with coefficients `b` when `|b k| ≤ M k` and `Σ M` converges) and `PDE/HeatCoefficients`
+(`heat_sol_coef`, `continuity_pt_heat_sol`, `fourier_coef_bounded`
+(`|fourier_coef f n| ≤ 1 + ∫ f²`), `heat_sol_contraction` stated with `l2_inner`,
+`heat_sol_shift` (termwise, every `s`, `t`) and `heat_semigroup` for `s > 0`). The
+coefficient proof uses `fourier_coef_l1_bound` and `circle_const` on the uniform tail,
+not `RiemannInt_cvu`. (c2) remains: `heat_sol_initial_l2` and `heat_sol_initial_uniform`
+of the list above. For `heat_sol_initial_l2`, `fourier_coef_minus` with
+`heat_sol_coef` gives the coefficients of `f − u (t, ·)`, `trig_parseval` its norm, and
+`Parseval.fourier_residual` shows how `lp_norm` squared becomes `l2_inner`
+(`lp_norm_square`).
 
 **Faults in the source.**
 

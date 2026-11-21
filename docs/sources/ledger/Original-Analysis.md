@@ -585,6 +585,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TrigFunctions.v` |
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigSystem.v` |
+| `theories/Fourier/UniformTrigSeries.v` |
 | `theories/Functional/BanachAlgebra.v` |
 | `theories/Functional/BanachIntegral.v` |
 | `theories/Functional/BanachIntegralFunctional.v` |
@@ -673,6 +674,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/DirichletGreen.v` |
 | `theories/PDE/DirichletRegular.v` |
 | `theories/PDE/DirichletWeak.v` |
+| `theories/PDE/HeatCoefficients.v` |
 | `theories/PDE/HeatContinuity.v` |
 | `theories/PDE/HeatSolution.v` |
 | `theories/PDE/HeatWeights.v` |
