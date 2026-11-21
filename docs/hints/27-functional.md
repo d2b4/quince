@@ -2105,6 +2105,15 @@ spectral theorem as a projection-valued measure, step 7, a far target
 needing a new row for the Riesz–Markov theorem. (1)–(3) are one batch
 each.
 
+**Departures in (a)** (map rows (a)–(d) split 2026-11-20). Landed as
+`Functional/PolyOperator` and `Functional/PositiveOperator`, over a real
+inner product space. `ismodulehom_poly_op` is a lemma, not a global
+instance. The powers are Coq-HoTT's `nat_iter`, not a new `op_pow`, and
+`positive_word` states `IsPositiveOp (fun v => nat_iter k T (nat_iter j
+(fun w => w - T w) v))`. Step 3 does not use Cauchy–Schwarz for the
+semi-inner product: `T − T² = T(I − T)T + (I − T)T(I − T)` gives
+`positive_sub_square`, and `square_le_form` follows.
+
 **Checked against.** Schnaubelt, 2025 notes, pp. 95–96 (text, and the
 proof of 4.11 read); Sørensen's log (text); Axler, p. 298 (text); the
 real route is this hint's suggestion; the statements typechecked at
