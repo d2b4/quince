@@ -42,8 +42,8 @@ folds it removes the line.
 
 ## Open work
 
-- 2026-11-20: `Functional/McShane`'s header and ledger note 189 name
-  the formula `Φ v = sup_{w ∈ W} (φ w − c ‖w − v‖)` after McShane from
+- 2026-11-20: `Functional/McShane`'s header names the formula
+  `Φ v = sup_{w ∈ W} (φ w − c ‖w − v‖)` after McShane from
   memory; no work of McShane's was read. Find his paper on extending
   Lipschitz functions (from memory: *Extension of range of functions*,
   Bull. Amer. Math. Soc. 40, 1934), check the formula there, and cite
@@ -250,15 +250,15 @@ folds it removes the line.
   retrospect" (Math. Struct. in Comp. Science 12, 2002), Axiom 4.1 for
   the axiom (CA), as UniMath's `Tripos.v` cites it; the paper was not
   read (the author's page did not serve it). Check the axiom's number
-  and form against the paper and fix the header and ledger note 59.
+  and form against the paper and fix the header.
 - 2026-10-31: `Logic/PartialSetoid` likewise cites Pitts (2002),
   Definition 3.1, for partial equivalence relations only as UniMath's
   `PERs.v` header cites it; check it in the same reading as the line
-  above and fix the header and ledger note 83. `Logic/PartialSetoidMorphism`
+  above and fix the header. `Logic/PartialSetoidMorphism`
   cites the same Definition 3.1 for morphisms, and van Oosten,
   "Realizability: an introduction to its categorical side", section
   2.2, both from UniMath's `PERMorphisms.v` header and unread; check
-  them and fix its header and ledger note 84.
+  them and fix its header.
 - 2026-10-31: `scripts/check_standards.py` let the bundled
   `Record LatticePreorder X` (S3-11, fixed in fb9baf2) through: its
   carrier was a parameter, so the packed-carrier check saw no type
@@ -293,7 +293,7 @@ folds it removes the line.
   renders with `uv run --no-project --with pymupdf python`, from a
   directory outside the repository, saving a PNG through
   `pymupdf.open(path)[n - 1].get_pixmap(dpi=90).save(...)`.
-- 2026-11-07: `Tensor/WedgeAssoc`'s header, ledger note 144, map row
+- 2026-11-07: `Tensor/WedgeAssoc`'s header, map row
   (a2) of section 24 and the hint attribute the absorption argument for
   associativity to Spivak, *Calculus on Manifolds*, chapter 4, which no
   session has read (the book is closed and not in the library). The
@@ -330,12 +330,12 @@ folds it removes the line.
   for keeping `{g ≥ 1}` in the decomposition; the citation sweep (batch 43)
   could not read it. Read the theorem, with edition and page, and fix the
   header, or drop the citation: Axler's proof of 9.36 already covers it.
-- 2026-11-08: `Analysis/HoeffdingBound`'s header and ledger note 43 cite
+- 2026-11-08: `Analysis/HoeffdingBound`'s header cites
   Boucheron, Lugosi and Massart, *Concentration Inequalities* (2013), Lemma
   2.2, for the statement, and call the proof by the sign of `g''` "the
   textbook one"; the audit of batch 83 could not read the book, which is
   closed. Read the lemma, with edition and page, and fix the header, or drop
-  the citation. `Probability/SubGaussian`'s header and ledger note 29 cite the
+  the citation. `Probability/SubGaussian`'s header cites the
   same book's section 2.3 and Lemma 2.2 (citation sweep, batch 90), and
   `Probability/Azuma`'s cites it with Williams, *Probability with
   Martingales*, exercise E14.2, also closed and with no edition or page;
@@ -370,11 +370,11 @@ folds it removes the line.
   the page names Salvador Balkus (citation sweep, batch 97). The other StatsBook
   headers that name Soch may share the fault; check each page's author when its
   file is swept.
-- 2026-11-08: `Optimization/GradientDescent`'s header and ledger note 9 cite
+- 2026-11-08: `Optimization/GradientDescent`'s header cites
   Nesterov, *Lectures on Convex Optimization* (2018), Theorem 2.1.14, as well as
   Garrigos and Gower; the book is closed and not in the library. Read the
   theorem, with edition and page, or drop the citation. The same holds for
-  `Optimization/Smooth`'s header and ledger note 8, which cite its
+  `Optimization/Smooth`'s header, which cites its
   Lemma 1.2.3 (S14-9, 2026-11-11).
 - 2026-11-08: Derman and Sacks, "On Dvoretzky's stochastic approximation theorem", Ann. Math. Statist. 30, 1959, was not read for `MDP/DvoretzkyExtended` and map row (a4b): Project Euclid served only an HTML interstitial. Read it and check the attribution.
 - 2026-11-11: map row Sufficiency (b4c) in `docs/concept-map/22-statistics.md`
@@ -565,7 +565,7 @@ folds it removes the line.
 - 2026-11-12: `Complexity/Cost` and `Amortised` cite Danielsson,
   "Lightweight semiformal time complexity analysis for purely functional
   data structures" (POPL 2008, author's version), section 3, p. 2, and
-  section 9.3, p. 8, as ledger notes 94 and 95 of `Original-Analysis.md`
+  section 9.3, p. 8, as their headers
   took them from `docs/hints/18-complexity.md`; the citation sweep (batch
   164) could not read the paper, since the author's server
   (`www.cse.chalmers.se/~nad/publications/`) did not answer. Read the two

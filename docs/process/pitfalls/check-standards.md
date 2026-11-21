@@ -14,7 +14,7 @@ is written and when to add one.
   result does not start a line (2026-11-08).
 - `row has N characters (limit 500)` or `Sources cell has N characters
   (limit 500)`: keep a sweep note in a map row to a few words, the
-  detail in the ledger note. A rewording that lengthens many rows ("no
+  detail in the file's header. A rewording that lengthens many rows ("no
   X" to "under X", a clause added) pushes some past 500: count each
   edited row with `len()` before `make verify` (2026-11-19).
 - `table row has N unescaped pipes, header has M`: a `|` inside a code

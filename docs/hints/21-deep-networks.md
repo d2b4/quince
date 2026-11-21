@@ -2022,7 +2022,7 @@ the stages; (c3c3c3b), `w̌_{k,m}` by back-substitution; (c3c3c3c),
 eq. 67. Appendix C.5 (p. 41) solves eq. 112 block by block, keeping on
 the right of `Q_k`'s equation only the term of `S_k`; but for
 `n ∈ S_l`, `l > k`, `Q_k xₙ` need not be `0`, so the projected system
-is block-triangular (ledger note 121).
+is block-triangular (`DeepLearning/StageBlocks`'s header).
 
 **Landed (c3c3c3a)** 2026-11-01: `DeepLearning/StageBlocks`. Stage
 `j`'s block `stage_block j` is the paper's `Q_{j+1}`, its support

@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**The source ledger generated from the headers** (owner, 2026-11-19;
-the owner's answer of 2026-11-20, evening: option (b), notes dropped).
-
-*What is left.* Every header has its `Provenance:` line and
-`scripts/ledger.py` generates the ledger's tables. The one-off
-`scripts/provenance_migrate.py` is deleted by the change's last batch
-([entry/mechanical-change.md](process/entry/mechanical-change.md), "The
-rule"), which also fixes any header a reader finds the migration got
-wrong, and rewrites the live pointers to the dropped notes ("ledger
-note 144"), in the backlog's lines, section 19's map rows and the hints
-(`grep -rn 'ledger note' docs/process/backlog.md docs/concept-map
-docs/hints`), to name the file's header instead. The citation sweep's
-records keep theirs, as records of what was read.
-
 **One definition of a chart** (owner, 2026-11-20, evening: option
 (b)).
 
