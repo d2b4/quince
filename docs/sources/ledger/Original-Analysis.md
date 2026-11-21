@@ -579,6 +579,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TrigFunctions.v` |
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigSystem.v` |
+| `theories/Functional/BanachAlgebra.v` |
+| `theories/Functional/BanachSpectrum.v` |
 | `theories/Functional/BinomialOperator.v` |
 | `theories/Functional/BoundedForm.v` |
 | `theories/Functional/BoundedLinear.v` |

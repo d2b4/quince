@@ -2412,11 +2412,24 @@ Theorem gelfand_upper (sep : SeparatesPoints) (a : A) (R0 : R) (hR : spectral_ra
 - A real Banach algebra can have elements with empty spectrum, which is
   why normed spaces (a) is stated over any scalars.
 
-**Split.** (1) the class, invertibility, the Neumann series and the
-spectrum's bound and closedness, steps 1–3; (2) nonemptiness, step 4,
-after section 25's Liouville row and Hahn–Banach (b); (3) Gelfand's
-lower bound and the spectral radius; (4) Banach-valued contour integrals
-and the upper bound. One batch each.
+**Split.** The row is split (2026-11-21) into (a), steps 1–3; (b),
+nonemptiness, step 4; (c), Gelfand's lower bound and the spectral
+radius; (d), Banach-valued contour integrals and the upper bound. One
+batch each.
+
+**Row (a), landed 2026-11-21** as `Functional/BanachAlgebra` and
+`Functional/BanachSpectrum`. Departures from the route above:
+- The Neumann inverse is the fixed point of `z ↦ 1 + y z` (right
+  inverse) and of `z ↦ 1 + z y` (left inverse), contractions of ratio
+  `‖y‖`, by `banach_fixed_point` on `norm_dist nrm`; no series in `A`.
+  `Functional/Neumann` does not apply: it is for real Banach spaces.
+- `balg_invertible` is a Σ-type, not shown to be a proposition;
+  `spectrum` is its negation, a proposition anyway.
+- The spectrum's bound and the open resolvent set both come from
+  `balg_invertible_open` (`‖b‖ ‖c − a‖ < 1`), the first around `−z 1`.
+- In an `Example` of the class over `R`, give `(IsRing0 := R_ring)`:
+  instance search otherwise takes the ring from `isalgebra_self`, and
+  `isbanach_Rabs` does not unify with it.
 
 **Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (text, and
 p. 51 rendered); the statements typechecked at `05b6a89`.
