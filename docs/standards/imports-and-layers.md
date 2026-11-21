@@ -37,7 +37,11 @@ through another file's unneeded import breaks when that import goes.
 - Remove an import only when nothing in the file uses it (owner,
   2026-11-18). A file that still compiles without an import may use it
   through another file's; that import stays. Imports that are used are
-  not pruned.
+  not pruned. `scripts/prune_imports.py` finds such imports in one
+  directory, keeping a removal only when every module there prints the
+  same; it serves review batches that come across needless imports,
+  and is not run across the library (owner, 2026-11-20, night: the
+  trial on `Optimization/` was enough).
 - An unused import in an existing file that many files import is not
   removed in a batch of its own
   ([reviewing.md](../process/reviewing.md), "Cosmetic findings").

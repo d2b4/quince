@@ -2189,19 +2189,37 @@ independent of the proof. Positivity (`cfc_nonneg`) comes from
 `cfc_bound` applied to `f − B/2` and Cauchy–Schwarz, with no square root
 of `f` needed (Quince has no continuity lemma for `sqrt`).
 
-**Row (d2)** follows van Neerven's proof of Theorem 9.16 (pp. 317–318):
-the measures `P_{x,y}` by polarisation need uniqueness in the
-Riesz–Markov row, now row (b); a sum such as `μ_{x+y} + μ_{x−y}` is
-not a probability measure, but its normalisation by
-`‖x + y‖² + ‖x − y‖²` is a convex combination of two, so
-`riesz_markov_unique` applies to it. Then Proposition 9.17,
-a bounded bilinear form as an operator, is `LaxMilgram.form_op` over
-`BilinearForm.IsBoundedForm`, made linear, bounded, unique, self-adjoint
-and positive in `Functional/BoundedForm` (landed 2026-11-20). It turns `(x, y) ↦ P_{x,y}(B)` into
-`P(B)`. What is left for (d2) is that construction: `P_{x,y}` by
-polarisation of `spectral_measure` (with `‖v‖²` scaling for non-unit
-`v`), its bilinearity and bound from `riesz_markov_unique`, then `P(B)`
-a projection and countably additive.
+**Row (d2)** follows van Neerven's proof of Theorem 9.16 (pp. 317–319),
+split on 2026-11-20 into (d2a) the forms and operators `P(B)`, (d2b)
+`P(∅) = 0`, `P(⊤) = I` and countable additivity, (d2c)
+multiplicativity through (9.5) and (9.6), and (d2d) `T = ∫ λ dP` with
+uniqueness (Proposition 9.14).
+
+**Row (d2a), landed 2026-11-20** as `Functional/RampRep`,
+`Functional/SpectralMass` and `Functional/SpectralForm`, with
+`BoundedForm.isboundedform_half`. Departures from the plan above:
+
+- No integral against a sum of measures is needed. `IsRampRep mu L`
+  asks only `mu ⊤ = L 1`, full mass on `[0, 1]` and
+  `F t ≤ L (ramp t b) ≤ F b`; it is closed under sums and nonnegative
+  multiples, and `ramprep_unique` (finite measures, through
+  `distribution_right_continuous`, now stated for `IsFiniteMeasure`)
+  passes an identity between nonnegative combinations of the
+  functionals `f ↦ ⟨f(T) v, v⟩` to the measures. Homogeneity for
+  `c < 0` uses the same identity with the weight `−c` on the other
+  side, so no case `q_{−v} = q_v` is needed.
+- `q_v` is the zero measure when `ip v v = 0`, else `ip v v` times
+  `rm_measure` of `f ↦ ⟨f(T) v, v⟩ / ip v v`; no vector is normalised.
+- The bound `|P_{x,y}(U)| ≤ (‖x‖² + ‖y‖²) / 2` comes from
+  `0 ≤ q_v(U) ≤ ‖v‖²` and the parallelogram law; `isboundedform_half`
+  normalises `x` and `y` to reach `‖x‖ ‖y‖`.
+
+For (d2b): `⟨P(U) v, v⟩ = q_v(U)` (`spec_op_diag`) is already a finite
+measure in `U`; `P(⊤) = I` needs `spec_form ⊤ x y = ⟨x, y⟩`, from
+`q_v(⊤) = ‖v‖²` (`SpectralMass.spec_mass_top`) and polarisation of the
+inner product. For (d2c), (9.5) needs `q` for `g(T) x` against the
+measure `g q_x`, which `IsRampRep` cannot express for `g` of both
+signs; split `g` into its positive and negative parts there.
 
 ## Banach algebras
 

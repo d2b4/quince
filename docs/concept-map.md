@@ -100,25 +100,7 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**The import-pruning trial** (owner, 2026-11-20, evening; the instance
-part of the trial was withdrawn the same evening, and the wait for a
-conversion of global instances dropped late that evening, since under
-Coq-HoTT's `Loose Hint Behavior "Strict"` a global instance is active
-only where its module is imported, like an `#[export]` one).
-
-*Done:* the script, `scripts/prune_imports.py` with its test, and the
-trial on `Optimization/` (2026-11-20; the commit says what it removed).
-
-*Waits for the owner:* the report is under "Questions for the owner" in
-the [backlog](process/backlog.md); selection passes over this gap until
-the answer arrives.
-
-*What it reports.* The imports removed (and any added), the files
-touched and the build time, put to the owner under "Questions for the
-owner" in the [backlog](process/backlog.md), with the options of a
-library-wide run or stopping. Nothing outside the trial directory
-changes before the answer. The work is a mechanical change
-([entry/mechanical-change.md](process/entry/mechanical-change.md)).
+(none)
 
 ## Known defects, in the order the process takes them
 

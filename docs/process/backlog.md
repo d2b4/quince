@@ -17,26 +17,6 @@ wait. The answer arrives relayed and is recorded by
 [decisions.md](decisions.md), "When a decision arrives"; the batch that
 folds it removes the line.
 
-- 2026-11-20: the import-pruning trial's report (the open foundation
-  gap in the concept map). `scripts/prune_imports.py`, on the real tree:
-  `Optimization/` (22 files) had 176 candidates (Quince imports whose
-  `.glob` never references the module or what it re-exports); 39
-  removals kept, in 20 files, each leaving the module's printing and
-  `Print Libraries` byte-identical; no import added; 137 candidates
-  kept because the build failed or a printing differed (the `.glob`
-  does not record instance use, as `Operations.Plus nat` from
-  `Numbers/Nat`). Commonest removals: `Hierarchy/Operations` (17
-  files), `Reals/Order` (6), `Hierarchy/Monoid` (6). The run took about
-  10 minutes, 3 to 4 s a candidate; the rebuild and `make verify` 155 s.
-  `AnalyticCombinatorics/` (18 files), tried first, kept all 37 of its
-  candidates. Rewritten commands are one module per line, so the 20
-  files gained 140 lines net. Options: a library-wide run, directory
-  by directory in a few large batches (about 3,400 files, of which
-  `MDP/`, `Hierarchy/`, `OrderTheory/`, `Combinatorics/` and section
-  32's files were pruned before; at 8 candidates a file and 3 to 4 s
-  a candidate, about a day of script time for the rest), or stopping
-  here, which keeps the script for review batches that find needless
-  imports.
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an

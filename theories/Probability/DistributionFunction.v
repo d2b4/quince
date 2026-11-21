@@ -3,7 +3,8 @@
     variable is the distribution function of its law, [t ↦ P (f ≤ t)].
     Under Univalence and [ExcludedMiddle] it takes values in [[0, 1]],
     is monotone, is right-continuous, along [t + 1 / (n + 1)], and tends
-    to [0] along [-n] and to [1] along [n].
+    to [0] along [-n] and to [1] along [n]. Monotonicity and right
+    continuity hold for every finite measure.
 
     Original; Folland, *Real Analysis*, section 1.5 (the distribution
     function of a finite Borel measure) and section 10.1, for the
@@ -66,7 +67,7 @@ Section Distribution.
   Proof. exact (prob_le_one Q _ (borel_ray_le t)). Qed.
 
   Theorem distribution_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (s t : R) (p : s ≤ t) : F s ≤ F t.
+      `{IsFiniteMeasure0 : !IsFiniteMeasure Q} (s t : R) (p : s ≤ t) : F s ≤ F t.
   Proof.
     exact (measure_mono Q _ _ (borel_ray_le s) (borel_ray_le t)
              (fun x q => Rle_trans x s t q p)).
@@ -79,7 +80,7 @@ Section Distribution.
   Proof. exact (Rinv_le_contravar _ _ (INR_S_pos n) (INR_le _ _ (leq_succ_r (leq_refl _)))). Qed.
 
   Theorem distribution_right_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (t : R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure Q} (t : R)
     : Un_cv (fun n => F (t + / INR (S n))) (F t).
   Proof.
     pose (U := fun n => ray_le (t + / INR (S n))).
