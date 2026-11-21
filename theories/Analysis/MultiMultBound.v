@@ -2,7 +2,7 @@
     [|a_α| r^|α| ≤ A] and [|b_β| r^|β| ≤ B], the product [a · b] satisfies
     [|(a · b)_γ| s^|γ| ≤ (2 A) (2 B)] at [s = r / (2 (n + 1))] ([mps_mult_bound]): at the
     point [(s, …, s)], of norm [n s ≤ r / 2], each factor converges absolutely with sum at
-    most twice its bound, the product of the sums bounds the sum of [|a · b|], and a
+    most twice its bound ([mps_abs_cv_half]), the product of the sums bounds the sum of [|a · b|], and a
     coefficient of a non-negative series is bounded by its sum. A finite sum of families has
     the finite sum of their sums ([mps_sum_sum_fin]), and a scaled finite sum is bounded by
     the sum of its terms' bounds ([sum_fin_abs_scale_le]).
@@ -65,6 +65,38 @@ Qed.
 
 (** * 2. The product of two bounded families is bounded *)
 
+(** On the half diamond [2 Σ |x_i| ≤ r], a family with [|a_α| r^|α| ≤ M] converges
+    absolutely with sum at most [2 M]. *)
+Lemma mps_abs_cv_half `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
+    (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+    (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (x : Fin n -> R)
+    (hx : 2 * sum_fin n (fun i => Rabs (x i)) ≤ r)
+  : {S : R & (infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) S
+              * (S ≤ 2 * M))%type}.
+Proof.
+  pose proof (sum_fin_nonneg n (fun i => Rabs (x i)) (fun i => Rabs_pos _)) as h0.
+  assert (hD : sum_fin n (fun i => Rabs (x i)) < r) by linarith.
+  assert (rn : r <> 0) by (intros p; rewrite p in hr; linarith).
+  set (t := sum_fin n (fun i => Rabs (x i)) / r).
+  assert (et : t * r = sum_fin n (fun i => Rabs (x i))) by (unfold t; cfield_paths; exact rn).
+  assert (ht : 2 * t ≤ 1).
+  { refine (Rmult_le_reg_r _ _ r hr _).
+    assert (e1 : 2 * t * r = 2 * (t * r)) by cring_paths. rewrite e1, et. linarith. }
+  assert (hM0 : 0 ≤ M)
+    by exact (Rle_trans _ _ _ (Rmult_le_pos _ _ (Rabs_pos _) (pow_le _ _ (Rlt_le_incl _ _ hr)))
+                (hM (fun _ => 0%nat))).
+  destruct (mps_abs_cv a r M hr hM x hD) as [S [hS le]].
+  exists S. split; [exact hS |]. change (S ≤ M * / (1 - t)) in le.
+  (* [M / (1 − t) ≤ 2 M], since [1 − t ≥ 1 / 2]. *)
+  assert (w0 : 0 < 1 - t) by linarith.
+  assert (w1 : 1 - t <> 0) by (intros p; rewrite p in w0; linarith).
+  assert (e1 : 2 * M = M * / (1 - t) * (2 * (1 - t))) by (cfield_paths; exact w1).
+  assert (e2 : M * / (1 - t) = M * / (1 - t) * 1) by cring_paths.
+  pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hM0 (Rlt_le_incl _ _ (Rinv_pos _ w0)))
+                (ltac:(linarith) : 1 ≤ 2 * (1 - t))).
+  linarith.
+Qed.
+
 Theorem mps_mult_bound `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
     (a b : (Fin n -> nat) -> R) (r A B : R) (hr : 0 < r)
     (hA : forall α, Rabs (a α) * pow r (mdeg α) ≤ A)
@@ -75,43 +107,22 @@ Proof.
   assert (hs : 0 < s) by (refine (Rmult_lt_0_compat _ _ hr (Rinv_pos _ _)); linarith).
   assert (er : 2 * (INR n + 1) * s = r).
   { unfold s. cfield_paths. split; intros p; linarith. }
-  (* The point [(s, …, s)] has norm [n s < r]. *)
-  assert (eD : sum_fin n (fun i => Rabs ((fun _ : Fin n => s) i)) = INR n * s).
-  { rewrite (Rabs_right _ (Rlt_le_incl _ _ hs)), sum_fin_const, <- INR_of_nat. reflexivity. }
-  assert (hD : sum_fin n (fun i => Rabs ((fun _ : Fin n => s) i)) < r).
-  { rewrite eD. assert (e2 : 2 * (INR n + 1) * s = INR n * s + (INR n * s + 2 * s)) by cring_paths.
-    pose proof (Rmult_le_pos _ _ X (Rlt_le_incl _ _ hs)). linarith. }
-  assert (rn : r <> 0) by (intros p; rewrite p in hr; linarith).
-  set (t := sum_fin n (fun i => Rabs ((fun _ : Fin n => s) i)) / r).
-  assert (et : t * r = INR n * s) by (unfold t; rewrite eD; cfield_paths; exact rn).
-  assert (ht : 2 * t ≤ 1).
-  { refine (Rmult_le_reg_r _ _ r hr _).
-    assert (e1 : 2 * t * r = 2 * (t * r)) by cring_paths. rewrite e1, et.
-    pose proof (Rmult_le_pos _ _ X (Rlt_le_incl _ _ hs)). linarith. }
-  (* [1 / (1 − t) ≤ 2], so each absolute sum is at most twice its bound. *)
-  assert (hw : forall M, 0 ≤ M -> M * / (1 - t) ≤ 2 * M).
-  { intros M hM. assert (w0 : 0 < 1 - t) by linarith.
-    assert (w1 : 1 - t <> 0) by (intros p; rewrite p in w0; linarith).
-    assert (e1 : 2 * M = M * / (1 - t) * (2 * (1 - t))) by (cfield_paths; exact w1).
-    rewrite e1. assert (e2 : M * / (1 - t) = M * / (1 - t) * 1) by cring_paths.
-    refine (transport (fun u => u ≤ _) e2^ _). apply Rmult_le_compat_l; [| linarith].
-    exact (Rmult_le_pos _ _ hM (Rlt_le_incl _ _ (Rinv_pos _ w0))). }
-  assert (h0 : forall c C, (forall α, Rabs (c α) * pow r (mdeg α) ≤ C) -> 0 ≤ C)
-    by (intros c C hC; exact (Rle_trans _ _ _ (Rmult_le_pos _ _ (Rabs_pos _)
-                                (pow_le _ _ (Rlt_le_incl _ _ hr))) (hC γ))).
-  destruct (mps_abs_cv a r A hr hA _ hD) as [SA [hSA leA]].
-  destruct (mps_abs_cv b r B hr hB _ hD) as [SB [hSB leB]].
+  (* The point [(s, …, s)] has norm [n s ≤ r / 2]. *)
+  assert (hD : 2 * sum_fin n (fun i => Rabs ((fun _ : Fin n => s) i)) ≤ r).
+  { rewrite (Rabs_right _ (Rlt_le_incl _ _ hs)), sum_fin_const, <- INR_of_nat.
+    assert (e2 : 2 * (INR n + 1) * s = 2 * (INR n * s) + 2 * s) by cring_paths. linarith. }
+  destruct (mps_abs_cv_half a r A hr hA _ hD) as [SA [hSA leA]].
+  destruct (mps_abs_cv_half b r B hr hB _ hD) as [SB [hSB leB]].
   destruct (mps_mult_abs_cv a b _ SA SB hSA hSB) as [S [hS leS]].
   assert (ex : (fun i : Fin n => Rabs ((fun _ : Fin n => s) i)) = (fun _ => s)).
   { apply path_forall; intros i. exact (Rabs_right _ (Rlt_le_incl _ _ hs)). }
   rewrite ex in hS.
   pose proof (mps_coef_bound (fun γ => Rabs (mconv n a b γ)) (fun _ => Rabs_pos _) s
                 (Rlt_le_incl _ _ hs) S hS γ) as hc.
+  pose proof (infinite_sum_nonneg _ _ (fun d => mhom_abs_nonneg a d _) hSA) as SA0.
   pose proof (infinite_sum_nonneg _ _ (fun d => mhom_abs_nonneg b d _) hSB) as SB0.
-  change (SA ≤ A * / (1 - t)) in leA. change (SB ≤ B * / (1 - t)) in leB.
-  pose proof (Rmult_le_compat_r _ _ _ SB0 (Rle_trans _ _ _ leA (hw A (h0 a A hA)))).
-  pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) (h0 a A hA))
-                (Rle_trans _ _ _ leB (hw B (h0 b B hB)))).
+  pose proof (Rmult_le_compat_r _ _ _ SB0 leA).
+  pose proof (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ SA0 leA) leB).
   cbn beta in hc. linarith.
 Qed.
 

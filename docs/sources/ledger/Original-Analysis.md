@@ -685,8 +685,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumNonempty.v` |
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
+| `theories/PDE/CauchyKowalevskiData.v` |
 | `theories/PDE/CauchyKowalevskiFormal.v` |
 | `theories/PDE/CauchyKowalevskiGeneral.v` |
+| `theories/PDE/CauchyKowalevskiLift.v` |
 | `theories/PDE/CauchyKowalevskiMajorant.v` |
 | `theories/PDE/CauchyKowalevskiMajorantFamily.v` |
 | `theories/PDE/CauchyKowalevskiMajorantSystem.v` |

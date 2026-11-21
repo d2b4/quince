@@ -702,6 +702,25 @@ those arguments. `PDE/CauchyKowalevskiQuasilinear`: `ck_ql_f`
 `b` and `c` are families in all `N` arguments; Warnick's case uses only the `u` and `x'`
 slots.
 
+**(h1b) split and (h1b1) landed** on 2026-11-21. The map splits (h1b) into (h1b1) (the
+right sides) and (h1b2) (the theorem); (h1c) now needs (h1b2). `PDE/CauchyKowalevskiLift`:
+`mps_lift e a = a ∘ (y_(e 1), …, y_(e n))` for a map of variables `e`, with
+`mps_lift_const`, `mps_lift_majorises`, `mps_lift_sum` (where `|x_j| ≤ s / 2` and a
+majorant converges at `(s, …, s)`, the sum at `x` is `a`'s at `x ∘ e`) and
+`mps_lift_coef_le`. `PDE/CauchyKowalevskiData`: for data `d_t` in `n` variables, one per
+slot, `ck_data_T` (`T_t = y_t + mps_lift e (d_t)`), `ck_data_major`, `ck_data_f`
+(`f_j ∘ T`), and `ck_data_f_bounded`: if `d_t` has no constant term,
+`|(f_j)_β| r^|β| ≤ M` and `|(d_t)_β| r_d^|β| ≤ M_d`, some `s > 0` has
+`|(g_j)_β| s^|β| ≤ 2 M`, and for `|x_i| ≤ s` the series of `g_j` sums at `x` to `f_j`'s at
+`(x_t + d_t (x ∘ e))_t`. `MultiMultBound.mps_abs_cv_half` (absolute sum at most `2 M` where
+`2 Σ |x_i| ≤ r`) serves both. For (h1b2): take `e i = σ⁻¹ (ck_z (inl i))`, `d_t` equal to
+`ψ_k − ψ_k (0)` at `u_k`, `∂_i ψ_k − ∂_i ψ_k (0)` at `p_ik` (`mps_deriv`, bounded by
+`MultiPartial.mps_deriv_coef_bound`) and `0` at the `z` slots, and `f_j` expanded at
+`(0, ψ (0), ∂' ψ (0))`; apply `cauchy_kowalevski_small` to `g_j` with `η ≤ s`, so that its
+arguments `y` have `|y_t| ≤ s`; then `u = w + ψ (x')`, with the partials of `ψ (x')` from
+`MultiPartial.mps_partial` along the line `x + t e_(inl i)`, whose `x'` part is
+`x' + t e_i`.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
