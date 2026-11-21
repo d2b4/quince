@@ -9,8 +9,7 @@ is written and when to add one.
   unification can reduce to a truncation, not only the one meant, through
   any definition (`Opaque` does not stop it): class instances, section
   variables, elements of a free module or a quotient, and an order defined
-  as `merely {q & ...}`, which is why Reals/Dedekind wraps its order in a
-  record. Strip one with `revert h. apply Trunc_rec. intros [x hx].` (or
+  as `merely {q & ...}`. Strip one with `revert h. apply Trunc_rec. intros [x hx].` (or
   `refine (Trunc_rec _ h). clear h.`), and revert quotient elements first
   (2026-11-18).
 - `strip_truncations` saying "Failed to progress", or `Trunc_rec` not
@@ -26,10 +25,9 @@ is written and when to add one.
   - the hypothesis is a `pose`d definition (use `pose proof ... as b`, or
     `clearbody b`), or another hypothesis's type mentions it (`change`
     that type to drop the dependency);
-  - with a goal `N (op g.1 (op n.1 (inv g.1)))`, `N` a subgroup and `g`
-    in a subgroup's carrier, it failed although `Trunc_rec` finds the
-    instance: `revert q; apply Trunc_rec; intros [h [m [[ph pm] q]]]`
-    works.
+  - none of these, as for a goal `N (op g.1 (op n.1 (inv g.1)))` with
+    `g` in a subgroup's carrier: the instance is there but the tactic
+    misses it, and `revert h; apply Trunc_rec; intros [...]` works.
   (2026-11-14)
 - `destruct p` for a path whose end is not a variable. A closed end, as
   `p : k = 0` from `path_zero_leq_zero_r` or `path_ishprop p idpath`, is
@@ -42,15 +40,18 @@ is written and when to add one.
   first, or give the ends, `pose proof (pdef_unique (x := Za) (y := B) h
   h') as e; destruct e`. When one direction leaves `x` behind, try the
   other (2026-10-31).
-- `destruct t as [a b] eqn:e`, a syntax error, and `rewrite <- p at 1`,
-  "Setoid library not loaded", under `-noinit`: `recall (f x) as c eqn:e.
-  rewrite e. destruct c`, or `set (ab := t) in h` with `fst ab`, and
-  `transport (fun w => ...) p` for one occurrence (2026-10-31).
-- `destruct` of a pair with no `as`, "Illegal application ... The expression
-  fst of type ...": its parts are named `fst` and `snd`, shadowing the
-  projections. Name them (2026-10-24).
-- `intros [v [q _]]`, "This variable is used in conclusion": `_` clears a
-  variable the goal mentions. Name it (2026-10-30).
+- Naming the parts of a `destruct` or `intros` pattern:
+  - `destruct t as [a b] eqn:e`, a syntax error under `-noinit`:
+    `recall (f x) as c eqn:e. rewrite e. destruct c`, or
+    `set (ab := t) in h` with `fst ab`;
+  - `destruct` of a pair with no `as`, "Illegal application ... The
+    expression fst of type ...": its parts are named `fst` and `snd`,
+    shadowing the projections; name them;
+  - `intros [v [q _]]`, "This variable is used in conclusion": `_`
+    clears a variable the goal mentions; name it.
+  (2026-10-31)
+- `rewrite <- p at 1`, "Setoid library not loaded": `transport (fun w =>
+  ...) p` for the one occurrence (2026-10-31).
 - `induction l` on a `Hierarchy/List` list with a goal `_ <= _`, warning
   "Cannot remove l", leaving `l` in both cases, or, when the pattern names
   `l` again, "l is already used": use `simple_list_induction l
@@ -61,16 +62,14 @@ is written and when to add one.
   arguments that `generalize` misses. State each transport lemma over a
   generic `e : X = A`, prove by `destruct e`, apply at the recursive path,
   with `cbn [f]` (2026-10-30).
-- Eliminating `Empty`. `exfalso`, "has type Empty while it is expected to
-  have type Logic.False": `apply Empty_rec`, or end with `elim (... :
-  Empty)`. `fun _ i => match i with end` for `forall x, InList x nil -> Q
-  x`, "matching with no clauses on a term unknown to have an empty
-  inductive type": annotate the argument, `fun ψ (i : InList ψ nil) =>
-  Empty_rec i` (2026-10-30).
-- `related_quotient_paths`: `Colimits.Quotient` is not effective for free,
-  giving `R a b` from `class_of R a = class_of R b` only under `Univalence`,
-  for a mere, symmetric, transitive, reflexive `R`. For a relation that is
-  not mere, get `merely` it by recursion into `HProp` (`isset_HProp`), as
-  `ps_class_path_le` does. Where it is `Type`-valued, prove uniqueness
-  through an η-equation on classes and an equation from one derivation, as
-  `rt_pair_eta` and `rt_eq_of_deriv` do (2026-10-31).
+- Eliminating `Empty`. `exfalso`, "has type Empty while it is expected
+  to have type Logic.False": `apply Empty_rec`. `match i with end`,
+  "matching with no clauses on a term unknown to have an empty inductive
+  type": annotate it, `fun ψ (i : InList ψ nil) => Empty_rec i`
+  (2026-10-30).
+- `related_quotient_paths` gives `R a b` from `class_of R a = class_of R
+  b` only under `Univalence`, for a mere equivalence relation `R`. For a
+  relation that is not mere, get `merely` it by recursion into `HProp`
+  (`isset_HProp`), as `ps_class_path_le` does; for a `Type`-valued one,
+  prove uniqueness through an η-equation on classes, as `rt_pair_eta`
+  and `rt_eq_of_deriv` do (2026-10-31).

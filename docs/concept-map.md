@@ -108,7 +108,11 @@ the owner's answer of 2026-11-20, evening: option (b), notes dropped).
 `scripts/provenance_migrate.py` is deleted by the change's last batch
 ([entry/mechanical-change.md](process/entry/mechanical-change.md), "The
 rule"), which also fixes any header a reader finds the migration got
-wrong.
+wrong, and rewrites the live pointers to the dropped notes ("ledger
+note 144"), in the backlog's lines, section 19's map rows and the hints
+(`grep -rn 'ledger note' docs/process/backlog.md docs/concept-map
+docs/hints`), to name the file's header instead. The citation sweep's
+records keep theirs, as records of what was read.
 
 **One definition of a chart** (owner, 2026-11-20, evening: option
 (b)).
@@ -148,3 +152,57 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
+
+**S24-10: `Reals/Dist.Rdist_lt_of_bounds` proved again.**
+- `Differential/IntegralCurveExists.dist_lt_of_bounds` states
+  `s - h < w → w < s + h → Rdist w s < h`, which is
+  `Reals/Dist.Rdist_lt_of_bounds` with its variables renamed.
+- Two files import `IntegralCurveExists` (`IntegralCurveGlue`,
+  `MaximalFlow`), and nothing outside the file uses the copy.
+- *Fix:* delete `dist_lt_of_bounds` and use `Rdist_lt_of_bounds` at its
+  two uses, in `integral_curves_agree_near`; the file already imports
+  `Reals/Dist`.
+
+**S24-11: `StokesManifold` binds `IsHSet M`, which its half atlas gives.**
+- `Differential/StokesManifold`'s section context takes `` `{IsHSet M} ``,
+  so `stokes_manifold` and every theorem of the file carry it, beside
+  `` `{A : !IsHalfAtlas Uc phi psi Vc} ``. `IntegralCurveExists.ishset_atlas`
+  proves a manifold with a smooth atlas a set, using only
+  `chart_left`, `atlas_cover` and that `fvec n` is a set; a half atlas
+  has the same two fields (`hchart_left`, `hatlas_cover`), so the
+  hypothesis is removable.
+- Nothing imports `StokesManifold`; `HalfAtlas` has 18 importers, and
+  adding a lemma there rebuilds them.
+- *Fix:* add `ishset_halfatlas` to `Differential/HalfAtlas`, proved as
+  `ishset_atlas` is; drop `` `{IsHSet M} `` from `StokesManifold`'s
+  context and supply it inside the section by a local instance that
+  takes the half atlas as an instance argument (the local instance
+  `ishset_index`, which uses `IsHSet M`, then takes it too).
+  `stokes_manifold` loses one hypothesis; `Print Assumptions` stays the
+  same.
+
+**S24-12: forty-four imports that nothing in their file uses, in five files.**
+- Each name below, removed alone from a scratch copy, compiles against
+  the built tree with every declaration's printed statement unchanged,
+  also under `Set Printing All`; each file's names removed together do
+  too:
+  - `Differential/IntegralCurve`: `Universes.TruncType`; `Orders`;
+    `Laws`, `Derived`, `Inequalities`; `FiniteSum`, `FiniteSumRing`;
+    `DotProduct`; `FunctionLimits`, `PartialIncrement`, `OpenVec`;
+    `Tangent`.
+  - `Differential/IntegralCurveExists`: `Universes.TruncType`; `Monoid`,
+    `Orders`; `Laws`, `Reals/Order`; `EuclideanNorm`; `FunctionLimits`,
+    `OpenVec`; `Compact`; `SmoothBump`, `PicardGlobal`.
+  - `Differential/ChartField`: `Universes.TruncType`; `Monoid`,
+    `Orders`; `Inequalities`; `Linarith`; `OpenVec`, `OpenSubsets`.
+  - `Differential/CurveChain`: `Reals/Order`; `Linarith`; `FiniteSum`,
+    `FiniteSumRing`; `SmoothOn`.
+  - `Differential/LipschitzC1`: `Abs`, `Dist`; `FiniteSum`,
+    `FiniteDecidable`; `ModuleHom`; `Hilbert`; `NormedInstances`,
+    `BoundedLinear`; `FDeriv`.
+- `Operations`, `Tangent` in `ChartField`, and `FinSets` in
+  `CurveChain` and `LipschitzC1` compile away but change printed
+  statements, so they stay.
+- Each file has at most four importers, so the fix rebuilds little.
+- *Fix:* drop the names, and add to any importer that relied on one of
+  them the import it uses; build the library.
