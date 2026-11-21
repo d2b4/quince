@@ -75,23 +75,6 @@ Section UnivCompType.
     apply (ap (fun h => cpsh_mor E h z)). apply path_sigma_hprop. reflexivity.
   Qed.
 
-  (** [(f ⟨r'⟩) wk = f]. *)
-  Lemma end_wk_path {n : nat} (r' : dim_term n) {m : cart_cube} (f : hom m (cube n))
-    : cat_comp (cat_comp f (dim_inst n r')) (cube_wk n) = f.
-  Proof. exact ((assoc _ _ _)^ @ ap (cat_comp f) (dim_inst_wk n r') @ id_right f). Qed.
-
-  (** Where [r f = r' f], [f ⟨r'⟩] lies on the face [z = r]. *)
-  Lemma end_cap_holds {n : nat} (r r' : dim_term n) {m : cart_cube} (f : hom m (cube n))
-    (p : ds_holds (ds_eq r r') f) : ds_holds (cap_sieve n r) (cat_comp f (dim_inst n r')).
-  Proof.
-    apply (snd (ds_holds_eq _ _ _)). apply (fst (ds_holds_eq _ _ _)) in p.
-    exact (p^ @ (ap (dim_subst r) (end_wk_path r' f))^ @ dim_subst_comp r _ _).
-  Qed.
-
-  Lemma end_holds {n : nat} (r : dim_term n) {m : cart_cube} (f : hom m (cube n))
-    : ds_holds (cap_sieve n r) (cat_comp f (dim_inst n r)).
-  Proof. exact (end_cap_holds r r f (snd (ds_holds_eq r r f) idpath)). Qed.
-
   (** [(r f)/z ∘ (f ⊕ 1) = f ⟨r⟩], the end of the line of [f]. *)
   Lemma inst_lift {k n : nat} (r : dim_term n) (f : hom (cube k) (cube n))
     : cat_comp (dim_inst k (dim_subst r f)) (cube_lift f) = cat_comp f (dim_inst n r).
@@ -133,24 +116,24 @@ Section UnivCompType.
     refine (pfam_mono (A := UTy Γ) (S' := ds_pull (ds_pull φ (cube_wk n)) (dim_inst n r')) _
               (pfam_restrict (A := UTy Γ) (dim_inst n r')
                  (t : PFam (UTy Γ) x (ds_pull φ (cube_wk n))))).
-    intros m f p. exact (transport (fun g => ds_holds φ g) (end_wk_path r' f)^ p).
+    intros m f p. exact (transport (fun g => ds_holds φ g) (cap_read_map r' f)^ p).
   Defined. (* data: the join is computed with *)
 
   Definition end_cap : PFam (UTy Γ) xe ψ.
   Proof.
     refine (pfam_mono (A := UTy Γ) (S' := ds_pull (cap_sieve n r) (dim_inst n r')) _
               (pfam_restrict (A := UTy Γ) (dim_inst n r') (b : PFam (UTy Γ) x (cap_sieve n r)))).
-    intros m f p. exact (end_cap_holds r r' f p).
+    intros m f p. exact (eq_face_holds r r' f p).
   Defined. (* data: the join is computed with *)
 
   Example end_tube_value (m : cart_cube) (f : hom m (cube n)) (p : ds_holds φ f)
     : end_tube.1 m f p
       = t.1 m (cat_comp f (dim_inst n r'))
-          (transport (fun g => ds_holds φ g) (end_wk_path r' f)^ p)
+          (transport (fun g => ds_holds φ g) (cap_read_map r' f)^ p)
     := idpath.
 
   Example end_cap_value (m : cart_cube) (f : hom m (cube n)) (p : ds_holds ψ f)
-    : end_cap.1 m f p = b.1 m (cat_comp f (dim_inst n r')) (end_cap_holds r r' f p) := idpath.
+    : end_cap.1 m f p = b.1 m (cat_comp f (dim_inst n r')) (eq_face_holds r r' f p) := idpath.
 
   Lemma pagree_end : PAgree (A := UTy Γ) end_tube end_cap.
   Proof. exact (pagree_mono _ _ (pagree_restrict _ a)). Qed.
@@ -186,7 +169,7 @@ Section UnivCompType.
 
   (** The cap at the end [r], [f ↦ b (f ⟨r⟩)], over [y[n]]. *)
   Definition cap_end_at (m : cart_cube) (f : hom m (cube n)) : fib_ob U0 El0 m
-    := e_uf m (b.1 m (cat_comp f (dim_inst n r)) (end_holds r f)).
+    := e_uf m (b.1 m (cat_comp f (dim_inst n r)) (cap_read_holds r f)).
 
   Definition cap_end_tm : NatTrans (y (cube n)) F.
   Proof.
@@ -198,7 +181,7 @@ Section UnivCompType.
   Defined. (* data: the cap type computes by it *)
 
   Example cap_end_tm_value (m : cart_cube) (f : hom m (cube n))
-    : cap_end_tm m f = e_uf m (b.1 m (cat_comp f (dim_inst n r)) (end_holds r f)) := idpath.
+    : cap_end_tm m f = e_uf m (b.1 m (cat_comp f (dim_inst n r)) (cap_read_holds r f)) := idpath.
 
   Definition cap_end_ty : CodePsh U0 El0 (elements (y (cube n)))
     := psh_ty_mor U0 El0 cart_cube cap_end_tm (fib_el U0 El0).
@@ -245,8 +228,8 @@ Section UnivCompType.
   Proof.
     apply path_nattrans; intro m. apply path_forall; intro z. cbn. apply (ap (e_uf m)).
     refine (pfam_ap t (inst_lift r z.1) _
-              (transport (fun g => ds_holds φ g) (end_wk_path r z.1)^ (cof_holds φ z)) @ _).
-    exact (a m _ _ (end_holds r z.1)).
+              (transport (fun g => ds_holds φ g) (cap_read_map r z.1)^ (cof_holds φ z)) @ _).
+    exact (a m _ _ (cap_read_holds r z.1)).
   Qed.
 
   Local Notation tube_end_ty := (tube_end_ty U0 El0 cofc El_cofc U El uf e_uf xn t).

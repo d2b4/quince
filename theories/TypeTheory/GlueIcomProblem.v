@@ -54,17 +54,6 @@ Section GlueIcomProblem.
 
   (** * 1. The face z = r' along the end *)
 
-  (** Where [r = r'], the end [⟨r'/z⟩] lies in the face [z = r]. *)
-  Lemma eq_face_holds {n : nat} (r r' : dim_term n) {m : cart_cube} (f : hom m (cube n))
-    (h : ds_holds (ds_eq r r') f)
-    : ds_holds (cap_sieve n r) (cat_comp f (dim_inst n r')).
-  Proof.
-    apply (snd (ds_holds_eq _ _ _)).
-    refine (dim_subst_comp _ f _ @ _ @ (dim_subst_comp _ f _)^).
-    refine ((fst (ds_holds_eq _ _ _) h)^ @ _).
-    apply (ap (fun s => dim_subst s f)). destruct r; reflexivity.
-  Qed.
-
   (** Where [β] holds, it holds along the end. *)
   Lemma end_tube_holds {n : nat} (β : DSieve (cube n)) (r' : dim_term n) {m : cart_cube}
     (f : hom m (cube n)) (h : ds_holds β f)
@@ -136,7 +125,6 @@ Section GlueIcomProblem.
 
 End GlueIcomProblem.
 
-Arguments eq_face_holds {_ n} r r' {m} f h.
 Arguments end_tube_holds {_ n} β r' {m} f h.
 Arguments ic_agree {_ U El cofc El_cofc pshpic El_pshpic sigc El_sigc idc El_idc Γ φ T A} w {n x} r β u v a _ _ _ _.
 Arguments ic_comp {_ U El cofc El_cofc pshpic El_pshpic sigc El_sigc idc El_idc Γ φ T A} w K {n x} xn r r' β u v a.

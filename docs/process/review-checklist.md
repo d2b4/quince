@@ -34,6 +34,11 @@ and its reason are in the file named.
   ([hierarchy.md](../standards/hierarchy.md)), and no import names a
   declaration above the kernel line
   ([kernel.md](../standards/kernel.md)).
+- No new lemma restates, under another name, one that the file's
+  imports or a lower file already state: each helper's statement was
+  searched for with `Search` before it was written
+  ([naming.md](../standards/naming.md), "One name, one statement";
+  [porting-workflow.md](porting-workflow.md), step 6).
 - Each new or changed `.v` file imports what it uses and nothing else
   ([imports-and-layers.md](../standards/imports-and-layers.md)).
 - No new instance is an orphan: each lives in the file of its class or

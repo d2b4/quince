@@ -32,7 +32,7 @@ From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Lattice.
 From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
-  KanFamily KanStructure KanFill KanCoe KanPiApp KanPathRead KanJoin.
+  KanFamily KanStructure KanFill KanPiApp KanPathRead KanJoin.
 
 Section KanCapRead.
 
@@ -46,15 +46,6 @@ Section KanCapRead.
   Local Notation wk x := (genel_restrict (cube_wk _) x).
 
   (** * 1. Reading a cap of the degenerate line *)
-
-  Lemma cap_read_map {n : nat} (s : dim_term n) {m : cart_cube} (f : hom m (cube n))
-    : cat_comp (cat_comp f (dim_inst n s)) (cube_wk n) = f.
-  Proof. exact ((assoc f _ _)^ @ ap (cat_comp f) (dim_inst_wk n s) @ id_right f). Qed.
-
-  (** [⟨f, s/z⟩] lies in the face [z = s]. *)
-  Lemma cap_read_holds {n : nat} (s : dim_term n) {m : cart_cube} (f : hom m (cube n))
-    : ds_holds (cap_sieve n s) (cat_comp f (dim_inst n s)).
-  Proof. exact (ds_closed (cap_sieve n s) f (dim_inst n s) (cap_inst_holds s)). Qed.
 
   Definition cap_read {n : nat} (x : GenEl (cube n)) (s : dim_term n)
     (c : PFam A (wk x) (cap_sieve n s))

@@ -2353,7 +2353,7 @@ two parts of `ψ`. (c3c) then combines `weak_glue_uniform`,
 `ge_t_uniform`, `ge_tube_uniform` and `kan_comp_uniform`.
 
 **(c3b) landed** the same day as `TypeTheory/GlueIcomProblem`
-(`eq_face_holds`, `end_tube_holds`, `ic_comp`, `ic_b`, `ic_u`, `ic_v`,
+(`end_tube_holds`, `ic_comp`, `ic_b`, `ic_u`, `ic_v`,
 `ic_g`, `ic_gb`) and `GlueIcom` (`ic_wg`, `ic_wg_g`, `icom_val`,
 `icom_mor`, `icom`, `icom_tube`, `icom_cap`), by the route above; `b'`
 is the composite itself read at the end, as `KanStr` composes from `r`

@@ -130,25 +130,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S17-15: three facts of the face `z = r` stated in two files each.**
-- `TypeTheory/UnivCompType` proves again, under other names, three
-  lemmas on `cap_sieve` and `dim_inst`: `end_wk_path` is
-  `KanCapRead.cap_read_map`, `end_holds` is `KanCapRead.cap_read_holds`,
-  and `end_cap_holds` is `GlueIcomProblem.eq_face_holds`. Neither of
-  `UnivCompType` and `KanCapRead` loads the other, and `GlueIcomProblem`
-  and `UnivCompType` share only files below `cap_sieve`'s.
-- Fixing it leaves one lemma per statement in the file that defines
-  `cap_sieve`. `UnivCompType` has 17 importers; `cap_read_map` and
-  `cap_read_holds` are used in five and four files.
-- *Fix:* move `cap_read_map`, `cap_read_holds` and `eq_face_holds` into
-  `TypeTheory/KanStructure` after `cap_sieve_pull`, keeping their names
-  and statements (`cap_read_holds` may be proved as `eq_face_holds` at
-  `r' = r`, since `KanCoe.cap_inst_holds` is above `KanStructure`);
-  delete them from `KanCapRead` and `GlueIcomProblem` (with its
-  `Arguments eq_face_holds` line), delete `end_wk_path`, `end_holds`
-  and `end_cap_holds` from `UnivCompType` and rename their uses there.
-  `KanStructure` has 129 importers, so build the library.
-
 **S17-16: `ext_along e · ext_along e⁻¹ = id` stated twice.**
 - `TypeTheory/CwFGluePiCond.ext_along_pV` and
   `TypeTheory/CwFPiMapsWk.ext_along_sect` have the same statement and

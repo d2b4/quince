@@ -73,6 +73,26 @@ Section KanStructure.
     exact (dim_subst_comp r (cube_wk k) h).
   Qed.
 
+  (** [(f ⟨s/z⟩) wk = f]: instantiating the last dimension, then
+      weakening, is the identity. *)
+  Lemma cap_read_map {n : nat} (s : dim_term n) {m : cart_cube} (f : hom m (cube n))
+    : cat_comp (cat_comp f (dim_inst n s)) (cube_wk n) = f.
+  Proof. exact ((assoc f _ _)^ @ ap (cat_comp f) (dim_inst_wk n s) @ id_right f). Qed.
+
+  (** Where [r f = r' f], [f ⟨r'/z⟩] lies in the face [z = r]. *)
+  Lemma eq_face_holds {n : nat} (r r' : dim_term n) {m : cart_cube} (f : hom m (cube n))
+    (h : ds_holds (ds_eq r r') f)
+    : ds_holds (cap_sieve n r) (cat_comp f (dim_inst n r')).
+  Proof.
+    apply (snd (ds_holds_eq _ _ _)). apply (fst (ds_holds_eq _ _ _)) in h.
+    exact (h^ @ (ap (dim_subst r) (cap_read_map r' f))^ @ dim_subst_comp r _ _).
+  Qed.
+
+  (** [f ⟨s/z⟩] lies in the face [z = s]. *)
+  Lemma cap_read_holds {n : nat} (s : dim_term n) {m : cart_cube} (f : hom m (cube n))
+    : ds_holds (cap_sieve n s) (cat_comp f (dim_inst n s)).
+  Proof. exact (eq_face_holds s s f (snd (ds_holds_eq s s f) idpath)). Qed.
+
   (** * 2. Tubes, caps and their restriction *)
 
   Context {Γ : Psh} (A : CodePsh U El (elements Γ)).
