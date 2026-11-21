@@ -5,8 +5,8 @@
     [T_t = y_t + d_t (y ∘ e)] ([ck_data_T]) and the composites [g_j = f_j ∘ T]
     ([ck_data_f]). If the [d_t] have no constant term and [|(f_j)_β| r^|β| ≤ M],
     [|(d_t)_β| r_d^|β| ≤ M_d], there is [s > 0] with [|(g_j)_β| s^|β| ≤ 2 M], and where
-    [|x_i| ≤ s] the series of [g_j] sums at [x] to that of [f_j] at [T (x)]
-    ([ck_data_f_bounded]). For the unknown [w = u − ψ (x')], the data are [ψ_k − ψ_k (0)] at
+    [|x_i| ≤ s] the point [T (x)] has [2 Σ |T_t (x)| ≤ r] and the series of [g_j] sums at
+    [x] to that of [f_j] at [T (x)] ([ck_data_f_bounded]). For the unknown [w = u − ψ (x')], the data are [ψ_k − ψ_k (0)] at
     the slots [u_k] and [∂_i ψ_k − ∂_i ψ_k (0)] at the slots [p_ik].
 
     Original, written in docs/hints/28-pde.md, step 10 (h1), "General data at one point":
@@ -122,13 +122,16 @@ Section Data.
     (Md rd : R) (hMd : 0 ≤ Md) (hrd : 0 < rd) (hdM : forall t β, Rabs (d t β) * pow rd (mdeg β) ≤ Md).
 
   (** The composites are bounded at some [s > 0], and sum where [|x_i| ≤ s] to [f_j] at
-      [T (x)]. *)
+      [T (x)], which lies in [f_j]'s half diamond. *)
   Theorem ck_data_f_bounded
     : {s : R & ((0 < s)
        * (forall j β, Rabs (ck_data_f e d f j β) * pow s (mdeg β) ≤ 2 * M)
        * (forall x, (forall i, Rabs (x i) ≤ s) -> forall j (D : Fin N -> R) (L : R),
             (forall t, mps_sum (d t) (fun i => x (e i)) (D t))
-            -> mps_sum (f j) (fun t => (x t + D t)%hierarchy) L -> mps_sum (ck_data_f e d f j) x L))%type}.
+            -> mps_sum (f j) (fun t => (x t + D t)%hierarchy) L -> mps_sum (ck_data_f e d f j) x L)
+       * (forall x, (forall i, Rabs (x i) ≤ s) -> forall D : Fin N -> R,
+            (forall t, mps_sum (d t) (fun i => x (e i)) (D t))
+            -> 2 * sum_fin N (fun t => Rabs (x t + D t)) ≤ r))%type}.
   Proof.
     pose proof (ck_half (lem := lem)) as [[hh hh1] _].
     pose proof (INR_nonneg n) as hn. pose proof (INR_nonneg N) as hN.
@@ -207,7 +210,7 @@ Section Data.
     { intros j. destruct (mps_abs_cv_half (f j) r M hr (hfM j) ρ hρD) as [S [hS le]].
       rewrite exρ in hS. exact (S; (hS, le)). }
     assert (hs1 : 0 ≤ μ * s0) by exact (Rmult_le_pos _ _ hm0 (Rlt_le_incl _ _ hs0)).
-    exists (1 / 2 * (μ * s0)). refine (_, _, _).
+    exists (1 / 2 * (μ * s0)). refine (_, _, _, _).
     - exact (Rmult_lt_0_compat _ _ hh (Rmult_lt_0_compat _ _ hμ hs0)).
     - intros j β. refine (Rle_trans _ _ _ _ (snd (SA j).2)).
       exact (mps_subst_coef_le (f j) _ _ _ (ck_data_major_low) _ hs1 (1 / 2)
@@ -228,6 +231,20 @@ Section Data.
       exact (mps_sum_plus _ _ x _ _ (mps_sum_mvar t x)
                (mps_lift_sum e (d t) _ (fun β => Rle_refl _) _ hs' _ (fst (fst (Sl t).2)) x hx'
                   (D t) (hD t))).
+    - intros x hx D hD.
+      assert (hle : forall t, Rabs (x t + D t) ≤ ρ t).
+      { intros t. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
+        assert (hxt : forall i, Rabs (x i) ≤ μ * s0).
+        { intros i. pose proof (hx i).
+          pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hh) hs1).
+          assert (e2 : μ * s0 = 1 / 2 * (μ * s0) + 1 / 2 * (μ * s0))
+            by (cfield_paths; intros p; linarith).
+          linarith. }
+        pose proof (mps_majorises_sum_le (fun β => Rabs (d t β)) (d t) (fun _ => μ * s0)
+                      (Sm t).1 (fun i => x (e i)) (fun β => Rle_refl _) (fst (fst (Sm t).2))
+                      (fun i => hxt (e i)) (D t) (hD t)).
+        pose proof (hxt t). unfold ρ. linarith. }
+      pose proof (sum_fin_le N _ ρ hle). rewrite exρ in hρD. linarith.
   Qed.
 
 End Data.

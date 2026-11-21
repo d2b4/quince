@@ -162,6 +162,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MonotoneSubsequence.v` |
 | `theories/Analysis/MultiBinomial.v` |
 | `theories/Analysis/MultiCauchyProduct.v` |
+| `theories/Analysis/MultiConstTerm.v` |
 | `theories/Analysis/MultiDelta.v` |
 | `theories/Analysis/MultiDeriv.v` |
 | `theories/Analysis/MultiIdentity.v` |
@@ -688,6 +689,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiData.v` |
 | `theories/PDE/CauchyKowalevskiFormal.v` |
 | `theories/PDE/CauchyKowalevskiGeneral.v` |
+| `theories/PDE/CauchyKowalevskiInitial.v` |
 | `theories/PDE/CauchyKowalevskiLift.v` |
 | `theories/PDE/CauchyKowalevskiMajorant.v` |
 | `theories/PDE/CauchyKowalevskiMajorantFamily.v` |

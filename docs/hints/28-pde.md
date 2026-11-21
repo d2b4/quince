@@ -721,6 +721,20 @@ arguments `y` have `|y_t| ≤ s`; then `u = w + ψ (x')`, with the partials of `
 `MultiPartial.mps_partial` along the line `x + t e_(inl i)`, whose `x'` part is
 `x' + t e_i`.
 
+**(h1b2) landed** on 2026-11-21. `CauchyKowalevskiData.ck_data_f_bounded` gained a fourth
+clause, `2 Σ |x_t + D_t| ≤ r` where `|x_i| ≤ s` and the `d_t` sum to `D_t` at `x ∘ e`: the
+third clause only goes from a sum of `f_j` at `T (x)` to one of `g_j`, so the converse
+direction needs `f_j` to converge at `T (x)`, and then uniqueness of the sum.
+`Analysis/MultiConstTerm`: `mps_nc a = a − a_0 · 1` (`mps_nc_low`, `mps_nc_bound`,
+`mps_nc_sum`), `mps_sum_zero_fam`, and `rpartial_restrict_inl`, `rpartial_restrict_inr`
+(the partials of `x ↦ F (x')` on `Fin (S n)`). `PDE/CauchyKowalevskiInitial`: `ck_init_d`
+(the data; `mps_deriv` bounded at `r / 2` by `M / (r − r / 2)`), `ck_init_D` (their sums,
+`series_value`s), and `cauchy_kowalevski_initial`: with `ε` at most `r / 2`, so that the
+series of `∂_i ψ` converges at `x'`, `U_j = w_j + ψ_j (x')`, and `f_j` is the expansion at
+`(0, ψ (0), ∂' ψ (0))`, read as `∂_i ψ_k (0) = (mps_deriv i ψ_k)_0`. For (h1c): reduce
+order `k` to order 1 by new unknowns for the derivatives of order `< k`, and apply
+`cauchy_kowalevski_initial` to the first-order system.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
