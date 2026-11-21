@@ -1203,7 +1203,7 @@ other map section lists the heat equation.
    `integral_circle_reflect`, reflection of a periodic integrand, as a
    starting point).
 
-Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a), (b), (c1), (c2) and (d1) are present; (d2) is next.
+Sub-nodes (a)–(e) are present; (f) is next.
 
 **(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
 `PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
@@ -1248,6 +1248,20 @@ of the list above. For `heat_sol_initial_l2`, `fourier_coef_minus` with
 `heat_sol_coef` gives the coefficients of `f − u (t, ·)`, `trig_parseval` its norm, and
 `Parseval.fourier_residual` shows how `lp_norm` squared becomes `l2_inner`
 (`lp_norm_square`).
+
+**(e) landed** on 2026-11-21 as `Fourier/TrigIterDeriv`, `PDE/HeatSmooth` and
+`PDE/HeatDecay`. Departures from the list above: one family of series serves for all
+orders. `trig_iter_deriv n k` is the `k`-th derivative of `trig n` (a `Fixpoint`:
+`trig n`, `trig_deriv n`, then `−ν²` times the one two orders lower), bounded by
+`(1 + ν^{2k})/√π` (`trig_freq_sq_step`: `s (1 + s^k) ≤ 1 + s^{k+2}` for `s = ν²`, by
+`ν = 0` or `ν ≥ 1`). `heat_dsol a k` is the series of `a n exp (−ν² t) trig_iter_deriv n k x`;
+its derivative in `x` is order `k + 1` and in `t` order `k + 2` (since `u_t = u_xx`), so a
+mixed partial with `j` derivatives in `t` and `i` in `x` is order `2j + i`; order `0` is
+`heat_sol` by `idpath`. `heat_sol_smooth` collects these with joint continuity. The decay
+bounds each coefficient by `‖f‖₂ = √(∫ f²)` (`fourier_coef_abs_le_norm`, from
+`bessel_trig` and `abs_le_sqrt`) instead of H&N's Cauchy–Schwarz, so its constant is
+`C (t₀) = e^{t₀} Σ_{n≥1} e^{−ν² t₀}/√π`, larger than the one below; the mean is
+`/ (2 * pi) * integral circle_measure f` (`heat_mean`, by `integral_scal`). (f) is next.
 
 **Faults in the source.**
 

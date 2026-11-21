@@ -15,7 +15,13 @@ then quotes the old error, "not a valid ring equation".
   atoms syntactically, so the two sides agree only up to conversion, or
   a side only reduces to a ring term. The causes met:
   - a `set` or `pose` name on one side and its body on the other: `by
-    (unfold B; cring_paths)`;
+    (unfold B; cring_paths)`; a hypothesis that a later `pose proof`
+    brings in keeps the body, `fold s in e` leaves it unchanged without
+    an error, and `change (body) with s in *` fails with "Cannot create
+    self-referring hypothesis": `unfold s` before `cring_paths`, or
+    `set` after the `pose proof` (2026-11-21);
+  - `pow s 0` reduced by `cbn [pow]`, which also unfolds every `pow x 2`
+    in the goal into products: `change (pow s 0) with 1` (2026-11-21);
   - a hidden type argument (`inr` at `Fin (nat_add l k)` against `Fin (l
     + k)`, or `Fin` unfolded to its `fix`), or a term kept after
     `generalize`;
