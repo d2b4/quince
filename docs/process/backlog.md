@@ -597,13 +597,6 @@ folds it removes the line.
   sit in section 2.3, not 2.4. Read the book (2nd ed., Wiley 1999), check
   the section numbers, and record the verdict in the audit log and in
   `docs/sources/citation-sweep/06-probability.md`.
-- 2026-11-17: Computational complexity's Cook–Levin row (section 18) is
-  blocked: it needs a Turing machine model and a compiler from functions
-  to L-terms, which no row of the map defines, and the section's
-  citation-sweep candidates list neither. Unblocking it means adding
-  those prerequisites as rows (a several-batch program: Gäher and Kunze's
-  Figure 1 runs through a heap machine, multi-tape and one-tape Turing
-  machines and covering cards); until then selection passes over it.
 - 2026-11-17: `cring_paths` (`Hierarchy/CRingTactic`) fails over `poly K`
   on a goal with a single atom, such as `f = f * 1 + 0`, with "The term
   "1" has type "?a = ?a" while it is expected to have type

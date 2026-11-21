@@ -153,11 +153,3 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
-
-**S18-12: the Cook–Levin row blocked twice in the backlog.**
-- `docs/process/backlog.md` has the lines of 2026-11-17 and 2026-11-19
-  for section 18's Cook–Levin row, both saying it needs a Turing
-  machine model and a compiler from functions to L-terms; the second
-  adds that rows (b3) of "A reasonable machine model" ask for the same
-  model.
-- *Fix:* delete the line of 2026-11-17, keeping the later one.
