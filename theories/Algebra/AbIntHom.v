@@ -25,6 +25,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.FreeInt (`equiv_Z1_hom`,
+    `Z1_mul_nat`, `ab_Z1_projective`), with HoTT.Algebra.AbGroups.AbelianGroup
+    (`ab_mul`, `ab_mul_natural`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 71 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

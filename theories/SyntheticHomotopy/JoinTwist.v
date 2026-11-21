@@ -29,6 +29,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.JoinAssoc (lines 1–148,
+    176–216: trijoinrecdata_twist and its natural equivalence,
+    equiv_trijoin_twist', trijoin_twist, equiv_trijoin_twist,
+    trijoin_rec_trijoin_twist, trijoin_twist_nat); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 167 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

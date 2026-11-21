@@ -49,6 +49,12 @@
 
     Layer: Combinatorics.
 
+    Provenance: agda-unimath; module foundation.perfect-images,
+    foundation.cantor-schroder-bernstein-decidable-embeddings,
+    foundation.cantor-schroder-bernstein-escardo; commit
+    75518656f287c203b41cb7f71df46e02b987a084; 520, 351, 110 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

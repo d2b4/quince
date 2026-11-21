@@ -12,6 +12,8 @@
     1. Extending a family
     2. Extending vectors by zero
     Layer: LinearAlgebra.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.

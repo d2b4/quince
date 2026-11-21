@@ -29,6 +29,10 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLpR (`IsLp` and its
+    closure instances, `IsL1_Finite`, lines 1-470 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4680 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

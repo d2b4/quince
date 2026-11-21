@@ -28,6 +28,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLinf (`Linfty_term`,
+    `Linfty_norm`, `IsLinfty`, `almostR2_abs_le_Linfty_norm`,
+    `Linfty_norm_almostR2_eq`, `Linfty_norm0`, lines 1-660 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2634 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

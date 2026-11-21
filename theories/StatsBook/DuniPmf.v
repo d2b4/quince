@@ -11,6 +11,9 @@
     Source: StatProofBook P140 (duni-pmf), "Probability mass function of the discrete uniform distribution", Joram Soch, 2020-07-28,
     https://statproofbook.github.io/P/duni-pmf.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P140 (duni-pmf); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a fact about the stated theorem's formula);
     see the LICENSE file in this directory and

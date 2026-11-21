@@ -21,6 +21,8 @@
     1. The remainder of an improper integral
     2. The derivative
     Layer: Complex.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.

@@ -23,6 +23,12 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Pointed.pFiber (lines 1–19, 59–121:
+    ispointed_fiber, pfiber, pfib, functor_pfiber, pequiv_pfiber,
+    square_functor_pfiber, square_pequiv_pfiber, pfiber2_loops,
+    pfiber2_loops_beta); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 70
+    upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

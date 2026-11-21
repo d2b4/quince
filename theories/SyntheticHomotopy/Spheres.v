@@ -23,6 +23,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Spheres (lines 1–62, 74–119,
+    245–293: Sphere, psphere, S0_to_Bool, Bool_to_S0, equiv_S0_Bool,
+    ispointed_bool, pBool, pequiv_S0_Bool, S1_to_Circle, Circle_to_S1,
+    equiv_S1_Circle, pequiv_S1_Circle, istrunc_s0, istrunc_s1, isconnected_sn,
+    allnullhomot_trunc, istrunc_allnullhomot); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 128 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

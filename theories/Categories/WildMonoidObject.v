@@ -26,6 +26,11 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.Categorical.MonoidObject
+    (monoid, commutative monoid, comonoid and cocommutative comonoid objects);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 317 upstream lines;
+    reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

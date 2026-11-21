@@ -18,6 +18,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.Quotient.Choice (lines 1–168:
+    HasQuotientChoice, equiv_has_tr0_choice_has_quotient_choice); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 145 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

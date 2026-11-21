@@ -4,446 +4,286 @@ Rows for the original files (no upstream proof) under `theories/Algebra/`, `theo
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Note |
-| --- | --- |
-| `theories/Algebra/OrbitStabiliser.v` | original [1] |
-| `theories/Algebra/SymmetricGroup.v` | original [2] |
-| `theories/Algebra/Transpositions.v` | original (transpositions generate, by the kernel's `fin_equiv_hfiber`; shape from Mathlib `Equiv.Perm.closure_isSwap`, there for any finite type, here for `Fin n`) |
-| `theories/Algebra/PairSums.v` | original (Boolean order on `nat`, `Fin` bounds, sums in the two-element group) |
-| `theories/Algebra/Sign.v` | original [3] |
-| `theories/Algebra/NormalClosure.v` | original [4] |
-| `theories/Algebra/CRingTermOrder.v` | original over `Algebra/CRingNormal`, `Combinatorics/MonomialOrder` and `Permutation` (the order on terms, sorted lists, cancelling an inserted opposite pair; split from `CRingNormalComplete` 2026-11-12, S4-24) [146] |
-| `theories/Algebra/CRingZperm.v` | original over `Algebra/CRingTermOrder` and `Combinatorics/Permutation` (`zperm`, `tnormal`, `zperm_normal`, `tsort`; split from `CRingNormalComplete` 2026-11-12, S4-24) [146] |
-| `theories/Algebra/CRingPolyMul.v` | original over `Algebra/CRingZperm`, `Combinatorics/NatNormalComplete`, `MonomialOrder` and `Permutation` (products of term lists, `cpoly_equiv`; split from `CRingNormalComplete` 2026-11-12, S4-24) [146] |
-| `theories/Algebra/CRingNormalComplete.v` | original over `Algebra/CRingZperm` and `CRingPolyMul` (`cx_equiv`, `zperm_cx_equiv`, `cnormalize_complete`; sections 1-4 split off 2026-11-12, S4-24) [146] |
-| `theories/Algebra/FreeModuleRec.v` | original [7] |
-| `theories/Algebra/PolyList.v` | original [8] |
-| `theories/Algebra/PolyCongruence.v` | original [9] |
-| `theories/Algebra/Polynomial.v` | original [10] |
-| `theories/Algebra/PolyRing.v` | original [11] |
-| `theories/Algebra/PolyEval.v` | original [12] |
-| `theories/Algebra/PolyDegree.v` | original [13] |
-| `theories/Algebra/PolyDivision.v` | original [14] |
-| `theories/Algebra/PolyRoots.v` | original (the linear factor `x - a`, monic of degree 1; the remainder by it the constant `F(a)`; the factor theorem; the quotient's degree; a list without repetition of roots of a non-zero polynomial of degree below `n + 1` has length at most `n`, over an integral domain and over a field with decidable paths; statements from Mathlib `Polynomial.modByMonic_X_sub_C_eq_C_eval` and `mul_divByMonic_eq_iff_isRoot` in `Algebra.Polynomial.Div` and `card_le_degree_of_subset_roots` in `Algebra.Polynomial.Roots`, read at `56a00585`) |
-| `theories/Algebra/PolyTranslate.v` | original over `PolyRing`, `PolyDegree`, `PolyEval`, `PolyRoots` (the translate `f (z + w)`, its value, monic of the same degree) |
-| `theories/Algebra/Divisibility.v` | original [16] |
-| `theories/Algebra/FiniteAbelianPower.v` | original [17] |
-| `theories/Algebra/InversePairs.v` | original [18] |
-| `theories/Algebra/WilsonField.v` | original [100] |
-| `theories/LinearAlgebra/VectorSpace.v` | original over section 9's `FreeModuleRec` [19] |
-| `theories/LinearAlgebra/LinearMap.v` | original over section 9's `MatrixRing` [20] |
-| `theories/LinearAlgebra/ClearColumn.v` | original over section 11's `LinearMap` [21] |
-| `theories/LinearAlgebra/Solutions.v` | original over section 11's `LinearMap` and `RowSwitch` [22] |
-| `theories/LinearAlgebra/LinearSystem.v` | original over section 11's `Echelon` and `Elimination` [23] |
-| `theories/LinearAlgebra/PermSum.v` | original over section 9's `Sign` and section 4's `FiniteSumTypes`; statement shapes from Mathlib [24] |
-| `theories/LinearAlgebra/Determinant.v` | original, the Leibniz formula as an `fsum` over the kernel's `finite_aut`; statement shapes from [25] |
-| `theories/LinearAlgebra/FunSum.v` | original over section 4's `FiniteSumTypes`; statement shape from Mathlib [26] |
-| `theories/LinearAlgebra/DetMult.v` | original; statement shapes from Mathlib `Matrix.det_permute`, `Matrix.det_mul`; over any commutative ring |
-| `theories/LinearAlgebra/DetInvertible.v` | original over section 11's `Determinant`, `DetMult` and `Invertible`; statement shapes from Mathlib [27] |
-| `theories/LinearAlgebra/DotProduct.v` | original over section 9's `FreeModule`, `MatrixRing` and `MatrixTranspose`; statement shapes from [28] |
-| `theories/LinearAlgebra/EuclideanNorm.v` | original over section 11's `DotProduct` and `InnerProduct`; statement shapes from Mathlib [29] |
-| `theories/LinearAlgebra/GramSchmidt.v` | original over section 11's `DotProduct` and `EuclideanNorm`; statement shapes from Mathlib [30] |
-| `theories/LinearAlgebra/OrthogonalProjection.v` | original over section 11's `VectorSpace` and `GramSchmidt`; statement shapes from Mathlib [31] |
-| `theories/LinearAlgebra/LeastSquares.v` | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
-| `theories/LinearAlgebra/Symmetric.v` | original over section 9's `MatrixTranspose` and section 11's `LinearMap` [33] |
-| `theories/LinearAlgebra/Semidefinite.v` | original over section 11's `Symmetric` and `DotProduct` [34] |
-| `theories/LinearAlgebra/DetMap.v` | original over section 11's `Determinant`; statement shapes from Mathlib `RingHom.map_det`, `Matrix.det_smul` (commit `56a0058`) |
-| `theories/LinearAlgebra/CharPoly.v` | original over section 11's `Determinant`, `DetMap`, `DetInvertible` and section 9's polynomials; statement shapes from Mathlib `LinearAlgebra.Matrix.Charpoly.Basic` (327 lines) and `Coeff` (`Matrix.det_eq_sign_charpoly_coeff`), commit `56a0058`; adds `pcoeff_zero_eval` to `Algebra/PolyRoots` |
-| `theories/LinearAlgebra/LinearFactors.v` | original over section 9's `PolyDegree` and `PolyRoots`; statement shapes from Mathlib `Algebra.Polynomial.BigOperators` and `Algebra.Polynomial.Monic` (`monic_prod_of_monic`, for linear factors only) (commit `56a0058`) |
-| `theories/LinearAlgebra/CharPolyCoeff.v` | original over section 11's `CharPoly` and `LinearFactors` and section 4's `FinSubsets`; statement shapes from Mathlib `LinearAlgebra.Matrix.Charpoly.Coeff` (476 lines, commit `56a0058`), whose proof also counts fixed points; adds `deg_lt_pcoeff` to `Algebra/PolyDegree` |
-| `theories/LinearAlgebra/Adjugate.v` | original over section 11's `Determinant`; statement shapes from Mathlib `LinearAlgebra.Matrix.Adjugate` (520 lines, commit `56a0058`) and, for the row lemmas, `Matrix.det_updateRow_add` (over a finite sum) and `det_updateRow_smul` (`Determinant.Basic`), whose `adjugate_apply` is this definition; no minors |
-| `theories/LinearAlgebra/CharmatrixAdjugate.v` | original over section 11's `CharPoly`, `LinearFactors` and `Adjugate`; coefficients compared by hand where Mathlib `Matrix.aeval_self_charpoly` uses `matPolyEquiv` (commit `56a0058`) |
-| `theories/LinearAlgebra/CayleyHamilton.v` | original over section 11's `CharPolyCoeff` and `CharmatrixAdjugate`; statement shape from Mathlib `Matrix.aeval_self_charpoly` (commit `56a0058`), the evaluation written as a sum over coefficients |
-| `theories/LinearAlgebra/KernelNonzero.v` | original over section 11's `Echelon`, `Elimination`, `Invertible`, `LinearSystem` and `DetInvertible`, by the route of `docs/hints/11-linear-algebra.md` (dimension row, step 2); statement shape of the determinant's case from Mathlib `Matrix.exists_mulVec_eq_zero_iff`, over a decidable field (any integral domain there) (`LinearAlgebra.Matrix.ToLinearEquiv`, commit `56a0058`) |
-| `theories/LinearAlgebra/Dimension.v` | original over section 11's `Elimination` and `KernelNonzero`, by the route of `docs/hints/11-linear-algebra.md` (dimension row, steps 1–4); statements from Axler, *Linear Algebra Done Right*, 4th ed. (2024), 2.22, 2.34 and 2.35 (pp. 35, 44), Steinitz, `is_basis`, `has_dim` and the uniqueness of length stated since (c) for subspaces of any vector space over a decidable field (`lin_indep_le_spanning`, `basis_length_unique_space` for the whole space), and 3.26, and the elimination route from Treil, *Linear Algebra Done Wrong* (version of 2017-09-04), ch. 2, Propositions 3.1 and 3.3, both under NonCommercial terms and used for statements only (2026-10-23) |
-| `theories/LinearAlgebra/FinSnoc.v` | original over section 11's `VectorSpace`: families on `Fin (S k)`, a family extended by a last member and vectors extended by `0`, split from `PivotedBases.v` (2026-10-29); `fin_snoc` itself moved to `Hierarchy/FinSnoc` (2026-10-30) |
-| `theories/LinearAlgebra/PivotedBases.v` | original over section 11's `FinSnoc`, `Echelon`, `LinearSystem` and `Dimension`: bases of the kernel and the image of a pivoted matrix by peeling the last column, a route of its own in place of steps 5–6 of `docs/hints/11-linear-algebra.md`; statements a weaker form of Treil, *Linear Algebra Done Wrong* (version of 2017-09-04), ch. 2, section 7.1, items 1 and 3, p. 60, for a matrix in echelon form, the bases not named, NonCommercial, statements only (2026-10-23) |
-| `theories/LinearAlgebra/RankNullity.v` | original over section 11's `Elimination`, `Dimension` and `PivotedBases`; statements from Axler, *Linear Algebra Done Right*, 4th ed. (2024), 3.21, for a matrix on `Fⁿ`, and Treil (2017-09-04), ch. 2, Theorem 7.2, statement 1 only, both NonCommercial, statements only (2026-10-23) |
-| `theories/LinearAlgebra/Dual.v` | original over section 9's `FreeModuleRec` and section 11's `DotProduct` and `LinearMap`, by the route of `docs/hints/11-linear-algebra.md` (dual spaces, steps 1–3); statements from Axler, *Linear Algebra Done Right*, 4th ed. (2024), 3.110, 3.112, 3.114, 3.116, 3.118 (without the dual map's linearity) and 3.132 for the standard basis, NonCommercial, statements only (2026-10-23) |
-| `theories/LinearAlgebra/DoubleDual.v` | original over section 11's `Dual` and `DotProduct`, by the route of `docs/hints/11-linear-algebra.md` (dual spaces, step 4), split from `Dual.v` (2026-10-29); statement from Axler, *Linear Algebra Done Right*, 4th ed. (2024), Exercise 3F.32(c) only, for `V = Rⁿ`, NonCommercial, statements only (2026-10-29) |
-| `theories/LinearAlgebra/Functionals.v` | original over section 9's `Submodule` and `ModuleHom` and section 11's `LinearMap`: the module of linear functionals on any module over a commutative ring, the dual map linear, `Λ` linear and natural; statements from Axler, *Linear Algebra Done Right*, 4th ed. (2024), 3.110 and 3.118 (pp. 105, 107) and Exercise 3F.32(a), (b) (p. 118), (b) for any linear map where Axler takes an operator, read on the rendered pages, NonCommercial, statements only (2026-11-14) |
-| `theories/LinearAlgebra/DualDimension.v` | original over section 11's `Dual`, `Functionals` and `Dimension`: the dual basis of an invertible matrix's columns a basis of `(Rⁿ)′`, its dimension `n`, unique over a decidable field, and the dual map's matrix the transpose; statements from Axler, *Linear Algebra Done Right*, 4th ed. (2024), 3.111, 3.116 and 3.132 (pp. 105, 107, 113), for `Rⁿ` and matrices, read on the rendered pages, NonCommercial, statements only (2026-11-14) |
-| `theories/LinearAlgebra/Annihilator.v` | original over section 11's `Dimension`, `RankNullity` and `Dual`, by the route of `docs/hints/11-linear-algebra.md` (dual spaces, steps 5–8, with the row rank by Steinitz); statements from Axler, *Linear Algebra Done Right*, 4th ed. (2024), 2.39, 3.121, 3.125, 3.128(a), 3.130 and 3.133, for subspaces of `Fⁿ` and matrices, 3.128(b) not proved, NonCommercial, statements only (2026-10-23) |
-| `theories/LinearAlgebra/TraceBounds.v` | original over section 11's `Semidefinite`, `Symmetric`, `DotProduct` and `EuclideanNorm`, by the route of `docs/hints/11-linear-algebra.md` (the spectral theorem, steps 1–2): the bound of `C w` by `tr(Cᵀ C)` from Cauchy–Schwarz, the bound below of an invertible matrix, the bound of `vᵀ A v` by `1 + tr(Aᵀ A)`, and the approximate kernel of a positive semidefinite matrix; no text (2026-10-23) |
-| `theories/LinearAlgebra/Rayleigh.v` | original over section 11's `TraceBounds`, `Semidefinite` and `KernelNonzero` and `Reals/Completeness`, by the route of `docs/hints/11-linear-algebra.md` (the spectral theorem, steps 3–5): the Rayleigh supremum by completeness, an eigenvector at it by elimination over `R`, the largest eigenvalue and the attained maximum; the almost-kernel argument from the proof of Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020, author's PDF dated 12 June 2026), 10.96, p. 326 (neither 10.96 nor 10.99 proved here), and the statement the case `k = 1` of Treil, *Linear Algebra Done Wrong* (author's PDF, version of 2017-09-04), chapter 7, Theorem 4.3, p. 211; statements only (2026-10-23) |
-| `theories/LinearAlgebra/Householder.v` | original over section 11's `DotProduct`, `EuclideanNorm`, `Dual` and `Symmetric`, by the route of `docs/hints/11-linear-algebra.md` (the spectral theorem, step 6): orthogonal matrices, Householder reflections symmetric and their own inverse, the reflection sending `e` to `u` for `\|u\| = \|e\|`, and every unit vector a column of an orthogonal matrix, over any ordered field (2026-10-24) |
-| `theories/LinearAlgebra/BlockCorner.v` | original over section 11's `Symmetric`, `BackSubstitution` and `PivotedBases`, by the route of `docs/hints/11-linear-algebra.md` (the spectral theorem, step 6): block matrices with a corner, their product, transpose, identity and diagonal, and a symmetric matrix with last column `a e` as a block, over any commutative ring (2026-10-24) |
-| `theories/LinearAlgebra/SpectralSymmetric.v` | original over section 11's `Rayleigh`, `Householder`, `BlockCorner` and `Invertible`, by the route of `docs/hints/11-linear-algebra.md` (the spectral theorem, steps 6–7): Householder deflation, `Qᵀ A Q` diagonal and ascending for symmetric `A` over `R`, and an orthonormal basis of eigenvectors; the square root a section hypothesis; the statement Axler, *Linear Algebra Done Right*, 4th ed. (2024, author's PDF dated 16 August 2026), 7.29, p. 245, (a) ⇒ (b) and (c); statements only (2026-10-24) |
-| `theories/LinearAlgebra/SVD.v` | original over section 11's `SpectralSymmetric`, `Householder`, `Symmetric` and `Invertible`, by the route of `docs/hints/11-linear-algebra.md` (the singular value decomposition, steps 1–4): orthonormal expansions, the eigenvectors of `Aᵀ A` pairwise orthogonal under `A` with non-negative eigenvalues, `A v = Σ sₖ ⟨v, eₖ⟩ fₖ` over all of `Fin n`, and `A = G diag(s) Eᵀ`; the square root a section hypothesis; the statements Axler, *Linear Algebra Done Right*, 4th ed. (2024, author's PDF dated 16 August 2026), 7.70, p. 273, and 7.80, p. 277, the zero singular values kept and the order ascending, the matrix form the full one with `G`'s columns orthonormal where `s` is positive (added 2026-11-07), the proof of 7.70 his, the construction `svd_eigen` from any diagonalising `Q` split out for `SVDThin` (2026-11-14); statements only (2026-10-24) |
-| `theories/LinearAlgebra/SVDNorm.v` | original over section 11's `SVD` and `Rayleigh`, by the route of `docs/hints/11-linear-algebra.md` (the singular value decomposition, step 5): the matrix `G diag(s) Eᵀ` of SVD data, its parts above and up to `j`, `\|A v\|² = Σ sₖ² ⟨v, eₖ⟩²`, Parseval, `opnorm_sq` the Rayleigh supremum of `Aᵀ A` and the largest `sₖ²`, and the truncation's error `s_j²`; the statements Axler, *Linear Algebra Done Right*, 4th ed. (2024, author's PDF dated 16 August 2026), 7.85, p. 280, squared, by 7.82's argument, and of 7.92, p. 284, only `‖T − T_k‖ = s_{k+1}`, squared, the singular values ascending; statements only (2026-10-24) |
-| `theories/LinearAlgebra/EckartYoung.v` | original over section 11's `SVDNorm`, `RankNullity`, `Dimension` and `KernelNonzero`, by the route of `docs/hints/11-linear-algebra.md` (the singular value decomposition, step 5): orthonormal families independent, the truncation's rank at most `n - j`, and `s_j² ≤ opnorm_sq (A - B)` for `rank B ≤ n - j`; the statement Axler, *Linear Algebra Done Right*, 4th ed. (2024, author's PDF dated 16 August 2026), 7.92, p. 284, squared, over `R`, the singular values ascending and the truncation's rank bounded, the vector of the lower bound from a kernel basis of `B` rather than his dependence of `S e₁, …, S e_{k+1}`; statements only (2026-10-24) |
-| `theories/LinearAlgebra/CourantFischer.v` | original over section 11's `EckartYoung`, `SVD`, `SVDNorm`, `Dimension` and `Semidefinite`: the max-min and min-max bounds of `xᵀ A x` by `d_j \|x\|²` on subspaces of dimension `n - j` and `j + 1`, attained on spans of eigenvectors; statement from Treil, *Linear Algebra Done Wrong* (version of 2017-09-04), chapter 7, Theorem 4.3, p. 211 (rendered), proof p. 212 (text) followed in substance, eigenvalues ascending, CC BY-NC-ND, statements only (2026-11-14) |
-| `theories/LinearAlgebra/SVDThin.v` | original over section 11's `SVD`, `SpectralSymmetric`, `EckartYoung`, `RankNullity` and `Dimension`: the spectral theorem with descending eigenvalues (from `-A`), the square root monotone, a downward-closed decidable family on `Fin n` cut at some `r`, a sum whose terms vanish from `r` on, and the thin form `A = B diag(s) Cᵀ` with `B`, `C` of orthonormal columns, `s` positive and decreasing and the size the rank (`svd_thin`); the statement Axler, *Linear Algebra Done Right*, 4th ed. (2024, author's PDF dated 16 August 2026), 7.80, p. 277, with the order of 7.65, p. 271 (both rendered), over `R`, the rank `0` allowed, the proof not his (the size found first and shown to be the rank); statements only (2026-11-14) |
-| `theories/LinearAlgebra/Eigenvalues.v` | original over section 11's `VectorSpace`, `CharPoly` and `KernelNonzero`; the eigenvector predicate following agda-unimath `spectral-theory.eigenvalues-eigenelements-linear-endomaps-left-modules-commutative-rings` (92 lines) and `spectral-theory.eigenvalues-eigenvectors-linear-endomaps-vector-spaces` (69 lines), commit `7551865`, which defines no eigenvalue predicate; statement shapes, for a matrix over a decidable field, from Mathlib (module endomorphisms over an integral domain there) `Module.End.hasEigenvalue_iff_isRoot_charpoly` (`LinearAlgebra.Eigenspace.Charpoly`) and `Module.End.eigenvectors_linearIndependent'` (`LinearAlgebra.Eigenspace.Basic`, 945 lines), commit `56a0058` |
-| `theories/Topology/Base.v` | original over `Topology/Space` [35] |
-| `theories/Topology/OrderTopology.v` | original over `Topology/Base` [36] |
-| `theories/Topology/Metric.v` | original over `Topology/Base` and `FilterLimit` [37] |
-| `theories/Topology/MetricLimit.v` | original over `Topology/Metric` [38] |
-| `theories/Topology/RealMetric.v` | original over `Topology/MetricLimit` and section 5's `Sequences` and `Continuity` [39] |
-| `theories/Topology/Compact.v` | original over `Topology/Space` [40] |
-| `theories/Topology/MetricCompact.v` | original over `Topology/Metric` and `Compact` [41] |
-| `theories/Topology/CompactInterval.v` | original over `Topology/Compact`, `MetricCompact`, `RealMetric` and `Analysis/IntervalCover` [42] |
-| `theories/Topology/CompleteMetric.v` | original over `Topology/Metric`, `MetricLimit` and `RealMetric` [43] |
-| `theories/Topology/Contraction.v` | original over `Topology/CompleteMetric` [44] |
-| `theories/Topology/TopAdjunction.v` | original over `Topology/CategoryTop` and Categories/Adjunction [45] |
-| `theories/Topology/TopUnivalent.v` | original over `Topology/CategoryTop` and Categories/Univalent [46] |
-| `theories/Topology/Interior.v` | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
-| `theories/Topology/Hausdorff.v` | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
-| `theories/Topology/Connected.v` | original over `Topology/Space` and `Compact`; statement shapes from Mathlib `Topology.Connected.Basic` (`IsPreconnected`, `IsConnected` as `IsConnectedSubset`, `IsPreconnected.union`, `.image`) and `Topology.Connected.TotallyDisconnected` (`IsPreconnected.constant`), commit `56a0058`, the splitting stated negatively |
-| `theories/Topology/IntervalConnected.v` | original over `Topology/Connected`, `RealMetric`, `CompactInterval` and section 5's `IntermediateValue`; statement shapes from Mathlib `Set.OrdConnected.isPreconnected`, `isPreconnected_Icc` (`Topology.Order.IntermediateValue`) and `IsPathConnected.isConnected` (`Topology.Connected.PathConnected`), commit `56a0058`; the proof through the intermediate value theorem, not Mathlib's |
-| `theories/Topology/QuotientTopology.v` | original over `Topology/Space` and `Connected` and the kernel's set quotient; statement shapes from Mathlib `isOpen_coinduced`, `coinduced_le_iff_le_induced`, `continuous_coinduced_rng`, `continuous_coinduced_dom` (`Topology.Order`), `continuous_quot_mk` and `continuous_quot_lift` (`Topology.Constructions`), commit `56a0058` |
-| `theories/Topology/Components.v` | original over `Topology/Connected`, `IntervalConnected` and `QuotientTopology`; statement shapes from Mathlib `connectedComponent` and its lemmas (`Topology.Connected.Basic`) and `IsPreconnected.constant` (`Topology.Connected.TotallyDisconnected`), commit `56a0058`; components one universe up, so no resizing |
-| `theories/Topology/ProductConnected.v` | original over `Topology/Connected`, `ProductTopology` and `PiTopology`; statement shapes from Mathlib `IsPreconnected.prod`, `IsConnected.prod`, `isPreconnected_univ_pi` and `isConnected_univ_pi` (`Topology.Connected.Basic`), commit `56a0058`; under `PropResizing` and `Univalence`; the indexed case over an index type with decidable paths, by updating one coordinate at a time as Mathlib's proof does with classical decidable equality; `connected_pi` is the backward direction of the iff `isConnected_univ_pi`, with the product's inhabitation a hypothesis |
-| `theories/LinearAlgebra/InnerProduct.v` | original over section 9's `Algebra/Module` [49] |
-| `theories/LinearAlgebra/InnerProductNorm.v` | original over section 11's `InnerProduct` [104] |
-| `theories/LinearAlgebra/BlockVector.v` | original over section 9's `FreeModule` and section 11's `DotProduct` [105] |
-| `theories/Topology/InnerNorm.v` | original over section 11's `LinearAlgebra/InnerProduct`, `InnerProductNorm`, `Metric` and section 5's `sqrt` [50] |
-| `theories/Topology/Parallelogram.v` | original over section 11's `LinearAlgebra/InnerProduct` and section 9's `Algebra/Convex` [51] |
-| `theories/Topology/NearestPoint.v` | original over `Topology/InnerNorm` and `Parallelogram` [52] |
-| `theories/Topology/ClosedLimit.v` | original over `Topology/MetricLimit`, `Compact` and `CompleteMetric` [101] |
-| `theories/Topology/NearestExists.v` | original over `Topology/Hilbert`, `NearestPoint` and `ClosedLimit` [53] |
-| `theories/Topology/OrthoProjection.v` | original over `Topology/NearestPoint` [54] |
-| `theories/Topology/LinearFunctional.v` | original over `Topology/InnerNorm`, `MetricLimit`, `Parallelogram` and `MetricClosed` and section 9's `ModuleHom` and `KernelImage` [55] |
-| `theories/Topology/Riesz.v` | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
-| `theories/Topology/BilinearForm.v` | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
-| `theories/Topology/LaxMilgram.v` | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
-| `theories/Topology/SupMetric.v` | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
-| `theories/Algebra/Bilinear.v` | original over `Algebra/ModuleHom` [60] |
-| `theories/Algebra/AlgebraOver.v` | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
-| `theories/Tensor/FormalSum.v` | original [62] |
-| `theories/Tensor/FreeModuleOn.v` | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
-| `theories/Tensor/FreeModuleOnRec.v` | original over `Tensor/FreeModuleOn` and `Algebra/FreeModuleRec` [64] |
-| `theories/Tensor/Multilinear.v` | original over `Algebra/ModuleHom` [65] |
-| `theories/Tensor/TensorFree.v` | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
-| `theories/Tensor/KroneckerProduct.v` | original over `Tensor/TensorFree`, `TensorFunctor` and `Algebra/MatrixRing` [67] |
-| `theories/Tensor/Shape.v` | original over `Combinatorics/FinArith` [68] |
-| `theories/Tensor/TensorArray.v` | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
-| `theories/Tensor/Contraction.v` | original over `Tensor/TensorArray`, `TensorFree` and `KroneckerProduct` [70] |
-| `theories/Tensor/FreeAlgebra.v` | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
-| `theories/Tensor/TensorAlgebra.v` | original over `Tensor/FreeAlgebra`, `Algebra/QuotientRing`, `QuotientAlgebra` and `IdealGenerated` [72] |
-| `theories/Tensor/TensorAlgebraRec.v` | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
-| `theories/Topology/RealContinuous.v` | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
-| `theories/Topology/FunctionAlgebra.v` | original over `Analysis/PolyFun` [75] |
-| `theories/Topology/CompactProduct.v` | original over `Topology/Metric`, `Compact` and `MetricCompact` [102] |
-| `theories/Topology/CompactBox.v` | original over `Topology/CompactProduct`, `CompactInterval` and `SupMetric` [103] |
-| `theories/Topology/EuclideanCompact.v` | original over `Topology/CompactBox` and `Hilbert` [103]; `isopenvec_cylinder` moved here from `Differential/DiffeoCube` on 2026-11-04 (defect S24-3) |
-| `theories/Topology/SupContinuous.v` | original over `Topology/EuclideanCompact` and `Analysis/ContinuityVec`; a real map continuous at every point for the dot product is continuous for the sup metric (`iscontinuous_of_continuous_at_vec`), a permutation of the coordinates is continuous (`continuous_vec_permute`), and so is a map with continuous partials everywhere (`iscontinuous_of_partials`) (2026-11-05) |
-| `theories/Topology/CompactMetric.v` | original over `Topology/Compact` and `MetricCompact` [106] |
-| `theories/Topology/CompactSubspace.v` | original over `Topology/Compact` and `Metric` [137] |
-| `theories/Topology/CompactMin.v` | original over `Topology/RealContinuous`, `EuclideanCompact`'s metric and `Analysis/FrechetDerivative` [138] |
-| `theories/Topology/MetricClosed.v` | original over `Topology/Metric` and `RealContinuous`, split from `CompactMin` [139] |
-| `theories/Topology/SeqCompact.v` | original over `Topology/Compact`, `MetricCompact`, `CompleteMetric` and `Combinatorics/BoundedSearch` [107] |
-| `theories/Topology/SeqCompactCompact.v` | original over `Topology/CompactMetric` and `SeqCompact` [108] |
-| `theories/Topology/CompleteTotallyBounded.v` | original over `Topology/CompactMetric`, `SeqCompact`, `SeqCompactCompact` and `ClosedLimit` [109] |
-| `theories/Topology/Dense.v` | original over `Topology/Metric`, split from `Baire` [145] |
-| `theories/Topology/Baire.v` | original over `Topology/CompleteMetric`, `ClosedLimit`, `Dense` and `Hierarchy/DependentChoice` [110] |
-| `theories/Topology/ProductTopology.v` | original over `Topology/Base` and `Interior` [111] |
-| `theories/Topology/CompactProductTop.v` | original over `Topology/ProductTopology` and `Compact` [112] |
-| `theories/Topology/ProductMetric.v` | original over `Topology/ProductTopology`, `CompactProduct` and `CompactProductTop` [113] |
-| `theories/Topology/Ultrafilter.v` | original over `Topology/Filter` and `FilterConstructions` [114] |
-| `theories/Topology/UltrafilterCompact.v` | original over `Topology/Ultrafilter`, `FilterLimit` and `Compact` [115] |
-| `theories/Topology/PiTopology.v` | original over `Topology/Base`, `CompactProductTop` and `FilterLimit` [116] |
-| `theories/Topology/Tychonoff.v` | original over `Topology/PiTopology` and `UltrafilterCompact` [117] |
-| `theories/Topology/DistSet.v` | original over `Topology/RealContinuous`; `resize_hprop` and the infimum moved from `NearestExists` [119] |
-| `theories/Topology/IntervalSup.v` | original over `Reals/Completeness`, `Analysis/ExtremeValue`; the maximum of `\|f\|` on `[a, b]`, for the `C¹ [a, b]` norm of section 23 |
-| `theories/Topology/MetricUrysohn.v` | original over `Topology/DistSet` and `RealSpaceMult` [120] |
-| `theories/Topology/Normal.v` | original over `Topology/Space` and `MetricUrysohn` [121] |
-| `theories/Topology/Dyadic.v` | original [123] (`interleave` read through `Combinatorics/NatDouble`'s `nat_split` since 2026-10-30, fixing S4-14) |
-| `theories/Topology/UrysohnStages.v` | original over `Topology/Normal`, `Dyadic`, `Hierarchy/DependentChoice` and `Combinatorics/ChoiceBelow` (its finite choice, moved there 2026-10-31) [124] |
-| `theories/Topology/Urysohn.v` | original over `Topology/UrysohnStages` and `DistSet` [122] |
-| `theories/Topology/RealSpace.v` | original over `Topology/RealContinuous`; `continuous_of_level_sets` moved from `Urysohn` [125] |
-| `theories/Topology/Subspace.v` | original over `Topology/Interior` [126] |
-| `theories/Topology/TietzeStep.v` | original over `Topology/Urysohn` and `Subspace` [127] |
-| `theories/Topology/Tietze.v` | original over `Topology/TietzeStep`, `RealSpace` and `Analysis/CauchyComplete` [128] |
-| `theories/Topology/RealSpaceMult.v` | original over `Topology/RealSpace` and `Analysis/Reciprocal` [129] |
-| `theories/Topology/TietzeUnbounded.v` | original over `Topology/Tietze`, `Urysohn` and `RealSpaceMult` [130] |
-| `theories/Topology/Stone.v` | original over `Hierarchy/LatticeHom`, `Topology/Base` and `Compact` [131] |
-| `theories/Topology/StoneClopen.v` | original over `Topology/Stone` [132] |
-| `theories/Topology/PrimeUltrafilter.v` | original over `Hierarchy/LatticeHom` and `Topology/Ultrafilter` [133] |
-| `theories/Topology/Lindelof.v` | original over `Topology/Space` and `Base`; for a countable base, an open cover over a set has a countable subcover, a sequence `nat -> option A` (`lindelof_seq`, under `ExcludedMiddle` and `HasTrChoice 0 nat`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (2026-11-05) |
-| `theories/Topology/IsometricExtension.v` | original over `Topology/CompleteMetric`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Exercise 14 of section 6C, as 11.86 (p. 376) uses it, for an isometry and without linearity |
-| `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
-| `theories/Algebra/RingUnits.v` | original [77] |
-| `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
-| `theories/Algebra/QuotientAlgebra.v` | original over `Algebra/QuotientRing`, `QuotientModule` and `AlgebraOver` [79] |
-| `theories/Algebra/OrbitCount.v` | original (the orbit relation of a finite group action decided; fixed points as the solitary points; a finite set as its fixed points and its orbits of more than one point; orbit sizes dividing the order; under Univalence; shapes from Mathlib `MulAction.card_eq_sum_card_group_div_card_stabilizer` in `GroupTheory.GroupAction.CardCommute`, read at `56a00585`, whose sum of `card G / card (Stab ω)` over every orbit is not stated) |
-| `theories/Algebra/ClassEquation.v` | original (conjugation as an action, the centre a subgroup and the points it fixes, the class equation; shapes from Mathlib `GroupTheory.ClassEquation` (`Group.nat_card_center_add_sum_card_noncenter_eq_card`), read at `56a00585`) |
-| `theories/Algebra/PGroup.v` | original (a divisor of `pⁿ` is `1` or a multiple of `p`; finite `p`-groups by their order, restated from Mathlib's elementwise `IsPGroup` through `IsPGroup.iff_card`; the fixed points of a `p`-group action congruent to the set modulo `p`; a non-trivial `p`-group has a non-trivial centre; shapes from Mathlib `GroupTheory.PGroup`, read at `56a00585`) |
-| `theories/Algebra/CauchyTuples.v` | original (`(a mod p + b) mod p`; products of a sequence; `p`-tuples, of positive length `p = S m`, on Hierarchy/FinNat's `FinNat p`, their rotations, `\|A\|^(p-1)` tuples of product `e` by multiplying the first entry; shapes from Mathlib `vectorsProdEqOne` in `GroupTheory.Perm.Cycle.Type`, read at `56a00585`) |
-| `theories/Algebra/CauchyRotation.v` | original (the rotation relation on the tuples of product `e`, decided; a fixed tuple solitary, any other with `p` rotations, by Bézout; shapes from Mathlib `card_fixedPoints_modEq` in `GroupTheory.Perm.Cycle.Type`, read at `56a00585`, its case of rotation by one place, `n = 1`, and divisibility only, not the congruence; under Univalence) |
-| `theories/Algebra/Cauchy.v` | original (Cauchy's theorem by McKay's argument: the tuples rotation fixes are the `p`-th roots of `e`; shape from Mathlib `exists_prime_orderOf_dvd_card`, read at `56a00585`, with `g ≠ e` and `gᵖ = e` for `orderOf g = p`; under Univalence) |
-| `theories/Algebra/PrimeCyclic.v` | original (the powers of `c` with `cᵖ = e` a subgroup, `cⁱ = c^(i mod p)`; for `p` prime and `c ≠ e` the `p` powers distinct, by Bézout; shapes from Mathlib `Subgroup.zpowers`, `orderOf_eq_prime` and `Nat.card_zpowers` in `Algebra.Group.Subgroup.ZPowers.Basic`, `GroupTheory.OrderOfElement` and `Data.ZMod.QuotientGroup`, read at `56a00585`) |
-| `theories/Algebra/SubgroupLift.v` | original (a subgroup of a subgroup as a subgroup, with the same elements; the elements over a decidable subset `S` of `G/N` number `\|S\| · \|N\|` (under Univalence); shapes from Mathlib `Subgroup.map` along `Subgroup.subtype` and `QuotientGroup.preimageMkEquivSubgroupProdSet`, read at `56a00585`) |
-| `theories/Algebra/Normaliser.v` | original (under Univalence, the normaliser of a subgroup, a subgroup over which the subgroup is normal; for finite `G` and `H`, `g⁻¹Hg ⊆ H` puts `g` in it, by counting; shapes from Mathlib `Subgroup.normalizer`, `le_normalizer`, `normal_in_normalizer` and `mem_normalizer_fintype`, read at `56a00585`) |
-| `theories/Algebra/SylowExtend.v` | original (a subgroup acting through an action of the group; `H` acting on `G/H` fixes exactly `N(H)/H`; for `\|H\| = pⁿ` and `pⁿ⁺¹ \| \|G\|`, `p` divides `\|N(H)/H\|`, and Cauchy's theorem there gives a subgroup of order `pⁿ⁺¹` containing `H`, under Univalence; statement and proof plan from Mathlib `Sylow.exists_subgroup_card_pow_succ` in `GroupTheory.Sylow`, read at `56a00585`) |
-| `theories/Algebra/Sylow.v` | original (the largest power of `p` dividing a positive number; subgroups of every prime-power order dividing `\|G\|`, each above a given one of smaller order; Sylow subgroups by their order, their existence, their index prime to `p`, under Univalence; shapes from Mathlib `Sylow.exists_subgroup_card_pow_prime_le` and `exists_subgroup_card_pow_prime` in `GroupTheory.Sylow`, read at `56a00585`) |
-| `theories/Algebra/ConjugateSubgroup.v` | original (the conjugate `gPg⁻¹` of a subgroup, a subgroup with as many elements; a conjugate of a Sylow subgroup Sylow; Sylow subgroups of one order; shapes from Mathlib `Subgroup.pointwiseMulAction` and `Subgroup.equivSMul` in `Algebra.Group.Subgroup.Pointwise`, `Sylow.pointwiseMulAction` in `GroupTheory.Sylow`, and of `Sylow.card_eq_multiplicity` only that two Sylow subgroups have one order, read at `56a00585`; Sylow by order, under Univalence) |
-| `theories/Algebra/SylowConjugate.v` | original (a `p`-subgroup acting on `G/P` for a Sylow `P` fixes a coset `gP`, so lies in `gPg⁻¹`; every `p`-subgroup in a Sylow subgroup; Sylow's second theorem, Sylow subgroups conjugate; shapes from Mathlib `IsPGroup.exists_le_sylow` and `Sylow.isPretransitive_of_finite` in `GroupTheory.Sylow`, read at `56a00585`, for a finite group, Sylow by order; under Univalence) |
-| `theories/Algebra/SylowSet.v` | original (being a subgroup a proposition; a subgroup of a finite group as a map to `Bool`, decided; the finite set of Sylow subgroups by order `pᴺ`, acted on by conjugation; the Boolean form of a Sylow subgroup; shapes from Mathlib `Sylow`, there a maximal `p`-subgroup, and `Sylow.mulAction`, conjugation, built from `Sylow.pointwiseMulAction`, in `GroupTheory.Sylow`, read at `56a00585`; under Univalence) |
-| `theories/Algebra/SylowNormalising.v` | original (a `p`-subgroup normalising a Sylow subgroup `Q` acts on the cosets `Q` fixes, prime to `p` in number, fixes one, and so lies in `Q`; the case `P ≤ N(Q)` of Mathlib `IsPGroup.inf_normalizer_sylow` and the forward direction of `IsPGroup.sylow_mem_fixedPoints_iff` in `GroupTheory.Sylow`, read at `56a00585`, for a finite group, Sylow by order; under Univalence) |
-| `theories/Algebra/SylowCount.v` | original (dividing out a prime power; a Sylow subgroup's only fixed point among the Sylow subgroups is itself; Sylow's third theorem, `nₚ ≡ 1 (mod p)` and `nₚ` dividing the index, by the orbit's size; shapes from Mathlib `card_sylow_modEq_one`, `not_dvd_card_sylow` and `Sylow.card_dvd_index` in `GroupTheory.Sylow`, read at `56a00585`, for a finite group, Sylow by order; under Univalence) |
-| `theories/Algebra/SylowMaximal.v` | original (a subgroup of a finite group Sylow by its order exactly when of order `pᴺ`, `pᴺ` the largest power of `p` dividing `\|G\|`; maximal `p`-subgroups; Sylow by order exactly when a maximal `p`-subgroup, and a maximal `p`-subgroup of order `pᴺ`, under Univalence; shapes from Mathlib's `Sylow` (line 54), `Sylow.ofCard` (line 113) and `Sylow.card_eq_multiplicity` (line 833) in `GroupTheory.Sylow`, read at `56a00585`) |
-| `theories/Algebra/JordanHolderLattice.v` | original (a lattice with a relation `M x y`, `x` maximal in `y`, satisfying Mathlib's three axioms; the equivalence `JHIso` of intervals generated by the second isomorphisms, contained in any such; Bool an instance; shapes from Mathlib `JordanHolderLattice` and `JordanHolderLattice.Iso` in `Order.JordanHolder`, read at `56a00585`) |
-| `theories/Algebra/CompositionSeries.v` | original (series from `b` to `t` as chains of maximal steps, their factors and length; permutations of factors up to `JHIso`; equivalent series of one length; shapes from Mathlib `CompositionSeries` and `CompositionSeries.Equivalent` in `Order.JordanHolder`, read at `56a00585`) |
-| `theories/Algebra/JordanHolder.v` | original (a series shortened to a maximal element below its top; the Jordan–Hölder theorem for decidable equality; statements and proof plan from Mathlib `CompositionSeries.exists_last_eq_snoc_equivalent` and `jordan_holder` in `Order.JordanHolder`, read at `56a00585`) |
-| `theories/Algebra/SubgroupLattice.v` | original (the subgroups of a finite group as maps to `Bool`, a finite set with decidable paths; inclusion; the meet by intersection and the join as the meet of the subgroups above both; the lattice through `Hierarchy/LatticeOfOrder`; shape from the binary meet and join of Mathlib's `CompleteLattice (Subgroup G)` (no infinite meets or joins) in `Algebra.Group.Subgroup.Lattice`, read at `56a00585`) |
-| `theories/Algebra/SubgroupCompleteLattice.v` | original (the type of subgroups of any group, equal when they have the same elements under Univalence; inclusion a partial order; meets as intersections, joins and suprema as the subgroup generated by the union; a lattice order, a lattice and a complete lattice; the empty supremum the trivial subgroup, the whole group the greatest; shapes from Mathlib's `CompleteLattice (Subgroup G)` instance (line 261), `Subgroup.sup_eq_closure` (line 449) and `Subgroup.iSup_eq_closure` (line 460) in `Algebra.Group.Subgroup.Lattice`, read at `56a00585`) |
-| `theories/Algebra/NormaliserSecondIso.v` | original (for subgroups `H` and `N` with `H` in the normaliser of `N`: the products `h n` a subgroup with the elements of the join `H ⊔ N`, equal to it under Univalence; `N` normal in `H` and in any subgroup with the elements of `HN`; the inclusion inducing a homomorphism `H / (H ∩ N) -> (H ⊔ N) / N` that is an equivalence under Univalence; `Algebra/SecondIsomorphism` is the case of `N` normal (`normal_normaliser`), and `products` is defined here; shapes from Mathlib's `Subgroup.coe_mul_of_left_le_normalizer_right` (line 279 of `Algebra/Group/Subgroup/Pointwise.lean`) and `QuotientGroup.quotientInfEquivProdNormalizerQuotient` (line 279 of `GroupTheory/QuotientGroup/Basic.lean`), read at `56a00585`) |
-| `theories/Algebra/SubgroupNormalising.v` | original (normalising elements, the conjugate and the normaliser of a subgroup, related to `Normaliser`'s `normaliser` and `ConjugateSubgroup`'s `conj_subgroup`; the join of `w` and a subgroup it normalises contained in their products, a subgroup; shapes from Mathlib `Subgroup.normalizer` in `Algebra.Group.Subgroup.Defs` and `Subgroup.coe_mul_of_left_le_normalizer_right` (one inclusion) in `Algebra.Group.Subgroup.Pointwise`, read at `56a00585`) |
-| `theories/Algebra/MaximalNormal.v` | original (normality in a subgroup and maximal normal subgroups; the three axioms and the `IsJordanHolder` instance; axioms from Mathlib `JordanHolderLattice` in `Order.JordanHolder`, read at `56a00585`) |
-| `theories/Algebra/JordanHolderGroup.v` | original (the trivial subgroup; series of maximal normal steps and composition series of a finite group; the Jordan–Hölder theorem and the equal lengths; statement from Mathlib `CompositionSeries.jordan_holder` in `Order.JordanHolder`, read at `56a00585`) |
-| `theories/Algebra/SubgroupFactor.v` | original (isomorphisms of bundled groups; the factor group `t / s` of a normal step, `s` restricted to a normal subgroup of the group `t`; `FactorIso`, isomorphic factors, an equivalence relation; the factor as Mathlib's `t ⧸ s.subgroupOf t` in `QuotientGroup.quotientInfEquivProdNormalizerQuotient`, `GroupTheory.QuotientGroup.Basic`, read at `56a00585`; Mathlib has no Jordan–Hölder theorem for groups) |
-| `theories/Algebra/FactorSecondIso.v` | original (the second isomorphism inside `x ⊔ y`, `y / (x ⊓ y) ≅ (x ⊔ y) / x`, under Univalence; `JHIso`-related intervals have isomorphic factors; the factors of a series of normal steps maximal normal; two composition series of a finite group have the same factors up to order and isomorphism; statements from Mathlib `QuotientGroup.quotientInfEquivProdNormalizerQuotient` in `GroupTheory.QuotientGroup.Basic` and `CompositionSeries.jordan_holder` in `Order.JordanHolder`, read at `56a00585`; the proof follows `Algebra/SecondIsomorphism`) |
-| `theories/Algebra/CompositionExists.v` | original (the size of a subgroup, strictly monotone; maximal normal subgroups above every proper normal subgroup; every finite group merely has a composition series, by induction on the size; Mathlib states the existence for modules of finite length, `RingTheory.FiniteLength`, read at `56a00585`) |
-| `theories/Algebra/MaximalNormalSubgroups.v` | original (for the subgroups of any group under Univalence: an element normalising two subgroups normalises their join; normality in a subgroup and maximal normal subgroups; the three axioms and the `IsJordanHolder` instance, without finiteness or decidability; the form of `Algebra/MaximalNormal` for any group, with `join_products` of `Algebra/NormaliserSecondIso`; axioms from Mathlib `JordanHolderLattice` (line 72 of `Order/JordanHolder.lean`, whose TODO at line 55 asks for the subgroup instance), read at `56a00585`) |
-| `theories/Algebra/FactorAnyGroup.v` | original (quotients by normal subgroups with the same elements isomorphic; the factor `t / s` of a normal step in any group; `FactorIsoAny`; `(x ⊔ y) / x ≅ y / (x ⊓ y)` from `second_iso_normalising`; `JHIso`-related intervals with isomorphic factors; the form of `Algebra/SubgroupFactor` and `FactorSecondIso` for any group; statement from Mathlib `QuotientGroup.quotientInfEquivProdNormalizerQuotient` (line 279 of `GroupTheory/QuotientGroup/Basic.lean`), read at `56a00585`) |
-| `theories/Algebra/JordanHolderAnyGroup.v` | original (subgroups a set; under `ExcludedMiddle`, decidable paths of subgroups, and two series of maximal normal steps with the same ends, in particular two composition series, of the same length and with the same factors up to order and isomorphism; the form of `Algebra/JordanHolderGroup` and `FactorSecondIso` for any group; statement from Mathlib `CompositionSeries.jordan_holder` (line 455 of `Order/JordanHolder.lean`), read at `56a00585`) |
-| `theories/Algebra/SubmoduleLattice.v` | original (the submodules of a left module as a type, a set under Univalence; inclusion a partial order; intersection and sum the meet and join of a lattice; the zero and whole submodules least and greatest; statements from Mathlib `Submodule.completeLattice` (binary meets and joins; line 195 of `Algebra/Module/Submodule/Lattice.lean`) and `Submodule.mem_sup` (line 381 of `LinearAlgebra/Span/Defs.lean`), read at `56a00585`; the proof follows `Algebra/SubgroupCompleteLattice`) |
-| `theories/Algebra/ModuleCompositionExists.v` | original (strict inclusion of submodules; Noetherian and Artinian modules as well-founded `>` and `<`; covering, series of covering steps and composition series of a module; under `ExcludedMiddle`, a Noetherian and Artinian module merely has a composition series, by well-founded induction with `OrderTheory/WellFoundedMinimal`; statement from Mathlib `exists_compositionSeries_of_isNoetherian_isArtinian` (line 50 of `RingTheory/FiniteLength.lean`), the chain conditions from `isNoetherian_iff` (line 114 of `RingTheory/Noetherian/Defs.lean`) and `IsArtinian` (line 43 of `RingTheory/Artinian/Defs.lean`), read at `56a00585`) |
-| `theories/Algebra/SimpleModule.v` | original (simple modules, the zero and whole submodules the only ones and distinct; under Univalence, `M / N` simple exactly when the whole module covers `N`, through the preimage and image of submodules along the quotient map; statements from Mathlib `IsSimpleModule` (line 61) and `covBy_iff_quot_is_simple` (line 123) of `RingTheory/SimpleModule/Basic.lean`, read at `56a00585`, there for `A ≤ B` and here for `B` the whole module) |
-| `theories/Algebra/SubmoduleRestrict.v` | original (submodules of a submodule `N` against those of `M` below `N`, by pushing and restricting; covering steps carried both ways; a composition series of `N` as a series in `M` from zero to `N`; Mathlib does this with `Submodule.map` and `comap` along `Submodule.subtype` in `isFiniteLength_of_exists_compositionSeries`, line 55 of `RingTheory/FiniteLength.lean` at `56a00585`) |
-| `theories/Algebra/FiniteLengthModule.v` | original (finite length towers, Mathlib's inductive `IsFiniteLength`, line 30 of `RingTheory/FiniteLength.lean` (129 lines) at `56a00585`, as a type, and finite length as its truncation; towers passed along module isomorphisms, `LinearEquiv.isFiniteLength`, line 39; under Univalence finite length exactly when a composition series merely exists, `isFiniteLength_iff_exists_compositionSeries`, line 82, proved directly rather than through Noetherian and Artinian modules) |
-| `theories/Algebra/ChainConditionExtension.v` | original (a relation splitting into a well-founded one and two levels is well-founded; under `ExcludedMiddle`, when the whole module covers `N`, a strict inclusion restricts to a strict one in `N` or crosses the two levels, so the chain conditions of `N` pass to `M`; the simple-quotient case of Mathlib `isNoetherian_iff_submodule_quotient` (line 213 of `RingTheory/Noetherian/Basic.lean`) and `isArtinian_iff_submodule_quotient` (line 231 of `RingTheory/Artinian/Module.lean`), read at `56a00585`) |
-| `theories/Algebra/FiniteLengthChain.v` | original (a finite length tower gives both chain conditions; finite length, and a composition series, exactly when Noetherian and Artinian, under `ExcludedMiddle`; statement from Mathlib `isFiniteLength_iff_isNoetherian_isArtinian`, line 73 of `RingTheory/FiniteLength.lean` (129 lines) at `56a00585`) |
-| `theories/Algebra/DerivedSeries.v` | original (the derived series, normal and decreasing; images of subgroups under homomorphisms; the commutator subgroup of subgroups inside images; the derived series under homomorphisms and surjections; statements from Mathlib `derivedSeries` and its lemmas in `GroupTheory.Solvable` and `Subgroup.commutator_le_map_commutator` in `GroupTheory.Commutator.Basic`, read at `56a00585`) |
-| `theories/Algebra/Solvable.v` | original (solvable groups; abelian groups solvable; a kernel inside an image of solvable groups; subgroups, injective preimages, surjective images, quotients and extensions; statements and the proof plan of `isSolvable_of_ker_le_range` from Mathlib `GroupTheory.Solvable`, read at `56a00585`) |
-| `theories/Algebra/LowerCentralSeries.v` | original (the lower central series, normal and decreasing; the derived series inside it; the series under homomorphisms and surjections; statements from Mathlib `lowerCentralSeries` and its lemmas and `Subgroup.derived_le_lower_central` in `GroupTheory.Nilpotent`, read at `56a00585`) |
-| `theories/Algebra/Nilpotent.v` | original (nilpotent groups by the lower central series; abelian groups nilpotent, a series trivial at `1` abelian; nilpotent groups solvable; subgroups, injective preimages, surjective images and quotients; central kernels, and quotients by a central normal subgroup under Univalence (the centre's normality not proved); statements and the proof plan of `isNilpotent_of_ker_le_center` from Mathlib `GroupTheory.Nilpotent`, read at `56a00585`) |
-| `theories/Algebra/UpperCentralSeries.v` | original (the centre a normal subgroup, and a group nilpotent when its quotient by the centre is, under Univalence; the upper central series, normal, increasing, its first term the centre; nilpotence by the lower central series exactly when the upper merely reaches the whole group; statements from Mathlib `upperCentralSeriesStep` (line 103), `upperCentralSeries` (187), `upperCentralSeries_one` (198), `upperCentralSeries_mono` (317), `nilpotent_iff_lowerCentralSeries` (506) and `of_quotient_center_nilpotent` (860) of `GroupTheory/Nilpotent.lean` at `56a00585`; proofs not Mathlib's) |
-| `theories/Tensor/SymmetricAlgebra.v` | original over `Tensor/TensorAlgebra`, `FreeModuleOnRec` and `Algebra/QuotientAlgebra` [80] |
-| `theories/Tensor/SymmetricAlgebraRec.v` | original over `Tensor/SymmetricAlgebra` and `TensorAlgebraRec` [81] |
-| `theories/Tensor/ExteriorAlgebra.v` | original over `Tensor/TensorAlgebra` and `Algebra/QuotientAlgebra` [82] |
-| `theories/Tensor/ExteriorAlgebraRec.v` | original over `Tensor/ExteriorAlgebra` and `TensorAlgebraRec` [83] |
-| `theories/Tensor/Alternating.v` | original over `Tensor/Multilinear`, `Algebra/Transpositions` and `LinearAlgebra/Determinant` [84] |
-| `theories/Tensor/MultilinearExpand.v` | original over `Tensor/Multilinear`, `Algebra/FreeModuleRec` and `LinearAlgebra/FunSum` [85] |
-| `theories/Tensor/AlternatingDet.v` | original over `Tensor/MultilinearExpand`, `Alternating` and `LinearAlgebra/FunSum` [86] |
-| `theories/Tensor/ExteriorWedge.v` | original over `Tensor/ExteriorAlgebra`, `AlternatingDet` and `MultilinearExpand` [87] |
-| `theories/Tensor/ExteriorWords.v` | original over `Tensor/MultilinearExpand` and `Alternating` [88] |
-| `theories/Tensor/ExteriorLift.v` | original over `Tensor/ExteriorWords`, `ExteriorWedge` and `ExteriorAlgebra` [88] |
-| `theories/Tensor/ExteriorPower.v` | original over `Tensor/ExteriorWedge` and `ExteriorAlgebraRec` [89] |
-| `theories/Tensor/ExteriorTop.v` | original over `Tensor/ExteriorLift`, `ExteriorPower` and `ExteriorWedge` [89] |
-| `theories/Tensor/ExteriorPowerRec.v` | original over `Tensor/ExteriorPower`, `ExteriorLift` and `ExteriorWedge` [147] |
-| `theories/Tensor/JacobianArray.v` | original over `Tensor/Contraction` and `Analysis/VecChainRule` [90] |
-| `theories/Tensor/HessianArray.v` | original over `Tensor/JacobianArray`, `Analysis/SecondPartials` and `Taylor2` [91] |
-| `theories/Tensor/IteratedPartials.v` | original over `Analysis/PartialIncrement` and `Tensor/Shape` [92] |
-| `theories/Tensor/IteratedPartialsOpen.v` | original over `Tensor/IteratedPartials`, `Analysis/PartialIncrement` and `FrechetDerivative` [136] |
-| `theories/Tensor/IteratedPartialsPerm.v` | original over `Tensor/IteratedPartialsOpen` and `Combinatorics/PermutationFin` [148] |
-| `theories/Tensor/StochasticGraph.v` | original over `Analysis/LineDerivative` and `Combinatorics/FiniteSum` [149] |
-| `theories/Tensor/SurrogateLoss.v` | original over `Tensor/StochasticGraph` and `Analysis/LnDerivative` [150] |
-| `theories/Tensor/SurrogateBackprop.v` | original over `Tensor/SurrogateLoss` and `Backprop` [150] |
-| `theories/Tensor/ArrayForm.v` | original over `Tensor/MultilinearExpand` and `Tensor/Shape` [93] |
-| `theories/Tensor/HigherDerivative.v` | original over `Tensor/ArrayForm`, `Tensor/IteratedPartials` and `IteratedPartialsOpen` [94] |
-| `theories/Tensor/IteratedDirectional.v` | original over `Tensor/HigherDerivative` and `Analysis/ContinuousPartials` [95] |
-| `theories/Tensor/Backprop.v` | original over `Analysis/GradientProduct` and `Gradient` [96] |
-| `theories/Tensor/Tape.v` | original over `Tensor/Backprop`, `MultilinearExpand` and `Analysis/GradientProduct` [97] |
-| `theories/Tensor/VectorBackprop.v` | original over `Tensor/Backprop` and `JacobianArray` [98] |
-| `theories/Tensor/VectorJacobian.v` | original over `Tensor/VectorBackprop`, `JacobianArray` and `Analysis/GradientProduct` [98] |
-| `theories/Tensor/VectorCompose.v` | original over `Tensor/VectorJacobian` [98] |
-| `theories/Tensor/ArrayGradient.v` | original over `Tensor/JacobianArray` and `Shape` [99] |
-| `theories/Tensor/AffineLayer.v` | original over `Tensor/ArrayGradient` and `VectorJacobian` [99] |
-| `theories/Tensor/Wedge.v` | original over `Tensor/Multilinear`, `Alternating` and `LinearAlgebra/PermSum` [143] |
-| `theories/Tensor/BlockSign.v` | original over `Algebra/Sign` and `LinearAlgebra/PermSum` [143] |
-| `theories/Tensor/WedgeComm.v` | original over `Tensor/Wedge` and `BlockSign` [143] |
-| `theories/Tensor/PermExtend.v` | original over `Tensor/BlockSign`, `Algebra/Sign` and `Combinatorics/FiniteClosure` [144] |
-| `theories/Tensor/WedgeAssoc.v` | original over `Tensor/Wedge`, `PermExtend` and `BlockSign` [144] |
-| `theories/Tensor/WedgeLinear.v` | original over `Tensor/Wedge`; the wedge additive in its right factor and carrying finite sums (`wedge_alt_sum_r`), negation in its left (`wedge_alt_neg_l`), reindexing by `transport Fin` (`wedge_alt_transport_r`, `transport_fin_square`); sums and reindexings of multilinear and alternating maps; 2026-11-05 |
-| `theories/Tensor/WedgeOneLast.v` | original over `Tensor/Wedge`, `PermExtend` and `Hierarchy/FinEquiv`; the wedge of a `k`-form and a `1`-form summed over the image of the last place and a permutation of the others, `Σᵢ sgn(τᵢ) b(v ∘ τᵢ ∘ inl) a(vᵢ)` for `τᵢ` the transposition of `i` with the last place (`wedge_alt_one_last`) (2026-11-05) |
-| `theories/Tensor/WedgeOne.v` | original over `Tensor/WedgeOneLast` and `WedgeComm`; the order-preserving `fskip`, the transposition traded for it by induction on `k` (`tlw_skip`), and `(a ∧ b)(v) = Σᵢ (-1)ⁱ a(vᵢ) b(v without i)` (`wedge_alt_one`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), proof of Theorem 5.11, p. 70, read on the rendered page, for the step `d (gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_k) = (-1)^(i+1) ∂gᵢ/∂tᵢ dt₁ ⋯ dt_k` this expansion gives on the standard basis; Sjamaar states no expansion of the wedge (2026-11-05) |
-| `theories/Algebra/ElementOrder.v` | original (the order of an element of a finite group, the least positive power that is the unit, found by bounded search after pigeonhole on `Fin`; a power the unit exactly when the order divides it; the order of `gᵈ` for `d` dividing it; the powers below the order distinct, and a generator's order the size of the group; statements from Mathlib `orderOf`, `pow_orderOf_eq_one`, `orderOf_dvd_iff_pow_eq_one` and `orderOf_pow_of_dvd` in `GroupTheory.OrderOfElement`, read at `56a00585`) |
-| `theories/Algebra/OrderProduct.v` | original over `Algebra/CommuteOrder` (in a finite abelian group any two orders divide a third, read off `CommuteOrder`'s `common_multiple_order`; an element whose order every order divides; statement from Mathlib `exists_orderOf_eq_exponent` in `GroupTheory.Exponent`, read at `56a00585`; the product of orders `v` and `pᵏ` went in S9-9's fix, 2026-11-14, for `CommuteOrder`'s coprime form) |
-| `theories/Algebra/MonoidOrder.v` | original over `Algebra/ElementOrder` and `Combinatorics/NatCoprime` (in any monoid, `IsOrderOf g n`, the powers equal to the unit exactly the multiples of `n`; unique; order `0` exactly when no positive power is the unit; a least positive such power the order; the order of `gⁿ`, `m / gcd m n`, and of `gᵈ` for `d` dividing it; under `ExcludedMiddle` `order_of`; equal to `elem_order` in a finite group; statements from Mathlib `orderOf`, `orderOf_eq_zero_iff'`, `orderOf_one`, `orderOf_dvd_iff_pow_eq_one`, `orderOf_pow'` and `orderOf_pow_of_dvd` in `GroupTheory.OrderOfElement`, read at `56a00585`) |
-| `theories/Algebra/CommuteOrder.v` | original over `Algebra/MonoidOrder` and `Sylow` (powers of commuting elements commute and distribute; commuting elements of coprime orders `a`, `b` have product of order `a b`; in a commutative monoid two positive orders divide a third, by strong induction, splitting off a prime power with `prime_split`, moved here from `OrderProduct` in S9-9's fix, 2026-11-14; statements from Mathlib `Commute.orderOf_mul_eq_mul_orderOf_of_coprime` in `GroupTheory.OrderOfElement`, read at `56a00585`) |
-| `theories/Algebra/MonoidExponent.v` | original over `Algebra/MonoidOrder` and `CommuteOrder` (`IsExponent n`, the uniform powers equal to the unit exactly the multiples of `n`; unique; a least positive one the exponent; under `ExcludedMiddle` `exponent`, every order dividing it; in a commutative monoid with a positive exponent some element has it as its order, by a search raising the order within `n` steps; statements from Mathlib `Monoid.ExponentExists`, `Monoid.exponent`, `order_dvd_exponent` and `exists_orderOf_eq_exponent` in `GroupTheory.Exponent`, read at `56a00585`) |
-| `theories/Algebra/DomainCyclic.v` | original over `Algebra/PowMinusOne`, `PolyRoots`, `OrderProduct` and `Subgroup` (a finite group with an injective multiplicative map into an integral domain is abelian and cyclic; the units of an integral domain cyclic when finite; a finite subgroup of them cyclic; statements from Mathlib `isCyclic_of_injective_ringHom`, the instance `IsCyclic Rˣ` and `isCyclic_subgroup_units` in `RingTheory.IntegralDomain`, read at `56a00585`) |
-| `theories/Algebra/PowMinusOne.v` | original (the polynomial `xᵐ − 1`, of degree below `m + 1`, non-zero; the powers of an element as a list, without repetition when the powers below its length are distinct; moved from `Algebra/CyclicUnits` 2026-11-14) |
-| `theories/Algebra/CyclicUnits.v` | original over `Algebra/DomainCyclic` (the units of a finite field with decidable paths cyclic, a generator's order their number, the field case of `domain_units_cyclic`; every non-zero element a power of one; statements from Mathlib's `IsCyclic Rˣ` instance in `RingTheory.IntegralDomain`, here for a finite field, and `IsCyclic.exists_generator` in `GroupTheory.SpecificGroups.Cyclic.Subgroup`, read at `56a00585`) |
-| `theories/Algebra/EulerCriterion.v` | original (Euler's criterion in a finite field whose units number `2m`: a non-zero `x` a square exactly when `xᵐ = 1`, otherwise `xᵐ = −1`, through `CyclicUnits`; statements from Mathlib `ZMod.euler_criterion_units`, `ZMod.euler_criterion`, `ZMod.pow_div_two_eq_neg_one_or_one` in `NumberTheory.LegendreSymbol.Basic`, read at `56a00585`, over any finite field) |
-| `theories/Algebra/ProductModule.v` | original over `Algebra/Biproduct`, `Module`, `ModuleHom`, `ProductRing`; the product of two left modules, its projections and pairing |
-| `theories/LinearAlgebra/ElementaryFactor.v` | original over section 11's `Elimination` and `Invertible` [134] |
-| `theories/LinearAlgebra/ElementaryDet.v` | original over section 11's `Determinant`, `RowSwitch` and `ClearColumn` [135] |
-| `theories/LinearAlgebra/SymmetricIdempotent.v` | original over section 11's `Symmetric`, `DotProduct` and `EuclideanNorm`; symmetric idempotent matrices as quadratic forms, without the spectral theorem [140] |
-| `theories/LinearAlgebra/RankSum.v` | original over section 11's `Dimension`, `RankNullity` and `Annihilator`; `rank (Σ Mᵢ) ≤ Σ rank Mᵢ`, and `C + A = I` with `rank C + rank A ≤ n` makes `A` idempotent [141] |
-| `theories/LinearAlgebra/RankConj.v` | original over `RankSum`, `Householder` and `Semidefinite`; `M qⱼ = wⱼ qⱼ` on the columns of an orthogonal `Q` gives `M = Q diag(w) Qᵀ`, and `Q Dᵢ Qᵀ` with `Dᵢ` the indicator of `b⁻¹(i)` has rank at most `\|b⁻¹(i)\|` [142] |
-| `theories/LinearAlgebra/Orthonormal.v` | original over `LinearAlgebra/InnerProduct`, `InnerProductNorm`; Axler (2020) 8.57 for Bessel's inequality, restated: for the partial sums of a sequence, over any ordered field |
-| `theories/Algebra/PartialFractionsDef.v` | original over `PolyRoots` and `PolyEval` [151] |
-| `theories/Algebra/PartialFractions.v` | original over `PartialFractionsDef`, `PolyRoots` and `PolyDivision` [151] |
-| `theories/Algebra/PartialFractionsUnique.v` | original over `PartialFractions`, `PolyDivision` and `PolyRoots` [152] |
-| `theories/Algebra/PartialFractionsRingHom.v` | original over `PartialFractionsDef` and `RingHom`; statement from Mathlib [153] |
-| `theories/Algebra/PartialFractionsEval.v` | original over `PartialFractionsRingHom`, `PartialFractionsUnique`, `PolyDivision` and `PolyEval` [153] |
-| `theories/Algebra/PolyLinearProduct.v` | original over `PolyRoots` and `PolyDegree`; Beck, edition 1.6, p. 86, over any commutative ring with roots given [156] |
-| `theories/Algebra/PolyRootGroup.v` | original over `PolyLinearProduct`, `PartialFractionsDef`, `PartialFractionsEval`, `PolyRoots`; Beck, edition 1.6, Exercise 5.4.11, p. 89, the roots grouped and distinct [157] |
-| `theories/Algebra/MPoly.v` | original over `Algebra/Polynomial`, `PolyRing` and `PolyEval`; polynomials in `n` variables as iterated one-variable polynomials, with constants, variables, evaluation along a ring homomorphism and its uniqueness (the iterate of `peval_unique`); statement shapes from Mathlib at `56a00585`, `MvPolynomial/Eval.lean` (`eval₂Hom`, line 158; `eval₂Hom_C`, `eval₂Hom_X'`) and `Basic.lean` (`ringHom_ext`, line 390), for `Fin n` variables; Cherubini, Coquand and Hutzler, arXiv 2307.00073v2, Definition 1.3.9, p. 6 |
-| `theories/Algebra/MPolyMap.v` | original over `Algebra/MPoly` and `IntInitial`; evaluation at its own data, naturality, change of coefficients and renaming as evaluations, and homomorphisms out of the integers' polynomials fixed by the variables; statement shapes from Mathlib at `56a00585`, `MvPolynomial/Eval.lean` (`eval₂_comp_left`, `eval₂_eta`, `map`, `eval₂_map`) and `Rename.lean` (`rename`, `eval₂_rename`) |
-| `theories/Algebra/RingPresentation.v` | original over `Algebra/MPoly`, `MPolyMap`, `IdealGenerated` and `QuotientRing`; presentations by generators and relations over a commutative ring, the presented ring, its recursor at a solution and its uniqueness, homomorphisms over `f` equivalent to solutions under `Funext`; following Kock, *Synthetic Differential Geometry*, 2nd ed. (2006), I.12, (12.1), p. 43, and Cherubini, Coquand and Hutzler, arXiv 2307.00073v2, 8.1.2, p. 31, and Definition 1.3.9, p. 6 |
-| `theories/Algebra/RingPresentationFree.v` | original over `Algebra/RingPresentation`; no relations present `mpoly k n`, and the presentation of `k[X]/(X^(m+1))` with its solutions; Kock, 2nd ed. (2006), I.12, p. 43, examples (i), (ii), (i'), (ii') |
-| `theories/Algebra/RingPresentationSum.v` | original over `Algebra/RingPresentation`, `MPolyMap` and `Hierarchy/FinBlocks`; the sum of two presentations, a coproduct of rings under `k`, its homomorphisms and solutions the pairs; following Kock, *Synthetic Differential Geometry*, 2nd ed. (2006), III.1, p. 131, and Cherubini, Coquand and Hutzler, arXiv 2307.00073v2, Lemma 3.2.1, p. 10 |
-| `theories/Algebra/RingPresentationBase.v` | original over `Algebra/RingPresentation` and `MPolyMap`; base change of a presentation along a ring homomorphism, its solutions, and its ring as a pushout; following Kock, 2nd ed. (2006), I.16, p. 62; statement shape from Mathlib at `56a00585`, `RingTheory/FiniteStability.lean` (`baseChange`, line 56) |
-| `theories/Algebra/FinitelyPresented.v` | original over `RingPresentationSum`, `RingPresentationBase`, `RingPresentationFree` and `AlgebraOver`; the sum as a base change, `IsFinitelyPresented`, and rings under `k` as `k`-algebras; following Cherubini, Coquand and Hutzler, arXiv 2307.00073v2, Definition 1.3.2, p. 5, and Kock, 2nd ed. (2006), III.1, p. 133; statement shapes from Mathlib at `56a00585`, `RingTheory/FinitePresentation.lean` (lines 44, 77, 195) |
-| `theories/Algebra/WeilStructure.v` | original over `Algebra/FreeModule` and `Combinatorics/FiniteSumRing`; the product on `Aʳ` by structure constants, Weil structures, nilpotency of `r + 1`-fold products from that of basis vectors, base change of the constants, the zero constants; following Kock, *Synthetic Differential Geometry*, 2nd ed. (2006), I.16, pp. 61–62, (16.1), (16.2) |
-| `theories/Algebra/WeilAlgebra.v` | original over `Algebra/WeilStructure`; the Weil algebra `A × Aʳ` as a commutative ring under `Funext`, inclusion, augmentation, generators, decomposition, base change along a ring homomorphism; following Kock, 2nd ed. (2006), I.16, pp. 61–62 (`R ⊗ W := (Rⁿ, μ_R)`) |
-| `theories/Algebra/WeilAlgebraRec.v` | original over `Algebra/WeilAlgebra`; points over a ring homomorphism, the homomorphism a point gives and its uniqueness, nilpotency of a point's coordinates, the points of the zero constants; following Kock, 2nd ed. (2006), I.16, (16.3), pp. 62–63, without the unit coordinate |
-| `theories/Algebra/WeilPresentation.v` | original over `Algebra/RingPresentation` and `WeilAlgebraRec`; the presentation of a Weil algebra by `r` generators and `r · r` relations, its solutions the points, its ring isomorphic to the algebra by the two universal properties; Weil presentations and their augmentation; following Kock, 2nd ed. (2006), I.16, p. 63, without the unit generator, and Myers, arXiv 2205.15887v1, Definition 4.1.1 and Lemma 4.1.3, p. 31 |
-| `theories/Algebra/WeilTruncated.v` | original over `Algebra/WeilPresentation` and `RingPresentationFree`; the Kronecker delta on `nat` and its sums, the truncated constants `e_j e_l = e_(j+l+1)` a Weil structure, and `k[X]/(X^(m+2))` isomorphic to their algebra on `Fin (S m)` by the two universal properties; following Kock, 2nd ed. (2006), I.16, p. 64 |
-| `theories/Algebra/WeilStability.v` | original over `Algebra/WeilPresentation`, `RingPresentationBase` and `RingPresentationSum`; points along ring homomorphisms, the base change of `weil_pres γ` along `φ` presenting the algebra of `φ ∘ γ`, and its sum with a presentation `ξ` presenting the algebra of `rpres_const ξ ∘ γ`, both by the universal properties; following Kock, 2nd ed. (2006), I.16, p. 62, and III.1, p. 131 |
-| `theories/Topology/ProjectionProducts.v` | original over `Topology/NearestPoint`, `OrthoProjection` (`nearest_subspace_iff`), `InnerNorm` and `Parallelogram`; Evron et al., arXiv 2205.09588v2, Lemma 16 (p. 20) and Lemma 22 (a)-(e) (p. 33), with Claim 24 and Corollary 25 (p. 35) [154] |
-| `theories/Topology/ContractionIter.v` | original over `Topology/Contraction`; Teschl, *Ordinary Differential Equations and Dynamical Systems*, Problem 2.10, p. 42 [155] |
-
-Notes:
-
-1. (orbits an equivalence relation, the stabiliser a subgroup, the orbit-stabiliser equivalence and its count by Lagrange; shapes from Mathlib `MulAction.orbitEquivQuotientStabilizer`, `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`)
-2. (the symmetric group under Funext; transpositions on a type with decidable paths; shapes from Mathlib `Equiv.Perm`, `Equiv.swap`; `swap_conj` assumes `b ≠ c`, which `swap_mul_swap_mul_swap` does not)
-3. (the sign as the parity of inversions, a group homomorphism, on `Fin n` with values in the two-element group, where Mathlib's is on any finite type; shapes from Mathlib `Equiv.Perm.sign`, `sign_mul`, `sign_swap`)
-4. (the normal closure as the subgroup generated by an inductive family of conjugates, with its universal property; shapes from Mathlib `Subgroup.normalClosure`, `Subgroup.normalClosure_normal`, `Subgroup.normalClosure_le_normal`)
-5. (row moved to `Original-Foundations.md`, note [401], with the file to `Hierarchy/CRingNormal` on 2026-11-16)
-6. (row moved to `Original-Foundations.md`, note [402], with the file to `Hierarchy/CRingTactic` on 2026-11-16)
-7. (the homomorphism from the free module of rank `n` given by `n` elements, unique; shapes from Mathlib `Basis.constr`, `Basis.constr_basis`, `Basis.ext`, for the standard basis, as existence and uniqueness, not `Basis.constr`'s linear equivalence)
-8. (operations on coefficient lists with the Horner product, and their coefficients; shapes from Mathlib `Polynomial.coeff_add`, `coeff_neg`, `coeff_smul`, the last with scalars from the ring only)
-9. (`peq` equality of coefficients, a congruence for sums, negatives, scalars, shifts and Horner products in each argument; shape from Mathlib `Polynomial.ext_iff`)
-10. (polynomials as the set quotient of coefficient lists, a module with the Horner identity; shapes from Mathlib `Polynomial`, `Polynomial.C`, `Polynomial.X`)
-11. (the commutative ring by induction on lists through the Horner identity; shapes from Mathlib `Polynomial.commRing`, `Polynomial.C_mul'`, `Polynomial.coeff_X_mul` and `coeff_X_mul_zero`; `Polynomial.X_mul`, cited before 2026-11-12, states that `X` commutes)
-12. (evaluation by Horner's rule along a ring homomorphism, unique; shapes from Mathlib `Polynomial.eval₂`, `Polynomial.eval₂RingHom`, `Polynomial.ringHom_ext`)
-13. (degree bounds as vanishing coefficients, and the top coefficient of a product by a monic; shapes from Mathlib `Polynomial.degree_lt_iff_coeff_zero`, `Polynomial.Monic`, `Polynomial.coeff_mul_degree_add_degree`)
-14. (division by a monic polynomial, unique; shapes from Mathlib `Polynomial.divByMonic`, `Polynomial.modByMonic`, `Polynomial.div_modByMonic_unique`)
-15. (families of classes on `Fin n` by induction on `n`, without choice or Univalence, with `fin_quotient_rec` and `fin_merely_choice`; the shape of Coq-HoTT `Classes.theory.ua_quotient_algebra` `quotient_ind_prop_family_prod` and `Spaces.Finite.Finite` `finite_choice`, its case of `Fin n`)
-16. (divisibility as the principal-ideal predicate `multiples_of` of `IdealGenerated`, no second definition; statement list from Stdlib 9.1.0 `Znumtheory` and `NZGcd`, generalised to a commutative ring)
-17. (in a finite abelian group `x ^ |G| = e`, by comparing the product of an enumeration with the product of its translates; statement from Mathlib `pow_card_eq_one`)
-18. (a list without repetition closed under a fixed-point-free involutive inverse has product one; Gauss, Disquisitiones art. 77)
-19. (span, linear independence, the standard basis, the columns of a matrix; statement list from Mathlib `Submodule.span`, `LinearIndependent`, `Pi.basisFun`, `Matrix.mulVec`)
-20. (matrices equivalent to module maps, the inverse matrix, invertible iff the action is an equivalence; statement list from Mathlib `LinearMap.toMatrix'`, `Matrix.toLin'_mul`, `LinearMap.ker_eq_bot`)
-21. (clearing a column by one matrix, invertible when the pivot row's own multiple is zero; the clearing step of UniMath `gauss_clear_column`)
-22. (solutions as a translate of the kernel, unique when the matrix is invertible, unchanged by an invertible left factor; statement shapes from Mathlib `Matrix.mulVec`, `LinearMap.ker`)
-23. (solvability decided from the pivoted form by induction on columns peeling the last, computing, checked over the two-element field; the search over `Fin m` moved to `Combinatorics/FinSearch` on 2026-10-20)
-24. `Finset.prod_equiv`, `Equiv.Perm.sign_mul`; the sums over a finite type moved to `Combinatorics/FiniteSumTypes` on 2026-10-20
-25. Mathlib `Matrix.det_apply` (its product `Π M_{σ i, i}`, the transpose's term), `det_one`, `det_transpose`, `det_updateRow_add`, `det_updateRow_smul`, `det_zero_of_row_eq`, and `det_permute` for a transposition only (every permutation in `DetMult`)
-26. `Finset.prod_univ_sum`; the sums over sums and products moved to `Combinatorics/FiniteSumTypes` on 2026-10-20
-27. `Matrix.det_of_isUpperTriangular`, `Matrix.det_of_isLowerTriangular`, and the field case of `Matrix.isUnit_iff_isUnit_det`, `Matrix.det_nonsing_inv` (any commutative ring there, a unit determinant for a non-zero one); the decision computes
-28. Mathlib `dotProduct`, `Matrix.dotProduct_mulVec`; over any commutative ring
-29. `real_inner_mul_inner_self_le`, `real_inner_le_norm`, `norm_add_le`; over any ordered field, the square root a section hypothesis
-30. `InnerProductSpace.gramSchmidt`, `gramSchmidt_orthogonal`; the definitions compute, checked over the two-element field
-31. `Submodule.starProjection`, `Submodule.eq_starProjection_of_mem_of_inner_eq_zero`, `InnerProductSpace.span_gramSchmidt`
-32. textbook statements, no particular text cited; shapes from Mathlib `Submodule.starProjection_minimal`, `norm_add_sq_eq_norm_sq_add_norm_sq_real`; the solution computes, checked over the two-element field
-33. (symmetric matrices, the Gram matrix, the inverse of a symmetric matrix; shapes from Mathlib `Matrix.IsSymm`, `Matrix.isSymm_transpose_mul_self`); `gram` and `matrix_inverse_symmetric` moved here from `Statistics/LinearRegression` the same day
-34. (positive semidefinite matrices, the Gram matrix and `Bᵀ W B`, the covariance matrix `Dᵀ diag(w) D` of weighted points; textbook statements, no particular text cited, shapes from Mathlib `Matrix.PosSemidef`, `Matrix.posSemidef_conjTranspose_mul_self`); the covariance computes, checked over the two-element field
-35. (bases, the generated topology, its leastness, continuity into it; Munkres, *Topology*, section 13; UniMath `TopologyGenerated` read for the shapes)
-36. (the order topology generated by the boxes of finitely many ray bounds, over any mere relation; rays and intervals open, continuity into it; Munkres, *Topology*, section 14)
-37. (the property class `IsMetric` over an explicit distance into `R`; the metric topology generated by the balls, open sets and neighbourhoods by centred balls, a neighbourhood of each of its points open without resizing, metric spaces Hausdorff; Munkres, *Topology*, section 20; Mathlib `Topology.MetricSpace.Pseudo.Defs` for the shapes)
-38. (limits along filters and continuity at a point by epsilons, continuity from continuity at every point; Munkres, sections 18 and 21; Mathlib `Metric.tendsto_nhds`, `Metric.continuousAt_iff`, `continuous_iff_continuousAt` for the shapes)
-39. (`Rdist` a metric; `Un_cv`, `continuity_pt` and continuity everywhere agree with the topological notions; Munkres, section 21)
-40. (`IsCompact` by finite subcovers given as lists of indices of type-indexed open covers; the empty subset, points, binary joins, continuous images, closed subsets as open complements, closed parts of compact subsets under `ExcludedMiddle`; Munkres, *Topology*, section 26; Mathlib `Topology.Compactness.Compact` for the shapes)
-41. (compact subsets of a metric space lie in a ball around any point and are closed, by covers indexed by small types; Munkres, sections 26 and 27; Mathlib `IsCompact.isBounded`, `IsCompact.isClosed` for the shapes)
-42. (Heine-Borel for `[a, b]` under `ExcludedMiddle` by the supremum argument; closed intervals closed; continuous functions bounded on `[a, b]` again, from compactness; Munkres, section 27; Mathlib `isCompact_Icc` for the shape)
-43. (the carrier of a metric a set; `IsCauchy`, convergent sequences Cauchy, limits unique; `IsComplete`; `R` complete from section 5's `R_complete`, whose `Cauchy_crit` is `IsCauchy Rdist` by definition; Munkres, *Topology*, section 43; Mathlib `Metric.cauchySeq_iff`, `CompleteSpace` for the shapes)
-44. (`IsContraction`; the iterates Cauchy by the tail bound `(1 - k) d(xₘ, xₚ₊ₘ) ≤ kᵐ (1 - kᵖ) d(x, f x)`; fixed points unique; the Banach fixed-point theorem for a merely inhabited complete space, the iterates from any point tending to the fixed point; `x / 2 + 1` on `R` fixes `2`; Munkres, section 43 and exercise 7 of section 45; Mathlib `Topology.MetricSpace.Contracting` for the shapes)
-45. (the discrete and indiscrete functors from sets; discrete ⊣ forgetful, and forgetful ⊣ indiscrete under Univalence, units and counits identities; Munkres, *Topology*, section 13; Mac Lane, *Categories for the Working Mathematician*, section IV.1)
-46. (under Univalence a homeomorphism gives a path of spaces on sets along which transport is the homeomorphism, so isomorphisms out of a space are a retract of based paths and `top_precategory` is univalent; paths are homeomorphisms; the structure identity principle of the HoTT Book, section 9.8)
-47. (subsets resized into a lower universe, so the opens inside a subset form a family in its own universe, and the propositions' universe lies above `Set`; Univalence for the extensionality of opens; the interior open and greatest, a neighbourhood of each of its points open, continuity from continuity at every point (the metric cases, proved directly in `Metric` and `MetricLimit`, were recovered here until 2026-10-20); UniMath `Topology.Topology` `neighborhood_isOpen` at commit `5ed6c6b7` and Munkres, *Topology*, sections 13, 17 and 18, for the statements)
-48. (opens with a property indexed by resized subsets; compact subsets and points of a Hausdorff space closed (`MetricCompact`'s `compact_closed` was recovered here until 2026-10-20); under `ExcludedMiddle` a continuous bijection from a compact space onto a Hausdorff space a homeomorphism; Munkres, *Topology*, sections 17 and 26, for the statements)
-49. (the property class `IsInnerProduct` over an explicit inner product with values in an ordered field, a refinement of `IsLeftModule`; linearity on the right, Cauchy-Schwarz in squared form, any ordered field over itself by multiplication; until 2026-10-20 `Topology/InnerProduct`, over the reals only, when it moved to section 11 and `EuclideanNorm`'s `cauchy_schwarz` became its instance at the dot product; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.2, for the statements; FormalML `CertRL/LM/hilbert` not used, being LGPL-3)
-50. (the norm, its homogeneity, `|ip u v| ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums, the induced metric `IsMetric`, `Rdist` on the reals; Kreyszig, section 3.1, for the statements)
-51. (midpoints, in a convex subset since 2026-10-20, when `IsConvex` and `subspace_convex` (now `submodule_convex`) moved to `Algebra/Convex`; the parallelogram law and its midpoint form; the tactic `inner_expand`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.3, for the statements)
-52. (`IsNearest`; nearest points of a convex subset unique, by the midpoint identity, and characterised by `ip (x - y) (z - y) ≤ 0`; Kreyszig, section 3.3, theorem 3.3-1 and lemma 3.3-2; Mathlib `norm_eq_iInf_iff_real_inner_le_zero` for the shape)
-53. (propositions resized to the lowest universe under `ExcludedMiddle`, moved to `Topology/DistSet` on 2026-10-24 with the infimum, which `dist_inf` now restates; points of a convex subset near the infimum of the distances near each other, and a sequence of them Cauchy; the nearest point of a closed convex inhabited subset of a Hilbert space under `ExcludedMiddle` and the kernel's `HasTrChoice 0 nat`, the limit of a minimising sequence; Kreyszig, section 3.3, theorem 3.3-1; FormalML `ProbTheory/OrthoProject` `ortho_projection_hilbert` read for the shape at commit `8ee433dc802fca35f6bceb6dacb69d3c1315e886` (existence and uniqueness for a complete subspace of a pre-Hilbert space; here a convex subset closed in a Hilbert space, so complete convex subsets of an incomplete space are not covered), its proof being in the LGPL-3 `CertRL/LM/hilbert`, not used)
-54. (the orthogonal complement, a subspace; nearest points of a subspace as orthogonal residues; orthogonal decompositions unique; the projection onto a closed subspace of a Hilbert space, its uniqueness, the decomposition, idempotence, linearity, Pythagoras and `‖P x‖ ≤ ‖x‖`; Kreyszig, sections 3.3 and 3.4, theorem 3.3-4; FormalML `ProbTheory/OrthoProject` `ortho_projection_hilbert` at `8ee433dc` (a complete subspace of a pre-Hilbert space) and Mathlib `Submodule.starProjection` at `56a00585` (`orthogonalProjection` deprecated there, and into the subspace) for the shapes)
-55. (`IsLinearFunctional` over a module, its kernel a subspace; `IsBounded`; bounded functionals continuous and continuous ones bounded; the kernel of a bounded functional closed; `ip z` bounded; `inner_ext`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 2.7 and 2.8, for the statements)
-56. (representing vectors unique; the Riesz representation theorem under `ExcludedMiddle` and `HasTrChoice 0 nat`, by projecting onto the kernel; the representing vector attains the bound; Kreyszig, section 3.8, theorem 3.8-1; Mathlib `InnerProductSpace.toDual` at `56a00585` read for the shape, an isometric equivalence with the continuous dual over `ℝ` or `ℂ`, here real and without the operator norm; FormalML `CertRL/LM/continuous_linear_map` LGPL-3, not used)
-57. (`IsBilinear` of `Algebra/Bilinear` since 2026-10-19, in place of its own class, `IsBoundedForm`, `IsCoercive`; the inner product bounded and coercive; solutions of `a u = f` unique for a coercive form; Evans, *Partial Differential Equations*, section 6.2.1, for the definitions)
-58. (the operator `form_op` of a bounded form by Riesz, respecting differences and bounded by `m`; the Lax-Milgram theorem under `ExcludedMiddle` and `HasTrChoice 0 nat`, as the fixed point of the contraction `u - ρ (A u - z)`; Evans, section 6.2.1, theorem 1; Brezis, corollary 5.8, for the proof; FormalML `CertRL/LM/lax_milgram` LGPL-3, not used)
-59. (the sup distance on `X -> R` for finite `X`; a metric under `Funext`, complete through coordinate limits; FormalML CertRL/mdp's `Rmax_norm` and `Rfct_CompleteSpace` build the same space, none of their proofs used)
-60. (`IsBilinear` for maps `M -> N -> P` of left modules; homomorphisms in each argument, zero and negatives; composites with homomorphisms; multiplication and the scalar action over a commutative ring; being bilinear a proposition (`ishprop_isbilinear`, moved here from `Tensor/TensorUniversal` by the fix of S16-11, 2026-11-15; Coq-HoTT's `istrunc_isbiadditive` states it for biadditive maps, the proof direct); Mathlib `LinearMap.mk₂` and `LinearMap.BilinMap` (both arguments in one module) for the statement shapes)
-61. (`IsAlgebra R A`, a ring and a left module with the action commuting with multiplication on both sides; the structure map `r ↦ r 1` a ring homomorphism; multiplication by a fixed element linear on either side; two-sided ideals submodules; a commutative ring over itself; Mathlib `Algebra`, `Algebra.ofModule` for the statement shapes)
-62. (formal sums, lists of coefficient-generator pairs on any type; scaling; the steps that swap, merge and drop terms, compatible with concatenation; Mathlib `Finsupp` (`Data.Finsupp.Defs`) and `LinearAlgebra.Finsupp.Defs` at `56a00585` for the statement shapes)
-63. (the free module on a type as the set quotient of formal sums by the steps; terms moving past sums; the left module laws; the generators)
-64. (evaluation of formal sums; the induced homomorphism, sending each generator to its image, and its uniqueness; the free module on `Fin n` isomorphic to `fvec n`; Mathlib `Finsupp.linearCombination` for the statement shapes)
-65. (updating one coordinate of a dependent function on `Fin n`; `IsMultilinear` for a family of modules; a homomorphism in each coordinate, zero when a coordinate is, composites with homomorphisms; on `Fin 2`, `IsBilinear f` iff the uncurried map is multilinear; Mathlib `LinearAlgebra.Multilinear.Basic` for the statement shapes)
-66. (homomorphisms out of `Rᵐ ⊗ Rⁿ` determined on pure tensors of basis vectors; the Kronecker delta on pairs; `Rᵐ ⊗ Rⁿ ≃ Rᵐⁿ` as modules through `equiv_fin_mul`, basis to basis, the coordinates of `u ⊗ w` the products `u i * w j`; Mathlib `Module.Basis.tensorProduct` (at `56a00585`) for the statement shapes)
-67. (the Kronecker product of matrices, its entries at pairs of indices; it represents `f_A ⊗ f_B` through `Tensor/TensorFree`'s isomorphisms; the mixed product law from functoriality and the faithfulness of the matrix action, with no sum reindexed; the Kronecker product of identities the identity; transposition distributing over it by computation; Mathlib `Matrix.kroneckerMap`, `Matrix.mul_kronecker_mul` for the statement shapes)
-68. (shapes as lists of dimensions; index tuples; the size of a shape; `idx (s ++ t) ≃ idx s × idx t`; `idx s ≃ Fin (size s)`, lexicographic through `equiv_fin_mul`; exchanging two adjacent coordinates at a position, an involution, commuting with splitting the index before it; inserting a repeated coordinate at a position; the shape `[n, ..., n]` of `k` equal dimensions and the word of an index into it; numpy's `ndarray.shape` and `ravel_multi_index` for the statement shapes)
-69. (arrays of a shape as a left module; pulling back along a map of indices, linear; reshaping between shapes of equal size, its identity and composition laws, an equivalence; transposing adjacent indices at a position, an involution, the matrix transpose on `[m; n]` by computation; vectors and matrices as arrays; the outer product, bilinear; numpy's `reshape`, `transpose`, `outer` for the statement shapes)
-70. (contracting adjacent indices at a position, linear; the matrix product, the action on vectors and the trace as contractions of outer products, Einstein summation, all by computation; `Rᵐ ⊗ Rⁿ ≃` arrays of shape `[m; n]` as modules, `u ⊗ w` to the outer product; Kronecker entries as outer-product entries; numpy's `einsum`, `tensordot` for the statement shapes)
-71. (the free module on words with concatenation extended bilinearly: linear on each side, associative and unital by reduction to words, an `R`-algebra; the homomorphism to an algebra sending a word to the product of its letters' images, a ring and module homomorphism, and its uniqueness; Mathlib `FreeAlgebra`, `FreeAlgebra.lift` for the statement shapes)
-72. (the multilinearity relations in each letter of a word; the two-sided ideal they generate; `T(M)` the quotient ring, an `R`-algebra by `Algebra/QuotientAlgebra` since 2026-10-20; classes of words multilinear, multiplicative under concatenation; `ι : M -> T(M)` linear; Mathlib `TensorAlgebra` for the statement shapes)
-73. (the relations vanish under the free algebra's homomorphism, so the generated ideal lies in its kernel; the induced algebra homomorphism `T(M) -> A` extending a linear `f`, a ring and module homomorphism with `talg_rec ∘ ι = f`; its uniqueness and the extensionality of algebra homomorphisms out of `T(M)`; Mathlib `TensorAlgebra.lift`, `lift_unique` for the statement shapes)
-74. (real functions on a metric space continuous exactly in the epsilon-delta sense; constants, sums, negations, differences, constant multiples, absolute values, maxima and minima continuous; the set where one lies below another open; bounded on a compact space; Rudin, *Principles of Mathematical Analysis*, 4.9 and 4.15, for the statements)
-75. (`IsFunctionAlgebra`, predicates on `X -> R` with the constants, closed under pointwise sums and products; closed under polynomial functions; the pointwise uniform closure, closed under sums and multiples and closed; separating points, and under `ExcludedMiddle` two-point interpolation; the polynomial functions an example; Rudin, 7.28 to 7.31)
-76. (the positive integers are multiplicative; `of_int`'s uniqueness used from `Algebra/IntInitial`, not proved here; `Q` and the localisation of `Int` at the positive integers are ring-equivalent, mutually inverse on classes by definition; any two ring maps out of `Q` agree, by `loc_rec_unique`, so `of_Q` is the only ring map to an ordered field; statement shapes from Coq-HoTT `Classes.interfaces.rationals` at `fd312335d7949eb2b29aa33ad8552d5f49018a32`, initial among fields of characteristic zero where `of_Q` is here only into ordered fields, and Mathlib `RingHom.ext_rat`, into any semiring where `ringhom_Q_unique` is into a commutative ring; known defect 1 of the section 9 review)
-77. (the units of a commutative ring: `ring_unit`, uniqueness of inverses, a proposition; closed under one and products; the abelian group of units, its powers computed in the ring; shapes from Mathlib `IsUnit`, `Units` and `Units.instCommGroupUnits`, over a commutative ring rather than a monoid. Replaces the `zmod n`-only units of `NumberTheory/IntModFinite` and `Euler`, known defect 1 of the section 10 review)
-78. (`IsConvex K C` over a module over `K`, defined once on 2026-10-20 in place of `Topology/Parallelogram`'s `IsConvex`, `Optimization/ConvexSet`'s `IsConvexSet` and `Optimization/ConvexVec`'s `IsConvexSetVec`; the whole module, intersections and submodules convex; `IsConvexFun K C f`, convexity of a function `V -> K`, defined once on 2026-11-04 in place of `Analysis/ConvexFunction`'s, `Optimization/ConvexVec`'s and `Differential/ConvexWeakLSC`'s separate statements (fixes S23-2); Boyd and Vandenberghe, *Convex Optimization*, 2.1.4, p. 23, and 3.1.1, p. 67, for the definitions, `IsConvexFun` without their requirement, also Mathlib `ConvexOn`'s, that `C` be convex; Mathlib `Convex` for the shape)
-79. (the quotient of an `R`-algebra by a two-sided ideal: its scalar action, module and algebra structure on the quotient ring's own group, the projection linear, the induced map linear; definitions, not global instances, which each quotient declares with its algebra given, since instance search through them does not end on a quotient of a quotient; Mathlib `Ideal.Quotient.algebra`, `Ideal.Quotient.liftₐ` for the statement shapes)
-80. (the ideal of `T(M)` generated by the commutators `ι u ι v - ι v ι u`; `S(M)` the quotient, an `R`-algebra; letters commute, so classes of words commute, and every two elements commute by linearity in each factor over the free algebra; a commutative ring; its operations opaque to instance search; Mathlib `SymmetricAlgebra` for the statement shapes)
-81. (the commutators vanish under `talg_rec f` into an algebra whose multiplication commutes; the induced ring and module homomorphism `S(M) -> A` with `salg_rec ∘ ι = f`, its uniqueness and the extensionality of algebra homomorphisms out of `S(M)`; Mathlib `SymmetricAlgebra.lift`, `algHom_ext` for the statement shapes)
-82. (the ideal of `T(M)` generated by the squares `ι u ι u`; `Λ(M)` the quotient, an `R`-algebra; `ι u ι u = 0`, and anticommutation `ι u ι v = - (ι v ι u)` from the square of `ι (u + v)`; a word with a repeated letter vanishes; Mathlib `ExteriorAlgebra`, `ι_sq_zero`, `ι_add_mul_swap` for the statement shapes)
-83. (the squares vanish under `talg_rec f` when `f u * f u = 0`; the induced ring and module homomorphism `Λ(M) -> A` with `ealg_rec ∘ ι = f`, its uniqueness and the extensionality of algebra homomorphisms out of `Λ(M)`; Mathlib `ExteriorAlgebra.lift`, `hom_ext` for the statement shapes)
-84. (`IsAlternating f` for a map on `Fin n`-indexed families, zero on a family with two equal entries; for a multilinear alternating `f`, exchanging two entries negates the value, the two entries' bilinear map vanishing on the diagonal; the permutations acting by `sign_ring` a subgroup containing the transpositions, so all of them, by `transpositions_generate`; the Leibniz determinant multilinear and alternating in its rows; Mathlib `AlternatingMap.map_swap`, `map_perm` for the statement shapes. `PermSum`'s `sign_ring_sq` added with it)
-85. (`fsum` forms of the scalar sum laws in a module; `fin_snoc` of `Hierarchy/FinSnoc`, `k` entries of any type and one more, a multilinear map linear in the last and multilinear in the others, over any module since top exterior power (c2); a multilinear map of `k` vectors of `Rᵐ` the sum over index maps `Fin k -> Fin m` of coordinate products times its values at basis families, by induction on `k` through `equiv_fun_succ`, `fsum_prod` and `fsum_swap`; Mathlib `MultilinearMap.map_sum`, `Module.Basis.ext_multilinear` for the statement shapes. `FunSum`'s `fsum_injective` generalised with it to any commutative monoid)
-86. (an alternating multilinear map of `n` vectors of `Rⁿ` is `det v` times its value at the basis: in the expansion the non-injective terms vanish, by `fsum_injective`, and a permutation contributes its sign, by `alternating_perm`; two such maps agreeing at the basis agree; the determinant the only one with value `1` there; Mathlib `AlternatingMap.eq_smul_basis_det` (there for maps into `R`), `Module.Basis.det_self` for the statement shapes)
-87. (the ordered product `ι (v 0) ⋯ ι (v (n-1))` in `Λ(M)`, by recursion on `n` with the last letter on the right; multilinear through `fin_snoc`, `ι` linear and the multiplication bilinear; a letter already in the product, multiplied on the right, gives zero, by anticommutation and `ι u ι u = 0`, so the product is alternating; in `Λ(Rⁿ)` it is `det v` times the product of the basis vectors, by `alternating_det`, and permuting the letters multiplies it by the sign; Mathlib `ExteriorAlgebra.ιMulti` for the statement shape)
-88. (an alternating `n`-linear map `g` on `M` induces a linear map `Λ(M) -> N` taking `ι (v 0) ⋯ ι (v (n-1))` to `g v`: on the free algebra a word of `n` letters goes to `g` of them, read from its last letter through `fin_snoc`, any other word to `0`; a linear map out of the free algebra vanishes on a generated ideal once it vanishes on each relation between two words, so multilinearity of `g` passes it through the tensor algebra and `g` alternating through the exterior algebra; existence only, uniqueness on `Λⁿ(M)` not proved; Mathlib `ExteriorAlgebra.liftAlternating` (there a family of alternating maps, one per degree) for the statement shape)
-89. (`Λⁿ(M)` as the image of the free module on `n`-tuples, the span of the `n`-fold products; `Λ(f)` for a linear `f`, taking products of letters to products of images and `Λⁿ` into `Λⁿ`, preserving composites (the identity law checked on letters only); for `M = Rⁿ` the lift of `det` a coordinate taking `ι e₀ ⋯ ι eₙ₋₁` to `1`, so the top power is spanned by and free on it, `R ≃ Λⁿ(Rⁿ)` as modules; `Λ(f)` multiplies it by `det (f e)`, so the determinant of a composite is the product; Mathlib `ExteriorAlgebra.exteriorPower`, `ExteriorAlgebra.map` for the statement shapes)
-90. (the Jacobian array of a linear map, its entries the partial derivatives of a map it is the derivative of, and any array of partials equal to it; the Jacobian-vector product the derivative applied, the vector-Jacobian product the transpose applied, with `w · (J v) = (wᵀ J) · v`; the chain rule `J_{M ∘ L} = J_M J_L` as the contraction of the middle indices of `J_M ⊗ J_L`, from `matrix_of_hom_compose`; vector-Jacobian products composing in reverse order; the gradient of `h ∘ f` the vector-Jacobian product of `h`'s gradient with `f`'s Jacobian; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
-91. (the pairing of two arrays of shape `[n]` and the quadratic form `hᵢ Aᵢⱼ hⱼ` as contractions, by computation; the Hessian the Jacobian array of the gradient field's derivative; its array fixed by the transposition of its indices, from `hessian_symmetric`; `taylor2` restated with every product a contraction; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
-92. (iterated partials named by words of coordinates, the last letter taken first, over all of `Rⁿ`; with continuous partials, exchanging two adjacent letters keeps the partial: at the front by `hessian_symmetric`, under a prefix by uniqueness of the derivative of two equal maps; the partials of order `k` as an array of shape `[n, ..., n]`, fixed by the transposition of any two adjacent indices through `equiv_idx_app_swap`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements; since the fix of S16-7 (2026-10-29) the two symmetry theorems and `partials_swap` are proved once, on an open set, in `Tensor/IteratedPartialsOpen` (136), which states them over all of `Rⁿ` as corollaries, and this file keeps the predicates, `length_swap` and the arrays)
-93. (the `k`-linear form of an array of shape `[n, ..., n]`, by recursion peeling the first index against the last vector, as `fin_snoc` adds vectors; multilinear, each case reduced to a join `fin_snoc w z` by `fin_snoc_eta`; its value at the basis vectors of an index the entry, by `sum_fin_single`, so the form determines the array; for an array read off words, unchanged by exchanging the vectors at positions `p` and `p + 1` when the words are unchanged by exchanging those letters; Mathlib `MultilinearMap` for the shapes)
-94. (the derivative form of order `k` as the form of the array of partials; multilinear; at basis vectors the partial they name; of order one the directional derivative `g · v`, the gradient's entries the first partials by uniqueness of derivatives; symmetric under adjacent exchanges by `partials_swap`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
-95. (the derivative form of order `k + 1` as the directional derivative of the form of order `k`, for continuous partials: each partial of order below `K` has its next partials as gradient by `continuous_partials_gradient`, and the form is linear in its array; along a line `t ↦ y + t v`, the derivative of the form of order `k` on `v, ..., v` is the form of order `k + 1`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
-96. (scalar expressions over `Rⁿ` from coordinates, constants, sums, products and primitives carrying their derivatives; evaluation; the backward pass propagating the adjoint of the value to the inputs, linear in its seed by induction; at seed `1` the gradient, by induction with `grad_coord`, `grad_plus`, `grad_mult` and `grad_compose`; the forward tangent, with `⟨backward e x a, v⟩ = a · tangent e x v`; substitution of expressions for variables, evaluated by evaluating the substitutes; 2026-10-20; Certigrad (Selsam, Liang and Dill, ICML 2017, PMLR 70), section 4.2, equation (3), page 5, for the statement's shape)
-97. (a tape as steps that are expressions of `Tensor/Backprop` over the inputs and earlier slots, then an output slot; evaluation extending the slots by `fin_snoc`; the reverse sweep passing each slot's adjoint back through its step and adding it to the earlier slots'; linear in its seed by induction; the gradient through `y ↦ F (fin_snoc y (φ y))` by the chain rule, the extension split as `fin_snoc y 0` plus `φ` in the last slot so no coordinatewise criterion is needed; inlining by substitution, with the same value, so the same gradient by `grad_unique`; 2026-10-20; Certigrad (Selsam, Liang and Dill, ICML 2017, PMLR 70), section 4.2, equation (3), page 5, for the statement's shape)
-98. (vector expressions over `Rⁿ` from the input, constants, products by constant matrices, sums, elementwise products and primitives, and the sum over the index; the backward pass composing vector-Jacobian products; each coordinate a scalar expression of `Tensor/Backprop`, the backward pass the seed weighing the coordinates' gradients by induction with `sexpr_backward_seed`, so the vector-Jacobian product with their array; its entries the partials by `grad_partial`, so the Jacobian array of any derivative by `jacobian_array_unique`; the gradient of `a · e` by `grad_sum_fin`, added to `Analysis/GradientProduct`; the forward pass the Jacobian-vector product, transposed by `dot_array_vjp`; substitution for the input, the backward pass of the composite the inner after the outer, by additivity in the seed; 2026-10-20; Certigrad (Selsam, Liang and Dill, ICML 2017, PMLR 70), section 4.2, equation (3), page 5, for the statement's shape without the expectation; `VectorBackprop` only defines the expressions)
-99. (an array flattened by `equiv_idx_fin` and unflattened, the two inverse; the gradient with respect to an array as the gradient of the unflattened map at the flattened point, unique, read entrywise from any gradient of the flattened map; a descent step on the flattened parameters taken entrywise; the gradient of `θ ↦ ℓ (M θ + c)` with entries `δ · M eₖ` by `grad_compose_vjp`; for the affine layer, `Wᵀ δ` by `dot_matrix_apply`, `δ` by `dot_fbasis_r`, and `δ xᵀ` as only the term of the entry survives the double sum, by `sum_fin_single` twice and the injectivity of the numbering; `δ` the backward pass of a vector expression at seed `1` by `vexpr_gradient_correct`; 2026-10-20; Certigrad (Selsam, Liang and Dill, ICML 2017, PMLR 70), section 4.1, page 4, for tensors of a shape with their gradient, and section 4.2, equation (3), page 5, for the statement's shape without the expectation, the weights as the parameter)
-100. (Wilson's theorem in any decidable field: a list without repetition of exactly the nonzero elements has product `-1`, by `InversePairs` and `Hierarchy/DecField`'s square roots of one; Gauss, Disquisitiones art. 77)
-101. (reciprocals of successors bounded; closed subsets of a metric space contain the limits of their sequences under `ExcludedMiddle`, and conversely under `HasTrChoice 0 nat`; a limit of points within `ρ + 1 / (n + 1)` of `x` within `ρ` of it; moved from `NearestExists` on 2026-10-21 (S12-6))
-102. (the max metric on a product of metric spaces; the product of two compact subsets compact by the tube lemma, on the cuts under `ExcludedMiddle`)
-103. (Heine-Borel in `R`ⁿ, a subset compact exactly when closed and bounded, under `ExcludedMiddle`; boxes compact by induction on `n` through `CompactProduct`, in the sup metric, which has the Euclidean metric's open sets; Lebl, *Basic Analysis I*, version 6.3, Theorem 7.4.14, p. 284, for the direction closed and bounded gives compact, proved there through sequential compactness for `n ≤ 2` (`n` is Exercise 7.4.5, p. 285); the converse, in any metric space, Proposition 7.4.9, p. 280; rendered 2026-11-12)
-104. (the norm `sqrt (ip v v)` of any inner product over an ordered field with a square root as a section hypothesis: non-negative, its square, unique, zero only at zero, signs, non-negative scalars, `ip u v ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums; from 2026-10-22, fixing known defect S11-8, `EuclideanNorm`'s norm is its instance at the dot product and `Topology/InnerNorm`'s at the reals' square root, both of which proved these facts themselves before; Kreyszig, section 3.1, for the statements; Mathlib `norm_smul`, `real_inner_le_norm`, `norm_add_le` for the shapes)
-105. (families on `Fin (a + b)` as two blocks: their join, the two inclusions as computing functions, the halves of `Combinatorics/FinArith`'s `equiv_fin_add`; sums and dot products split across the blocks; for the stacked system of `Optimization/LPStacked`; 2026-10-23; the join, the inclusions and their laws moved to `Hierarchy/FinBlocks` on 2026-10-30)
-106. (compact subsets of a metric space totally bounded; the Lebesgue number of an open cover of a compact subset, read off the cover by halved radii and `list_rmin`, without choice or `ExcludedMiddle`, where Lebl argues from sequential compactness by contradiction; uniform continuity and Heine-Cantor by Lebl's proof; Lebl, *Basic Analysis I*, version 6.3, Lemma 7.4.10, p. 282, Definition 7.5.10 and Theorem 7.5.11, p. 291; 2026-10-24)
-107. (sequential compactness and cluster points; a sequence in a compact subset has a cluster point in it, under `ExcludedMiddle`; a subsequence converging to a cluster point by `minimal_n`'s search, without choice; compact subsets sequentially compact; a Cauchy sequence with a convergent subsequence converges, so a compact metric space is complete; Lebl, *Basic Analysis I*, version 6.3, Theorem 7.4.11, p. 282, the first half; 2026-10-24)
-108. (sequentially compact subsets of a metric space compact: the Lebesgue number by contradiction under `ExcludedMiddle` and `HasTrChoice 0 nat`; total boundedness by the greedy sequence, one choice for every finite list (`HasTrChoice 0 (list X)`); a sequentially compact and totally bounded subset compact with no choice over lists; compact exactly when sequentially compact; Lebl, *Basic Analysis I*, version 6.3, Lemma 7.4.10 and Theorem 7.4.11, p. 282, the second half; 2026-10-24)
-109. (in a complete metric space a closed and totally bounded subset sequentially compact, by nested stages of indices, each keeping the first ball of a net, decided by `ExcludedMiddle`, that holds infinitely many of the last stage's terms; the limit of the balls' centers a cluster point, so no diagonal subsequence is chosen; compact exactly when closed and totally bounded, under `HasTrChoice 0 nat` only; nets with centers in the subset, where Lebl's centers range over the space; Lebl, *Basic Analysis I*, version 6.3, Exercise 7.4.12, p. 286; 2026-10-24)
-110. (closed balls in a metric space; a ball shrunk into a dense open subset; nested closed balls with radii below `1/(n+1)` have Cauchy centers whose limit lies in every ball, by `Rle_lt_dec` and without `Funext`; the intersection of countably many dense open subsets of a complete space dense, under dependent choice at `nat * (X * R)`, an entire relation by sending a nonpositive radius anywhere; nonempty for an inhabited space; an inhabited complete space not a countable union of closed subsets with empty interior, under `ExcludedMiddle`; Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), 6.76-6.79, p. 185; 2026-10-24)
-111. (products of subsets, moved here from `Topology/CompactProduct`; rectangles of opens a base, generating the product topology on `X * Y`; the projections continuous; a map continuous when its coordinates are, under `PropResizing` through `Interior.open_of_neighborhood`, since `Base.continuous_base` would need the rectangles' index, the pairs of opens, to sit in the universe of the subsets; Badzioch, *MTH 427/527 Introduction to Topology I*, notes dated 2018-08-07, Definition 12.6 and Note 12.7 (1), p. 76, Proposition 12.8, pp. 76-77, the "if" direction of its (2), under `PropResizing` and `Univalence`; Theorem 15.5, p. 95, uses them; 2026-10-24; locators corrected from "section 15" in the citation sweep, 2026-11-12)
-112. (the tube lemma in the product topology, with the meet of the rectangles' first factors along a list for the least radius; the product of two compact subsets compact; the product of finitely many compact spaces compact, by induction on `n` with the last factor split off; no choice and no `ExcludedMiddle`; Badzioch, notes dated 2018-08-07, Theorem 15.5, p. 95, and Corollary 15.6, p. 96, read in the text; 2026-10-24)
-113. (the max metric's opens are the product topology's opens, by balls inside rectangles and rectangles of balls of the smaller radius; compactness passes to a coarser topology, so `CompactProduct.compact_prod` follows from `CompactProductTop.compact_prod_top`; 2026-10-24)
-114. (ultrafilters as prime filters, since a class should not take the `Funext` that complements need; the ultrafilter principle for a type as the hypothesis class `HasUltrafilters`, with no instance; point filters and images ultrafilters; an ultrafilter holding a join along a list holds a member; under `ExcludedMiddle` it holds each subset or its complement; its `list_join` is `Hierarchy/LatticeHom`'s at `X -> HProp` since Stone's representation theorem (b), and `Topology/PrimeUltrafilter` gives the class an instance from `HasPrimeFilters`; nLab, "compact space", revised 2025-08-18, section "Compactness via convergence"; 2026-10-24)
-115. (under `ExcludedMiddle`, a compact space has a limit for every ultrafilter, by the opens an ultrafilter without limit misses; the converse under `HasUltrafilters`, by the filter of subsets holding every point outside the members of some list of a cover with no finite subcover; nLab, "compact space", revised 2025-08-18, section "Compactness via convergence"; 2026-10-24)
-116. (cylinders, an index and an open of that factor, and their meets along a list a base, generating the product topology on `forall i, X i`; the evaluations continuous, proved point by point as in `Topology/ProductTopology`; a map into the product continuous when its coordinates are (`continuous_pi`, added 2026-10-29 for `Topology/ProductConnected`); a filter converges exactly when its image under each evaluation does; nLab, "Tychonoff theorem", last revised 2024-10-11, section "Proof via ultrafilter convergence", read in the text; 2026-10-24)
-117. (Tychonoff's theorem by ultrafilters: the images of an ultrafilter on the product have limits, merely, `HasTrChoice 0 I` picks them, and they form a limit; compactness from `UltrafilterCompact.compact_of_ultrafilter_lim` under `HasUltrafilters` on the product; for Hausdorff factors the limits of each image form a proposition and no choice is taken; the factors are sets, so that the limits form a set and, when Hausdorff, a proposition; nLab, "Tychonoff theorem", last revised 2024-10-11, section "Proof via ultrafilter convergence", First version and the Remark after it, read in the text; 2026-10-24)
-118. (`RealContinuousMult`, deleted by the S12-23 fix (2026-11-19), its five lemmas being `RealSpaceMult`'s on a metric space's topology.)
-119. (the distance to an inhabited subset of a metric space as an infimum under `ExcludedMiddle`, any universe through `resize_hprop`; at most `d x a`, approached from above, the distance to a one-point subset, 1-Lipschitz and continuous, zero exactly on a closed subset and positive off it; Badzioch, MTH 427/527 notes (dated 2018-08-07), 9.16–9.18, p. 63, read in the PDF's text; Urysohn's lemma (a), 2026-10-24)
-120. (the distance, or `1` for an empty subset, so one formula serves every case; `ρ(x, A) / (ρ(x, A) + ρ(x, B))` continuous into `[0, 1]`, zero exactly on `A` and one exactly on `B`, under `Funext` and `ExcludedMiddle`; Badzioch, the proof of Theorem 9.14, pp. 63–64, and Corollary 9.19, p. 64, read in the PDF's text; Urysohn's lemma (a), 2026-10-24)
-121. (normality stated through two opens covering the space, without `T₁`; an open separating `P` from `Q`, so the closure of `P` lies in `Q` without naming closures; interpolation through an open, Lemma 10.3, whose proof the notes leave as an exercise, under `ExcludedMiddle`; metric spaces normal through `urysohn_metric`, under `Funext` and `ExcludedMiddle`; Badzioch, MTH 427/527 notes (dated 2018-08-07), 9.12 and 9.14, p. 62, and 10.3, p. 67, read in the PDF's text and the rendered p. 66; Urysohn's lemma (b), 2026-10-24)
-122. (`f` the infimum of the dyadics, continuous through its strict level sets, `{f > a}` a union of the stages' separating opens indexed by `nat * nat`; Badzioch, Theorem 10.1, p. 66, and Lemma 10.2, pp. 66–67, read in the PDF's text and the rendered p. 66; Urysohn's lemma (b), 2026-10-24)
-123. (no statement from a source: dyadic `k / 2^n` as `INR k * half_pow n`, numerators doubled so that a dyadic keeps its value one level up; interleaving two sequences; written for Urysohn's lemma (b), 2026-10-24)
-124. (dyadic `k / 2^n` in place of Badzioch's enumeration of the rationals of `[0, 1]`; each stage carries its separating opens; the stages chosen by `HasDependentChoice (nat * dyadic_stage X)`, the finitely many opens of one stage by induction on the bound; Badzioch, the proof of Theorem 10.1, p. 68, read in the PDF's text; Urysohn's lemma (b), 2026-10-24)
-125. (a real function on any space continuous when its strict level sets are open, and conversely; sums by unions over `R` of meets of level sets; negatives and multiples by composing with maps of `R`; uniform limits, with the uniform bound resized under `ExcludedMiddle` so that the union is indexed by a small type; Badzioch, MTH 427/527 notes (dated 2018-08-07), Proposition 11.6, p. 72, read in the PDF's text, for the metric space `R` in place of any metric space; Tietze's theorem (a), 2026-10-24)
-126. (the subspace topology stated through neighbourhoods, since opens of the form `U ∩ A` need a choice of `U` for each member of a union; restrictions continuous; a subset of a closed `A` closed in `A` closed in `X`, under `PropResizing` through `Interior.open_of_neighborhood`; the part in a closed `A` of a compact subset of `X` compact in `A`; both under `PropResizing`, `Univalence` and `ExcludedMiddle`; Badzioch, notes dated 2018-08-07, Definition 4.15, pp. 28-29 (opens `U ∩ A`), Proposition 4.18 (1), p. 29, Proposition 14.13, p. 90 (the case `K = X`), and the "closed subspace" of 11.1, p. 71; Tietze's theorem (a), 2026-10-24; locators added in the citation sweep, 2026-11-12)
-127. (the two closed level sets of `g` on `A` separated by Urysohn's lemma, `h = 2 (c/3) φ - c/3`; Badzioch, Lemma 11.7, p. 72, read in the PDF's text, the proof there defining `g = (2C/3)(h - 1/2)` and leaving its bounds to the reader; under `PropResizing`, `Univalence`, `ExcludedMiddle` and dependent choice on `nat * dyadic_stage X`; Tietze's theorem (a), 2026-10-24)
-128. (the partial sums as the sequence, chosen by `HasDependentChoice (nat * (X -> R))`, within `(2/3)^n` of `f` on `A` and bounded by `1 - (2/3)^n`; their pointwise limit by `R_complete`, uniform, so continuous; the range `[-1, 1]` in place of Badzioch's `[a, b]`; also under `PropResizing`, `Univalence`, `ExcludedMiddle` and dependent choice on `nat * dyadic_stage X`; Badzioch, Theorem 11.1, p. 71, and its proof, p. 73, read in the PDF's text; Tietze's theorem (a), 2026-10-24)
-129. (composition of a continuous real function on any space with a map of `R` continuous at each of its values, the preimage of an open a union over `R * R` of meets of level sets; absolute values, squares, products by polarization, reciprocals and quotients, as `RealContinuousMult` does on a metric space; Tietze's theorem (b), 2026-10-24)
-130. (`squash t = t / (1 + |t|)` in place of Badzioch's arbitrary homeomorphism of `R` with `(-1, 1)`, `unsquash s = s / (1 - |s|)` its inverse on `(-1, 1)`; the closed set where `|g1| ≥ 1`, which under `|g1| ≤ 1` is Badzioch's `g1⁻¹({-1, 1})`; `tietze_open_interval` the proof's second paragraph; under the hypotheses of note 128; Badzioch, Theorem 11.8 and its proof, p. 73, read on the rendered page; Tietze's theorem (b), 2026-10-24)
-131. (the Stone space of a Boolean algebra as its homomorphisms into `Bool`, Gehrke and van Gool's prime filters (Lemma 3.9) in place of ultrafilters (Definition 3.40); basic opens closed, Hausdorff under `ExcludedMiddle`; with `HasPrimeFilters` and `ExcludedMiddle`, `a ↦ â` injective (the injectivity half of Corollary 3.41) and the space compact, by refining a cover to basic opens in place of Proposition 3.13's Alexander subbase theorem; arXiv:2203.03286v5, pp. 54 and 73, read on the rendered pages; Stone's representation theorem (a), 2026-10-24)
-132. (basic opens of finite joins; a clopen of the Stone space the basic open of a finite join, by covering the space with the basic opens inside it and inside its complement and `compact_stone`; `a ↦ â` an equivalence of the algebra with the clopens under `Univalence`, the rest of Corollary 3.41, with `HasPrimeFilters` in place of Theorem 3.10 and under `ExcludedMiddle`, the operations preserved pointwise rather than as a Boolean algebra isomorphism; arXiv:2203.03286v5, p. 73, as read for note 131; Stone's representation theorem (b), 2026-10-24)
-133. (under `ExcludedMiddle` the subsets of a type a Boolean algebra; a homomorphism into `Bool` true on a filter's members an ultrafilter finer than it, so `HasPrimeFilters` on the subsets of a type gives `HasUltrafilters` for it; Gehrke and van Gool's Lemma 3.9 for prime filters as homomorphisms into `2`, arXiv:2203.03286v5, p. 54, as read for note 131; Stone's representation theorem (b), 2026-10-24)
-134. (lists of row switches and clearings `clear_matrix c k`, `c k = 0`, and their products; a clearing's inverse the clearing by `- c`; Gaussian elimination's matrix the product of one clearing and one switch per pivot, with the inverses' list, by `elimination_pivoted`'s induction on the columns and `elimination_found_def`; an invertible matrix the product of such a list and an upper triangular matrix with non-zero diagonal, by `pivoted_full_upper`, all its pivots present since a zero row has no right inverse; Tao, *An Introduction to Measure Theory* (2011), Exercise 1.1.11 (3), pp. 11–12, for the route)
-135. (the identity with row `k` replaced by `v` has determinant `v k`, by `det_row_plus` and `det_row_scale` along `v k e_k + (v - v k e_k)` and `det_zero_row` on the transpose; a switch of distinct rows the identity's rows permuted by `swap`, determinant `-1` by `det_swap_rows`; a clearing's transpose the identity with row `k` replaced by `e_k - c`, determinant `1 - c k = 1`)
-136. (Lebl, *Basic Analysis II*, version 6.3, Definition 8.6.1, Proposition 8.6.2 and Exercise 8.6.3, pp. 60-62, for the statements, Exercise 8.6.3 (any permutation of the letters) only for the exchange of two adjacent letters, not composed into a permutation: 92 restated on an open set `U`, open as `IsOpenVec`, a squared ball `dot k k < r` around each point, the predicates asked only at points of `U`; the front swap is `hessian_symmetric` on a ball inside `U`, a prefix uses `rpartial_local`, maps equal on a ball having equal partials; section 5 states 92's whole-space theorems at the full set (S16-7, 2026-10-29). The batch also added `near_of_ball` and `derivable_pt_lim_local` to `Analysis/Derivatives`, `rpartial_local` to `Analysis/PartialIncrement`, `IsOpenVec` and `isopenvec_full` to `Analysis/FrechetDerivative` (moved to `Analysis/OpenVec` on 2026-10-28), and `isopenvec_iff_open` to `Topology/EuclideanCompact`, all original, and moved `dot_scalar_basis` from `Analysis/SecondOrder` to `LinearAlgebra/DotProduct`, over any commutative ring; 2026-10-28)
-137. (a subset of a metric space a metric space as a subtype, the metric read on first components; a compact subset compact as the whole subtype, by pulling an open cover back to the balls about points of the subset; Lebl, *Basic Analysis I*, version 6.3, Proposition 7.1.10 and Definition 7.1.11 (p. 261) for the subspace metric, Proposition 7.2.11 (p. 267) for the subspace topology, section 7.4 (p. 282) for compactness in the subspace metric; 2026-11-01)
-138. (a continuous real function attains its minimum on an inhabited compact subset of a metric space, by a finite subcover of the sets above each point and the lowest of its points; so a positive one is bounded below by a positive constant; level sets `{f = c}`, `{f ≤ c}` closed, closed sets closed under intersections and implications from a proposition; a function on `fvec n` with a gradient everywhere continuous for the Euclidean metric; for Lemma 17 of Soudry et al., arXiv 1710.10345v7; 2026-11-01)
-139. (closed subsets of a metric space: a point outside one has a ball outside it; level sets `{f = c}`, `{f ≤ c}` of a continuous real function closed, and `{c ≤ f}` (`closed_superlevel`, added by the S12-16 fix, which also proves `LinearFunctional.closed_kernel`, `Measure/Borel.closed_ray_le` and `DeepLearning/MaxMargin.closed_margin_set` from these lemmas), closed sets closed under arbitrary and binary intersections and implications from a proposition, a predicate equivalent to a closed one closed; moved from `CompactMin`, note 138, by the S12-15 fix; statements unchanged; 2026-11-01)
-140. (`⟨Au, v⟩ = ⟨u, Av⟩` by `dot_matrix_apply` and symmetry; for symmetric idempotent `A`, `vᵀAv = ⟨v, A(Av)⟩ = |Av|²`, and `|v - Av|² = |v|² - |Av|² ≥ 0`; for symmetric `P` with `P³ = P²`, `y = Px` and `z = Py` have `⟨z, z⟩ = ⟨y, z⟩ = ⟨y, y⟩`, so `|z - y|² = 0` and `P² = P` on every vector, hence entrywise through `fbasis`; written for Cochran's theorems, section 22; 2026-11-02)
-141. (`fam_concat` puts the image bases of the `Mᵢ` end to end; every `B x = Σ Mᵢ x` lies in their span, so `lin_indep_le_span` bounds `rank B`; for `idempotent_of_rank`, `ker A ⊆ Im C` as `A x = 0` gives `C x = x`, rank–nullity and the rank bound make the dimensions equal, `has_dim_sub_eq` gives `Im C ⊆ ker A`, so `A C = 0` and `A A = A`; the step of Gentle's remark after Theorem 5.12 (*Theory of Statistics*, the author's PDF ©2000–2025, p. 432), which Gentle states without proof; 2026-11-04)
-142. (`conj_diag_of_cols`: `M = M Q Qᵀ`, and column `j` of `M Q` is `wⱼ qⱼ`; `rank_le_span` is `lin_indep_le_span` on an image basis; `c q qᵀ x = (c ⟨q, x⟩) q` lies in the span of `q`, and `0 · q qᵀ x = 0` in the span of no vectors; `rank_sum_le` over the pieces `[b j = i] qⱼ qⱼᵀ` gives `rank_conj_indicator`; `sum_fin_fiber_sizes` swaps the double sum of Kronecker deltas; written for `Statistics/CochranBasis`, section 22; 2026-11-04)
-143. (`Wedge`: `wedge_alt a b`, the sum over the permutations of `Fin (l + k)` of the sign times `a` on the `k` low places and `b` on the `l` high ones, scaled by `1 / (k! l!)`; `wedge_alt_perm` by reindexing `t ↦ s ∘ t`, so the wedge is alternating for any `a` and `b`, and multilinear when they are. `BlockSign`: `fin_add_block k l` has exactly the `k l` inversions across the blocks, so `sign_ring` gives `(-1)^(k l)`; conjugation keeps the sign. `WedgeComm`: `wedge_alt_swap` reindexes by conjugation with the block exchange, and `wedge_alt_comm` is graded commutativity; statements after Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Proposition 2.1, p. 19, and Exercise 7.7, p. 100, read in the rendered pages; section 24; 2026-11-05)
-144. (`PermExtend`: a permutation of one block of `Fin (q + p)` extended by the identity on the other has the same inversions, hence the same sign; `fsum_perm_const`, a constant summed over the permutations of `Fin n` is `n!` times it, by `fcard_aut`. `WedgeAssoc`: both bracketings of `a ∧ b ∧ c` equal `1/(k! l! m!)` times the signed sum over all permutations of the three blocks (`wedge_alt_assoc_r`, `wedge_alt_assoc_l`), the inner sum absorbed by reindexing `s ↦ s ∘ t`; the blocks matched by `transport Fin (nat_add_assoc m l k)^` and the sum reindexed by conjugation (`wedge_alt_assoc`). The argument is the one the section 24 hint attributes to Spivak, *Calculus on Manifolds*, chapter 4, not read; section 24; 2026-11-05)
-145. (S12-19, 2026-11-06: dense subsets and empty interiors in a metric space, split from `Topology/Baire` with their statements and names kept; dense sequences (`IsDenseSeq`, moved from `Differential/WeakLimit` on 2026-11-04, fixing S23-3) and the dense image of one; Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), section 6E)
-146. The textbook argument that sorted, cancelled lists of signed monomials are normal forms of commutative-ring terms, written 2026-11-12 with no source read: `term_leb` is a total order, so the sort is canonical on permutations; inserting an opposite pair into a sorted list leaves `ccancel`'s result unchanged; and each ring law changes a list of terms only by permutations and cancelling opposite pairs. For section 4's Semiring normalisation (b2).
-147. (for section 16's The top exterior power (c3), 2026-11-14: the free module on `n`-tuples covers `Λⁿ(M)`, so homomorphisms on `Λⁿ(M)` agreeing on the `n`-fold products are equal; `ExteriorLift`'s lift of an alternating `n`-linear map restricted to `Λⁿ(M)` is the unique homomorphism through which it factors, and alternating `n`-linear maps `Mⁿ → N` (paired with their instances) are equivalent to homomorphisms `Λⁿ(M) → N`; Mathlib `exteriorPower.alternatingMapLinearEquiv` for the statement shape only, where it is a linear equivalence and here an equivalence of types. Computing Examples: `ealg_power_wedge_elem_pr1`, `ealg_power_cover_at`, `ealg_power_restrict_at`, `ealg_power_lift_one`.)
-148. (for section 16's Tensor calculus on `R`ⁿ (b″), 2026-11-14: Lebl, *Basic Analysis II*, version 6.3, Exercise 8.6.3, p. 62, read in the author's PDF, page rendered: for `f` a `Cᵏ` function on open `U ⊂ Rⁿ`, `p ∈ U`, letters `ℓ₁, ..., ℓ_k` in `1..n` and `σ` a permutation of `(1, ..., k)`, the partial along `ℓ` at `p` equals the one along `ℓ ∘ σ`. Here `f` is total, `P` a family of its iterated partials up to order `K ≥ k` on `U` with continuous partials (136's predicates, which `Differential/CkOn`'s `IsCkOn` asks to exist), the word the list `fin_list k ℓ` and `σ` an equivalence of `Fin k`; proved by induction on the inductive `Permutation`, each exchange 136's `partials_swap_on` after a free prefix. No upstream code; 0 upstream lines.)
-149. (for section 16's Reverse-mode automatic differentiation (d1), 2026-11-14: Schulman, Heess, Weber and Abbeel, "Gradient estimation using stochastic computation graphs", arXiv 1506.05254v3, read in the arXiv PDF, pages 5, 6 and 10 rendered: Condition 1 and the glossary, p. 5; Theorem 1, (5) and (6), p. 6; its proof in Appendix A, (7) to (11), p. 10, which says discrete variables take sums for the integrals. Selsam, Liang and Dill, ICML 2017 (PMLR 70), the published PDF: section 4.2, equation (3), p. 5, and section 4.4, `bprop_spec`, p. 6, read in the text. Here one scalar parameter and one cost; the graph is a sequence of conditional weights on a finite type given the history, deterministic nodes folded into the weights and the cost; the score sums `p' / p` over every node, Schulman's (9), where (5) restricts to the nodes `θ` influences deterministically, the others' terms `0`; the weights at `θ` are asked to be nonzero. No upstream code; 0 upstream lines.)
-150. (for section 16's Reverse-mode automatic differentiation (d2), 2026-11-15: Schulman, Heess, Weber and Abbeel, "Gradient estimation using stochastic computation graphs", arXiv 1506.05254v3, read in the arXiv PDF, page 6 rendered: Corollary 1, the surrogate `L(Θ, S) = Σ_w log p(w | DEPS_w) Q̂_w + Σ_c c(DEPS_c)` and `∂/∂θ E[Σ c] = E[∂/∂θ L]`. Selsam, Liang and Dill, ICML 2017 (PMLR 70), the published PDF, read in the text: section 4.4, `bprop_spec`, p. 6, and Figure 5, p. 7, its final form with `GradsExist`, `IntegralsExist` and `CanDiffUnderInts`. Here one scalar parameter and one cost, so every `Q̂_w` is the one sampled cost; the logarithms of every node's weight are summed; the weights at `θ` positive. The surrogate's derivative is the estimator of `Tensor/StochasticGraph` by `derivable_pt_lim_ln_comp`, and Corollary 1 for any derivative `D` by `uniqueness_limite` (`SurrogateLoss`). For the backward pass (`SurrogateBackprop`) the log-weights and the cost are `Primitive`s of `Tensor/Backprop`, so differentiable at every parameter; `bprop` is `sexpr_gradient` of the surrogate at the one coordinate, the estimator by induction on the history, so `bprop_spec` from (d1). No upstream code; 0 upstream lines.)
-151. (for section 9's Polynomials over a commutative ring (b1), 2026-11-17: de Oliveira, "The exponential matrix: an explicit formula by an elementary method", arXiv 1803.11250v1, Theorem 1 (p. 6) and the part "Decomposition" of its proof (p. 7), both rendered and read. The step `pfrac_step` is the paper's `r − (r(λ₁)/P(λ₁)) P = (z − λ₁) s`; the rest is original: the shape as a list, the denominator and sum by recursion on it, the numerators by Horner's rule, peeling a whole root by induction on its exponent and existence by induction on the shape, over any decidable field and for any polynomial `f`, as an identity of polynomials. The formula for the constants by derivatives is not proved.)
-152. (for section 9's Polynomials over a commutative ring (b2), 2026-11-17: Bradley and Cook, "Two proofs of the existence and uniqueness of the partial fraction decomposition", International Mathematical Forum 7 (2012), no. 31, Lemma 2.1 (p. 1520) and Theorem 2.4 (p. 1522), both rendered and read, and Proposition 2.3 (p. 1521). `pfrac_num_zero` is Lemma 2.1 with the numerator of degree below `k` in place of its `k` constants, proved as theirs is: evaluate at the root, factor out `x − r`, cancel and repeat. The rest is original: uniqueness by induction on the shape, one root at a time, collecting the terms of the first root as Proposition 2.3's proof does, and comparing the quotients at the empty shape instead of by degrees as Theorem 2.4 does; linear factors only, over any decidable field, as their Remark 2.5 allows.)
-153. (for section 9's Polynomials over a commutative ring (b3), 2026-11-17: de Oliveira, "The exponential matrix: an explicit formula by an elementary method", arXiv 1803.11250v1, Theorem 1 (p. 6), rendered and read, for the value form `pfrac_eval`: `f(z)/q(z) = Q(z) + Σ c_{j,k}/(z − λⱼ)ᵏ` off the roots, here for any decomposition of a polynomial `f` over a decidable field, with no distinctness needed once the identity of polynomials holds. Bradley and Cook, International Mathematical Forum 7 (2012), Corollary 4.9 (p. 1529), rendered and read, for `pfrac_proper` (`deg f < deg q` gives quotient `0`), proved through `division_unique` instead of their norm argument. The ring-map form `pfrac_ringhom` (`PartialFractionsRingHom`) takes only its statement from Mathlib at `56a00585`, `Mathlib/Algebra/Polynomial/PartialFractions.lean`, line 341, read: linear factors, a list for the index set, the inverses given as `u : R -> B` with `u λ · φ(x − λ) = 1`; the proof, by induction on the shape, is fresh. Not proved: the hint's lemma 19 (`c_{j,mⱼ} = 0` exactly when `f(λⱼ) = 0`), which the map row does not ask for.)
-154. (for section 20's Forgetting in sequential linear regression (b), 2026-11-20: Evron, Moroshko, Ward, Srebro and Soudry, *How catastrophic can catastrophic forgetting be in linear regression?*, COLT 2022, arXiv 2205.09588v2, read in the arXiv PDF, pages 20, 33 and 34 rendered. No upstream file; 326 lines. Projections counted from `0`, so Lemma 22a's factor `m` is `m + 1`; each `P m` any map with `IsNearest` onto a subspace, its linearity, idempotence and Pythagoras proved from `nearest_subspace_iff`. Lemma 16 through the triangle inequality and `sum_square_le`, not the source's pairwise Cauchy–Schwarz. Lemmas 22c–e stated for each vector, not for the operator norm of `Mⁿ - Mⁿ⁺¹`; 22c by `‖a‖² - ‖b‖² = ⟨a - b, a + b⟩` and Cauchy–Schwarz, in place of the source's argument (p. 37), giving `2 √(T/n)` for `‖u‖ ≤ 1`.)
-155. (G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's preliminary version of the AMS book (preface dated April 2012), section 2.3, Problem 2.10, p. 42, rendered 2026-11-20: the fixed point of a contracting iterate `Kⁿ` is one of `K`, by uniqueness. Proved as the hint says; no upstream file.)
-156. (Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), p. 86, the paragraph after the proof of Theorem 5.3.2, rendered 2026-11-20: a root `a` of `p`, then `p(z)/(z - a)`, and so on. Here over any commutative ring, with a root of each polynomial of degree `m + 1` as a hypothesis, the top coefficient written, and the degree of a nonzero polynomial found as a value over a ring with decidable paths. Upstream lines: none, original.)
-157. (Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), Exercise 5.4.11, p. 89, rendered 2026-11-20: `p(z) = c (z − z₁)^{j₁} ⋯ (z − z_k)^{j_k}` with `j₁ + ⋯ + j_k = n`. Beck does not ask the `zᵢ` to be distinct; here a list of roots is grouped into distinct roots with positive exponents, over any commutative ring with decidable paths. The vanishing lemma, more roots than the degree allows, is not in Beck. Upstream lines: none, original.)
+| Quince file |
+| --- |
+| `theories/Algebra/AlgebraOver.v` |
+| `theories/Algebra/Bilinear.v` |
+| `theories/Algebra/CRingNormalComplete.v` |
+| `theories/Algebra/CRingPolyMul.v` |
+| `theories/Algebra/CRingTermOrder.v` |
+| `theories/Algebra/CRingZperm.v` |
+| `theories/Algebra/Cauchy.v` |
+| `theories/Algebra/CauchyRotation.v` |
+| `theories/Algebra/CauchyTuples.v` |
+| `theories/Algebra/ChainConditionExtension.v` |
+| `theories/Algebra/ClassEquation.v` |
+| `theories/Algebra/CommuteOrder.v` |
+| `theories/Algebra/CompositionExists.v` |
+| `theories/Algebra/CompositionSeries.v` |
+| `theories/Algebra/ConjugateSubgroup.v` |
+| `theories/Algebra/Convex.v` |
+| `theories/Algebra/CyclicUnits.v` |
+| `theories/Algebra/DerivedSeries.v` |
+| `theories/Algebra/Divisibility.v` |
+| `theories/Algebra/DomainCyclic.v` |
+| `theories/Algebra/ElementOrder.v` |
+| `theories/Algebra/EulerCriterion.v` |
+| `theories/Algebra/FactorAnyGroup.v` |
+| `theories/Algebra/FactorSecondIso.v` |
+| `theories/Algebra/FiniteAbelianPower.v` |
+| `theories/Algebra/FiniteLengthChain.v` |
+| `theories/Algebra/FiniteLengthModule.v` |
+| `theories/Algebra/FinitelyPresented.v` |
+| `theories/Algebra/FreeModuleRec.v` |
+| `theories/Algebra/InversePairs.v` |
+| `theories/Algebra/JordanHolder.v` |
+| `theories/Algebra/JordanHolderAnyGroup.v` |
+| `theories/Algebra/JordanHolderGroup.v` |
+| `theories/Algebra/JordanHolderLattice.v` |
+| `theories/Algebra/LowerCentralSeries.v` |
+| `theories/Algebra/MPoly.v` |
+| `theories/Algebra/MPolyMap.v` |
+| `theories/Algebra/MaximalNormal.v` |
+| `theories/Algebra/MaximalNormalSubgroups.v` |
+| `theories/Algebra/ModuleCompositionExists.v` |
+| `theories/Algebra/MonoidExponent.v` |
+| `theories/Algebra/MonoidOrder.v` |
+| `theories/Algebra/Nilpotent.v` |
+| `theories/Algebra/NormalClosure.v` |
+| `theories/Algebra/Normaliser.v` |
+| `theories/Algebra/NormaliserSecondIso.v` |
+| `theories/Algebra/OrbitCount.v` |
+| `theories/Algebra/OrbitStabiliser.v` |
+| `theories/Algebra/OrderProduct.v` |
+| `theories/Algebra/PGroup.v` |
+| `theories/Algebra/PairSums.v` |
+| `theories/Algebra/PartialFractions.v` |
+| `theories/Algebra/PartialFractionsDef.v` |
+| `theories/Algebra/PartialFractionsEval.v` |
+| `theories/Algebra/PartialFractionsRingHom.v` |
+| `theories/Algebra/PartialFractionsUnique.v` |
+| `theories/Algebra/PolyCongruence.v` |
+| `theories/Algebra/PolyDegree.v` |
+| `theories/Algebra/PolyDivision.v` |
+| `theories/Algebra/PolyEval.v` |
+| `theories/Algebra/PolyLinearProduct.v` |
+| `theories/Algebra/PolyList.v` |
+| `theories/Algebra/PolyRing.v` |
+| `theories/Algebra/PolyRootGroup.v` |
+| `theories/Algebra/PolyRoots.v` |
+| `theories/Algebra/PolyTranslate.v` |
+| `theories/Algebra/Polynomial.v` |
+| `theories/Algebra/PowMinusOne.v` |
+| `theories/Algebra/PrimeCyclic.v` |
+| `theories/Algebra/ProductModule.v` |
+| `theories/Algebra/QuotientAlgebra.v` |
+| `theories/Algebra/RationalsLocalization.v` |
+| `theories/Algebra/RingPresentation.v` |
+| `theories/Algebra/RingPresentationBase.v` |
+| `theories/Algebra/RingPresentationFree.v` |
+| `theories/Algebra/RingPresentationSum.v` |
+| `theories/Algebra/RingUnits.v` |
+| `theories/Algebra/Sign.v` |
+| `theories/Algebra/SimpleModule.v` |
+| `theories/Algebra/Solvable.v` |
+| `theories/Algebra/SubgroupCompleteLattice.v` |
+| `theories/Algebra/SubgroupFactor.v` |
+| `theories/Algebra/SubgroupLattice.v` |
+| `theories/Algebra/SubgroupLift.v` |
+| `theories/Algebra/SubgroupNormalising.v` |
+| `theories/Algebra/SubmoduleLattice.v` |
+| `theories/Algebra/SubmoduleRestrict.v` |
+| `theories/Algebra/Sylow.v` |
+| `theories/Algebra/SylowConjugate.v` |
+| `theories/Algebra/SylowCount.v` |
+| `theories/Algebra/SylowExtend.v` |
+| `theories/Algebra/SylowMaximal.v` |
+| `theories/Algebra/SylowNormalising.v` |
+| `theories/Algebra/SylowSet.v` |
+| `theories/Algebra/SymmetricGroup.v` |
+| `theories/Algebra/Transpositions.v` |
+| `theories/Algebra/UpperCentralSeries.v` |
+| `theories/Algebra/WeilAlgebra.v` |
+| `theories/Algebra/WeilAlgebraRec.v` |
+| `theories/Algebra/WeilPresentation.v` |
+| `theories/Algebra/WeilStability.v` |
+| `theories/Algebra/WeilStructure.v` |
+| `theories/Algebra/WeilTruncated.v` |
+| `theories/Algebra/WilsonField.v` |
+| `theories/LinearAlgebra/Adjugate.v` |
+| `theories/LinearAlgebra/Annihilator.v` |
+| `theories/LinearAlgebra/BlockCorner.v` |
+| `theories/LinearAlgebra/BlockVector.v` |
+| `theories/LinearAlgebra/CayleyHamilton.v` |
+| `theories/LinearAlgebra/CharPoly.v` |
+| `theories/LinearAlgebra/CharPolyCoeff.v` |
+| `theories/LinearAlgebra/CharmatrixAdjugate.v` |
+| `theories/LinearAlgebra/ClearColumn.v` |
+| `theories/LinearAlgebra/CourantFischer.v` |
+| `theories/LinearAlgebra/DetInvertible.v` |
+| `theories/LinearAlgebra/DetMap.v` |
+| `theories/LinearAlgebra/DetMult.v` |
+| `theories/LinearAlgebra/Determinant.v` |
+| `theories/LinearAlgebra/Dimension.v` |
+| `theories/LinearAlgebra/DotProduct.v` |
+| `theories/LinearAlgebra/DoubleDual.v` |
+| `theories/LinearAlgebra/Dual.v` |
+| `theories/LinearAlgebra/DualDimension.v` |
+| `theories/LinearAlgebra/EckartYoung.v` |
+| `theories/LinearAlgebra/Eigenvalues.v` |
+| `theories/LinearAlgebra/ElementaryDet.v` |
+| `theories/LinearAlgebra/ElementaryFactor.v` |
+| `theories/LinearAlgebra/EuclideanNorm.v` |
+| `theories/LinearAlgebra/FinSnoc.v` |
+| `theories/LinearAlgebra/FunSum.v` |
+| `theories/LinearAlgebra/Functionals.v` |
+| `theories/LinearAlgebra/GramSchmidt.v` |
+| `theories/LinearAlgebra/Householder.v` |
+| `theories/LinearAlgebra/InnerProduct.v` |
+| `theories/LinearAlgebra/InnerProductNorm.v` |
+| `theories/LinearAlgebra/KernelNonzero.v` |
+| `theories/LinearAlgebra/LeastSquares.v` |
+| `theories/LinearAlgebra/LinearFactors.v` |
+| `theories/LinearAlgebra/LinearMap.v` |
+| `theories/LinearAlgebra/LinearSystem.v` |
+| `theories/LinearAlgebra/OrthogonalProjection.v` |
+| `theories/LinearAlgebra/Orthonormal.v` |
+| `theories/LinearAlgebra/PermSum.v` |
+| `theories/LinearAlgebra/PivotedBases.v` |
+| `theories/LinearAlgebra/RankConj.v` |
+| `theories/LinearAlgebra/RankNullity.v` |
+| `theories/LinearAlgebra/RankSum.v` |
+| `theories/LinearAlgebra/Rayleigh.v` |
+| `theories/LinearAlgebra/SVD.v` |
+| `theories/LinearAlgebra/SVDNorm.v` |
+| `theories/LinearAlgebra/SVDThin.v` |
+| `theories/LinearAlgebra/Semidefinite.v` |
+| `theories/LinearAlgebra/Solutions.v` |
+| `theories/LinearAlgebra/SpectralSymmetric.v` |
+| `theories/LinearAlgebra/Symmetric.v` |
+| `theories/LinearAlgebra/SymmetricIdempotent.v` |
+| `theories/LinearAlgebra/TraceBounds.v` |
+| `theories/LinearAlgebra/VectorSpace.v` |
+| `theories/Tensor/AffineLayer.v` |
+| `theories/Tensor/Alternating.v` |
+| `theories/Tensor/AlternatingDet.v` |
+| `theories/Tensor/ArrayForm.v` |
+| `theories/Tensor/ArrayGradient.v` |
+| `theories/Tensor/Backprop.v` |
+| `theories/Tensor/BlockSign.v` |
+| `theories/Tensor/Contraction.v` |
+| `theories/Tensor/ExteriorAlgebra.v` |
+| `theories/Tensor/ExteriorAlgebraRec.v` |
+| `theories/Tensor/ExteriorLift.v` |
+| `theories/Tensor/ExteriorPower.v` |
+| `theories/Tensor/ExteriorPowerRec.v` |
+| `theories/Tensor/ExteriorTop.v` |
+| `theories/Tensor/ExteriorWedge.v` |
+| `theories/Tensor/ExteriorWords.v` |
+| `theories/Tensor/FormalSum.v` |
+| `theories/Tensor/FreeAlgebra.v` |
+| `theories/Tensor/FreeModuleOn.v` |
+| `theories/Tensor/FreeModuleOnRec.v` |
+| `theories/Tensor/HessianArray.v` |
+| `theories/Tensor/HigherDerivative.v` |
+| `theories/Tensor/IteratedDirectional.v` |
+| `theories/Tensor/IteratedPartials.v` |
+| `theories/Tensor/IteratedPartialsOpen.v` |
+| `theories/Tensor/IteratedPartialsPerm.v` |
+| `theories/Tensor/JacobianArray.v` |
+| `theories/Tensor/KroneckerProduct.v` |
+| `theories/Tensor/Multilinear.v` |
+| `theories/Tensor/MultilinearExpand.v` |
+| `theories/Tensor/PermExtend.v` |
+| `theories/Tensor/Shape.v` |
+| `theories/Tensor/StochasticGraph.v` |
+| `theories/Tensor/SurrogateBackprop.v` |
+| `theories/Tensor/SurrogateLoss.v` |
+| `theories/Tensor/SymmetricAlgebra.v` |
+| `theories/Tensor/SymmetricAlgebraRec.v` |
+| `theories/Tensor/Tape.v` |
+| `theories/Tensor/TensorAlgebra.v` |
+| `theories/Tensor/TensorAlgebraRec.v` |
+| `theories/Tensor/TensorArray.v` |
+| `theories/Tensor/TensorFree.v` |
+| `theories/Tensor/VectorBackprop.v` |
+| `theories/Tensor/VectorCompose.v` |
+| `theories/Tensor/VectorJacobian.v` |
+| `theories/Tensor/Wedge.v` |
+| `theories/Tensor/WedgeAssoc.v` |
+| `theories/Tensor/WedgeComm.v` |
+| `theories/Tensor/WedgeLinear.v` |
+| `theories/Tensor/WedgeOne.v` |
+| `theories/Tensor/WedgeOneLast.v` |
+| `theories/Topology/Baire.v` |
+| `theories/Topology/Base.v` |
+| `theories/Topology/BilinearForm.v` |
+| `theories/Topology/ClosedLimit.v` |
+| `theories/Topology/Compact.v` |
+| `theories/Topology/CompactBox.v` |
+| `theories/Topology/CompactInterval.v` |
+| `theories/Topology/CompactMetric.v` |
+| `theories/Topology/CompactMin.v` |
+| `theories/Topology/CompactProduct.v` |
+| `theories/Topology/CompactProductTop.v` |
+| `theories/Topology/CompactSubspace.v` |
+| `theories/Topology/CompleteMetric.v` |
+| `theories/Topology/CompleteTotallyBounded.v` |
+| `theories/Topology/Components.v` |
+| `theories/Topology/Connected.v` |
+| `theories/Topology/Contraction.v` |
+| `theories/Topology/ContractionIter.v` |
+| `theories/Topology/Dense.v` |
+| `theories/Topology/DistSet.v` |
+| `theories/Topology/Dyadic.v` |
+| `theories/Topology/EuclideanCompact.v` |
+| `theories/Topology/FunctionAlgebra.v` |
+| `theories/Topology/Hausdorff.v` |
+| `theories/Topology/InnerNorm.v` |
+| `theories/Topology/Interior.v` |
+| `theories/Topology/IntervalConnected.v` |
+| `theories/Topology/IntervalSup.v` |
+| `theories/Topology/IsometricExtension.v` |
+| `theories/Topology/LaxMilgram.v` |
+| `theories/Topology/Lindelof.v` |
+| `theories/Topology/LinearFunctional.v` |
+| `theories/Topology/Metric.v` |
+| `theories/Topology/MetricClosed.v` |
+| `theories/Topology/MetricCompact.v` |
+| `theories/Topology/MetricLimit.v` |
+| `theories/Topology/MetricUrysohn.v` |
+| `theories/Topology/NearestExists.v` |
+| `theories/Topology/NearestPoint.v` |
+| `theories/Topology/Normal.v` |
+| `theories/Topology/OrderTopology.v` |
+| `theories/Topology/OrthoProjection.v` |
+| `theories/Topology/Parallelogram.v` |
+| `theories/Topology/PiTopology.v` |
+| `theories/Topology/PrimeUltrafilter.v` |
+| `theories/Topology/ProductConnected.v` |
+| `theories/Topology/ProductMetric.v` |
+| `theories/Topology/ProductTopology.v` |
+| `theories/Topology/ProjectionProducts.v` |
+| `theories/Topology/QuotientTopology.v` |
+| `theories/Topology/RealContinuous.v` |
+| `theories/Topology/RealMetric.v` |
+| `theories/Topology/RealSpace.v` |
+| `theories/Topology/RealSpaceMult.v` |
+| `theories/Topology/Riesz.v` |
+| `theories/Topology/SeqCompact.v` |
+| `theories/Topology/SeqCompactCompact.v` |
+| `theories/Topology/Stone.v` |
+| `theories/Topology/StoneClopen.v` |
+| `theories/Topology/Subspace.v` |
+| `theories/Topology/SupContinuous.v` |
+| `theories/Topology/SupMetric.v` |
+| `theories/Topology/Tietze.v` |
+| `theories/Topology/TietzeStep.v` |
+| `theories/Topology/TietzeUnbounded.v` |
+| `theories/Topology/TopAdjunction.v` |
+| `theories/Topology/TopUnivalent.v` |
+| `theories/Topology/Tychonoff.v` |
+| `theories/Topology/Ultrafilter.v` |
+| `theories/Topology/UltrafilterCompact.v` |
+| `theories/Topology/Urysohn.v` |
+| `theories/Topology/UrysohnStages.v` |

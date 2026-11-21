@@ -6,6 +6,9 @@
     Source: StatProofBook P304 (bin-varrange), "Range of the variance of the binomial distribution", Joram Soch, 2022-01-27,
     https://statproofbook.github.io/P/bin-varrange.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P304 (bin-varrange); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 36 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

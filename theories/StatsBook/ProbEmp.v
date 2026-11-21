@@ -11,6 +11,9 @@
     set", Joram Soch, 2021-07-30,
     https://statproofbook.github.io/P/prob-emp.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P244 (prob-emp); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem from finite additivity taken as a hypothesis);
     see the LICENSE file in this directory and

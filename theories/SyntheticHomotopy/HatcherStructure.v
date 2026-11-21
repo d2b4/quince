@@ -28,6 +28,14 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.hatchers-acyclic-type
+    (`structure-Hatcher-Acyclic-Type`,
+    `is-contr-structure-Hatcher-Acyclic-Type-Ω`),
+    synthetic-homotopy-theory.powers-of-loops (`power-nat-Ω`,
+    `map-power-nat-Ω`); commit 75518656f287c203b41cb7f71df46e02b987a084; 504,
+    135 upstream lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

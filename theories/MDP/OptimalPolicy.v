@@ -33,6 +33,13 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/mdp (`monotone_le_preserv`,
+    `monotone_ge_preserv`, `contraction_coinduction_Rfct_le`,
+    `contraction_coinduction_Rfct_ge`, `ltv_Rfct_le_fixpt`, `greedy`,
+    `greedy_argmax_is_max`, `exists_fixpt_policy`, lines 992-1084 and
+    1453-1516 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 1737
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

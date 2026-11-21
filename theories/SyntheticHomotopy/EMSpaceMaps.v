@@ -27,6 +27,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.EMSpace (lines 273–327 and
+    355–380: isequiv_em_fmap, equiv_em_fmap, path_em_pmap_pi,
+    path_pmap_pi_connected); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    79 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

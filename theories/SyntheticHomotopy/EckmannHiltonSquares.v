@@ -22,6 +22,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Syllepsis (lines 1–162:
+    concat_square_vert, concat_square_hor, rlucancel_inv,
+    equiv_path_ind_rlucancel, equiv_path_ind_lrucancel, the unit cancellations
+    against squares, ulnat, urnat, wlrnat, eh, eh_1p, eh_p1); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 136 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

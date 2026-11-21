@@ -41,6 +41,13 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Dvoretzky
+    (`Dvoretzky_DS_extended_almost` to `Dvoretzky_DS_extended_theta`,
+    `no_best_diverge_fun`, `no_best_diverge_stochastic`,
+    `Dvoretzky_DS_scale_prop_stochastic`, lines 1905-2295 and 2362-2533 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4167 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -17,6 +17,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Spheres (lines 120–244:
+    S2_to_TwoSphere, TwoSphere_to_S2, issect_TwoSphere_to_S2,
+    issect_S2_to_TwoSphere, equiv_S2_TwoSphere); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 114 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

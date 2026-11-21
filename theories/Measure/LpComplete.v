@@ -28,6 +28,15 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLpR (the
+    completeness of `LpRRVq_UniformSpace` through `cauchy_filter_sum`, lines
+    2290-2470 and 3330-3500 read; at `8ee433dc` the limit is `LpRRV_lim` (line
+    3469), its convergence `L2RRV_lim_complete` (line 4343, for every `p`
+    despite its name) and the quotient's `LpRRVq_lim_complete` (line 4470),
+    over a probability space; the statement is Axler, *Measure, Integration &
+    Real Analysis* (2020), 7.20, p. 204); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4680 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

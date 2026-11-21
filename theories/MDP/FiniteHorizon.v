@@ -35,6 +35,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/finite_time (`kliesli_iter_left`,
+    `kliesli_iter_left_vector`, `ff_left`, `kliesli_iter_left_cons0`,
+    `expt_reward_gen`, `ltv_fin`, `ltv_fin_cons_term1`, `expt_reward_cons4`,
+    `ltv_fin_cons`, `ltv_fin_pure`, lines 194-290 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 406 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

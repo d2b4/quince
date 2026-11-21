@@ -36,6 +36,16 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module synthetic-homotopy-theory.acyclic-maps,
+    lines 311–500 and 561–576 (`is-acyclic-map-comp`,
+    `is-acyclic-map-left-factor`,
+    `is-acyclic-map-vertical-map-cocone-is-pushout`,
+    `is-acyclic-map-horizontal-map-cocone-is-pushout`,
+    `is-acyclic-map-vertical-map-cone-is-pullback`,
+    `is-acyclic-map-horizontal-map-cone-is-pullback`,
+    `is-acyclic-map-retract-of`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 586 upstream lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

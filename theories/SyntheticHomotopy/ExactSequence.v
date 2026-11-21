@@ -24,6 +24,14 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ExactSequence (lines 135–320:
+    IsExact, issig_isexact, ishprop_isexact_hset, isexact_preimage,
+    isexact_preimage_hfiber, isconnmap_O_isexact_base_contr,
+    isexact_homotopic_i, isexact_homotopic_f, isexact_equiv_i,
+    moveL_isexact_equiv, isexact_equiv_fiber, isexact_square_if,
+    isequiv_cxfib, equiv_cxfib, equiv_cxfib_beta, isexact_purely_O); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 168 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

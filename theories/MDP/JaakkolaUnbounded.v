@@ -27,6 +27,13 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector
+    (`jaakkola_tsitsiklis_coefs1`, `Jaakkola_alpha_beta_unbounded`, lines
+    4593-4602 and 4650-4884 read; `jaakkola_tsitsiklis_coefs2` and its
+    variants, lines 4603-4649, not needed; lines 4138-4592 off the path);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

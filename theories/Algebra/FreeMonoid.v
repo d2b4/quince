@@ -23,6 +23,10 @@
 
     Layer: Algebra.
 
+    Provenance: UniMath; module UniMath.Algebra.Free_Monoids_and_Groups
+    (Floris van Doorn); commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 773
+    upstream lines; reproved.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

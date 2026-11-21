@@ -28,6 +28,11 @@
 
     Layer: Numbers.
 
+    Provenance: Coq-HoTT; module HoTT.Classes.theory.rationals (the absolute
+    value: `Qabs_nonneg` through `Qabs_neg_flip`, `pos_of_Q`,
+    `Q_abs_plus_1_bounds`, `Qabs_mult`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 617 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

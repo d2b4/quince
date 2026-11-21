@@ -27,6 +27,12 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/jaakkola_vector (`xm1_exp2`,
+    `prod_pow_m1_le`, `_alt`, `lim_seq_prod_pow_m1_le1`, `_alt`,
+    `lemma3_plim_Rabs`, `lemma3_plim0`, `_plim1`, `_plim`, `_plim_pos`, lines
+    955-1168 and 1789-1831 read), QLearn/lim_add (lines 1-343 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

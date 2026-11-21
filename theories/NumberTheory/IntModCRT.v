@@ -17,6 +17,8 @@
 
     Layer: NumberTheory.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core Spaces.Int.

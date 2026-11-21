@@ -24,6 +24,10 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/Dvoretzky (`DS_lemma1`, lines
+    1283-1521 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4167
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

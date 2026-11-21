@@ -17,6 +17,9 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.EquivGroupoids; commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 222 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

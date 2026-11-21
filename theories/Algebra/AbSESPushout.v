@@ -26,6 +26,10 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.Pushout (`abses_pushout`
+    to `abses_path_pushout_inclusion_commsq`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 453 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

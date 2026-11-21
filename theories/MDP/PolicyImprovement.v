@@ -30,6 +30,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/mdp (`policy_improvement_1`,
+    `policy_improvement_2`, `improved`, `improved_is_better_aux`,
+    `improved_is_better`, `improved_tot`, `improved_tot_better`,
+    `improved_has_better_value`, lines 1641-1737 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 1737 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

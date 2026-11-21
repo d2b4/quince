@@ -13,6 +13,9 @@
     error into bias and variance", Joram Soch, 2019-11-27,
     https://statproofbook.github.io/P/mse-bnv.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P5 (mse-bnv); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 21 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem in terms of moments);
     see the LICENSE file in this directory and

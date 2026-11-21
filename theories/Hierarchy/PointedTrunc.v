@@ -31,6 +31,14 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Pointed.pTrunc (lines 1–101, 160–end:
+    pTr, ptr, pequiv_ptr, pTr_rec, pTr_rec_beta_path, pTr_rec_beta, pTr_ind,
+    pequiv_ptr_rec, is0functor_ptr, is1functor_ptr, ptr_natural_path,
+    ptr_natural, ptr_functor_pconst, pequiv_ptr_functor, istrunc_pforall,
+    istrunc_pmap, contr_pmap_isconnected_inO, is_minus_one_connected_pointed);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 108 upstream lines;
+    adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -22,6 +22,11 @@
 
     Layer: Categories.
 
+    Provenance: UniMath; module UniMath.CategoryTheory.Monads.RelativeMonads
+    (RelMonadMor, is_nat_trans_RelMonadMor, RelMonad_identity,
+    RelMonad_composition, the precategory); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1178 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

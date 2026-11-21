@@ -38,6 +38,16 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module synthetic-homotopy-theory.loop-spaces
+    (`pointed-equiv-loop-pointed-identity`),
+    synthetic-homotopy-theory.double-loop-spaces
+    (`pointed-equiv-2-loop-pointed-identity`),
+    synthetic-homotopy-theory.eckmann-hilton-argument
+    (`inv-eckmann-hilton-Ω²`, `compute-inv-inv-eckmann-hilton-Ω²`, the two
+    3-loops and `compute-inv-inv-3-loop-eckmann-hilton-Ω²`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 212, 140, 799 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

@@ -29,6 +29,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ExactSequence (lines 444–617:
+    square_pfib_pequiv_cxfib, connect_fiberseq, connecting_map,
+    isexact_connect_R, connecting_map_family, pequiv_pfiber_cxfib_taut,
+    connecting_map_natural_functor, connecting_map_natural,
+    connecting_map_cxfib, connecting_map_pfib2, pfiber2_loops_pfib2); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 161 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

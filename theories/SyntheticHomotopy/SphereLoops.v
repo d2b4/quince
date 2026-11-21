@@ -18,6 +18,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Spheres (lines 63–73, 294–end:
+    pmap_from_bool, pmap_from_psphere_iterated_loops); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 20 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

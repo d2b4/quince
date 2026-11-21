@@ -31,6 +31,11 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module utils/RealAdd (`power_convex`,
+    `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines
+    2078-2700 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7114
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

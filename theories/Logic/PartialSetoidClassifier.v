@@ -32,6 +32,13 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERSubobjectClassifier
+    (sections 4.3 and 5: `subobject_classifier_partial_setoid_map_unique_lem`,
+    `subobject_classifier_partial_setoid_map_unique`,
+    `subobject_classifier_partial_setoid`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1420 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

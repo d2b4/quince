@@ -23,6 +23,10 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module utils/Sums (`no_worst_converge_div`, lines
+    2568-2600 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2603
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

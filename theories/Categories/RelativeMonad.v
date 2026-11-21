@@ -27,6 +27,11 @@
 
     Layer: Categories.
 
+    Provenance: UniMath; module UniMath.CategoryTheory.Monads.RelativeMonads
+    (RelMonad, r_lift, R_functor, r_eta_nat_trans, r_lift_r_bind,
+    r_bind_r_lift, RelMonad_eq); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1178 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

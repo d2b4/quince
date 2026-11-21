@@ -7,6 +7,9 @@
     Source: StatProofBook P411 (duni-maxent), "Discrete uniform distribution maximizes entropy for finite support", Joram Soch, 2023-08-18,
     https://statproofbook.github.io/P/duni-maxent.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P411 (duni-maxent); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 14 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

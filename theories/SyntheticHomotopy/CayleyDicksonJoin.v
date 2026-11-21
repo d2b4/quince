@@ -22,6 +22,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.CayleyDickson (lines 157–288,
+    section ImaginaroidHSpace: lemma1 to lemma4, cd_op, cd_op_left_identity,
+    cd_op_right_identity, hspace_cdi_susp_assoc); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 116 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

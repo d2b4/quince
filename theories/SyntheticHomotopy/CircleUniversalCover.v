@@ -28,6 +28,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.universal-cover-circle
+    (`is-set-universal-cover-circle`, `is-torsorial-universal-cover-circle`,
+    `equiv-universal-cover-circle`,
+    `is-nontrivial-loop-dependent-universal-property-circle`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 633 upstream lines; reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

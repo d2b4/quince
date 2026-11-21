@@ -22,6 +22,10 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.FreeInt (`Z1`, `Z1_gen`,
+    `Z1_rec`, `Z1_rec_beta`, `Z1_commutative`, `ab_Z1`, `Z1_to_Z`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 57 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

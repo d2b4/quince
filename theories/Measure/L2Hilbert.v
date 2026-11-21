@@ -26,6 +26,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableL2 (`L2RRVq_inner`
+    and its laws, `L2RRVq_PreHilbert_mixin`, `L2RRVq_norm_norm`,
+    `L2RRVq_Hilbert_mixin`, lines 700-890 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 890 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

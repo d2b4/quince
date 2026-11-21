@@ -4,283 +4,160 @@ Rows for the original files (no upstream proof) under `theories/Measure/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Note |
-| --- | --- |
-| `theories/Measure/SigmaAlgebra.v` | original over `Hierarchy/Subsets` [1] |
-| `theories/Measure/SigmaGenerated.v` | original over `Measure/SigmaAlgebra` [2] |
-| `theories/Measure/MeasurableMap.v` | original over `Measure/SigmaGenerated` [3] |
-| `theories/Measure/Borel.v` | original over `Measure/MeasurableMap` and section 12's `Topology/Space`, `Compact`, `CompactInterval`, `MetricClosed` [4] |
-| `theories/Measure/FiniteMeasure.v` | original over `Measure/SigmaAlgebra` and section 5's `Sequences`, `LimitAlgebra` [5] |
-| `theories/Measure/MeasureMonotone.v` | original over `Measure/Measure` and `ExtendedIncreasing` [6] |
-| `theories/Measure/MeasureContinuity.v` | original over `Measure/MeasureMonotone` and `MeasureLimits` [7] |
-| `theories/Measure/Pushforward.v` | original over `Measure/MeasurableMap` and `FiniteMeasure` [8] |
-| `theories/Measure/IntervalLength.v` | original over section 2's axiomatic reals and the kernel's lists [9] |
-| `theories/Measure/OuterMeasure.v` | original over `Measure/IntervalLength` and `Reals/Completeness` [10] |
-| `theories/Measure/LebesgueInterval.v` | original over `Measure/OuterMeasure` and section 12's `CompactInterval` [11] |
-| `theories/Measure/ExtendedReal.v` | original over the kernel's sum type [12] |
-| `theories/Measure/ExtendedSup.v` | original over `Measure/ExtendedReal` and `OuterMeasure` [13] |
-| `theories/Measure/ExtendedSeries.v` | original over `Measure/ExtendedSup` and section 1's `RangeSum` [14] |
-| `theories/Measure/Measure.v` | original over `Measure/ExtendedSeries` and `FiniteMeasure` [15] |
-| `theories/Measure/MeasureLimits.v` | original over `Measure/Measure` and `DisjointDifferences` [16] |
-| `theories/Measure/Caratheodory.v` | original over `Measure/ExtendedSeries` [17] |
-| `theories/Measure/CaratheodoryMeasure.v` | original over `Measure/Caratheodory`, `MeasureLimits` and `MeasureContinuity` [18] |
-| `theories/Measure/LebesgueOuter.v` | original over `Measure/Caratheodory`, `ExtendedSeries`, `ExtendedSup` and `Hierarchy/DiagonalSum` [19] |
-| `theories/Measure/LebesgueHalfLine.v` | original over `Measure/LebesgueOuter` and section 2's `MinMax` [20] |
-| `theories/Measure/RealGrid.v` | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean`, `Analysis/NatRound` and `Topology/RealMetric` [21] |
-| `theories/Measure/LebesgueBorel.v` | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
-| `theories/Measure/RealDense.v` | original over `Measure/RealGrid` [23] |
-| `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] (`measurable_const_map` and `measurable_sum_fin_real` moved from `LinearChange` on 2026-10-28, and on to `MeasurableConst` on 2026-10-29) |
-| `theories/Measure/MeasurableConst.v` | original over `Measure/MeasurableReal` [114] |
-| `theories/Measure/MeasurableLimit.v` | original over `Measure/MeasurableReal` [71] (moved from `MeasurableReal` on 2026-10-20) |
-| `theories/Measure/MeasurableSelect.v` | original over `Measure/MeasurableReal` and section 5's `FiniteArgmax` [25] |
-| `theories/Measure/MeasurableExtended.v` | original over `Measure/SigmaGenerated`, `MeasurableMap` and `ExtendedSup` [26] |
-| `theories/Measure/SimpleFunction.v` | original over `Measure/MeasurableExtended`, `MeasurableReal` and `RealDense` [27] |
-| `theories/Measure/SimpleApproximation.v` | original over `Measure/SimpleFunction`, `RealDense` and `ExtendedSeries` [28] |
-| `theories/Measure/ExtendedSupSet.v` | original over `Measure/ExtendedSup` and `Reals/Completeness` [29] |
-| `theories/Measure/ExtendedScaling.v` | original over `Measure/ExtendedSup` [30] |
-| `theories/Measure/SimpleIntegral.v` | original over `Measure/Measure` and `ExtendedSeries` [31] |
-| `theories/Measure/SimpleRep.v` | original over `Measure/SimpleIntegral`, `SimpleApproximation` and `RealDense` [32] |
-| `theories/Measure/SimpleStandard.v` | original over `Measure/SimpleRep` and `SimpleFunction` [33] |
-| `theories/Measure/Integral.v` | original over `Measure/SimpleRep`, `ExtendedSupSet`, `ExtendedScaling` and `MeasureLimits` [34] |
-| `theories/Measure/IntegralAdditive.v` | original over `Measure/Integral`, `SimpleStandard` and `SimpleApproximation` [35] |
-| `theories/Measure/IntegralScaling.v` | original over `Measure/IntegralAdditive` and `SimpleRep` [36] |
-| `theories/Measure/Integrable.v` | original over `Measure/IntegralScaling` [37] |
-| `theories/Measure/IntegralLinear.v` | original over `Measure/Integrable` [38] |
-| `theories/Measure/ExtendedLimits.v` | original over `Measure/ExtendedScaling` and section 5's `Sequences` [39] |
-| `theories/Measure/DominatedConvergence.v` | original over `Measure/IntegralLinear`, `ExtendedLimits` and Fatou's lemma in `IntegralAdditive` [40] |
-| `theories/Measure/IndicatorReal.v` | original over `Measure/Integrable` and `SimpleIntegral` [41] (`integrable_bounded_finite` moved from `Probability/DoobMartingale` on 2026-10-28) |
-| `theories/Measure/LebesgueIntervals.v` | original over `Measure/LebesgueBorel` and `IndicatorReal` [42] |
-| `theories/Measure/LebesgueRiemann.v` | original over `Measure/LebesgueIntervals` and section 5's `DarbouxSums`, `Integral`, `ExtremeValue` [43] |
-| `theories/Measure/LebesgueContinuous.v` | original over `Measure/LebesgueRiemann` and section 5's `ExtremeValue`, `IntegralContinuous` [44] |
-| `theories/Measure/RiemannBoundedConvergence.v` | original over `Measure/LebesgueContinuous` and `DominatedConvergence`; bounded convergence for Riemann integrals of continuous functions on `R` (for `Statistics/CharFnTight`); Folland, *Real Analysis*, Theorems 2.24 and 2.28 a, for the statements |
-| `theories/Measure/ChangeOfVariables.v` | original over `Measure/IntegralAdditive`, `Integrable` and `Pushforward` [45] |
-| `theories/Measure/ExtendedToReal.v` | original over `Measure/ExtendedLimits`, `IndicatorReal` and `IntegralScaling` [46] |
-| `theories/Measure/WithDensity.v` | original over `Measure/ExtendedToReal`, `IntegralAdditive` and `IntegralScaling` [47] |
-| `theories/Measure/Holder.v` | original over `Measure/LpIntegrable` and `Analysis/Young` [48] |
-| `theories/Measure/AlmostEverywhere.v` | original over `Measure/Integral`, `SimpleRep` and `SimpleIntegral` [49] |
-| `theories/Measure/IntegralAE.v` | original over `Measure/AlmostEverywhere` and `LpIntegrable` [50] |
-| `theories/Measure/HolderLinf.v` | original over `Measure/EssentialSup`, `LinfIntegrable` and `AlmostEverywhere` [51] |
-| `theories/Measure/AELimit.v` | original over `Measure/AlmostEverywhere`, `IntegralAE` and `MeasurableReal` [52] |
-| `theories/Measure/SigmaTree.v` | original over `Measure/Dynkin` and HoTT's W-types [53] |
-| `theories/Measure/ProductSigma.v` | original over `Measure/SigmaGenerated` and `PiLambda` [54] |
-| `theories/Measure/SequenceSigma.v` | original over `Measure/ProductSigma` and `SigmaGenerated` [55] |
-| `theories/Measure/SectionMeasure.v` | original over `Measure/ProductSigma` and `Dynkin` [56] |
-| `theories/Measure/ProductMeasure.v` | original over `Measure/SectionMeasure`, `ExtendedToReal` and `WithDensity` [57] |
-| `theories/Measure/ProductUnique.v` | original over `Measure/ProductMeasure` and `MeasureUnique` [58] |
-| `theories/Measure/SigmaFinite.v` | original over `Measure/MeasureLimits` and `ExtendedScaling` [59] |
-| `theories/Measure/ProductSigmaFinite.v` | original over `Measure/ProductMeasure` and `SigmaFinite` [60] |
-| `theories/Measure/ProductSigmaUnique.v` | original over `Measure/ProductUnique` and `ProductSigmaFinite` [61] |
-| `theories/Measure/IteratedIntegral.v` | original over `Measure/Integral`, `IntegralAdditive` and `IntegralScaling` [62] |
-| `theories/Measure/Tonelli.v` | original over `Measure/IteratedIntegral`, `ProductSigmaFinite` and `ProductSigmaUnique` [63] |
-| `theories/Measure/IntegrableFinite.v` | original over `Measure/IntegralAE`, `AELimit` and `Integrable` [64] |
-| `theories/Measure/IteratedIntegrable.v` | original over `Measure/IteratedIntegral` and `IntegrableFinite` [65] |
-| `theories/Measure/Fubini.v` | original over `Measure/IteratedIntegrable` and `Tonelli` [66] (`measurable_param_integral` moved from `Probability/DoobMartingale` on 2026-10-28) |
-| `theories/Measure/CondExpPosL2.v` | original over `Measure/CondExpSets` and `CondExpPosExists` [67] |
-| `theories/Measure/CondExpRealFactor.v` | original over `Measure/CondExpPosFactor` [68] |
-| `theories/Measure/DisjointDifferences.v` | original over `Measure/FiniteMeasure` [69] |
-| `theories/Measure/ExtendedIncreasing.v` | original over `Measure/ExtendedSeries` and section 5's `MonotoneConvergence` [70] |
-| `theories/Measure/MeasureAgree.v` | original over `Measure/Integral` and `Integrable` [72] |
-| `theories/Measure/LebesgueTranslate.v` | original over `Measure/LebesgueOuter` and `OuterMeasure` [73] |
-| `theories/Measure/IntegralTranslate.v` | original over `Measure/LebesgueTranslate`, `LebesgueBorel` and `ChangeOfVariables` [74] |
-| `theories/Measure/IntegralDilate.v` | original over `Measure/LebesgueTranslate`, `Integrable` and `ChangeOfVariables` [75] |
-| `theories/Measure/SimpleDense.v` | original over `Measure/LpIntegrable`, `DominatedConvergence` and `SimpleFunction` [76] |
-| `theories/Measure/SimpleDenseLinf.v` | original over `Measure/SimpleDense`, `SimpleFunction`, `RealDense` and `EssentialSup`: the approximants uniform on a bounded range, past the grid indices of the fractions `j/(n₀+1)`, and a difference of two simple functions within any `ε` of `f` in `‖·‖∞`; the statement Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020; author's PDF dated 12 June 2026), Exercise 7A.17, p. 200 (rendered), at `p = ∞`, for real `f`; statements only (2026-11-14) |
-| `theories/Measure/IntervalApprox.v` | original over `Measure/LebesgueBorel`, `LebesgueOuter` and `OuterMeasure` [77] |
-| `theories/Measure/StepFunction.v` | original over `Measure/IntervalApprox`, `IndicatorReal` and `LpIntegrable` [78] |
-| `theories/Measure/LpIndicatorBound.v` | original over `Measure/LpIntegrable`, `IndicatorReal`, `LebesgueIntervals` and section 6's `Analysis/RealPower` [115] |
-| `theories/Measure/SimpleStep.v` | original over `Measure/StepFunction`, `SimpleStandard` and `ExtendedToReal` [79] |
-| `theories/Measure/StepDense.v` | original over `Measure/SimpleStep` and `SimpleDense` [80] |
-| `theories/Measure/Tent.v` | original over `Measure/StepFunction`, `IndicatorReal` and `LebesgueBorel` [81] |
-| `theories/Measure/ContinuousDense.v` | original over `Measure/Tent` and `StepDense` [82] |
-| `theories/Measure/LpTranslate.v` | original over `Measure/IntegralTranslate` and `Minkowski` [83] |
-| `theories/Measure/TranslateContinuous.v` | original over `Measure/LpTranslate`, `ContinuousDense` and `Analysis/UniformContinuity` [84] |
-| `theories/Measure/SetAlgebra.v` | original over `Measure/SigmaAlgebra` and `DisjointDifferences` [85] |
-| `theories/Measure/HahnKolmogorov.v` | original over `Measure/SetAlgebra`, `CaratheodoryMeasure` and `LebesgueOuter` [86] |
-| `theories/Measure/HahnKolmogorovUnique.v` | original over `Measure/HahnKolmogorov` [87] |
-| `theories/Measure/SetSemiring.v` | original over `Measure/SetAlgebra` [88] |
-| `theories/Measure/SemiringExtension.v` | original over `Measure/SetSemiring` and `HahnKolmogorov` [89] |
-| `theories/Measure/SemiringSubadditive.v` | original over `Measure/SemiringExtension` and `Hierarchy/DiagonalSum` [90] |
-| `theories/Measure/VecSigma.v` | original over `Measure/SequenceSigma`, `ProductSigma` and section 12's `CompactBox` [91] |
-| `theories/Measure/LebesgueVec.v` | original over `Measure/VecSigma`, `ProductSigmaFinite` and `ChangeOfVariables` [92] |
-| `theories/Measure/IteratedVec.v` | original over `Measure/LebesgueVec`, `Tonelli` and `Fubini` [93] |
-| `theories/Measure/VecGrid.v` | original over `Measure/RealGrid` and `VecSigma` [94]; `measurable_vec_isopen` moved here from `Differential/DiffeoCube` on 2026-11-04 (defect S24-3) |
-| `theories/Measure/BoxContinuous.v` | original over `Measure/IteratedVec`, `VecGrid` and `LebesgueContinuous` [95] |
-| `theories/Measure/SigmaFiniteUnique.v` | original over `Measure/MeasureUnique` and `SigmaFinite` [96] |
-| `theories/Measure/VecBoxUnique.v` | original over `Measure/SigmaFiniteUnique`, `LebesgueVec` and `MeasurableReal` [97] |
-| `theories/Measure/LebesgueVecInvariant.v` | original over `Measure/VecBoxUnique`, `MeasureAgree` and `IntegralTranslate` [98] |
-| `theories/Measure/LinearChange.v` | original over `Measure/LebesgueVecInvariant`, `IteratedVec` and `IntegralDilate` [99] |
-| `theories/Measure/MeasureScale.v` | original over `Measure/Measure` and `ExtendedScaling` [100] |
-| `theories/Measure/LinearUpper.v` | original over `Measure/LinearChange`, `MeasureScale`, `VecBoxUnique`, `LinearAlgebra/BackSubstitution` and `DetInvertible` [101] |
-| `theories/Measure/LinearElementary.v` | original over `Measure/LinearUpper`, `LinearAlgebra/ElementaryFactor` and `ElementaryDet` [102] |
-| `theories/Measure/LinearIntegral.v` | original over `Measure/LinearElementary`, `MeasureAgree`, `ChangeOfVariables` and `IntegralScaling` [104] |
-| `theories/Measure/MeasurePlus.v` | original over `Measure/Measure`, `IntegralAdditive` and `Integrable` [105] |
-| `theories/Measure/VonNeumann.v` | original over `Measure/MeasurePlus`, `L2Hilbert` and `Topology/Riesz` [106] |
-| `theories/Measure/VonNeumannNull.v` | original over `Measure/VonNeumann` and `L2Inner` [108] |
-| `theories/Measure/VonNeumannDensity.v` | original over `Measure/VonNeumannNull` and `ExtendedIncreasing` [113] |
-| `theories/Measure/LebesgueDecompositionFinite.v` | original over `Measure/VonNeumannDensity`, `WithDensity` and `MeasurableLimit` [107] |
-| `theories/Measure/SigmaFiniteWeight.v` | original over `Measure/SigmaFinite`, `DisjointDifferences` and `WithDensity` [109] |
-| `theories/Measure/RadonNikodym.v` | original over `Measure/LebesgueDecompositionFinite` and `SigmaFiniteWeight` [110] |
-| `theories/Measure/RadonNikodymUnique.v` | original over `Measure/WithDensity` and `IntegrableSets` [111] |
-| `theories/Measure/ExtendedArith.v` | original over `Measure/ExtendedReal` and `ExtendedSeries` [112] |
-| `theories/Measure/MeasureSum.v` | original over `Measure/Measure`, `MeasurePlus`'s pattern, `IntegralAdditive`, `Integrable` and `SemiringSubadditive` [116] |
-| `theories/Measure/DerivableIntegral.v` | original over `Measure/DominatedConvergence` and `Analysis/MeanValue`; a special case of Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (commit 56a0058): real values, every `f s` integrable, the bound and derivability everywhere, not almost everywhere [117] |
-| `theories/Measure/MeasurableInverse.v` | original over `Measure/MeasurableLimit` and `MeasurableReal`; the reciprocal of a measurable real function [118] |
-| `theories/Measure/HalfOpenBox.v` | original over `Measure/LebesgueVec` and `LebesgueIntervals`; half-open boxes, measurable, with the product of their sides as measure, as `lebesgue_vec_box` for closed boxes |
-| `theories/Measure/DyadicSteps.v` | original over `Topology/Dyadic`, `Analysis/HalfPow` and `Measure/ExtendedScaling`; dyadic step functions by strict superlevels, below `a`, increasing, with supremum `a` |
-| `theories/Measure/VecOpenSigma.v` | original over `Measure/VecBoxUnique` and `Analysis/OpenVec`; open subsets of `R`ⁿ form a π-system generating its measurable sets, through closed boxes whose complements are open; the statement Tao, *An Introduction to Measure Theory* (2011), Exercise 1.7.19 (iv), p. 195 of the author's preliminary version, read on the rendered page on 2026-11-07, there for two Borel factors `Rᵈ`, `Rᵈ'`, here for `n` factors `R` through cylinders |
-| `theories/Measure/IncreasingLimit.v` | original over `Measure/Integral`, `IntegralLinear` and `ExtendedIncreasing`; the integral of an increasing limit of non-negative integrable functions whose integrals converge [119] |
-
-Notes:
-
-1. (the operation class `Measurable` and the property class `IsSigmaAlgebra`, the empty subset, complements given as any subset with the complement's members so that the class needs no Funext, and unions of sequences; the record `MeasurableSpace`; the whole space, complements, binary unions as unions of `seq_two`; countable, binary and finite intersections and differences under `ExcludedMiddle`, `measurable_fin_meet` moved here from `VecSigma` and `measurable_iff` added on 2026-11-01 by the fix of S13-14; the discrete σ-algebra; Folland, *Real Analysis*, section 1.2)
-2. (the generated σ-algebra as membership in every σ-algebra of the universe below that contains the family, so one universe up and without resizing; a σ-algebra under Funext, containing the family, least, monotone; Folland, section 1.2)
-3. (`IsMeasurableMap` by preimages; identities, composites, maps out of a discrete σ-algebra; the image σ-algebra; a map into a generated σ-algebra measurable when the generators' preimages are; Folland, section 2.1, proposition 2.1)
-4. (the Borel σ-algebra generated by the opens; opens Borel, closed subsets Borel under `ExcludedMiddle`; continuous maps Borel measurable; closed intervals and closed rays of `R` Borel, the Borel σ-algebra `measurable_R` of `R`; Folland, sections 1.2 and 2.1, corollary 2.2)
-5. (the property class `IsFiniteMeasure` over an explicit real-valued `mu`: non-negative, zero on the empty subset, countably additive on disjoint sequences as `Un_cv` of partial sums; extensional under Univalence (finite additivity moved to `MeasureMonotone` on 2026-10-20); the zero measure, sums, non-negative scalings and, since 2026-10-19, restriction `U ↦ mu (U ⊓ W)` to a measurable subset; Folland, *Real Analysis*, section 1.3)
-6. (finite additivity, monotonicity and binary subadditivity, since 2026-10-20 read from `Measure` through `of_real`; under Univalence and `ExcludedMiddle`: splitting along a measurable subset, differences, monotonicity, `mu (U ⊔ V) + mu (U ⊓ V) = mu U + mu V`, subadditivity; Folland, theorem 1.8)
-7. (continuity from below, since 2026-10-20 read from `MeasureLimits` through `of_real`, and from above by differences from the first term, under Univalence and `ExcludedMiddle`; Folland, theorem 1.8 (c) and (d))
-8. (the image of a finite measure under a measurable map, a finite measure with the same total mass; identities and composites by `idpath`; Folland, section 2.1)
-9. (open intervals, total lengths of lists of intervals, splitting a list at a member; a finite cover of `[a, b]` by open intervals has total length at least `b - a`, by induction on the list; Royden, *Real Analysis*, chapter 2, proposition 1, for the argument)
-10. (interval covers and outer bounds; the Lebesgue outer measure as the relation `is_outer_measure`, unique, non-negative, monotone, existing under `ExcludedMiddle` for a subset with an outer bound; points of outer measure `0`; Folland, *Real Analysis*, section 1.5)
-11. (open intervals open in the metric topology; initial segments of a cover as the kernel's `list_restrict`; the outer measure of `[a, b]` is `b - a` under `ExcludedMiddle`, by Heine-Borel; Folland, section 1.5, and Royden, chapter 2)
-12. (`ennreal` as the non-negative reals plus `Unit`; the order a partial order, `0` least and `∞` greatest; addition and multiplication with `0 · ∞ = 0` as operation-class instances, commutative, associative, unital, distributive and monotone; the tactic `ennreal_solve`; Folland, *Real Analysis*, chapter 0 and section 2.1, for the statements; Mathlib `ENNReal` for the encoding)
-13. (`is_sup`, unique; suprema of sequences under `ExcludedMiddle` from `Reals/Completeness`, `sup_seq` monotone; `lebesgue_outer` as a `[0, ∞]`-valued function agreeing with `is_outer_measure`, `∞` exactly without an outer bound, monotone, `0` at a point; Folland, chapter 0 and section 1.5)
-14. (`[0, ∞]` a commutative monoid under `+`; partial sums by `sum_range`; `esum` as the supremum of partial sums under `ExcludedMiddle`, additive and monotone, eventually-zero sequences; the supremum of a sum of increasing sequences; `of_real`, and a convergent non-negative real series summing to `of_real` of its limit; Folland, chapter 0)
-15. (the property class `IsMeasure` over an explicit `[0, ∞]`-valued `mu`, countable additivity stated as a supremum; finite additivity under Univalence, monotonicity and subadditivity under `ExcludedMiddle`; the zero measure; finite measures as measures through `of_real`; a measure restricted to a smaller σ-algebra; Folland, section 1.3; FormalML `ProbTheory/Measures` `is_measure` read for the shape, nothing copied)
-16. (continuity from below by the disjoint differences; finite unions bounded by `union_upto_le`; countable subadditivity; Folland, theorem 1.8)
-17. (the property class `IsOuterMeasure` over an explicit `[0, ∞]`-valued `nu` on all subsets, countable subadditivity stated by bounds of partial sums; finite subadditivity; Carathéodory measurability `caratheodory` as a `Measurable` instance, its `≥` criterion, null subsets, complements, binary unions and meets, under Univalence and `ExcludedMiddle`; Folland, section 1.4; FormalML `ProbTheory/Measures` `is_outer_measure_alt`, `μ_measurable` read for the shape, nothing copied)
-18. (partial sums over the finite unions of a disjoint sequence; countable unions measurable; the Carathéodory subsets a σ-algebra and the outer measure a measure on them, complete; Folland, theorem 1.11)
-19. (tolerances `eps / 2^(k+1)`; `lebesgue_outer` bounded through outer bounds; countable subadditivity under `ExcludedMiddle` and `HasTrChoice 0 nat`, covers of the terms listed along `diag_pair`; `lebesgue_outer` an `IsOuterMeasure`; Folland, section 1.5, and Royden, chapter 2)
-20. (`of_real` monotone; the outer measure of an open interval at most its length; covers cut at a point, the two pieces summing to the length; the half-lines `t < x` and `x ≤ t` Carathéodory measurable for `lebesgue_outer`; Folland, section 1.5, and Royden, chapter 2)
-21. (an integer floor from `Analysis/NatRound.floor_nat`, which replaced a bounded floor of this file's own on 2026-10-31 (S5-19); grid intervals with endpoints `(k - N ± 1) / (n + 1)` listed along `diag_pair`; every open subset of `R` the union of the grid intervals inside it; Folland, section 1.5, and Royden, chapter 1)
-22. (open rays unions of closed rays; open intervals, opens and so Borel subsets Carathéodory measurable for `lebesgue_outer`; `lebesgue` a measure on `measurable_R`; the measure of `[a, b]` and of `(a, b)` is `b - a`; Folland, section 1.5)
-23. (grid points `(k - N) / (n + 1)` listed along `diag_pair`; a grid point between any two reals and above any real; Folland, section 2.1)
-24. (the ray criterion for Borel measurability of `f : X -> R`; constants, continuous images, maxima, minima (since S5-6), sums through grid points, partial sums of a sequence (since S6-10), products through squares; pointwise limits moved to `MeasurableLimit`; Folland, section 2.1; FormalML not read)
-25. (finite unions over `Fin m`; a function `g (h z) z` of a map `h` into a finite type with measurable level sets; the maximum over a finite type of measurable maps; FormalML's `rv_qmin1`, QLearn/Tsitsiklis, for the statement)
-26. (the σ-algebra on `[0, ∞]` generated by the rays `a ≤ t`; the ray criterion; `of_real` of a measurable function; suprema of sequences; Folland, section 2.1)
-27. (steps at the grid levels; `IsSimple`; the increasing approximants, the largest step at a grid level below the function, simple and below it; Folland, section 2.1, Theorem 2.10, over grid levels instead of dyadic ones)
-28. (the supremum of the approximants is the function; sums of `[0, ∞]`-valued measurable functions; Folland, section 2.1, Theorem 2.10 and Proposition 2.6)
-29. (suprema of predicates on `[0, ∞]` under excluded middle, by the proof of `sup_exists`; infima as suprema of lower bounds; lower limits of sequences; Folland, section 0.5)
-30. (multiplication by a finite constant commutes with suprema of sequences; a value below `s` when all its products with `m / (m + 1)` are; Folland, section 0.5)
-31. (indicators; lists of coefficients and subsets, their values and integrals; splitting along a subset; the integral monotone in the value, by induction on both lists with constants added to both sides; Folland, section 2.2, Proposition 2.13, without passing to atoms)
-32. (values of measurable lists measurable; the set where one measurable `[0, ∞]`-valued function lies below another measurable, through grid points; scaling, restriction, concatenation; Folland, sections 2.1 and 2.2)
-33. (every simple function the value of a measurable list, over the subsets where it first takes each listed value; Folland, section 2.1)
-34. (`lintegral` as the supremum over lists below the function; monotone; the integral of a list; the monotone convergence theorem by the sets where `m / (m + 1)` times a list lies below the sequence; Folland, section 2.2, Theorem 2.14; FormalML not read)
-35. (additivity on simple functions by concatenation, in general by monotone convergence; infima of measurable functions measurable; Fatou's lemma; Folland, section 2.2, Proposition 2.15 and Lemma 2.18)
-36. (`of_real (c y) = c of_real y`; the integral of `c f` by scaled representations and monotone convergence; `to_real` with `0` at `∞`, additive, homogeneous and monotone on finite elements, `of_real (to_real a) ≤ a`, and `0` the only finite element with real value at most `0` (these two moved on 2026-10-31 by the fix of S13-12 from `IntegrableFinite` and `VonNeumannNull`); Folland, section 2.2, Proposition 2.14; the integral against `c mu` is `c` times that against `mu`, through the simple approximants, added for Lebesgue measure on `R` (c2), 2026-10-24)
-37. (the absolute value the sum of the parts; `IsIntegrable` as measurable with the integral of the absolute value finite; both parts finite; dominated functions, sums, multiples, negatives and absolute values integrable; `integral` the difference of the parts' integrals; Folland, section 2.3; scaling the measure by `c` keeps integrability and scales the integral by `c`, added for Lebesgue measure on `R` (c2), 2026-10-24)
-38. (the parts of a sum; the integral additive, homogeneous and monotone; the absolute value of the integral at most the integral of the absolute value; Folland, section 2.3, Propositions 2.21 and 2.22)
-39. (a value below a supremum below a term, under excluded middle; the lower limit of `of_real (a n)` at least `of_real L` when `a` tends to `L`, by the fractions `m / (m + 1)`; the converse eventual bound for non-negative `a`); the increasing sequences of 2026-10-19 moved to `ExtendedIncreasing` on 2026-10-20
-40. (the integral of a non-negative integrable function read back in `[0, ∞]`; the limit of a dominated sequence dominated and integrable; the dominated convergence theorem by Fatou's lemma for `2 g` less the distance to the limit; Folland, section 2.3, Theorem 2.24)
-41. (the real indicator `rind` by excluded middle, `of_real` of it the `[0, ∞]`-valued indicator; monotone in the set, `χ_(U ∪ V) = χ_U + χ_V - χ_(U ∩ V)` and `|χ_A - χ_E| ≤ χ_(A Δ E)`, added 2026-10-24 for Density in `Lᵖ` (b2); measurable by the ray criterion; its integral the measure; products with functions bounded on the subset integrable; Folland, sections 2.1 and 2.2)
-42. (half-open intervals `ico a c` Borel, of measure `c - a` between the open and closed intervals; their indicators add over adjacent intervals; points Borel; Folland, section 1.5)
-43. (pieces of a continuous function integrable; lower Darboux sums below and upper sums above the Lebesgue integral on `[a, b)`, by induction on the sums; `RiemannInt` equal to it; the same on `[a, b]`; Folland, section 2.4, Theorem 2.28 a); since 2026-10-19 for `f` Borel measurable and bounded on bounded intervals, as a Riemann integrable function is, the continuous case moved to `LebesgueContinuous`
-44. (a continuous function Borel measurable and bounded on bounded intervals, so `RiemannInt f a b` its Lebesgue integral on `[a, b)`; split from `LebesgueRiemann` on 2026-10-19; since 2026-11-05 (S6-28) also `g` continuous only on `[a, b]`, read through `clamp a b` (`clamped`), cut to `[a, b)` or `[a, b]`, measurable and integrable with `RiemannInt g a b` its integral; Folland, section 2.4, Theorem 2.28 a)
-45. (`epushforward`, the image of a `[0, ∞]`-valued measure, a measure; representations pulled back along `f`; `∫ g d(f_* mu) = ∫ g ∘ f dmu` by the simple approximants and monotone convergence; integrability and the integral transferred; under `ExcludedMiddle`; Folland, sections 2.1 and 10.1)
-46. (products of readings; the value of a representation the reading of a real sum; a measure with finite values on the measurable subsets read through `to_real` a finite measure; Folland, sections 1.3 and 2.1)
-47. (`with_density mu d`, `U ↦ ∫ d 1_U dmu`, a measure by monotone convergence; `∫ g d(d mu) = ∫ d g dmu` for `g` into `[0, ∞]` and for integrable real `g`; under `ExcludedMiddle`; Folland, section 2.2, Exercise 2.14)
-48. (Hölder's inequality for conjugate exponents: the product integrable and `∫ Rabs (f g) ≤ ‖f‖ₚ ‖g‖_q`, through Young's inequality at every scaling, so a zero norm needs no almost-everywhere argument; under `ExcludedMiddle`; Folland, *Real Analysis*, Theorem 6.2, for the statement)
-49. (`ae mu P`, a record carrying the measurable null set; closure under consequence and pairs; almost-everywhere equality an equivalence; the integral in `[0, ∞]` monotone along almost-everywhere inequalities, with no measurability, by restricting simple functions off the null set; Folland, *Real Analysis*, section 2.2, for the statements)
-50. (Markov's inequality in `[0, ∞]`; a measurable function with zero integral vanishes almost everywhere, by the null sets where it exceeds `1/(n + 1)`; the real integral, integrability and the `Lᵖ` integral and norm respect almost-everywhere equality; a zero `Lᵖ` norm; Folland, Proposition 2.16 and section 6.1, for the statements; a non-negative integrable real map of integral `0` vanishes almost everywhere, the case `p = 1`, added 2026-11-02)
-51. (the real integral monotone along almost-everywhere inequalities; domination almost everywhere; Hölder's inequality for `1` and `∞`; Folland, *Real Analysis*, Theorem 6.8, for the statement)
-52. (countable conjunctions of almost-everywhere statements; a measurable function into `[0, ∞]` with finite integral finite almost everywhere; the measurable limit of a sequence Cauchy almost everywhere; Folland, *Real Analysis*, sections 2.1 and 2.2, for the statements)
-53. (the σ-algebra generated by a family as the subsets named by well-founded trees; each in the generated λ-system at any universe, by induction; a σ-algebra under `HasTrChoice 0 nat`, the trees a set; Dynkin's theorem with the generated σ-algebra read at any universe, under `ExcludedMiddle` and `HasTrChoice 0 nat`; Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), Theorem A.1.4, p. 456, for the statement)
-54. (measurable rectangles a π-system; the product σ-algebra they generate; the projections measurable; sections of members measurable, the subsets with measurable sections being a σ-algebra; Folland, sections 1.2 and 2.5, Proposition 2.34; FormalML `ProbTheory/ProductSpace` `is_measurable_rectangle` read for the shape at commit `8ee433dc802fca35f6bceb6dacb69d3c1315e886`)
-55. (the σ-algebra on sequences generated by the cylinders `{h | h k ∈ U}`; coordinates measurable, and maps into sequences measurable when each coordinate is; pairs of measurable maps measurable into the product σ-algebra; Folland, *Real Analysis*, Propositions 1.4 and 2.4, for the statements; for the history-dependent forms of Dvoretzky's theorem)
-56. (slices along a map `g : X -> Y -> Z`; the subsets with measurable slices of measurable measure a λ-system for a finite measure; `x ↦ ν(E_x)` and `y ↦ μ(E^y)` measurable by Dynkin's theorem over the rectangles, whose sections have two values; Folland, section 2.5, Theorem 2.36, the finite case; FormalML `ProbTheory/ProductSpace` `product_ps_section_measurable_fst` read for the shape)
-57. (`x ↦ ν(E_x)` measurable into `[0, ∞]` for `ν` finite on measurable subsets; `E ↦ ∫ ν(E_x) dμ` a measure by monotone convergence whenever these maps are measurable, `μ(A) ν(B)` on rectangles with `ν(B)` finite; Folland, section 2.5, Theorem 2.36; FormalML `ProbTheory/ProductSpace` `explicit_product_measure_fst`, `product_measure_product`, lines 339-342 and 1326-1332, read for the shape)
-58. (for `μ` and `ν` finite on measurable subsets, the product measure finite and the only measure with `μ(A) ν(B)` on rectangles, under countable choice; the swap `Y × X → X × Y` measurable, taking rectangles to rectangles; Folland, section 2.5, Theorem 2.36; FormalML `ProbTheory/ProductSpace` `product_ps_unique`, lines 721-726, read for the shape)
-59. (`sup (u k · c) = (sup u) · c` in `[0, ∞]`; the restriction `U ↦ μ(U ∩ S)` a measure, finite on measurable subsets when `μ(S)` is; along an increasing measurable cover a measure the supremum of its restrictions; σ-finite measures by an `Exhaustion` record, finite measures by the constant one; Folland, sections 1.2 and 1.3)
-60. (for σ-finite `ν`, `ν(E_x)` the supremum of the finite restrictions' values, so measurable in `x`; the product measure a measure, `μ(A) ν(B)` on every measurable rectangle; Folland, section 2.5, Theorem 2.36)
-61. (for σ-finite `μ` and `ν`, the rectangles of the two exhaustions exhaust `X × Y`; a measure with `μ(A) ν(B)` on rectangles restricted to them the product of the finite restrictions, so the product measure, under countable choice; `∫ μ(E^y) dν = ∫ ν(E_x) dμ`; Folland, section 2.5, Theorem 2.36)
-62. (for a pairing `g : X -> Y -> Z` with measurable slices and a measure `ρ` on `Z` with `ρ(E) = ∫ ν(y ↦ E (g x y)) dμ`, `x ↦ ∫ f(g x y) dν` measurable with integral `∫ f dρ`, through indicators, multiples, sums, simple representations and monotone convergence; finite multiples of measurable maps into `[0, ∞]` measurable; Folland, section 2.5, Theorem 2.37 a)
-63. (Tonelli's theorem for σ-finite `μ` and `ν`: both iterated integrals measurable and equal to `∫ f d(μ × ν)`, the order over `X` first under countable choice; Folland, section 2.5, Theorem 2.37 a)
-64. (`to_real ∘ h` measurable for measurable `h` into `[0, ∞]`, by the set where `h` exceeds every natural number; for `∫ h` finite, `to_real ∘ h` with the same integral as `h`, integrable, with real integral `to_real (∫ h)`; Folland, sections 2.2 and 2.3)
-65. (along a pairing `g` as there, for `f` integrable against `ρ`: almost every slice integrable, the slice integrals integrable with integral `∫ f dρ`, through the slices of the positive and negative parts; Folland, section 2.5, Theorem 2.37 b)
-66. (Fubini's theorem for σ-finite `μ` and `ν` and `f` integrable against `μ × ν`: in both orders almost every slice integrable and the iterated integral `∫ f d(μ × ν)`, the order over `X` first under countable choice; Folland, section 2.5, Theorem 2.37 b)
-67. (a measurable class equal to the `L²` conditional expectation of a non-negative function is its conditional expectation in `[0, ∞]`; Williams, *Probability with Martingales*, section 9.5, for the statement)
-68. (for integrable `D` with integral zero over every set of `G`, `∫ D W = 0` for every `G`-measurable `W`, with no bound or integrability of `W` or `D W`: the parts of `D` agree over the sets of `G`, so against `W⁺` and `W⁻`, and the parts of `D W` are `D⁺ W⁺ + D⁻ W⁻` and `D⁺ W⁻ + D⁻ W⁺`)
-69. (the differences of consecutive terms of a sequence of subsets, disjoint on an increasing sequence, with its union under `ExcludedMiddle`, measurable on measurable terms; moved from `MeasureContinuity` on 2026-10-20; Folland, theorem 1.8 (c))
-70. (order reflection and injectivity of `of_real` on non-negative reals; an increasing non-negative sequence converges to `l` exactly when `of_real l` is the supremum of its terms, moved from `ExtendedLimits` on 2026-10-20; Folland, section 2.2)
-71. (a pointwise limit of measurable real functions measurable, `f x ≤ t` as a meet over `m` of eventual bounds `t + 1 / (m + 1)`, by the ray criterion of `MeasurableReal`; Folland, section 2.1, Proposition 2.7)
-72. (two `[0, ∞]`-valued measures equal on the measurable sets have equal simple integrals of measurable representations, so equal integrals, the same integrable functions and equal integrals of them; for the image of a measure against a product measure, which `prod_measure_unique` identifies on measurable sets only; 2026-10-23)
-73. (translates `x - t ∈ A` and dilates `{c a | a ∈ A}` of subsets of `R`; covers by open intervals moved and stretched, the reflection `dilate (-1)` for `c < 0`, so `|t + A| = |A|` and `|cA| = |c| |A|` with `0 · ∞ = 0`, under `ExcludedMiddle`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Definition 2.6 and 2.7, p. 16, and Exercise 2A.2, p. 23, read on the rendered pages; Lebesgue measure on `R` (c1), 2026-10-24)
-74. (the same for Lebesgue measure; translates of Borel subsets Borel, at their own universe by pulling back each σ-algebra containing the open sets (2026-10-24, for Density in `Lᵖ` (d)); the image of Lebesgue measure under `x ↦ x - t` is itself, so `∫ g(x - t) dx = ∫ g` and integrability is kept, by the change of variables; Axler, Exercise 2B.7, p. 38, read in the extracted text, and 3A.15(a), p. 86, read on the rendered page, whose `f` is `[-∞, ∞]`-valued with an integral, here `g` real and measurable; Lebesgue measure on `R` (c1), 2026-10-24)
-75. (the map `x ↦ c x` Borel measurable; dilates of Borel subsets Borel, for `c ≠ 0` as the preimage under `x ↦ c⁻¹ x` and for `c = 0` as `{0}` or empty, by excluded middle; the image of Lebesgue measure under `x ↦ c x` is `|c⁻¹|` times Lebesgue measure, so `∫ g(c x) dx = |c|⁻¹ ∫ g` and integrability is kept, by the change of variables and the integral against a scaled measure; the reflection `x ↦ -x` as `c = -1`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Exercises 2B.8, p. 38, and 3A.15(b), p. 86, read on the rendered pages; Lebesgue measure on `R` (c2), 2026-10-24)
-76. (the real approximants `approx (of_real y) n - approx (of_real (- y)) n`, between `0` and `y` and tending to `y`; for `f` in `Lᵖ` and `0 < p`, `|f - gₙ|ᵖ ≤ |f|ᵖ` tends to `0` pointwise, so `‖f - gₙ‖ₚ → 0` by dominated convergence; `approx_real_le` and `approx_real_cv` moved here from `Probability/IndependentNonneg`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), 3.44, p. 96, and Exercise 7A.17, p. 200, read on the rendered pages, for real `f` only, where 7A.17 allows complex `f` and `p = ∞`; Density in `Lᵖ` (a), 2026-10-24)
-77. (finite unions of open intervals, as `union_upto` since the fix of S1-12 on 2026-10-29, Borel; a cover of a Borel `A` with `λ(A) = r < ∞` by open intervals of total length at most `r + ε/2` has a union `G` with `λ(G \ A) ≤ ε/2`, and the intervals past an index where the partial sums of the lengths are within `ε/4` of their limit cover `A \ E`, so `λ(A \ E) + λ(E \ A) ≤ ε` for `E` the first intervals' union; in place of Axler's open superset and its disjoint intervals, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), proof of 3.47, pp. 97-98, read on the rendered page; Density in `Lᵖ` (b1), 2026-10-24)
-78. (step functions `Σ cₖ χ_(aₖ, bₖ)` over open intervals, as lists of triples, closed under sums and scaling; the indicator of a finite union of open intervals a step function, by `χ_(U ∪ V) = χ_U + χ_V - χ_(U ∩ V)` and induction over the number of intervals; a step function bounded by `(Σ |cₖ|) χ_K` for `K` a finite union of intervals `[aₖ, bₖ)`, so in `Lᵖ` for every `0 < p`; `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Definition 3.46, p. 97, read on the rendered page; Density in `Lᵖ` (b2), 2026-10-24)
-79. (a simple function in `Lᵖ` the value `srep_rvalue` of a representation with `λ(Aₖ) < ∞` where `cₖ > 0`, as `cₖᵖ χ_(Aₖ) ≤ |s|ᵖ`; each such `Aₖ` replaced by a finite union of open intervals within `δ`, so a step function within `(Σ cₖ) χ_D` of it, `λ(D) ≤ δ`; Axler, proof of 3.47, pp. 97-98, read on the rendered page; Density in `Lᵖ` (b2), 2026-10-24)
-80. (step functions dense in `Lᵖ` of Lebesgue measure, `0 < p < ∞`: the simple approximant of `Measure/SimpleDense` and step functions near its two parts, `|f - g|ᵖ ≤ 2ᵖ (|f - (s - t)|ᵖ + Bᵖ χ_D)` dominated and integrated, in place of the triangle inequality, which fails for `p < 1`; Axler, 3.47, p. 97, and Exercise 7A.18, p. 201, read on the rendered pages; Density in `Lᵖ` (b2), 2026-10-24; `lp_perturb`, the `2ᵖ` estimate with its constants, stated on its own for `Measure/ContinuousDense` too, 2026-10-24)
-81. (the tent `clamp 0 1 ((x - a)/w) · clamp 0 1 ((b - x)/w)`, a product of clamps in place of a trapezoid by cases, continuous by `Analysis/Continuity`, zero off `(a, b)`, `1` on `[a + w, b - w]`, and within `χ` of `(a, a + w) ∪ (b - w, b)` of `χ_(a, b)` even when `b - a < 2w`; the tent sum of a step function within `(Σ |cₖ|) χ_G` of it, `λ(G) ≤ 2 n w` for `n` intervals; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), proof of 3.48 and its figure, p. 98, read on the rendered page; Density in `Lᵖ` (c), 2026-10-24)
-82. (continuous functions zero off a bounded set dense in `Lᵖ (R)` for every `0 < p`: a step function from `Measure/StepDense`, its tent sum, and `lp_perturb` for `|f - τ| ≤ |f - g| + B χ_G`, in place of Axler's triangle inequality, which fails for `p < 1`; `Lᵖ` of an interval `(u, v)`, not in Axler, read as the `f` in `Lᵖ (R)` zero off it, the step function's intervals cut down to `(u, v)` first; Axler, 3.48, p. 98, for `p = 1`, and Exercise 7A.19, p. 201, for `0 < p < ∞`, read on the rendered pages, for real functions where 7A.19's `g` maps into `F`; Density in `Lᵖ` (c), 2026-10-24)
-83. (translates `f(· - t)` of an `f` in `Lᵖ` in `Lᵖ` with the same norm, by `∫ g(x - t) dx = ∫ g`; `‖f_s - f_t‖ₚ = ‖f - f_(t - s)‖ₚ`; `‖f - f_t‖ₚ ≤ 2 ‖f‖ₚ` for `1 ≤ p` by Minkowski's inequality; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Exercise 7A.23(a), p. 201, read in the extracted text; Density in `Lᵖ` (d), 2026-10-24)
-84. (for `g` continuous and zero off `[-M, M]`, Heine–Cantor on `[-L - 1, L + 1]`, `L = |M| + 1`, gives `|g - g_h| ≤ η χ_[-L, L)` for `|h| < min(δ, 1)`, so `‖g - g_h‖ₚ → 0` for every `0 < p`; for `f` in `Lᵖ`, `1 ≤ p`, a `g` within `ε/3` from `Measure/ContinuousDense` and Minkowski's inequality; `t ↦ ‖f - f_t‖ₚ` bounded by `2 ‖f‖ₚ` and uniformly continuous, `|N(s) - N(t)| ≤ ‖f - f_(s - t)‖ₚ`; Axler, Exercise 7A.23(a), p. 201, read in the extracted text; Density in `Lᵖ` (d), 2026-10-24)
-85. (algebras of sets as a class over an explicit family, as `PiLambda`'s systems are, with an instance for each σ-algebra; pre-measures, restated: `μ₀ ∅ = 0` in place of finite additivity, as Tao's Exercise 1.7.4 (i) allows, so finite additivity, monotonicity and countable subadditivity inside the algebra are proved; Tao, *An Introduction to Measure Theory* (AMS GSM 126, 2011, author's preliminary version), Definition 1.7.7, p. 185)
-86. (the Hahn–Kolmogorov theorem: the infimum over covers by members of the algebra, as the `sup_set` of its lower bounds, an outer measure under countable choice, equal to `μ₀` on the algebra, which it makes Carathéodory measurable, so a measure on the σ-algebra the algebra generates; Tao, Theorem 1.7.8, p. 185, proof pp. 186–187)
-87. (uniqueness for a pre-measure exhausted by an increasing sequence of members of finite measure, where Tao's σ-finiteness asks only a cover by such members: any measure agreeing with `μ₀` on the algebra is below the extension, and agrees with it on each part of the disjoint differences of the exhaustion, without Dynkin's theorem; Tao, Exercise 1.7.7, p. 187)
-88. (semirings of sets as a class over an explicit family: membership a proposition, `⊥`, meets, and the difference of two members the union of a disjoint sequence of members, the usual finite family padded with `⊥`; an instance for each algebra of sets; a pre-measure on a semiring splits a member along a member and is monotone; `SigmaSubadditive`, the bound of a member that is the union of members, gives the bound of a member covered by members; Durrett, *Probability: Theory and Examples*, 5th ed. (version of 11 January 2019), p. 3, whose semialgebra asks complements, not differences, to be finite disjoint unions of members, and Theorem 1.1.9, p. 5, for the setting; Mathlib `MeasureTheory/SetSemiring.lean` and `AddContent.IsSigmaSubadditive` at `56a00585` for the statements only)
-89. (the extension from a semiring: `HahnKolmogorov`'s outer measure of covers, an outer measure through `isoutermeasure_hk_outer_of`; members of the semiring Carathéodory measurable from the pre-measure law alone, a member of a cover splitting into its meet and the pieces of its difference; equal to `μ₀` on the semiring when `μ₀` is countably subadditive; a measure on the σ-algebra the semiring generates; Durrett, Theorem 1.1.9, p. 5, stated for a semialgebra and a finitely additive `μ`, countably subadditive on disjoint unions, here a countably additive one, without its uniqueness parts; Mathlib `MeasureTheory/OuterMeasure/OfAddContent.lean` at `56a00585`, `AddContent.isCaratheodory_inducedOuterMeasure_of_mem`, `inducedOuterMeasure_eq` and `measureCaratheodory`, for the statements only, which take a finitely additive content)
-90. (countable subadditivity of a pre-measure on a semiring: disjoint members inside a member sum to at most its value, by induction on the number of terms, splitting along the first; a member minus finitely many members a disjoint sequence of members, the splits chosen and listed along `diag_pair`; the disjoint differences of `F₀ ∪ ... ∪ Fₙ` split into members and listed along `diag_pair`; so the extension of (c1) for every pre-measure on a semiring; Durrett, *Probability: Theory and Examples*, 5th ed. (version of 11 January 2019), Lemma 1.1.10 (b), p. 5, there finitely many covering sets of the algebra of finite disjoint unions under finite additivity, here countably many members under countable additivity, and appendix A.1, p. 456, for the inequality `premeasure_disjoint_esum_le`, there on that algebra)
-91. (the σ-algebra on `Fin n -> R` generated by the cylinders `{x | x i ∈ U}`, `U` Borel, resized to the lowest universe by `resize_hprop`, since generated as it is the σ-algebra on `Fin n.+1 -> R` lies above the product one on `(Fin n -> R) * R`, which lies above the one on `Fin n -> R`, and no induction on `n` can use both; coordinates measurable, a map measurable when its coordinates are, `vec_snoc` and `vec_unsnoc` measurable, a box the meet of `n` cylinders, by `measurable_fin_meet` (in `SigmaAlgebra` since the fix of S13-14); measurability of a set and of a map between vector spaces read at another universe instance, `measurable_vec_change` and `measurable_vec_map_change`, moved from `LinearChange` on 2026-10-29 by the fix of S13-10; `vec_unsnoc_snoc` and `vec_snoc_unsnoc`, unused, deleted on 2026-10-31 by the fix of S13-13, since they are the sections of `Hierarchy/FinSnoc`'s `equiv_fun_succ n R`; Tao, *An Introduction to Measure Theory* (2011, preliminary version), section 1.7.4, p. 194, and Exercise 1.7.18 (i), (ii), pp. 194–195, for the setting, there two factors, here `n` factors `R` through cylinders)
-92. (`λⁿ` by recursion on `n`, the image of `λⁿ⁻¹ × λ` under `vec_snoc`, the unit mass at `n = 0` the image of `λ` on `[0, 1]` under the constant map; a measure by `ismeasure_prod_measure_sf`, `λ` exhausted by `[-(k+1), k+1]`; a box the product of its side lengths, through the preimage of a box under `vec_snoc` a rectangle; the cubes `[-(k+1), k+1]ⁿ` an exhaustion; Tao, Exercise 1.2.22 (ii), p. 41, and Example 1.7.13, p. 199, read at `d' = 1` on Borel sets as the definition of `λⁿ⁺¹`; proved, the box formula; Tao's product of Lebesgue sets `E × F` not stated)
-93. (the integral over `λⁿ⁺¹` of a non-negative measurable map, and of an integrable one, the integral over `λⁿ` of the integral over the last coordinate, by `lintegral_pushforward` and `tonelli_l`, `integral_pushforward` and `fubini_l`; Tao, Theorems 1.7.15 (ii), p. 200, and 1.7.21, p. 204, at `X = R`ⁿ, `Y = R`, Borel σ-algebras, real functions, one order, where Tao's Fubini has complete factors and complex functions; Example 1.7.13, p. 199, for `λⁿ⁺¹` the product)
-94. (index vectors `Fin n -> nat` listed along `diag_pair`; grid boxes, products of RealGrid's intervals, a meet of cylinders; an open subset of the sup metric the union of the grid boxes inside it, each coordinate within `ε / 2` by `grid_near` and finite choice over `Fin n`, so measurable; continuous maps into `R` measurable; Tao, *An Introduction to Measure Theory* (2011), Exercise 1.7.19 (iv), p. 195, for one inclusion, there for the Borel σ-algebras of `R^d` and `R^d'`; the converse is `VecOpenSigma`)
-95. (sections along the last coordinate continuous; a continuous map bounded on a box through `compact_image` and `compact_bounded`, so integrable there by `integrable_rind_mult`; the indicator of a box at `vec_snoc (y, t)` a product; the integral over a box in `R`ⁿ⁺¹ the integral over `R`ⁿ of the Riemann integral along the last side, by `integral_lebesgue_vec_S`, `lebesgue_riemann_closed` and `lebesgue_riemann_continuous`; Lebl, *Basic Analysis II*, version 6.3, Theorem 10.2.2, p. 104, at `m = 1`, and one step of the corollary after Theorem 10.2.3, p. 106, for the statement, there for the Riemann integral of an integrable `f` on rectangles; here Lebesgue integrals but the last side's, and `f` continuous on `R`ⁿ⁺¹)
-96. (two measures agreeing on a π-system that generates the σ-algebra and holds an increasing sequence of sets of finite measure covering the space agree on the measurable sets: restricted to each set, both finite, read through `to_real`, and equal by `measure_unique_choice`; both the suprema of their restrictions; the argument of `ProductSigmaUnique.prod_measure_unique_sf` for any π-system; Durrett, *Probability: Theory and Examples*, 5th ed. (version of 11 January 2019), Theorem A.1.5, p. 457, for the statement)
-97. (closed boxes with ordered ends, and the empty set, a π-system, meeting in the box of the larger lower and smaller upper ends; `{x | x i ≤ t}` a union of boxes, so coordinates measurable for the σ-algebra the boxes generate by `measurable_real_of_le`, and that σ-algebra, resized, contains `measurable_vec`; read at two universes, since where `lebesgue_vec` is a measure `vec_generated` and the Borel sets quantify over σ-algebras with values in different universes; a measure with `λⁿ`'s values on boxes is `λⁿ`, the cubes exhausting it; Durrett, 5th ed. (version of 11 January 2019), the paragraph after Theorem 1.7.1, p. 38, there from products of Borel sets, here closed boxes, by Theorem A.1.5, p. 457; Tao, Proposition 1.7.11, p. 197, for two factors)
-98. (`λ` on `R` invariant under `x ↦ -x`, from `lebesgue_outer_reflect`; `λⁿ` invariant under `x ↦ x - v` and `x ↦ x ∘ e` for a permutation `e`, a box's preimage a box of the same side lengths, by `measure_vec_unique` and `prod_fin_equiv`, the map's measurability read through `measurable_vec_map_change` so both sides share one universe instance (since 2026-10-29, the fix of S13-10); the integrals of non-negative measurable and real measurable maps likewise, by `lintegral_pushforward`, `integral_pushforward` and `MeasureAgree`; the shift's coordinates measurable as composites with `measurable_translate`, since `measurable_real_plus` fixes `measurable_vec`'s universes apart from those `measure_vec_unique` needs; Tao, Exercises 1.2.20, p. 41, and 1.3.15, p. 66, for translations, and 1.2.21, p. 41, and 1.3.16, p. 66, the case `|det T| = 1`, for permutations and the reflection; on Borel sets, by preimages)
-99. (a matrix acts measurably, each coordinate a linear form, a finite sum of scaled coordinates by `measurable_sum_fin_real` over one source (until 2026-10-24 an induction through `vec_unsnoc`, which fixed the Borel universe of its preimages); `vec_snoc (·, c)` and the scaling of the last coordinate measurable (the change of universe instance, `measurable_vec_change` and `measurable_vec_map_change`, in `VecSigma` since 2026-10-29); `∫ g(c x) dx = |c⁻¹| ∫ g` for non-negative `g`, by `epushforward_dilate` and `lintegral_measure_scale`; `λⁿ⁺¹(S)` the integral over the last coordinate of `λⁿ` of the sections, by `iterated_indicator_sf`, and the integral likewise by `tonelli_r`; Tao, Exercises 1.2.21, p. 41, and 1.3.16, p. 66, for the statements toward which these build)
-100. (a measure times a finite constant `c : ennreal` a measure, the partial sums scaled by `sum_range_ennreal_mult_l` and the supremum by `sup_seq_mult_l`; stated with `c : ennreal` rather than `inl` of a non-negative real, whose universes are minimised to those of `R`; `of_real 1 = 1` and `of_real (/ k) (of_real k x) = x` for `k > 0`)
-101. (`λⁿ(U⁻¹ E) = |det U|⁻¹ λⁿ(E)` for upper triangular `U` with nonzero diagonal, by induction on `n`: the section at `t` of the preimage of a box is empty or `U'⁻¹` of a moved box, of measure `|det U'|⁻¹ λⁿ(B)` by the hypothesis, read pointwise; the integral over `t` of that indicator by `lintegral_indicator`, the set `{t | δ t ∈ [α, β]}` of length `|δ|⁻¹ (β - α)` by `epushforward_dilate`; `det U = det U' δ` by `det_upper_triangular`; the scaled image of `λⁿ⁺¹` equal to `λⁿ⁺¹` by `measure_vec_unique`; Tao, Exercise 1.2.21, p. 41, for upper triangular `U` and Borel `E` only, where Tao's `T` is any linear map and `E` Lebesgue measurable; Exercise 1.1.11 (3), p. 12, for the route through elementary matrices that `LinearElementary` takes, not this induction; under `Univalence`, `ExcludedMiddle` and `HasTrChoice 0 nat`)
-102. (`λⁿ(A⁻¹ E) = |det A|⁻¹ λⁿ(E)` for invertible `A`, and `λⁿ(A E) = |det A| λⁿ(E)`: `invertible_factor` gives switches and clearings times an upper triangular matrix; a switch permutes coordinates, by `lebesgue_vec_permute` (until 2026-10-29 proved again here as `lebesgue_vec_permute_inst`); a clearing conjugated by the swap of `k` and the last coordinate is the upper triangular clearing of the last column; `|det| = 1` for both by `det_switch_row_matrix` and `det_clear_matrix`; Tao, Exercise 1.2.21, p. 41, for invertible `A` and Borel `E` only: singular `T`, Lebesgue measurable `E` and the measurability of `T(E)` as a stated conclusion are not proved; under `Univalence`, `ExcludedMiddle` and `HasTrChoice 0 nat`)
-103. (`LintegralCongr`, deleted by the S13-11 fix (2026-10-31), its two lemmas being `MeasureAgree`'s `srep_integral_agree` and `lintegral_agree`: two set functions agreeing on measurable sets give a simple representation with measurable sets one integral, by induction on the list, and so every function one `lintegral`, both ways by `lintegral_le` and `le_lintegral`; neither need be a measure nor the function measurable)
-104. (`∫ f(A x) dx = |det A|⁻¹ ∫ f` for invertible `A` and measurable `f ≥ 0`, and `∫ f(B x) dx = |det A| ∫ f` for the inverse `B`: `lintegral_pushforward` along `A`, the pushforward `|det A|⁻¹ λⁿ` on measurable sets by `lebesgue_vec_linear`, read through `measurable_vec_change`, and `lintegral_measure_scale`; Tao, *An Introduction to Measure Theory* (2011, preliminary version), Exercise 1.3.16, p. 66, for Borel `f` only, where Tao's is Lebesgue measurable; under `Univalence`, `ExcludedMiddle` and `HasTrChoice 0 nat`)
-105. (the sum `μ + ν` of two `[0, ∞]`-valued measures a measure, by `sup_seq_plus` on the partial sums; `∫ f d(μ + ν) = ∫ f dμ + ∫ f dν` through simple representations and `lintegral_approx`; integrability, integrals and null sets split; the measure `ν + μ` of Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), proof of 9.36, p. 272)
-106. (for finite `μ`, `ν`, `f ↦ ∫ f dν` on `L²(μ + ν)` descends to the quotient, is linear, and is bounded by `‖1‖` through `inner_abs_le_norm` where Axler uses Hölder; `riesz` gives `g` with `∫ f dν = ∫ f g d(μ + ν)`, so `∫ f (1 - g) dν = ∫ f g dμ`; Axler, 9.37–9.39, p. 272)
-107. (restated: Axler's 9.35 is for a complex `ν` and 9.36 for `ν ≪ μ`; here finite positive `μ`, `ν`, and the decomposition `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0`, with `B = {g ≥ 1}` kept rather than moved by `ν ≪ μ`, as in Rudin's 6.10, recalled from memory; the density on `{0 ≤ g < 1}` in `VonNeumannDensity` since 2026-10-29)
-108. (a bounded measurable function in `L²` of a finite sum of measures; from von Neumann's identity, `μ{g ≥ 1} = 0` and `ν{g < 0} = 0` (Axler's second is `μ{g < 0} = 0`) with indicators as test functions, without `ν ≪ μ`; bounds on `1 + x + ⋯ + xⁿ` for `0 ≤ x ≤ 1`; Axler (2020), proof of 9.36, pp. 272–273)
-109. (a positive measurable weight constant on the disjoint differences of an exhaustion, `2⁻⁽ᵏ⁺¹⁾ / (1 + μ(D k))` on `D k`, with `∫ w dμ ≤ 1`, exported only as finite (`sf_weight_finite`); the piece of a point a function, its index type being a proposition; sets null for `w μ` null for `μ`; replaces the gluing in the σ-finite step of Axler (2020), 9.36, p. 273)
-110. (restated: Axler's 9.35 and 9.36 take a complex `ν`; here a finite positive `ν` and σ-finite `μ`; the decomposition from the finite one against `w μ`, the density `w h`; `abs_cont` and `mutually_singular` after Axler's 9.32 and 9.28, pp. 270 and 268)
-111. (two non-negative densities giving the same finite measure equal almost everywhere, through `ae_eq_of_sets`, without σ-finiteness; two decompositions of a finite `ν` with the same singular part, then the same density by cancelling it in `[0, ∞]`; Axler (2020), the uniqueness in 9.35, p. 271, among decompositions whose absolutely continuous part has a density, and the remark after 9.36, p. 274; 9.34, p. 270, which Axler's proof applies to signed measures, replaced, not proved)
-112. (the order of `[0, ∞]` total; right-hand laws of `+` and `·`; cancelling a finite term; partial sums of a sum and of a constant multiple; `of_real` at `0` and `1`, on non-positive reals, reflecting the order, injective and scaling; below `a` plus every `ε > 0`; gathered on 2026-10-29 by the fix of S13-8 from `SimpleRep`, `SimpleIntegral`, `SimpleFunction`, `IntegralAE`, `IntegralScaling`, `ExtendedToReal`, `ExtendedScaling`, `ExtendedIncreasing`, `MeasurableExtended`, `MeasurePlus`, `MeasureScale`, `LebesgueHalfLine`, `HahnKolmogorov`, `HahnKolmogorovUnique`, `IntervalApprox` and `RadonNikodymUnique`, where each was first proved)
-113. (`ν(W) = ∫_W g / (1 - g) dμ` on a measurable `W` where `0 ≤ g < 1`: the test functions `(1 + ⋯ + gⁿ) χ_W` and monotone convergence on both sides; Axler (2020), proof of 9.36, pp. 272–273; moved from `LebesgueDecompositionFinite` on 2026-10-29 by the fix of S13-9, statements unchanged)
-114. (a constant map measurable for any σ-algebra on its source, and a finite sum over `Fin n` of measurable real maps measurable, outside a section so that each has its own universes; moved from `MeasurableReal` on 2026-10-29 by the fix of S13-9, statements unchanged)
-115. (`(B χ_D)ᵖ = Bᵖ χ_D`; a measurable function bounded by a multiple of the indicator of a set of finite Lebesgue measure in `Lᵖ`; `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; moved from `StepFunction` on 2026-10-29 by the fix of S13-9, statements unchanged)
-116. (the sum `Σᵢ mᵢ` of a sequence of measures a measure; the supremum of series whose terms increase is the series of the suprema; `∫ f d(Σ m) = Σᵢ ∫ f dmᵢ` for measurable `f ≥ 0` by the simple approximants; integrable against the sum gives integrable against each term, and equal integrals against every term give equal integrals against the sum; a set null for the sum null for each term; original, extending `MeasurePlus` from two terms to a sequence; 2026-11-02)
-117. (differentiation under the Lebesgue integral for a real parameter: `f s` integrable for every `s`, derivable in `s` everywhere, the derivative bounded by an integrable `g` within `delta` of `th`; then `f' th` integrable and `∫ f s` derivable at `th` with derivative `∫ f' th`. The difference quotients are bounded by `g` through the mean value theorem on an interval (`abs_increment_le_near`, in `Analysis/DerivativeBound` since the fix of S23-4), dominated convergence gives the limit along every sequence, and a limit along every sequence within `delta` is a limit under countable choice, `HasTrChoice 0 nat` (`limit_pt_of_seq`); measurability of `f'` is not assumed, since dominated convergence gives the limit's integrability. Mathlib's statement, read at commit 56a0058 on 2026-11-07, has values in a Banach space, `F x` measurable near `x₀` and integrable at `x₀` only, and the bound and derivability on a neighbourhood of `x₀` almost everywhere; the header, which said "the statement is that of Mathlib's", now names each difference)
-118. (`x ↦ / f x` measurable for measurable real `f`, with `/ 0 = 0`: `/ y` is the limit of `y / (y² + 1/(k+1))` at every `y`, each approximant continuous, so `measurable_real_lim` applies; 2026-11-02)
-119. (increasing integrable `u n ≥ 0` tending to `F` pointwise, with `∫ u n` tending to `l`, give `∫ F = l` in `[0, ∞]`: the `u n` read in `[0, ∞]` have `F` as supremum and their integrals `l` (`is_sup_of_real_cv`), and monotone convergence (`lintegral_sup_seq`) joins the two; the step shared by `Probability/DensityIntegrable`, `DensityHalfLine`, `HalfLineCdf` and `DensityUnitInterval`, written out in each until 2026-11-05 (S6-28); Folland, section 2.2)
-120. (for integrable `f`, `g` with the same integral, the measurable sets with `∫_A f = ∫_A g` form a λ-system: complements through the whole integral, countable disjoint unions as limits of the finite unions by dominated convergence; so by Dynkin's theorem agreement on a π-system of measurable sets extends to the σ-algebra it generates, the π-λ step of Durrett's proof of Theorem 4.6.8. Section 6's Martingales (c).)
-| `theories/Measure/MeasurableSqrt.v` | original over `Analysis/Sqrt`, `Measure/MeasurableReal`; moved from `Statistics/TDensity` |
-| `theories/Measure/ComplexIntegral.v` | original over `Measure/IntegralLinear`, `Analysis/ComplexModulus` |
-| `theories/Measure/ComplexFubini.v` | original over `Measure/Tonelli`, `Fubini`, `ComplexIntegral` |
-| `theories/Measure/L1Subsequence.v` | original over `Measure/LpTelescope`, `LpComplete`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), 7.23, p. 205, at `p = 1` |
-| `theories/Measure/MeasurableTrig.v` | original over `Measure/MeasurableReal`, `Analysis/TrigBounds`; moved from `Statistics/CharacteristicFunction` |
-| `theories/Measure/L2Complex.v` | original over `Measure/L2Hilbert`; complex `L²` as pairs of real classes, a real Hilbert space |
-| `theories/Measure/L2Truncate.v` | original over `Measure/DominatedConvergence`, `Measure/L2Hilbert`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), after 11.86, p. 376, by dominated convergence |
-| `theories/Measure/SetIntegralAgree.v` | original over `Measure/Dynkin`, `DominatedConvergence` and `IntegrableSets`; Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), the proof of Theorem 4.6.8, p. 247 [120] |
-| `theories/Measure/ExtendedRealLine.v` | original over `Measure/Integrable` and `MeasurableExtended`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Definitions 2.50 (p. 36), 3.17 and 3.18 (p. 81) |
-| `theories/Measure/IntegralTranslateExtended.v` | original over `Measure/IntegralTranslate` and `ExtendedRealLine`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Exercise 3A.15(a), p. 86 |
-| `theories/Measure/SigmaFiniteCover.v` | original over `Measure/HahnKolmogorovUnique`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), section 1.1, p. 4 |
-| `theories/Measure/SetSemialgebra.v` | original over `Measure/SetSemiring`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), section 1.1, p. 3 |
-| `theories/Measure/SemialgebraAlgebra.v` | original over `Measure/SetSemialgebra`, `Hierarchy/SeqApp`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), Lemma 1.1.7, p. 4 |
-| `theories/Measure/SemialgebraExtension.v` | original over `Measure/SemialgebraAlgebra`, `SemiringSubadditive`, `SigmaFiniteCover`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), Theorem 1.1.9, p. 5; not through appendix A.1 |
-| `theories/Measure/IteratedVecOrder.v` | original over `Measure/IteratedVec`, `Tonelli`, `Fubini`; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Theorem 1.7.15 (i), p. 200, and Theorem 1.7.21 (i), (ii), pp. 204–205 |
-| `theories/Measure/VecAppend.v` | original over `Combinatorics/FinArith`, `Measure/VecBoxUnique`, `ProductSigmaFinite`, `LebesgueVec`; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Proposition 1.7.11, p. 197, read on the rendered page 2026-11-14, at `X = R`ⁿ, `Y = R`ᵐ with Borel σ-algebras, `R`ⁿ⁺ᵐ read as `X × Y` |
-| `theories/Measure/IteratedVecSplit.v` | original over `Measure/VecAppend`, `Tonelli`, `Fubini`, `MeasureAgree`, `ChangeOfVariables`; Lebl, *Basic Analysis II*, version 6.3, Theorem 10.2.2, p. 104, and Theorem 10.2.3, p. 106, read on the rendered page 2026-11-14, there for the Riemann integral over a closed rectangle, here Lebesgue's over `R`ⁿ⁺ᵐ; Tao (2011), author's preliminary version, Exercise 1.7.18 (iii), (iv), p. 195 (rendered) |
-| `theories/Measure/LpComplex.v` | original over `Measure/LpIntegrable`, `LpIndicatorBound`, `ComplexIntegral`; complex `Lᵖ` as parts in real `Lᵖ`, with the modulus's norm; Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020; author's PDF dated 12 June 2026), Definitions 7.1 and 7.3, p. 194, rendered, for `F = C` and `0 < p < ∞` |
-| `theories/Measure/LpComplexOps.v` | original over `Measure/LpComplex`; complex `Lᵖ` closed under sums for every `0 < p` and under complex scalars, real functions in it; Axler (2020), the remark after Definition 7.1, p. 194, rendered |
-| `theories/Measure/ComplexDense.v` | original over `Measure/SimpleDense`, `ContinuousDense`, `LpComplex`; simple and continuous functions dense in complex `Lᵖ`, `0 < p < ∞`, part by part; Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020; author's PDF dated 12 June 2026), Exercises 7A.17, p. 200, and 7A.19, p. 201, rendered; `p = ∞` not treated |
-| `theories/Measure/LinfComplex.v` | original over `Measure/EssentialSup`, `LinfIntegrable`, `ComplexIntegral`; complex `L∞` as parts in real `L∞`, with the essential supremum of the modulus; Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020; author's PDF dated 12 June 2026), Definitions 7.1 and 7.3, p. 194, rendered, for `F = C` and `p = ∞` |
-| `theories/Measure/ComplexDenseLinf.v` | original over `Measure/SimpleDenseLinf`, `LinfComplex`; simple functions dense in complex `L∞`, part by part; Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020; author's PDF dated 12 June 2026), Exercise 7A.17, p. 200, rendered, at `p = ∞` and `F = C` |
-| `theories/Measure/SectionGenerators.v` | original over `Measure/ProductSigma`, `SigmaGenerated`, `Hierarchy/DiagonalSum`; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Exercise 1.7.18 (v), p. 195, read on the rendered page 2026-11-14; the countable collection as a sequence of measurable sets, under `ExcludedMiddle`, `HasTrChoice 0 nat`; the cardinality part not treated |
-| `theories/Measure/LinearSingular.v` | original over `Measure/LinearChange`, `IteratedVec`, `LebesgueIntervals`, `LinearAlgebra/KernelNonzero`, `DotProduct`; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Exercise 1.2.21, p. 41, read on the rendered page 2026-11-14, for Borel `E`: `T(E)` Borel for invertible `T`, and for `det T = 0` inside a Borel `λⁿ`-null hyperplane, not shown measurable itself |
-| `theories/Measure/Completion.v` | original over `Measure/AlmostEverywhere`, `AELimit`, `ExtendedSupSet`; the completed σ-algebra (agreement off a null set) and the completed measure as the inner measure, a measure extending `μ`; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Exercise 1.4.26, p. 94, read on the rendered page 2026-11-14; under `ExcludedMiddle`, `HasTrChoice 0 nat` |
-| `theories/Measure/CompletionUnique.v` | original over `Measure/Completion`; null and subnull sets (Tao's Definition 1.4.31), the completion as the sets differing from a measurable set by a subnull set, complete, the coarsest complete refinement and unique; Tao (2011), author's preliminary version, Definition 1.4.31 and Exercise 1.4.26, p. 94, read on the rendered page 2026-11-14; uniqueness among complete refinements inside the completion |
-| `theories/Measure/LinearLebesgue.v` | original over `Measure/Completion`, `CompletionUnique`, `LinearElementary`, `LinearSingular`; `completion_preimage` for any two measures; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Exercise 1.2.21, p. 41, read on the rendered page 2026-11-14, with Lebesgue measurable sets as the completion of the Borel `λⁿ` (Tao's Exercise 1.4.27, p. 94, that the two agree, not proved); under `ExcludedMiddle`, `HasTrChoice 0 nat` |
-| `theories/Measure/LinearLebesgueIntegral.v` | original over `Measure/LinearLebesgue`, `LinearIntegral`, `ChangeOfVariables`, `MeasureAgree`, `IntegralScaling`; `lintegral_completion`, the integral against any completion equal to that against the measure; Tao, *An Introduction to Measure Theory* (2011), author's preliminary version, Exercise 1.3.16, p. 66, read on the rendered page 2026-11-14, with Lebesgue measurable `f` as measurable for the completion of the Borel `λⁿ`; under `ExcludedMiddle`, `HasTrChoice 0 nat` |
-| `theories/Measure/LebesgueDecompositionAny.v` | original over `Measure/RadonNikodym` (`abs_cont`, `mutually_singular`), `MeasureLimits`, `ExtendedSupSet`; Axler, *Measure, Integration & Real Analysis* (2020), author's PDF dated 12 June 2026, 9.34, p. 270, and 9.35, p. 271, read on the rendered pages 2026-11-14, for positive measures: existence for finite `ν` and any `μ`, uniqueness for any measures; under `ExcludedMiddle`, `HasTrChoice 0 nat` |
-| `theories/Measure/ShearedPlane.v` | original over `Measure/Fubini`, `Tonelli`, `TranslateContinuous` and `DominatedConvergence`, following Axler (2020), 11.74's proof; the steps of `Fourier/GaussL1` that name no kernel (split from it on 2026-11-14) |
-| `theories/Measure/ShearedPlaneLimit.v` | original over `Measure/ShearedPlane`, `Fubini` and `DominatedConvergence`, following Axler (2020), 11.74's proof; sections 2 and 3 of `Measure/ShearedPlane` (split from it on 2026-11-15) |
-| `theories/Measure/RealSign.v` | original over `Measure/IndicatorReal`, `MeasurableReal` |
+| Quince file |
+| --- |
+| `theories/Measure/AELimit.v` |
+| `theories/Measure/AlmostEverywhere.v` |
+| `theories/Measure/Borel.v` |
+| `theories/Measure/BoxContinuous.v` |
+| `theories/Measure/Caratheodory.v` |
+| `theories/Measure/CaratheodoryMeasure.v` |
+| `theories/Measure/ChangeOfVariables.v` |
+| `theories/Measure/Completion.v` |
+| `theories/Measure/CompletionUnique.v` |
+| `theories/Measure/ComplexDense.v` |
+| `theories/Measure/ComplexDenseLinf.v` |
+| `theories/Measure/ComplexFubini.v` |
+| `theories/Measure/ComplexIntegral.v` |
+| `theories/Measure/CondExpPosL2.v` |
+| `theories/Measure/CondExpRealFactor.v` |
+| `theories/Measure/ContinuousDense.v` |
+| `theories/Measure/DerivableIntegral.v` |
+| `theories/Measure/DisjointDifferences.v` |
+| `theories/Measure/DominatedConvergence.v` |
+| `theories/Measure/DyadicSteps.v` |
+| `theories/Measure/ExtendedArith.v` |
+| `theories/Measure/ExtendedIncreasing.v` |
+| `theories/Measure/ExtendedLimits.v` |
+| `theories/Measure/ExtendedReal.v` |
+| `theories/Measure/ExtendedRealLine.v` |
+| `theories/Measure/ExtendedScaling.v` |
+| `theories/Measure/ExtendedSeries.v` |
+| `theories/Measure/ExtendedSup.v` |
+| `theories/Measure/ExtendedSupSet.v` |
+| `theories/Measure/ExtendedToReal.v` |
+| `theories/Measure/FiniteMeasure.v` |
+| `theories/Measure/Fubini.v` |
+| `theories/Measure/HahnKolmogorov.v` |
+| `theories/Measure/HahnKolmogorovUnique.v` |
+| `theories/Measure/HalfOpenBox.v` |
+| `theories/Measure/Holder.v` |
+| `theories/Measure/HolderLinf.v` |
+| `theories/Measure/IncreasingLimit.v` |
+| `theories/Measure/IndicatorReal.v` |
+| `theories/Measure/Integrable.v` |
+| `theories/Measure/IntegrableFinite.v` |
+| `theories/Measure/Integral.v` |
+| `theories/Measure/IntegralAE.v` |
+| `theories/Measure/IntegralAdditive.v` |
+| `theories/Measure/IntegralDilate.v` |
+| `theories/Measure/IntegralLinear.v` |
+| `theories/Measure/IntegralScaling.v` |
+| `theories/Measure/IntegralTranslate.v` |
+| `theories/Measure/IntegralTranslateExtended.v` |
+| `theories/Measure/IntervalApprox.v` |
+| `theories/Measure/IntervalLength.v` |
+| `theories/Measure/IteratedIntegrable.v` |
+| `theories/Measure/IteratedIntegral.v` |
+| `theories/Measure/IteratedVec.v` |
+| `theories/Measure/IteratedVecOrder.v` |
+| `theories/Measure/IteratedVecSplit.v` |
+| `theories/Measure/L1Subsequence.v` |
+| `theories/Measure/L2Complex.v` |
+| `theories/Measure/L2Truncate.v` |
+| `theories/Measure/LebesgueBorel.v` |
+| `theories/Measure/LebesgueContinuous.v` |
+| `theories/Measure/LebesgueDecompositionAny.v` |
+| `theories/Measure/LebesgueDecompositionFinite.v` |
+| `theories/Measure/LebesgueHalfLine.v` |
+| `theories/Measure/LebesgueInterval.v` |
+| `theories/Measure/LebesgueIntervals.v` |
+| `theories/Measure/LebesgueOuter.v` |
+| `theories/Measure/LebesgueRiemann.v` |
+| `theories/Measure/LebesgueTranslate.v` |
+| `theories/Measure/LebesgueVec.v` |
+| `theories/Measure/LebesgueVecInvariant.v` |
+| `theories/Measure/LinearChange.v` |
+| `theories/Measure/LinearElementary.v` |
+| `theories/Measure/LinearIntegral.v` |
+| `theories/Measure/LinearLebesgue.v` |
+| `theories/Measure/LinearLebesgueIntegral.v` |
+| `theories/Measure/LinearSingular.v` |
+| `theories/Measure/LinearUpper.v` |
+| `theories/Measure/LinfComplex.v` |
+| `theories/Measure/LpComplex.v` |
+| `theories/Measure/LpComplexOps.v` |
+| `theories/Measure/LpIndicatorBound.v` |
+| `theories/Measure/LpTranslate.v` |
+| `theories/Measure/MeasurableConst.v` |
+| `theories/Measure/MeasurableExtended.v` |
+| `theories/Measure/MeasurableInverse.v` |
+| `theories/Measure/MeasurableLimit.v` |
+| `theories/Measure/MeasurableMap.v` |
+| `theories/Measure/MeasurableReal.v` |
+| `theories/Measure/MeasurableSelect.v` |
+| `theories/Measure/MeasurableSqrt.v` |
+| `theories/Measure/MeasurableTrig.v` |
+| `theories/Measure/Measure.v` |
+| `theories/Measure/MeasureAgree.v` |
+| `theories/Measure/MeasureContinuity.v` |
+| `theories/Measure/MeasureLimits.v` |
+| `theories/Measure/MeasureMonotone.v` |
+| `theories/Measure/MeasurePlus.v` |
+| `theories/Measure/MeasureScale.v` |
+| `theories/Measure/MeasureSum.v` |
+| `theories/Measure/OuterMeasure.v` |
+| `theories/Measure/ProductMeasure.v` |
+| `theories/Measure/ProductSigma.v` |
+| `theories/Measure/ProductSigmaFinite.v` |
+| `theories/Measure/ProductSigmaUnique.v` |
+| `theories/Measure/ProductUnique.v` |
+| `theories/Measure/Pushforward.v` |
+| `theories/Measure/RadonNikodym.v` |
+| `theories/Measure/RadonNikodymUnique.v` |
+| `theories/Measure/RealDense.v` |
+| `theories/Measure/RealGrid.v` |
+| `theories/Measure/RealSign.v` |
+| `theories/Measure/RiemannBoundedConvergence.v` |
+| `theories/Measure/SectionGenerators.v` |
+| `theories/Measure/SectionMeasure.v` |
+| `theories/Measure/SemialgebraAlgebra.v` |
+| `theories/Measure/SemialgebraExtension.v` |
+| `theories/Measure/SemiringExtension.v` |
+| `theories/Measure/SemiringSubadditive.v` |
+| `theories/Measure/SequenceSigma.v` |
+| `theories/Measure/SetAlgebra.v` |
+| `theories/Measure/SetIntegralAgree.v` |
+| `theories/Measure/SetSemialgebra.v` |
+| `theories/Measure/SetSemiring.v` |
+| `theories/Measure/ShearedPlane.v` |
+| `theories/Measure/ShearedPlaneLimit.v` |
+| `theories/Measure/SigmaAlgebra.v` |
+| `theories/Measure/SigmaFinite.v` |
+| `theories/Measure/SigmaFiniteCover.v` |
+| `theories/Measure/SigmaFiniteUnique.v` |
+| `theories/Measure/SigmaFiniteWeight.v` |
+| `theories/Measure/SigmaGenerated.v` |
+| `theories/Measure/SigmaTree.v` |
+| `theories/Measure/SimpleApproximation.v` |
+| `theories/Measure/SimpleDense.v` |
+| `theories/Measure/SimpleDenseLinf.v` |
+| `theories/Measure/SimpleFunction.v` |
+| `theories/Measure/SimpleIntegral.v` |
+| `theories/Measure/SimpleRep.v` |
+| `theories/Measure/SimpleStandard.v` |
+| `theories/Measure/SimpleStep.v` |
+| `theories/Measure/StepDense.v` |
+| `theories/Measure/StepFunction.v` |
+| `theories/Measure/Tent.v` |
+| `theories/Measure/Tonelli.v` |
+| `theories/Measure/TranslateContinuous.v` |
+| `theories/Measure/VecAppend.v` |
+| `theories/Measure/VecBoxUnique.v` |
+| `theories/Measure/VecGrid.v` |
+| `theories/Measure/VecOpenSigma.v` |
+| `theories/Measure/VecSigma.v` |
+| `theories/Measure/VonNeumann.v` |
+| `theories/Measure/VonNeumannDensity.v` |
+| `theories/Measure/VonNeumannNull.v` |
+| `theories/Measure/WithDensity.v` |

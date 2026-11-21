@@ -29,6 +29,14 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbGroups.Biproduct (injections,
+    projections, its beta and eta laws); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 338 upstream lines; reproved.
+
+    Provenance: Coq-HoTT; module HoTT.Algebra.Groups.Group (`grp_prod`,
+    `grp_prod_corec`: the direct product of groups, section 5); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 1311 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

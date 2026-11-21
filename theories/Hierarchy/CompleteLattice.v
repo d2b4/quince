@@ -26,6 +26,11 @@
 
     Layer: Hierarchy.
 
+    Provenance: UniMath; module UniMath.OrderTheory.Lattice.CompleteHeyting
+    (sections 1, 3 and 4: the lub and the glb, no exponential; top and bottom
+    derived here); commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 756
+    upstream lines; reproved.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

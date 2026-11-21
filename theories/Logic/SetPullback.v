@@ -17,6 +17,8 @@
 
     Layer: Logic.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.

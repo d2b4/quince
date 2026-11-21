@@ -31,6 +31,16 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/Martingale
+    (`martingale_transform`, `martingale_transform_predictable_martingale`,
+    `martingale_transform_predictable_sub_martingale`, lines 1357-1716 read),
+    ProbTheory/MartingaleStopped (`process_stopped_at`,
+    `process_stopped_at_as_alt`, `process_stopped_at_alt_diff1_eq`,
+    `process_stopped_at_sub_martingale`,
+    `process_stopped_at_super_martingale`, `process_stopped_at_martingale`,
+    lines 1-470 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 3708
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -28,6 +28,11 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/infprod (`l1_divergent`, `a1_pos_pf`,
+    `Fprod_0`, `sum_inf_prod_0_lt1`, `sum_inf_prod_0`,
+    `series_sq_finite_lim_0`, lines 481-722 and 959-1108 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2035 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

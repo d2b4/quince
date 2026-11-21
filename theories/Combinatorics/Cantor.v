@@ -40,6 +40,11 @@
 
     Layer: Combinatorics.
 
+    Provenance: agda-unimath; module foundation.lawveres-fixed-point-theorem,
+    foundation.cantors-theorem, set-theory.cantors-diagonal-argument; commit
+    75518656f287c203b41cb7f71df46e02b987a084; 65, 223, 195 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

@@ -11,6 +11,9 @@
     Source: StatProofBook P299 (corrsamp-z), "Sample correlation in terms of standard scores", Joram Soch, 2021-12-14,
     https://statproofbook.github.io/P/corrsamp-z.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P299 (corrsamp-z); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 26 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the population analogue of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

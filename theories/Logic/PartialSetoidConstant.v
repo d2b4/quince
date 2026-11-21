@@ -40,6 +40,16 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERConstantObjects
+    (all: `term_partial_setoid_morphism_form`,
+    `term_partial_setoid_morphism_laws`, `term_partial_setoid_morphism`,
+    `functor_to_partial_setoids_data`, `functor_to_partial_setoids_laws`,
+    `functor_to_partial_setoids`), with PERTerminal section 4
+    (`preserves_terminal_functor_to_partial_setoids`) and PERBinProducts
+    section 6 (the preservation of binary products); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 222 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

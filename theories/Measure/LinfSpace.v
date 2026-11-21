@@ -24,6 +24,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLinf (`LiRRV`,
+    `LiRRV_eq`, `LiRRVq` and its operations and norm laws, lines 1000-1400
+    read; `LiRRVq` at lines 1424-1650 read in the audit of 2026-11-07); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2634 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

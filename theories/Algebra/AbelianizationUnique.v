@@ -26,6 +26,12 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbGroups.Abelianization
+    (`IsAbelianization`, uniqueness, surjectivity,
+    `isabelianization_identity`), Algebra.Groups.Commutator
+    (`isabelianization_derived_quotient`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 923 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

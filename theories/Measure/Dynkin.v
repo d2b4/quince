@@ -35,6 +35,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/Dynkin (`generated_lambda`,
+    `pi_generated_lambda_pi`, `pi_generated_lambda_generated_sa`, `Dynkin`,
+    lines 354-543 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 697
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

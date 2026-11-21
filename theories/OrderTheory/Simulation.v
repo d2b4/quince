@@ -30,6 +30,12 @@
 
     Layer: OrderTheory.
 
+    Provenance: Coq-HoTT; module HoTT.Sets.Ordinals (IsSimulation,
+    isinjective_simulation, simulation_is_minimal, path_simulation,
+    is_simulation_isomorphism, ishprop_Isomorphism, ishset_Ordinal,
+    isordinal_simulation); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    840 upstream lines; reproved.
+
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)
 

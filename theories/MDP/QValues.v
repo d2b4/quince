@@ -40,6 +40,14 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/qvalues (`act_expt_reward`,
+    `Qvalue`, `Qvalue_expt_value`, `ltv_Qvalue`, `bellmanQbar`,
+    `bellmanQbar_expt_value`, `is_contraction_bellmanQbar`,
+    `bellmanQbar_bellman_max_op_fixpt`, `bellmanQbar_bellman_max_op_fixpt'`,
+    `max_ltv_eq_fixpt'`, `greedy'`, `greedy_Qbar`, `exists_fixpt_policy'`,
+    lines 1-288 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 905
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

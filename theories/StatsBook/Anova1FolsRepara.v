@@ -11,6 +11,9 @@
     Source: StatProofBook P377 (anova1-fols), "F-statistic in terms of ordinary least squares estimates in one-way analysis of variance", Joram Soch, 2022-11-15,
     https://statproofbook.github.io/P/anova1-fols.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P377 (anova1-fols), part 2; commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 76 upstream lines; reproved.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     part 2 of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

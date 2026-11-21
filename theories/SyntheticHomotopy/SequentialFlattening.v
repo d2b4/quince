@@ -27,6 +27,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.flattening-lemma-sequential-colimits
+    (`flattening-lemma-sequential-colimit`,
+    `flattening-lemma-descent-data-sequential-colimit`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 218 upstream lines; reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

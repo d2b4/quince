@@ -32,6 +32,11 @@
 
     Layer: Categories.
 
+    Provenance: UniMath; module UniMath.CategoryTheory.Core.Categories,
+    opp_precat, Categories.HSET.Core, Core.PosetCat, Core.TransportMorphisms
+    (induced_precategory, added 2026-10-21); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1474 upstream lines; reproved.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

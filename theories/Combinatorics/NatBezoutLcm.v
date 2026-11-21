@@ -17,6 +17,10 @@
 
     Layer: Combinatorics.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Nat.Division (lines 857–1043:
+    NatBezout to nat_lcm_unique); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 166 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

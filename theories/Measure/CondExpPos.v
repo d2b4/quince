@@ -26,6 +26,12 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/ConditionalExpectation
+    (`is_conditional_expectation`, `NonNegCondexp_plus`, `NonNegCondexp_ale`,
+    `is_conditional_expectation_tower`, lines 36-60, 5467-5490, 6499-6520 and
+    4199-4218 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 9121
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

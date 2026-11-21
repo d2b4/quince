@@ -37,6 +37,13 @@
 
     Layer: Combinatorics.
 
+    Provenance: agda-unimath; module
+    foundation.cantor-schroder-bernstein-decidable-embeddings,
+    foundation.perfect-images (lines 432–515),
+    foundation.weak-limited-principle-of-omniscience; commit
+    75518656f287c203b41cb7f71df46e02b987a084; 351, 520, 175 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

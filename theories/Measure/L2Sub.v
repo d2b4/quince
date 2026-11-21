@@ -22,6 +22,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/OrthoProject (`ortho_phi`,
+    `ortho_phi_compatible_m`, `ortho_phi_closed`, `ortho_phi_complete`, lines
+    1-600 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 669 upstream
+    lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

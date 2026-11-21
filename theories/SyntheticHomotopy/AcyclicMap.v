@@ -28,6 +28,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module synthetic-homotopy-theory.acyclic-maps,
+    lines 1–195 (`is-acyclic-map`, `is-acyclic-map-is-epimorphism`,
+    `is-epimorphism-is-acyclic-map`, `is-acyclic-map-terminal-map-is-acyclic`,
+    `is-emb-diagonal-exponential-is-acyclic` and converses); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 586 upstream lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

@@ -28,6 +28,14 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ClassifyingSpace.Maps
+    (groupreps, groupreps_to_pi0_map_bg, isemb_groupreps_to_pi0_map_bg as
+    injectivity, issurj_pointed_fun_conn inlined,
+    issurj_groupreps_to_pi0_map_bg, isequiv_groupreps_to_pi0_map_bg,
+    equiv_groupreps_to_pi0_map_bg), HoTT.Algebra.Groups.Group (conj_grp_homo);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 241 upstream lines;
+    reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

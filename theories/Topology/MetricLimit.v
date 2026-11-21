@@ -23,6 +23,8 @@
 
     Layer: Topology.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle Types.Universe.

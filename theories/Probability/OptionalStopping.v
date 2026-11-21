@@ -24,6 +24,14 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/MartingaleStopped
+    (`optional_stopping_time_a_stopped_eq`, `optional_stopping_time_a`,
+    `optional_stopping_time_sub_a`, `optional_stopping_time_super_a`,
+    `process_stopped_at_martingale_expectation_0`,
+    `process_stopped_at_sub_martingale_expectation_0`, lines 470-760 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 1523 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -25,6 +25,12 @@
 
     Layer: OrderTheory.
 
+    Provenance: Coq-HoTT; module HoTT.Sets.Hartogs (power_inj,
+    injective_power_inj, power_morph, injective_power_morph,
+    le_Cardinal_lt_Ordinal); HoTT.Sets.Ordinals (resize_ordinal,
+    resize_ordinal_iso); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 273
+    upstream lines; reproved.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -103,26 +103,12 @@ reading lists of sections 22–32, with proof ideas, are under
 **The source ledger generated from the headers** (owner, 2026-11-19;
 the owner's answer of 2026-11-20, evening: option (b), notes dropped).
 
-*Goal.* Each header is the single source of its file's provenance,
-and a script in `make verify` generates the ledger's tables from the
-headers, so that a rename or a move costs no ledger edit.
-
-*Asked.* Each file's header gains a short provenance line: source,
-module, commit, upstream lines, kind. A script in `make verify`
-generates the ledger's tables from those lines. The ledger's notes are
-dropped, not kept by file; git keeps them. It is a mechanical change
-over the 3,331 files under `theories/`, by
-[entry/mechanical-change.md](process/entry/mechanical-change.md), with
-that file count as the owner's go-ahead: a committed script, and at
-most two batches. The batch that lands it restates the rules that
-describe a ledger row and its notes (the standing goal in `GOAL.md`,
-[file-layout.md](standards/file-layout.md),
-[ledger.md](sources/ledger.md), the porting entry), since a new file
-then gets a provenance line, not a hand-written row.
-
-*Done so far.* `scripts/check_standards.py` checks every row's
-licensing content against its header, and fails a rename until the
-row's path is edited.
+*What is left.* Every header has its `Provenance:` line and
+`scripts/ledger.py` generates the ledger's tables. The one-off
+`scripts/provenance_migrate.py` is deleted by the change's last batch
+([entry/mechanical-change.md](process/entry/mechanical-change.md), "The
+rule"), which also fixes any header a reader finds the migration got
+wrong.
 
 **One definition of a chart** (owner, 2026-11-20, evening: option
 (b)).

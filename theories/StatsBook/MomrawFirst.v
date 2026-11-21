@@ -9,6 +9,9 @@
     equals the mean", Joram Soch, 2020-10-08,
     https://statproofbook.github.io/P/momraw-1st.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P171 (momraw-1st); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 17 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem in terms of moments);
     see the LICENSE file in this directory and

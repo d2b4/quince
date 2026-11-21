@@ -25,6 +25,12 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.Categories.Profunctor, Profunctor.Core,
+    Profunctor.Identity, Profunctor.Representable, Profunctor.Notations,
+    Profunctor.Utf8; HomFunctor (`hom_functor`, `contravariant_hom_functor`);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 164 upstream lines;
+    reproved.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

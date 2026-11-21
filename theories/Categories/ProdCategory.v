@@ -20,6 +20,11 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.Categories.Category.Prod,
+    Functor.Prod.Core, Functor.Prod.Universal, NaturalTransformation.Prod;
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 347 upstream lines;
+    reproved.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

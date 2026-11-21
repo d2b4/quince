@@ -43,6 +43,14 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERMonomorphisms
+    (sections 3, 4 and 6 and the section `MonicLemma` of 5:
+    `partial_setoids_disp_functor_data`, `partial_setoids_disp_functor_ff`,
+    `point_partial_setoid_morphism_laws`, `point_partial_setoid_morphism`,
+    `partial_setoid_mono_eq_lem`, `partial_setoid_mono_eq`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1484 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

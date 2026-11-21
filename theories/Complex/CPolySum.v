@@ -10,6 +10,8 @@
 
     Layer: Complex/ (above Analysis/).
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core ExcludedMiddle Types.Universe.

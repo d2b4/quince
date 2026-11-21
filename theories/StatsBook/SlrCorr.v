@@ -10,6 +10,9 @@
     coefficient and slope estimate in simple linear regression", Joram Soch,
     2021-10-27, https://statproofbook.github.io/P/slr-corr.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P279 (slr-corr); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 16 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem's algebra); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

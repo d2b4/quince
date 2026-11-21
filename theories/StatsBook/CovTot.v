@@ -10,6 +10,9 @@
     Source: StatProofBook P293 (cov-tot), "Law of total covariance",
     Joram Soch, 2021-11-26, https://statproofbook.github.io/P/cov-tot.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P293 (cov-tot); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 23 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

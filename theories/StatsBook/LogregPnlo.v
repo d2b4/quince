@@ -10,6 +10,9 @@
     Source: StatProofBook P72 (logreg-lonp), "Log-odds and probability in logistic regression", Joram Soch, 2020-03-03,
     https://statproofbook.github.io/P/logreg-lonp.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P72 (logreg-lonp), its last step; commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 19 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a step of the cited theorem's proof);
     see the LICENSE file in this directory and

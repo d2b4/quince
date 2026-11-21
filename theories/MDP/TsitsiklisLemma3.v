@@ -30,6 +30,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Tsitsiklis (`lemma3`,
+    `lemma3_Jaakkola_beta`, `lemma3_almost`, `lemma3_almost_Jaakkola_beta`,
+    lines 2825-3238 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    11973 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

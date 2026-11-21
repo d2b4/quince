@@ -15,6 +15,10 @@
 
     Layer: Hierarchy.
 
+    Provenance: UniMath; module UniMath.OrderTheory.Lattice.Distributive;
+    commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 109 upstream lines;
+    reproved.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

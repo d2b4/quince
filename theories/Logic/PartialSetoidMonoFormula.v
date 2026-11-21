@@ -47,6 +47,20 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERMonomorphisms
+    (section 5: `partial_setoids_disp_functor_eso_form`,
+    `partial_setoids_disp_functor_eso_mor_form`,
+    `partial_setoids_disp_functor_eso_mor_laws`,
+    `partial_setoids_disp_functor_eso_mor`,
+    `partial_setoids_disp_functor_eso_mor_comm`,
+    `partial_setoids_disp_functor_eso_inv_form`,
+    `partial_setoids_disp_functor_eso_inv_laws`,
+    `partial_setoids_disp_functor_eso_inv`,
+    `partial_setoids_disp_functor_eso_inv_comm`,
+    `partial_setoids_disp_functor_ess_split_surj`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1484 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

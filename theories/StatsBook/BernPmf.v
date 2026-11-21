@@ -8,6 +8,9 @@
     Source: StatProofBook P96 (bern-pmf), "Probability mass function of the Bernoulli distribution", Joram Soch, 2020-05-11,
     https://statproofbook.github.io/P/bern-pmf.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P96 (bern-pmf); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 13 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a fact about the stated theorem's mass function); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

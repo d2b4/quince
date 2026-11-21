@@ -22,6 +22,14 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Suspension (lines 1–191: Susp,
+    North, South, merid, Susp_ind, Susp_ind_beta_merid, Susp_ind_FlFr,
+    Susp_ind_FFlr, Susp_ind_FFlFr, Susp_ind_FFlFFr, Susp_rec,
+    Susp_rec_beta_merid, Susp_rec_beta_zigzag, Susp_rec_homotopic,
+    Susp_rec_homotopic', Susp_ind_eta_homotopic, Susp_rec_eta_homotopic,
+    Susp_ind_eta, Susp_rec_eta); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 165 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

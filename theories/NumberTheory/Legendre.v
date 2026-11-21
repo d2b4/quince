@@ -19,6 +19,10 @@
 
     Layer: NumberTheory.
 
+    Provenance: agda-unimath; module elementary-number-theory.legendre-symbol;
+    commit 75518656f287c203b41cb7f71df46e02b987a084; 64 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

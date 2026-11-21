@@ -23,6 +23,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.PullbackFiberSequence
+    (`hfiber_cxfib'_induced_map`, `abses_pullback_splits_induced_map'`,
+    `fmap_hfiber_abses_lemma`, `induced_map_eq`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 402 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

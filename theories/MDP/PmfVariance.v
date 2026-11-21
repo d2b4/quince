@@ -30,6 +30,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/pmf_monad (`variance`,
+    `variance_eq`, `variance_le_expt_value_sqr`, `total_variance`,
+    `list_sum_sqr_pos`, `total_variance_eq_sum`, `total_variance_le_expt_sqr`,
+    lines 835-909 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 909
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -10,6 +10,9 @@
     Source: StatProofBook P4 (bayes-th), "Bayes' theorem", Joram Soch, 2019-09-27,
     https://statproofbook.github.io/P/bayes-th.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P4 (bayes-th); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 63 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a partition form of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

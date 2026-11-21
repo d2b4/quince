@@ -7,6 +7,9 @@
     Source: StatProofBook P334 (bern-ent), "Entropy of the Bernoulli distribution", Joram Soch, 2022-09-02,
     https://statproofbook.github.io/P/bern-ent.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P334 (bern-ent); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 13 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -19,6 +19,9 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Modalities.Meet (lines 1–148); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 112 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

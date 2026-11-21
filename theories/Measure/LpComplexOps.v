@@ -15,6 +15,8 @@
     2. Real functions
     3. Examples
     Layer: Measure.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.

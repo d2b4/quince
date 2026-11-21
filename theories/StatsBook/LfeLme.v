@@ -10,6 +10,9 @@
     Source: StatProofBook P65 (lfe-lme), "Log family evidences in terms of log model evidences", Joram Soch, 2020-02-27,
     https://statproofbook.github.io/P/lfe-lme.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P65 (lfe-lme); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the last step of the stated theorem's proof, for two models);
     see the LICENSE file in this directory and

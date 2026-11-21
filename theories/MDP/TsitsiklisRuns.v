@@ -26,6 +26,13 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Tsitsiklis (the scaled noise `ww`,
+    the runs `WW` and their almost-sure convergence by `lemma1_alpha_alpha`,
+    `lemma1_alpha_beta` and `lemma1_alpha_beta_uniform` inside `Tsitsiklis1`,
+    `Tsitsiklis1_Jaakkola_beta` and `Tsitsiklis1_Jaakkola_beta_uniform`, lines
+    3560-4000, 4880-5010 and 5894-6030 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 11973 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

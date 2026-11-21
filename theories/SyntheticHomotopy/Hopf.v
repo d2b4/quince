@@ -38,6 +38,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Hopf (lines 1–137:
+    hopf_construction, pequiv_hopf_total_join, transport_hopf_construction,
+    hopf_retraction, freudenthal_hspace', freudenthal_hspace, licata_finster;
+    not isequiv_Pi_connected_hspace, grp_iso_Pi_connected_hspace); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 102 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

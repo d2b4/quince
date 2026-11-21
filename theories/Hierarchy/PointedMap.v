@@ -19,6 +19,13 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Pointed.pMap (lines 1–97:
+    pmap_from_point, pmap_from_pointed, pforall_from_pointed,
+    precompose_pconst, postcompose_pconst, pconst_factor,
+    equiv_inverse_path_pmap_1, fiberwise_pointed_map_rec,
+    Build_pHomotopy_pForall); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    85 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

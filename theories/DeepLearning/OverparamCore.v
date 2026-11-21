@@ -27,6 +27,8 @@
 
     Layer: DeepLearning.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Written here. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.

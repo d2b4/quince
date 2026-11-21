@@ -33,6 +33,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.HomotopyGroup (section PiLES:
+    pi_carrier, pi_connecting_map, pi_les_fn, Pi_les, isexact_pi_fiber,
+    isexact_pi_total, isexact_pi_base); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 465 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

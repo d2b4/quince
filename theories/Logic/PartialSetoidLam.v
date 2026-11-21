@@ -35,6 +35,16 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.ExponentialLam
+    (sections 1, 2 and 4: `lam_partial_setoid_is_def`,
+    `lam_partial_setoid_eq`, `lam_partial_setoid_form`,
+    `lam_partial_setoid_form_def_dom` to `lam_partial_setoid_eq_right`,
+    `to_lam_partial_setoid_eq`, `lam_partial_setoid_eq_arg`,
+    `lam_partial_setoid_laws`, `lam_partial_setoid`; and section 3's
+    `lam_partial_setoid_eq_image_form`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 727 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

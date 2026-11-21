@@ -34,6 +34,16 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module foundation.dependent-epimorphisms
+    (`is-dependent-epimorphism`, `is-epimorphism-is-dependent-epimorphism`),
+    synthetic-homotopy-theory.acyclic-maps, lines 196–310
+    (`is-equiv-diagonal-exponential-Id-is-acyclic`,
+    `is-acyclic-is-equiv-diagonal-exponential-Id`,
+    `is-dependent-epimorphism-is-acyclic-map`,
+    `is-acyclic-map-is-dependent-epimorphism`,
+    `is-dependent-epimorphism-is-epimorphism`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 74, 586 upstream lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

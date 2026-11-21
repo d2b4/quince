@@ -26,6 +26,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.HomotopyGroup (lines 284–382:
+    isequiv_pi_connmap, grp_iso_pi_connmap, pequiv_pi_Tr, issurj_pi_connmap,
+    contr_pi_succ_istrunc, istrunc_contr_pi, isembedding_pi_psect); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 85 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

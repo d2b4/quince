@@ -22,6 +22,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.JoinAssoc (lines 312–435:
+    trijoinrecdata_id_sym, trijoin_rec_id_sym, hexagon_join_twist_sym,
+    square_join_sym_assoc_twist, hexagon_join_assoc_sym); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 118 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

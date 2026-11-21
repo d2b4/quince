@@ -25,6 +25,12 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module QLearn/uniform_converge
+    (`is_lim_seq'_uniform_almost`, `is_lim_seq'_uniform_is_lim_almost`,
+    `uniform_converge_sq`, `uniform_converge_sum_sq`,
+    `uniform_converge_sum_sq_le_1`, lines 1-296 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 424 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

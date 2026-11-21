@@ -36,6 +36,14 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Classes.interfaces.orders,
+    Classes.orders.fields; HoTT Book section 11.2; commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 295 upstream lines; reproved.
+
+    Provenance: Coq-HoTT; module HoTT.Classes.orders.lattices (join_lt_l_l,
+    join_lt_l_r, join_lt_r, meet_lt_r_l, meet_lt_r_r, meet_lt_l); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 656 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

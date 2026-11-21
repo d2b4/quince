@@ -29,6 +29,8 @@
     3. Continuous images and preconnected spaces
     4. Maps to discrete types and the space of components
     Layer: Topology.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient ExcludedMiddle.

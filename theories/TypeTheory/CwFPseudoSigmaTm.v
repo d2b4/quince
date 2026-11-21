@@ -21,6 +21,8 @@
     3. Σ-pairs as substitutions
     4. Projections and pairs of terms under [s_{A,B}]
     Layer: TypeTheory.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.

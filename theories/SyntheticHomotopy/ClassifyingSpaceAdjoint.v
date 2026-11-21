@@ -29,6 +29,14 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ClassifyingSpace.Core
+    (bloop_natural, pbloop_natural, isconnmap_fmap_pclassifyingspace,
+    natequiv_bg_pi1_adjoint, equiv_bg_pi1_adjoint, natequiv_map_bg,
+    equiv_map_bg), HoTT.Homotopy.HomotopyGroup (grp_iso_pi_Tr),
+    HoTT.Pointed.pTrunc (pequiv_ptr_rec), HoTT.Pointed.pEquiv
+    (pequiv_pequiv_precompose); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 773 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -8,6 +8,9 @@
     event", Joram Soch, 2024-09-20,
     https://statproofbook.github.io/P/ind-self.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P470 (ind-self); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 23 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     one direction of the stated theorem, for a real number);
     see the LICENSE file in this directory and

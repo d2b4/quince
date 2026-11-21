@@ -28,6 +28,14 @@
 
     Layer: Numbers.
 
+    Provenance: Coq-HoTT; module HoTT.Classes.theory.rationals (`Q+`: `Qpos`,
+    `Qpos_plus`, `pos_eq`, `Qpos_isset`, `Qpos_one`, `Qpos_mult`,
+    `qpos_plus_comm`, `Qpos_plus_assoc`, `pos_split2`, `pos_split3`,
+    `Qpos_meet`, the join as `qpos_max`, `Qpos_lt_min` (subsuming
+    `Qpos_le_lt_min`), `Qpos_diff`, `Qpos_diff_pr`; `pos_unconjugate`, since
+    2026-10-22; with the original `qpos_recip_succ`, 2026-10-22); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 617 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

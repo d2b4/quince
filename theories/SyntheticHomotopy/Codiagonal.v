@@ -26,6 +26,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.codiagonals-of-maps (`codiagonal-map`,
+    `equiv-fiber-codiagonal-map-suspension-fiber`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 157 upstream lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

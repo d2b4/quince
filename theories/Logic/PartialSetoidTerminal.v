@@ -30,6 +30,15 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERTerminal (sections
+    1 to 3: `partial_setoid_morphism_to_terminal_form`,
+    `partial_setoid_morphism_to_terminal_laws`,
+    `partial_setoid_morphism_to_terminal`,
+    `parital_setoid_morphism_to_terminal_eq`, `terminal_partial_setoid`);
+    commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 189 upstream lines;
+    adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

@@ -23,6 +23,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.PiSpheres (section Pi1S1:
+    pi1_circle, pi1_s1; from section Pi3S2: contr_pi_succ_succ_psphere_1);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 143 upstream lines;
+    reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

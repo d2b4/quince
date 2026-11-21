@@ -13,6 +13,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.Colimit_Pushout (lines 1–151:
+    Build_span_cocone, PO, PO_ind, PO_rec and their computation on popp,
+    PO_of_equiv); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 203
+    upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

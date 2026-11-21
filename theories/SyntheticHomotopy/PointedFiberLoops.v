@@ -24,6 +24,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Pointed.pFiber (lines 20–58, 122–end:
+    pfiber_fmap_loops, pr1_pfiber_fmap_loops, pfiber_fmap_iterated_loops,
+    pfiber2_fmap_loops, pfiber2_loops_natural_functor, pfiber2_loops_natural);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 101 upstream lines;
+    adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -37,6 +37,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Dvoretzky
+    (`ConditionalExpectation_rv`, `FiniteConditionalExpectation_rv`,
+    `Dvoretzky_rel`, `Dvoretzky_8_F_le_1`, lines 1-195 and 701-736 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4167 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

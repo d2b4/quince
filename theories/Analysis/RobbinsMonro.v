@@ -31,6 +31,10 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/infprod (`Robbins_Monro_0` to
+    `Robbins_Monro_2d`, `is_derive_Rsqr`, lines 1913-2035 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2035 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

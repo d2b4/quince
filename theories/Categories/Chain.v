@@ -22,6 +22,11 @@
 
     Layer: Categories.
 
+    Provenance: UniMath; module UniMath.CategoryTheory.Chains.Chains
+    (nat_graph, initChain, is_omega_cocont); Limits.Graphs.Diagrams
+    (mapdiagram); Limits.Graphs.Colimits (mapcocone); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 150 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

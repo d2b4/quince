@@ -28,6 +28,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Dvoretzky
+    (`Dvoretzky_converge_W_alpha_beta_isf_seq_sum`, lines 3500-3750 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4167 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

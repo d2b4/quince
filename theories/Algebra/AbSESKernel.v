@@ -29,6 +29,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.Core
+    (`abses_from_inclusion` to the end), with
+    HoTT.Algebra.AbGroups.AbelianGroup (`ab_kernel`, `ab_cokernel`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 1086 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

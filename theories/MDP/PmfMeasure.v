@@ -26,6 +26,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/pmf_prob (`ps_pmf`,
+    `pmf_SimpleExpectation_value`, `pmf_value_SimpleExpectation`,
+    `pmf_value_Expectation`, `pmf_value_FiniteExpectation`, lines 348-664
+    read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 664 upstream
+    lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -25,6 +25,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableL2
+    (`isfe_sqr_islp2`, `islp2_isfe_sqr`, `is_L2_mult_finite`, `L2RRVinner` and
+    its laws, lines 1-310 and 560-600 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 890 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

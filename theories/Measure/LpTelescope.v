@@ -24,6 +24,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLpR
+    (`islp_Rbar_lim_telescope_abs`, `cauchy_filter_sum_abs`,
+    `cauchy_filter_Rbar_rvlim1`, lines 1540-1930 and 2470-3100 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4680 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

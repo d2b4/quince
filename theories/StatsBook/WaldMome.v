@@ -9,6 +9,9 @@
     Thomas J. Faulkenberry, 2023-10-30,
     https://statproofbook.github.io/P/wald-mome.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P423 (wald-mome); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 26 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -19,6 +19,12 @@
 
     Layer: Numbers.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Nat.Arithmetic (lines 173–223,
+    253–287: increasing_geq and its schemes, increasing_geq_S_n,
+    increasing_geq_n_0, increasing_geq_minus, leq_equivalent, leq_wrapper,
+    symmetric_rel_total_order); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 75 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

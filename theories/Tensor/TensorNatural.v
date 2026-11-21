@@ -29,6 +29,11 @@
 
     Layer: Tensor.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbGroups.TensorProduct
+    (`ab_tensor_swap_natural`, `ab_tensor_prod_twist_natural`,
+    `rightunitor_ab_tensor_prod` to `pentagon_ab_tensor_prod`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 77 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

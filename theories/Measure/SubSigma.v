@@ -25,6 +25,10 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/OrthoProject (`prob_space_sa_sub`,
+    `prob_space_sa_sub_LpRRV_lift`, lines 1-250 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 669 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

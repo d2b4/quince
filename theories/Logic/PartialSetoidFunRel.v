@@ -31,6 +31,14 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.ExponentialPER
+    (sections 1 and 2: `exp_partial_setoid_dom_defined_law` to
+    `exp_partial_setoid_im_exists_law`, `exp_partial_setoid_is_function`,
+    `exp_partial_setoid_dom_defined` to `exp_partial_setoid_im_exists`);
+    commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 804 upstream lines;
+    adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

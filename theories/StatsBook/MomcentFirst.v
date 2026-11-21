@@ -9,6 +9,9 @@
     equals zero", Joram Soch, 2020-09-09,
     https://statproofbook.github.io/P/momcent-1st.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P167 (momcent-1st); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 13 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the last step of the stated theorem's proof);
     see the LICENSE file in this directory and

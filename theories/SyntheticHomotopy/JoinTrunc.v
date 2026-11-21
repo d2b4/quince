@@ -17,6 +17,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.Core (lines 821–900:
+    section JoinTrunc, contr_join, ishprop_join, equiv_into_hprop,
+    equiv_join_hor, isconnected_join); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 72 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

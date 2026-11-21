@@ -36,6 +36,14 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/Martingale (`IsMartingale`,
+    `is_martingale_sub_super_eq`, `is_martingale_eq_sub`,
+    `is_martingale_eq_super`, `is_sub_martingale_neg`,
+    `is_super_martingale_neg`, `is_sub_martingale_lt`, `is_martingale_lt`,
+    `is_sub_martingale_expectation`, `is_martingale_expectation`, lines 24-560
+    read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2185 upstream
+    lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

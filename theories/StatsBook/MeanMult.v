@@ -11,6 +11,9 @@
     the expected value", Joram Soch, 2020-02-17,
     https://statproofbook.github.io/P/mean-mult.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P55 (mean-mult); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 26 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the last arithmetic of the stated theorem's part 2; nothing of part 1);
     see the LICENSE file in this directory and

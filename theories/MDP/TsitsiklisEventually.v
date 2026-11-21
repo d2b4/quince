@@ -30,6 +30,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Tsitsiklis
+    (`Tsitsiklis_1_3_eventually`,
+    `Tsitsiklis_1_3_Jaakkola_alpha_beta_eventually_almost`, lines 8536-8764
+    and 8828-9149 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    11973 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

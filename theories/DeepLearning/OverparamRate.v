@@ -28,6 +28,8 @@
 
     Layer: DeepLearning.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Written here. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.

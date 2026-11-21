@@ -23,6 +23,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.Core
+    (`projection_split_to_kernel`, `projection_split_to_kernel_beta`,
+    `projection_split_iso1`); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    51 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

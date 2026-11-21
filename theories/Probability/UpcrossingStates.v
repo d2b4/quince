@@ -20,6 +20,11 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/MartingaleConvergence
+    (`upcrossing_times_is_stop`, `upcrossing_bound_is_predictable`, lines
+    61-80 and 169-240 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    3763 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

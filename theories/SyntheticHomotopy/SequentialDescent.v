@@ -27,6 +27,15 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.descent-sequential-colimits
+    (`equiv-descent-data-family-cocone-sequential-diagram`),
+    synthetic-homotopy-theory.descent-data-sequential-colimits
+    (`descent-data-sequential-colimit`,
+    `descent-data-family-cocone-sequential-diagram`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 141, 200 upstream lines;
+    reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

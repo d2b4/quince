@@ -26,6 +26,8 @@
 
     Layer: Analysis.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.

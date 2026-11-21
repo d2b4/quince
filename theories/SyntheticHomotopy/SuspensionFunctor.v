@@ -22,6 +22,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Suspension (lines 192–270,
+    540–588: functor_susp, functor_susp_beta_merid, functor_susp_compose,
+    functor_susp_idmap, functor2_susp, equiv_Susp_rec,
+    nullhomot_susp_from_paths, nullhomot_paths_from_susp, contr_susp,
+    isconnected_susp; not is0functor_susp, is1functor_susp); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 106 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

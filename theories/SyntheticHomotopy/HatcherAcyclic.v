@@ -42,6 +42,20 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.hatchers-acyclic-type
+    (`algebra-Hatcher-Acyclic-Type`,
+    `is-hom-pointed-map-algebra-Hatcher-Acyclic-Type'`,
+    `hom-algebra-Hatcher-Acyclic-Type`,
+    `is-initial-algebra-Hatcher-Acyclic-Type`,
+    `is-torsorial-is-hom-pointed-map-algebra-Hatcher-Acyclic-Type'`,
+    `equiv-pointed-map-Hatcher-Acyclic-Type`,
+    `is-acyclic-is-initial-algebra-Hatcher-Acyclic-Type`),
+    structured-types.pointed-universal-property-contractible-types
+    (`is-contr-universal-property-contr-Pointed-Type`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 504, 127 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

@@ -6,795 +6,601 @@ Rows for the original files (no upstream proof) under `theories/Analysis/`,
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Note |
-| --- | --- |
-| `theories/Analysis/Exp.v` | original (`exp` the series of `ExpSeries`, its three laws from `ExpModel`, axioms until 2026-10-21; the rest derived) |
-| `theories/Analysis/Ln.v` | original (`ln` the inverse of `LnModel`, its law from there, axioms until 2026-10-21; the rest derived) |
-| `theories/Analysis/Rpower.v` | original (defined as exp (y * ln x); `Rpower_mult_base` added 2026-10-23) |
-| `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18; `sqrt_unique`, `sqrt_square`, `sqrt_mult_nonneg` added and `sqrt_le_mono`, `abs_le_sqrt` moved in from `SeriesThresholds` and `MDP/SoftmaxStep` 2026-10-21) |
-| `theories/Analysis/Sequences.v` | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
-| `theories/Analysis/LimitAlgebra.v` | original (the algebra of limits; Stdlib `SeqProp` names) |
-| `theories/Analysis/LimitOrder.v` | original (limits and order, the squeeze, squares bounded by a null sequence (2026-10-20); eventually constant sequences converge and a positive limit makes a sequence eventually positive (2026-11-02); Stdlib `SeqProp`, `Rlimit` shapes) |
-| `theories/Analysis/Series.v` | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; Stdlib `Rfunctions`, `PartSum` names) |
-| `theories/Analysis/PowLimit.v` | original (`pow_lt_1_zero` through Bernoulli's inequality and a squeeze; Stdlib `Rfunctions` name) |
-| `theories/Analysis/GeometricSeries.v` | original (the finite and infinite geometric series; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |
-| `theories/Analysis/FunctionLimits.v` | original (the punctured neighbourhood with a truncated existential; `limit_pt` for Stdlib's `limit1_in` off the point) |
-| `theories/Analysis/Continuity.v` | original [1] |
-| `theories/Analysis/Derivatives.v` | original [2] |
-| `theories/Analysis/ChainRule.v` | original (the chain rule through the Caratheodory slope, by `R_decidable_paths`; affine substitutions, with translates and the reflection as cases) |
-| `theories/Analysis/CauchyComplete.v` | original [3] |
-| `theories/Analysis/MonotoneConvergence.v` | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO; sequences growing or shrinking from an index on, 2026-10-20) |
-| `theories/Analysis/IntervalCover.v` | original [4] |
-| `theories/Analysis/ExtremeValue.v` | original (bounds and extreme values on [a, b] under `ExcludedMiddle`) |
-| `theories/Analysis/Rolle.v` | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |
-| `theories/Analysis/MeanValue.v` | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord); the zero-derivative, comparison, strict-monotonicity and bounded-increment laws moved in from `TrigIdentities`, `LnBounds`, `CosZero` and `DerivativeBound` on 2026-10-22 (S5-9) |
-| `theories/Analysis/ExpDerivative.v` | original [5] |
-| `theories/Analysis/LnDerivative.v` | original [6] |
-| `theories/Analysis/UniformContinuity.v` | original [7] |
-| `theories/Analysis/DarbouxSums.v` | original [8] |
-| `theories/Analysis/Integral.v` | original [9] |
-| `theories/Analysis/IntegralContinuous.v` | original [10] |
-| `theories/Analysis/DarbouxAlgebra.v` | original (monotonicity, scaling and splitting of Darboux sums) |
-| `theories/Analysis/DarbouxPlus.v` | original [11] |
-| `theories/Analysis/IntegralLinear.v` | original (integrability by squeezing; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different; `RiemannInt_ext` moved here from `GaussianDerivative` on 2026-10-21) |
-| `theories/Analysis/IntegralAdditive.v` | original (Chasles' relation; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
-| `theories/Analysis/IntegralDerivative.v` | original (the derivative of an integral from bounds on its increments) |
-| `theories/Analysis/Primitive.v` | original [12] |
-| `theories/Analysis/FTC.v` | original [13] |
-| `theories/Analysis/IncrementBound.v` | original [119] |
-| `theories/Analysis/Improper.v` | original (improper integrals over a half-line and their algebra) |
-| `theories/Analysis/ImproperComparison.v` | original (under `ExcludedMiddle`, the comparison test as the least upper bound of the integrals over [a, b]; from a merely bound, `improper_from_bounded`, 2026-10-21) |
-| `theories/Analysis/ImproperLine.v` | original [14] |
-| `theories/Analysis/ImproperExp.v` | original (under `ExcludedMiddle`, the improper integral of the exponential decay by `FTC_Riemann`) |
-| `theories/Analysis/IntermediateValue.v` | original (the intermediate value theorem by the least upper bound of the points where `f ≤ 0`; on the cuts under `ExcludedMiddle`) |
-| `theories/Analysis/MonotoneInverse.v` | original (the inverse through the intermediate value theorem after clamping, continuous at interior points by a bracket) |
-| `theories/Analysis/IntegrationRules.v` | original [15] |
-| `theories/Analysis/TaylorPoly.v` | original [16] |
-| `theories/Analysis/Taylor.v` | original (under `ExcludedMiddle`: the Lagrange remainder by Rolle on an auxiliary function, for `a < x`) |
-| `theories/Analysis/AbsoluteSeries.v` | original [17] |
-| `theories/Analysis/RatioTest.v` | original (the ratio test, with the limit form at `k = (L + 1) / 2`) |
-| `theories/Analysis/Radius.v` | original (Abel's lemma; the radius by completeness, its inside under `ExcludedMiddle`) |
-| `theories/Analysis/CauchyProduct.v` | original (Mertens' theorem by a split at an index) |
-| `theories/Analysis/MultiIndex.v` | original (multi-indices as `Fin n -> nat`, the sum over one degree by recursion on `n`, triangular reindexings) [133] |
-| `theories/Analysis/Multinomial.v` | original (the multinomial theorem over multi-indices from `binomial_theorem`) [133] |
-| `theories/Analysis/MultiPowerSeries.v` | original over `Analysis/MultiIndex`, `Multinomial`, `GeometricSeries` (convergence on the diamond) [133] |
-| `theories/Analysis/MultiPolydisc.v` | original over `Analysis/MultiPowerSeries`, `CauchyProduct` (the geometric series in `n` variables; convergence on the polydisc) [133] |
-| `theories/Analysis/MultiCauchyProduct.v` | original over `Analysis/MultiPowerSeries`, `CauchyProduct` (the product series, by a four-fold reindexing) [133] |
-| `theories/Analysis/MultiMajorant.v` | original over `Analysis/MultiCauchyProduct`, `Multinomial` (majorants; the majorant of one linear form; one lemma under `Funext`) [133] |
-| `theories/Analysis/MultiDeriv.v` | original over `Analysis/MultiCauchyProduct`, `ChainRule` (the family `∂_i a` by recursion on `n`; the derivative of one degree part along a coordinate line) [134] |
-| `theories/Analysis/MultiPartial.v` | original over `Analysis/MultiDeriv`, `UniformDerivative`, `UniformConvergence` (the sum of `∂_i a` is `rpartial` of the sum on the diamond, under `ExcludedMiddle` and `Funext`) [134] |
-| `theories/Analysis/PsIdentity.v` | original over `Analysis/Radius`, `PowerSeriesTerms` (one variable, zeros tending to `0`; on the cuts under `ExcludedMiddle`) [135] |
-| `theories/Analysis/MultiIdentity.v` | original over `Analysis/MultiPowerSeries`, `PsIdentity` (G2, along lines; on the cuts under `ExcludedMiddle`) [135] |
-| `theories/Analysis/MultiPower.v` | original over `Analysis/MultiCauchyProduct` (powers `a^k`, `g^β`; order, locality, majorants) [136] |
-| `theories/Analysis/MultiSubst.v` | original over `Analysis/MultiPower`, `MultiMajorant` (the composite family `a ∘ g`) [136] |
-| `theories/Analysis/MultiDelta.v` | original over `Analysis/MultiPower`, `MultiSubst` (monomial families `mdelta`; products and powers of monomials) [137] |
-| `theories/Analysis/MultiVar.v` | original over `Analysis/MultiDelta` (the coordinates `mvar`; `a ∘ (x_1, …, x_n) = a` under `Funext`) [137] |
-| `theories/Analysis/MultiPowerSum.v` | original over `Analysis/MultiCauchyProduct`, `MultiDelta` (the sums of `g^β`, with absolute convergence) [137] |
-| `theories/Analysis/MultiSumExchange.v` | original over `Analysis/MultiSubst`, `AbsoluteSeries` (finite sums exchanged; a tail bound) [137] |
-| `theories/Analysis/MultiSubstSum.v` | original over `Analysis/MultiPowerSum`, `MultiSumExchange` (G3: the sum of a composite) [137] |
-| `theories/Analysis/MultiSubstBound.v` | original over `Analysis/MultiSubstSum`, `MultiMajorant` (the composite bounded; under `Funext`) [137] |
-| `theories/Analysis/TriSeries.v` | original over `Analysis/AbsoluteSeries`, `MultiSumExchange` (finite sums of series; the triangular exchange of two sums) [138] |
-| `theories/Analysis/MultiBinomial.v` | original over `Combinatorics/Binomial`, `Analysis/MultiIndex` (`mchoose`; the expansion of `(c + h)^α` by degree) [138] |
-| `theories/Analysis/MultiRecentre.v` | original over `Analysis/MultiBinomial`, `TriSeries`, `MultiPowerSeries` (H1: recentring, its bound and its sum) [138] |
-| `theories/Analysis/RealAnalytic.v` | original over `Analysis/MultiRecentre`, `MultiPowerSeries`, `MultiPowerSum` (H2: real analytic functions; H3: the sum of a bounded family is real analytic on its diamond; sums, constants, the series along a line) [139] |
-| `theories/Analysis/AnalyticIdentity.v` | original over `Analysis/RealAnalytic`, `PsIdentity`, `Reals/Completeness` (H4: the identity theorem along a segment and on a convex set; its one-variable step by the least upper bound) [140] |
-| `theories/Analysis/UniformConvergence.v` | original (uniform convergence on `[lo, hi]`, continuity of the limit at interior points, the Weierstrass M-test) |
-| `theories/Analysis/UniformDerivative.v` | original [18] |
-| `theories/Analysis/PowerSeriesTerms.v` | original (partial sums of a power series and their derivatives, bounded by the ratio test) |
-| `theories/Analysis/PowerSeries.v` | original (continuity by the M-test and Abel's lemma; the derivative under `ExcludedMiddle`) |
-| `theories/Analysis/ExpSeries.v` | original (the exponential series converges at every radius by the ratio test) |
-| `theories/Analysis/ExpBinomial.v` | original [19] |
-| `theories/Analysis/ExpModel.v` | original [20] |
-| `theories/Analysis/LnModel.v` | original [21] |
-| `theories/Analysis/ParamCover.v` | original (the tube lemma on [a, b] by the supremum argument of `IntervalCover`) |
-| `theories/Analysis/ParamContinuity.v` | original (joint continuity on a rectangle gives uniform continuity there and a continuous parametric integral) |
-| `theories/Analysis/ParamDerivative.v` | original (`slice_quotient`, `integral_quotient`, `param_derivative`: Leibniz's rule) |
-| `theories/Analysis/LipschitzIntegrable.v` | original (uniformly continuous and Lipschitz functions are integrable) |
-| `theories/Analysis/Pi.v` | original (`pi` as twice the integral of `1 / (1 + x^2)` over [0, 1], with bounds) |
-| `theories/Analysis/JointContinuity.v` | original (joint continuity at a point and its algebra) |
-| `theories/Analysis/GaussianDerivative.v` | original; outline from K. Conrad, "The Gaussian integral" (PDF of 2024-11-23), section 3, p. 2 (the parametric integral and its derivative) |
-| `theories/Analysis/Gaussian.v` | original; outline from K. Conrad, "The Gaussian integral" (PDF of 2024-11-23), section 3, p. 2 (the bounds and limit giving `gaussian_integral`) |
-| `theories/Analysis/IntegralPiecewise.v` | original (functions agreeing on an open interval have the same integral over its closure) |
-| `theories/Analysis/ExpPolyDecay.v` | original (polynomials times exponential decay vanish at infinity) |
-| `theories/Analysis/ExpBounds.v` | original over `Analysis/Exp` and `ExpPolyDecay` (inequalities of `exp`: the exponential of an absolute value, `t² ≤ 4(eᵗ + e⁻ᵗ)`, the increment bounds and the lower bounds on `h e^{λh}`; moved from `Statistics/TiltedMean`, `Statistics/CramerTilt` and `Learning/SignMassart` by known defect S22-5, 2026-11-11) |
-| `theories/Analysis/ProductRange.v` | original over `Analysis/InfiniteProduct` (products and sums over `i < n` with one marked index: `prod_range_all_one`, `prod_range_pick`, `prod_range_off`, `prod_range_swap`, `sum_range_pick`; moved from `Statistics/CramerTilt` by known defect S22-6, 2026-11-11) |
-| `theories/Analysis/ImproperPiecewise.v` | original (improper integrals of functions that vanish, are shifted, agree, or have a primitive) |
-| `theories/Analysis/ImproperAlgebra.v` | original (the whole-line counterparts of `Analysis/Improper`'s lemmas) |
-| `theories/Analysis/ImproperSubstitution.v` | original [22] |
-| `theories/Analysis/GaussianTail.v` | original (bounds and vanishing of the Gaussian and its first moment) |
-| `theories/Analysis/VectorBounds.v` | original over section 11's `DotProduct` and `EuclideanNorm` [23] |
-| `theories/Analysis/FrechetDerivative.v` | original over `Analysis/VectorBounds` [24] |
-| `theories/Analysis/OpenVec.v` | original (`IsOpenVec`, a squared ball `dot k k < r` inside the set around each of its points, with `isopenvec_at` and `isopenvec_full`; added to `FrechetDerivative` with section 16's (b′) [136 of `Original-Algebra.md`], moved here on 2026-10-28) |
-| `theories/Analysis/DirectionalDerivative.v` | original over `Analysis/FrechetDerivative` and section 5's `Derivatives` [25] |
-| `theories/Analysis/VecChainRule.v` | original over `Analysis/FrechetDerivative` [26] |
-| `theories/Analysis/Gradient.v` | original over `Analysis/FrechetDerivative`, `DirectionalDerivative` and `VecChainRule` [27] |
-| `theories/Analysis/PartialIncrement.v` | original over `Analysis/MeanValue` and `Gradient`, under `ExcludedMiddle` [28] |
-| `theories/Analysis/ContinuousPartials.v` | original over `Analysis/PartialIncrement`, under `ExcludedMiddle` [29] |
-| `theories/Analysis/OpenSubsets.v` | original over `Analysis/OpenVec`, `ContinuousPartials` and `VecChainRule`, under `ExcludedMiddle` [112] |
-| `theories/Analysis/ContinuityVec.v` | original over `Analysis/FrechetDerivative` and `VectorBounds` (`continuous_at_vec` local; constants, sums, coordinates, scaling by a real map, finite sums and composites continuous; for `Differential/CkOn`) [114] |
-| `theories/Analysis/ContinuityDet.v` | original over `Analysis/ContinuityVec` and `LinearAlgebra/Determinant`; finite products continuous, and `z ↦ det (M z)` continuous where the rows of `M` are |
-| `theories/Analysis/SecondDifference.v` | original over `Analysis/PartialIncrement`, under `ExcludedMiddle` [30] |
-| `theories/Analysis/SecondPartials.v` | original over `Analysis/SecondDifference` and `ContinuousPartials`, under `ExcludedMiddle` [31] |
-| `theories/Analysis/LineDerivative.v` | original over `Analysis/Gradient` and `DirectionalDerivative` [32]; `derivable_pt_lim_fsum`, the derivative of `fsum` over a finite type, moved here from `Differential/FormPartials` on 2026-11-14 |
-| `theories/Analysis/Taylor2.v` | original over `Analysis/LineDerivative`, `PartialIncrement` and `ContinuousPartials`, under `ExcludedMiddle` [33] |
-| `theories/Analysis/SecondOrder.v` | original over `Analysis/Taylor2`, `SecondPartials` and section 5's `Rolle`, under `ExcludedMiddle` [34] |
-| `theories/Analysis/InverseSquares.v` | original over `Analysis/Series` and `AbsoluteSeries` [35] |
-| `theories/Analysis/SquareSums.v` | original over `Hierarchy/RangeSum` [36] |
-| `theories/Analysis/Cesaro.v` | original over `Analysis/Sequences` and `SquareSums` [37] |
-| `theories/Analysis/GeometricIndices.v` | original over `Analysis/SquareSums` [38] |
-| `theories/Analysis/GeometricInterpolation.v` | original over `Analysis/GeometricIndices` [39] |
-| `theories/Analysis/FiniteMax.v` | original over `Combinatorics/FiniteSum` [40] |
-| `theories/Analysis/FiniteArgmax.v` | original over the kernel's `Finite` and `merely_rec_hset` [41] |
-| `theories/Analysis/AbelSummation.v` | original [42] |
-| `theories/Analysis/HoeffdingBound.v` | original [43] |
-| `theories/Analysis/PolyFun.v` | original [44] |
-| `theories/Analysis/RobbinsSiegmundPath.v` | original over `Analysis/MonotoneConvergence` and `LimitOrder` [45] |
-| `theories/Analysis/LimitFiniteSum.v` | original over `Analysis/FunctionLimits`, `Derivatives` and `LimitAlgebra` [46] |
-| `theories/Analysis/GradientProduct.v` | original over `Analysis/Gradient` and section 5's `Derivatives` [47] |
-| `theories/Analysis/MonotoneSubsequence.v` | original over `Analysis/MonotoneConvergence` and `Combinatorics/BoundedSearch`, under `ExcludedMiddle` [48] |
-| `theories/Analysis/BolzanoWeierstrass.v` | original over `Analysis/MonotoneSubsequence`, `MonotoneConvergence` and `LimitAlgebra`, under `ExcludedMiddle` [49] |
-| `theories/Analysis/TrigSeries.v` | original over `Analysis/ExpSeries` and `Radius` [50] |
-| `theories/Analysis/TrigDerivative.v` | original over `Analysis/TrigSeries` and `PowerSeries`, the derivatives under `ExcludedMiddle` [50] |
-| `theories/Analysis/TrigIdentities.v` | original over `Analysis/TrigDerivative` and `MeanValue`, under `ExcludedMiddle` [50] |
-| `theories/Analysis/Reciprocal.v` | original over `Analysis/FunctionLimits` and `Derivatives` [51] |
-| `theories/Analysis/CosZero.v` | original over `Analysis/TrigIdentities`, `MeanValue` and `IntermediateValue`, under `ExcludedMiddle` [51] |
-| `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51]; `cos_pi`, `sin_pi` added 2026-10-21 |
-| `theories/Analysis/Arctan.v` | original over `Analysis/Tan`, under `ExcludedMiddle` [51] |
-| `theories/Analysis/CosPi.v` | original over `Analysis/Tan`, `TrigIdentities` and `IntermediateValue`, under `ExcludedMiddle`; `cos` strictly decreasing on `[0, π]` and taking there every value |
-| `theories/Analysis/TrigBounds.v` | original over `Analysis/DerivativeBound`, `TrigIdentities` and `Sqrt`, under `ExcludedMiddle`; `cos` and `sin` bounded by `1` in absolute value and 1-Lipschitz, and `x ↦ g (t x)` continuous, moved from `Statistics/CharacteristicFunction` and `CharFnContinuity` on 2026-11-01 (S22-2) |
-| `theories/Analysis/CosineSum.v` | original over `Analysis/TrigIdentities` and `PolyFun`, under `ExcludedMiddle`; cosine sums as lists of `(coefficient, frequency)` pairs, closed under products, and every polynomial in `cos` one of them, moved from `Statistics/CharFnPolynomial` on 2026-11-01 (S22-3) |
-| `theories/Analysis/RiemannSum.v` | original over `Analysis/DarbouxSums`; left Riemann sums on equal pieces, and the Riemann sum plus or less `n h e` as an upper or lower sum when `f` moves by at most `e` across a piece (for `Statistics/TruncationBound`) |
-| `theories/Analysis/DiagonalSubsequence.v` | original over `Analysis/BolzanoWeierstrass` and `MonotoneSubsequence`, under `ExcludedMiddle`; one subsequence along which countably many bounded sequences all converge, the diagonal step of Helly's selection theorem |
-| `theories/Analysis/GammaNat.v` | original over `Analysis/ImproperExp`, `ExpPolyDecay` and `IntegrationRules`, under `ExcludedMiddle` [52] |
-| `theories/Analysis/ImproperLeft.v` | original over `Analysis/Improper` and `ImproperComparison`, the comparison under `ExcludedMiddle` [53] |
-| `theories/Analysis/ImproperPower.v` | original over `Analysis/ImproperLeft`, `Rpower` and `FTC`, the integrals under `ExcludedMiddle` [53] |
-| `theories/Analysis/ImproperShift.v` | original over `Analysis/Improper`, `ImproperLeft` and `IntegralAdditive` [54] |
-| `theories/Analysis/GammaReal.v` | original over `Analysis/GammaNat`, `ImproperPower`, `ImproperShift` and `ImproperComparison`, under `ExcludedMiddle` [54] |
-| `theories/Analysis/GammaRecurrence.v` | original over `Analysis/GammaReal`, `IntegrationRules` and `ExpPolyDecay`, under `ExcludedMiddle` [55] |
-| `theories/Analysis/ImproperAbsolute.v` | original over `Analysis/ImproperComparison`, `ImproperLeft` and `ImproperShift`, under `ExcludedMiddle` [120] |
-| `theories/Analysis/GammaComplex.v` | original over `Analysis/GammaReal`, `ImproperAbsolute`, `TrigBounds` and `Complex`, under `ExcludedMiddle` [121] |
-| `theories/Analysis/GammaComplexRecurrence.v` | original over `Analysis/GammaComplex`, `ImproperPower`, `ImproperPiecewise` and `ExpPolyDecay`, under `ExcludedMiddle` [122] |
-| `theories/Analysis/ImproperComplex.v` | original over `Analysis/ImproperAbsolute`, `ImproperLeft` and `ComplexModulus`; improper integrals of maps `R → C` by parts, lemmas 9 and 10 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); no source, under `ExcludedMiddle` |
-| `theories/Analysis/GammaHalf.v` | original over `Analysis/GammaReal`, `Gaussian` and `IntegrationRules`, under `ExcludedMiddle` [56] |
-| `theories/Analysis/GammaConvex.v` | original over `Analysis/GammaReal`, `Young` and `ImproperLeft`, under `ExcludedMiddle` [57]; `exp_affine_convex`, the pointwise bound for any exponent affine in `x`, added 2026-10-23 |
-| `theories/Analysis/LogConvexUnique.v` | original over `Analysis/Ln` [58] |
-| `theories/Analysis/LogConvex.v` | original over `Analysis/ConvexFunction`, `Ln` and `LimitOrder`, the limit under `ExcludedMiddle` [123] |
-| `theories/Analysis/LogConvexIntegral.v` | original over `Analysis/LogConvex`, `GammaConvex`, `IntegralLinear`, `Improper` and `ImproperLeft`, under `ExcludedMiddle` [124] |
-| `theories/Analysis/LogConvexWeak.v` | original over `Analysis/LogConvex`, `ConvexFunction` and `LimitOrder` [125] |
-| `theories/Analysis/ImproperRight.v` | original over `Analysis/Integral` and `IntegralLinear`, mirroring `ImproperLeft` [126] |
-| `theories/Analysis/ImproperLimit.v` | original over `Analysis/Integral` and `IntegralLinear` (`tends_integral`, a limit of integrals as one end of the interval moves, with uniqueness, order, sums and scalars; merged 2026-11-12 from `Improper`, `ImproperLeft` and `ImproperRight`, whose laws are now its instances (S5-25)) |
-| `theories/Analysis/LogConvexImproper.v` | original over `Analysis/LogConvexIntegral`, `ImproperLeft` and `ImproperRight`, under `ExcludedMiddle` [127] |
-| `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
-| `theories/Analysis/LnBounds.v` | original over `Analysis/LnDerivative` and `MeanValue`, the bounds under `ExcludedMiddle` [60] |
-| `theories/Analysis/StirlingSequence.v` | original over `Analysis/LnRatioBounds`, `MonotoneConvergence` and `TaylorPoly`, under `ExcludedMiddle` [60] |
-| `theories/Analysis/GammaHalfInt.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `GammaHalf`, under `ExcludedMiddle` [61] |
-| `theories/Analysis/Stirling.v` | original over `Analysis/StirlingSequence` and `GammaHalfInt`, under `ExcludedMiddle` [61] |
-| `theories/Analysis/LnRatioBounds.v` | original over `Analysis/LnDerivative`, `Reciprocal` and `MeanValue`, the bounds under `ExcludedMiddle` [132] |
-| `theories/Analysis/StirlingError.v` | original over `Analysis/LnRatioBounds`, `LnBounds`, `StirlingSequence`, `Stirling`, `GaussFormula` and `GammaChordBounds`, on the cuts under `ExcludedMiddle` [132] |
-| `theories/Analysis/BetaReal.v` | original over `Analysis/ImproperPower` and `ImproperLeft`, under `ExcludedMiddle` [74] |
-| `theories/Analysis/BetaRecurrence.v` | original over `Analysis/BetaReal`, `ImproperPower` and `ImproperShift`, under `ExcludedMiddle` [75] |
-| `theories/Analysis/BetaGamma.v` | original over `Analysis/BetaRecurrence`, `GammaConvex`, `BohrMollerup` and `GammaHalf`, under `ExcludedMiddle` [76] |
-| `theories/Analysis/GammaDuplication.v` | original over `Analysis/BohrMollerup`, `GammaConvex`, `LogConvexUnique` and `GammaHalf`, under `ExcludedMiddle` [128] |
-| `theories/Analysis/RisingProduct.v` | original; the rising product and the regular points, moved from `GaussFormula` and `GammaNegative` (2026-11-12) [129] |
-| `theories/Analysis/GammaChordBounds.v` | original over `Analysis/RisingProduct`, `BohrMollerup`, `LogConvexUnique` and `GammaReal`, under `ExcludedMiddle`; (2.3) for `Γ` and the bounds of `GaussFormula`'s proof, moved from it (2026-11-12) [129] |
-| `theories/Analysis/GaussFormula.v` | original over `Analysis/GammaChordBounds`, under `ExcludedMiddle` [129] |
-| `theories/Analysis/GammaNegative.v` | original over `Analysis/RisingProduct`, `GammaChordBounds`, `BohrMollerup` and `NatRound`, under `ExcludedMiddle` [129] |
-| `theories/Analysis/GaussFormulaAll.v` | original over `Analysis/GaussFormula` and `GammaNegative`, under `ExcludedMiddle`; moved from `GammaNegative` (2026-11-12) [129] |
-| `theories/Analysis/SubstitutionOn.v` | original over `Analysis/IntegrationRules`, `Primitive`, `FTC` and `Reals/Clamp.clamp`, under `ExcludedMiddle`; `continuity_pt_clamped` moved here from `Differential/FundamentalLemma`, and `Measure/LebesgueContinuous` now uses it [130] |
-| `theories/Analysis/BetaHalfLine.v` | original over `Analysis/BetaReal`, `SubstitutionOn`, `Reciprocal` and `IntegralLinear`, under `ExcludedMiddle` [130] |
-| `theories/Analysis/BetaWallis.v` | original over `Analysis/BetaReal`, `SubstitutionOn`, `Tan` and `CosZero`, under `ExcludedMiddle` [131] |
-| `theories/Analysis/ConvexSet.v` | original over section 2's axiomatic reals and `Reals/Sum` [62] |
-| `theories/Analysis/ConvexFunction.v` | original over `Analysis/ConvexSet` [63] |
-| `theories/Analysis/ConvexTangent.v` | original over `Analysis/ConvexFunction` and `Derivatives`, `ChainRule` [64] |
-| `theories/Analysis/Complex.v` | original over section 2's axiomatic reals [65] |
-| `theories/Analysis/ComplexModulus.v` | original over `Analysis/Complex` and `Sqrt` [66] |
-| `theories/Analysis/ComplexCauchy.v` | original over `Analysis/ComplexModulus`, `Sequences` and `CauchyComplete` [67] |
-| `theories/Analysis/ComplexSeries.v` | original over `Analysis/ComplexCauchy`, `Series` and `AbsoluteSeries` [68] |
-| `theories/Analysis/ComplexPowerSeries.v` | original over `Analysis/ComplexSeries` and `Radius`, the inside of the radius under `ExcludedMiddle` [69] |
-| `theories/Analysis/ComplexExp.v` | original over `Analysis/ComplexPowerSeries`, `ExpSeries`, `TrigSeries` and `Tan`, `exp (i π) = -1` under `ExcludedMiddle` [70] |
-| `theories/Analysis/MonotoneContinuity.v` | original over `Analysis/MonotoneConvergence`, `PowLimit` and `Reals/Completeness` [71] |
-| `theories/Analysis/DerivativeBound.v` | original over `Analysis/MeanValue` and `ChainRule` [72] |
-| `theories/Analysis/LimitAtInfinity.v` | original over `Analysis/CauchyComplete` and `ImproperComparison` [73] |
-| `theories/Analysis/RealsUncountable.v` | original (Cantor's nested-interval argument, thirds chosen by the trichotomy of `R`, the point found by `completeness`; the uncountability of agda-unimath `set-theory.uncountable-sets` for the definition only; 2026-10-22) |
-| `theories/Analysis/ExpBernsteinBound.v` | original over `Analysis/ExpSeries`, `GeometricSeries`, `AbsoluteSeries` and `TaylorPoly` [77] |
-| `theories/Analysis/BoundedOscillation.v` | original (a real function bounded above with values within `c` of each other takes them in some `[a, a + c]`, by the least upper bound; moved from `Probability/McDiarmidSharp` on 2026-10-28) |
-| `theories/Analysis/BoundedDifferences.v` | original (splices of sequences, and a function of sequences with bounded coordinate differences bounded by telescoping along them; sections 1 and 2 of `Probability/DoobProcess`, moved from it on 2026-10-30; sequences in any type since 2026-11-05) |
-| `theories/Analysis/NatRound.v` | original (the ceiling and the floor of a real as naturals, the least witnesses of `Combinatorics/BoundedSearch`'s `minimal_n`; added 2026-10-30; `INR_lt_inv` moved to `Reals/Archimedean` by the fix of S5-20, 2026-10-31) |
-| `theories/Analysis/HalfPow.v` | original (the halving sequence `1 / 2^n`, its partial sums and the tolerances `eps / 2^(k+1)`; moved from `Topology/Dyadic` and `Measure/LebesgueOuter` on 2026-10-29, replacing `Measure/SigmaFiniteWeight`'s copy, fixing S12-10) |
-| `theories/Complexity/Asymptotic.v` | original; statements after Lehman, Leighton and Meyer (2018) [78] |
-| `theories/Complexity/AsymptoticSmall.v` | original; statements after Lehman, Leighton and Meyer (2018) and Balbach [79] |
-| `theories/Complexity/GrowthScale.v` | original; statements after Lehman, Leighton and Meyer (2018) [80] |
-| `theories/Complexity/PolyBound.v` | original; statements after Balbach [81]; section 3's monotone bound after Gäher and Kunze (ITP 2021), Definition 1 [101]; `max_below` and `le_max_below` moved to `Combinatorics/ChoiceBelow` on 2026-10-31 |
-| `theories/Complexity/DivideConquer.v` | original; statement after Lehman, Leighton and Meyer (2018) [82] |
-| `theories/Complexity/MasterTheorem.v` | original; statement after Lehman, Leighton and Meyer (2018) [83] |
-| `theories/Complexity/MasterCase1.v` | original; statement after Lehman, Leighton and Meyer (2018) [84] |
-| `theories/Complexity/MasterCase2.v` | original; statement after Lehman, Leighton and Meyer (2018) [85] |
-| `theories/Complexity/LinearRecurrence.v` | original; statements after Lehman, Leighton and Meyer (2018) [86] |
-| `theories/Complexity/AkraBazziExponent.v` | original; statement after Leighton (1996) [87] |
-| `theories/Complexity/LeightonLemma.v` | original; statement and proof plan after Leighton (1996) [88] |
-| `theories/Complexity/AkraBazzi.v` | original; the bound and the integral of Leighton (1996) [89] (Theorem 1 itself in `AkraBazziTheorem1.v` since 2026-10-31) |
-| `theories/Complexity/AkraBazziTheorem1.v` | original; statement after Leighton (1996) [89]; until 2026-10-31 proved in `AkraBazzi.v` (S18-5) |
-| `theories/Complexity/LeightonLemma2.v` | original; statement and proof plan after Leighton (1996) [90]; until 2026-11-05 section 1 of `AkraBazziPerturbed.v` (S18-8) |
-| `theories/Complexity/AkraBazziPerturbedSteps.v` | original; proof plan after Leighton (1996) [90]; until 2026-11-05 sections 2 and 3 of `AkraBazziPerturbed.v` (S18-8) |
-| `theories/Complexity/AkraBazziPerturbed.v` | original; statement and proof plan after Leighton (1996) [90]; Lemma 2 and the induction's steps in `LeightonLemma2.v` and `AkraBazziPerturbedSteps.v` since 2026-11-05 (S18-8) |
-| `theories/Complexity/AkraBazziCorrection.v` | original; statement after Leighton (1996) [91] |
-| `theories/Complexity/AkraBazziTheorem2.v` | original; statement after Leighton (1996) [92] |
-| `theories/Complexity/AkraBazziNatSteps.v` | original (`ln L ≤ L / 2` through `√L`, so `x / ln² x ≥ 1` past `1`; a recurrence over the naturals bounded on `[1, N]`, the natural form of `recurrence_bounded`) |
-| `theories/Complexity/AkraBazziNat.v` | original; after Leighton (1996) [93] |
-| `theories/Complexity/Cost.v` | original; statements after Danielsson (2008) and Niu et al. (2022) [94] |
-| `theories/Complexity/Amortised.v` | original; statements after Danielsson (2008) and Erickson (2013) [95] |
-| `theories/Complexity/DecisionTree.v` | original; statements after Morin, *Open Data Structures* (0.1G), Theorem 11.5 [96] |
-| `theories/Complexity/SortingBound.v` | original; statements after Morin, *Open Data Structures* (0.1G), Theorem 11.5 [97] |
-| `theories/Complexity/LogFactorial.v` | original; statement after Morin, *Open Data Structures* (0.1G), Exercise 11.11 [98] |
-| `theories/Complexity/WeakCbv.v` | original; definitions after Forster, Kunze and Roth, arXiv 1902.07515v1, Definition 4 [99] |
-| `theories/Complexity/WeakCbvMeasures.v` | original; definitions after Forster, Kunze and Roth, arXiv 1902.07515v1, Definition 1 and section 2.1 [99] |
-| `theories/Complexity/ScottEncoding.v` | original; definitions after Gäher and Kunze (ITP 2021), p. 5, and Forster, Kunze and Roth, arXiv 1902.07515v1, p. 3 [100] |
-| `theories/Complexity/LComputable.v` | original; definition after Forster, Kunze and Roth, arXiv 1902.07515v1, p. 3 [100] |
-| `theories/Complexity/ComplexityClasses.v` | original; definitions after Gäher and Kunze (ITP 2021), Definitions 2-5 and Lemma 7.3, pp. 5-6 [101] |
-| `theories/Complexity/NPHardness.v` | original; definitions after Gäher and Kunze (ITP 2021), Definition 6 and Lemma 7.1-7.2, p. 6 [102] |
-| `theories/Analysis/PSeries.v` | original over `Analysis/Rpower` and `HarmonicSeries` [103] |
-| `theories/Analysis/DiscreteGronwall.v` | original over `Analysis/Exp`; Lemma 15 of Soudry et al., arXiv 1710.10345v7 [104] |
-| `theories/Analysis/IteratedLog.v` | original over `Analysis/Ln`; for Lemma 16 of Soudry et al., arXiv 1710.10345v7 [105] |
-| `theories/Analysis/IteratedLogSeries.v` | original over `Analysis/IteratedLog` and `Rpower` [105] |
-| `theories/Analysis/IteratedLogTerm.v` | original over `Analysis/IteratedLogSeries`; Lemma 16 of Soudry et al. [105] |
-| `theories/Analysis/IteratedLogStep.v` | original over `Analysis/IteratedLog`; for Theorem 13 and Lemma 14 of Soudry et al., arXiv 1710.10345v7 [106] |
-| `theories/Analysis/IteratedLogError.v` | original over `Analysis/IteratedLogStep`; for Theorem 13 of Soudry et al., arXiv 1710.10345v7; section 4 of `IteratedLogStep` until 2026-11-04 [106] |
-| `theories/Analysis/IteratedLogRecip.v` | original over `Analysis/IteratedLogStep`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [107] |
-| `theories/Analysis/IteratedLogRecipStep.v` | original over `Analysis/IteratedLogRecip` and `IteratedLogSeries`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7; sections 3-4 of `IteratedLogRecip` until 2026-11-04 [107] |
-| `theories/Analysis/SubsequenceLimit.v` | original over `Analysis/MonotoneSubsequence`, `Sequences` and `Combinatorics/BoundedSearch`, under `ExcludedMiddle`; a real sequence converges to `l` when every subsequence has a further subsequence converging to `l`, used in Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.4, p. 30 |
-| `theories/Analysis/TaylorLocal.v` | original over `Analysis/PartialIncrement` and `ChainRule`; the second-order Taylor bound on an interval [108] |
-| `theories/Analysis/IntegralReflect.v` | original over `Analysis/IntegrationRules`; the substitution `t ↦ 1 - t` in Riemann integrals of continuous maps |
-| `theories/Differential/WeakLimit.v` | original over `Topology/InnerNorm` and `LinearFunctional`; weak limits in an inner product space [109] |
-| `theories/Differential/WeakCompact.v` | original over `Analysis/DiagonalSubsequence` and `Topology/Riesz`; a bounded sequence in a separable Hilbert space has a weakly convergent subsequence [109] |
-| `theories/Differential/DirectMethod.v` | original over `Differential/WeakCompact` and `Topology/DistSet`'s `fun_inf`; a weakly lsc coercive functional has a minimiser [110] |
-| `theories/Differential/ConvexWeakLSC.v` | original over `Topology/NearestExists` and `MetricClosed`; convex continuous functionals weakly lsc, without Hahn–Banach [111] |
-| `theories/Differential/CkOn.v` | original over `Tensor/IteratedPartialsOpen`, `Analysis/OpenSubsets` and `ContinuityVec`; `Cᵏ` and smooth maps on an open set, the recursion through first partials, constants, coordinates and sums [113] |
-| `theories/Differential/CkOnCompose.v` | original over `Differential/CkOn` and `Analysis/OpenSubsets`; products and composition of `Cᵏ` maps, under `ExcludedMiddle`; split from `CkOn` on 2026-11-04 (defect S24-2) [114] |
-| `theories/Differential/SmoothOn.v` | original over `Differential/CkOn` and `Tensor/IteratedPartialsOpen`; one family glued from a family for every order, smooth maps closed under constants, coordinates, sums, products and composition, under `ExcludedMiddle` [115] |
-| `theories/Differential/C1Diffeo.v` | original over `Analysis/VecChainRule`, `DirectionalDerivative` and `LinearAlgebra/DetInvertible`; C¹ diffeomorphisms between open sets and the Jacobian identity; split from `DiffeoCube` on 2026-11-04 (defect S24-3) [116] |
-| `theories/Differential/DiffeoMeasurable.v` | original over `Differential/C1Diffeo`, `Analysis/OpenSubsets` and `Measure/VecGrid`; measurability of `V ⊓ preimage h E`, under `ExcludedMiddle`; split from `DiffeoCube` on 2026-11-04 (defect S24-3) [116] |
-| `theories/Differential/DiffeoCube.v` | original over `Differential/C1Diffeo`, `DiffeoMeasurable`, `Analysis/PartialIncrement`, `Measure/LebesgueVec` and `LinearElementary`; the cube estimate, under `ExcludedMiddle` [116] |
-| `theories/Differential/C1On.v` | original over `Differential/CkOn`, `DiffeoCube`, `Analysis/DirectionalDerivative` and `OpenSubsets`; a derivative with continuous rows on an open set is `IsCkMapOn U 1`, and conversely under `ExcludedMiddle`; a `C¹` diffeomorphism in both forms [117] |
-| `theories/Differential/DiffeoGrid.v` | original over `Differential/DiffeoCube` and `Measure/HalfOpenBox`; grid cells of mesh `1/(m+1)`, the inverse Jacobian, the bound on a good cell, under `ExcludedMiddle` [118] |
-| `theories/Differential/DiffeoGood.v` | original over `Differential/DiffeoGrid` and `Analysis/ContinuityDet`; every point of an open set in a good cell from some level on [118] |
-| `theories/Differential/DiffeoCells.v` | original over `Differential/DiffeoGrid`, `Measure/VecGrid` and `WithDensity`; the good cells of one level, disjoint through their codes, and the bound on the image of their union, under `ExcludedMiddle` [118] |
-| `theories/Differential/DiffeoOpen.v` | original over `Differential/DiffeoCells`, `DiffeoGood` and `Measure/MeasureLimits`; `λ(g(W)) ≤ ∫_W \|det Dg\|` for open `W ⊆ U`, under `ExcludedMiddle` [118] |
-| `theories/Differential/DetMeasurable.v` | original over `Differential/C1Diffeo`, `Analysis/ContinuityDet` and `Measure/VecGrid`; `1_W \|det Dg\|` measurable into `R` and into `ennreal` for open `W ⊆ U`, its superlevel and sublevel sets being open, under `ExcludedMiddle` |
-| `theories/Differential/DiffeoLsc.v` | original over `Differential/DiffeoOpen`, `DetMeasurable`, `Measure/DyadicSteps` and `Integral`; `∫ 1_V F∘h ≤ ∫ 1_U F \|det Dg\|` for `F ≥ 0` with open superlevel sets in `U`, by monotone convergence, under `ExcludedMiddle` [116] |
-| `theories/Differential/DiffeoOpenEq.v` | original over `Differential/DiffeoLsc`, `DiffeoOpen` and `C1Diffeo`; the inverse of a C¹ diffeomorphism, and `λ(g(W)) = ∫_W \|det Dg\|` for open `W ⊆ U`, under `ExcludedMiddle` [116] |
-| `theories/Differential/DiffeoMeasurableEq.v` | original over `Differential/DiffeoOpenEq`, `DetMeasurable`, `Measure/VecOpenSigma`, `SigmaFiniteUnique` and `WithDensity`; `λ(g(E)) = ∫_E \|det Dg\|` for measurable `E ⊆ U`, by uniqueness of measures agreeing on open sets over an open exhaustion of finite measure, under `ExcludedMiddle` [116] |
-| `theories/Differential/DiffeoIntegral.v` | original over `Differential/DiffeoMeasurableEq` and `Measure/ChangeOfVariables`, `MeasureAgree` and `WithDensity`; `∫_V f = ∫_U (f ∘ g) \|det Dg\|` for measurable `f` into `[0, ∞]` and for real `f`, with integrability transferred both ways, through the pushforward of `λ` on `V` along `h`; statement after Sjamaar, revised edition (2017), section B.5, Theorem B.9, p. 151, read in the rendered page on 2026-11-05 |
-| `theories/Differential/Forms.v` | original over `Tensor/Wedge` and `IteratedPartialsOpen`; `k`-forms on `R`ⁿ as fields of alternating maps, `IsFormOn` and `IsFormPartialsOn`, the coordinate forms `dx`, the pointwise wedge, its graded commutativity and associativity; definition after Sjamaar, revised edition (2017), Definition 7.16, p. 99, read in the rendered page, whose map depends smoothly on the point, which `IsFormOn` does not ask; 2026-11-05 |
-| `theories/Differential/FormPartials.v` | original over `Differential/Forms` and `Analysis/PartialIncrement`; the partials of a form on an open set are forms (`isformon_partials`), by `rpartial_unique_on`; continuity of `fsum` over a finite type (its derivative moved to `Analysis/LineDerivative` on 2026-11-14); 2026-11-05 |
-| `theories/Differential/ExtDeriv.v` | original over `Differential/Forms`, `FormPartials` and `Tensor/WedgeLinear`; `ext_deriv D = Σⱼ dxⱼ ∧ D j`, a form on `U` (`isformon_ext_deriv`), its partials (`ext_deriv_partials`), and `d ∘ d = 0` under `ExcludedMiddle` (`ext_deriv_ext_deriv`, `ext_deriv_ext_deriv_on`) by associativity, graded commutativity and `partials_swap_on`; definition after Sjamaar, revised edition (2017), section 2.2, p. 20, and Proposition 2.6, p. 22, read in the rendered pages; Proposition 2.5(i)'s linearity is not proved here, only `d` carrying partials to partials (`rpartial_ext_deriv`); 2026-11-05 |
-| `theories/Differential/Pullback.v` | original over `Differential/ExtDeriv` and `Algebra/MatrixRing`; `pullback phi J w`, each vector carried by the matrix `J x`; forms to forms (`isformon_pullback`), linear, multiplicative (`pullback_wedge`) and natural (`pullback_compose`), and `φ*(dyᵢ) = dφᵢ` on `U` (`pullback_dx_on`); after Sjamaar, revised edition (2017), section 3.2, p. 39, and Proposition 3.10, p. 40, read in the rendered pages; 2026-11-05 |
-| `theories/Differential/FormSums.v` | original over `Tensor/Wedge`, `Differential/ExtDeriv` and `Analysis/PartialIncrement`; the product rule over `Fin k` (`derivable_pt_lim_prod_fin`), a multilinear map linear in one place (`multilinear_update_sum`), partials passed between maps equal on an open set (`rpartial_eq_on`), an alternating sum of a map fixed by a transposition is `0` (`alt_sum_swap_zero`), weights moved across the wedge (`wedge_alt_combine`) and `d` additive (`ext_deriv_plus`); 2026-11-05 |
-| `theories/Differential/PullbackExtDeriv.v` | original over `Differential/Pullback`, `ExtDeriv`, `Tensor/MultilinearExpand` and `Analysis/OpenSubsets`; `d (φ* w) = φ* (d w)` at each point of open `U` for `φ` of class `C²` and `w` of class `C¹` on open `V`, under `ExcludedMiddle` (`pullback_ext_deriv`, `pullback_ext_deriv_on`), by the basis expansion of `w`, the product and chain rules (`rpartial_pullback`), and the cancellation of the second partials of `φ` in an alternating sum (`ext_deriv_hess`, over `FormSums.alt_sum_swap_zero`); statement after Sjamaar, revised edition (2017), Theorem 3.11, p. 41, read in the rendered page; 2026-11-05 |
-| `theories/Differential/ExtDerivExpand.v` | original over `Differential/ExtDeriv` and `Tensor/WedgeOne`; `d w (x) (v₀, …, v_k) = Σᵢ (-1)ⁱ Σⱼ (vᵢ)ⱼ ∂ⱼ w (x) (v without i)` (`ext_deriv_expand`) and its value on the standard basis of `R^(k+1)`, `Σᵢ (-1)ⁱ ∂ᵢ w (x) (e without i)` (`ext_deriv_basis`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), proof of Theorem 5.11, p. 70, read on the rendered page, places counted from `0` rather than `1` (2026-11-05) |
-| `theories/Differential/VecInsert.v` | original over `Tensor/WedgeOne` and `Topology/CompactBox`; `fpick`, the permutation of `Fin (k+1)` sending place `i` last and the others in order (`fpick_equiv`), and `vec_insert`, the point with `s` inserted at place `i` (`vec_insert_at`, `vec_insert_skip`, `vec_insert_shift`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), section 5.2, pp. 66–67, the faces of a cube, for the shape (2026-11-05) |
-| `theories/Differential/StokesBox.v` | original over `Differential/VecInsert`, `ExtDerivExpand`, `Measure/BoxContinuous`, `LebesgueVecInvariant` and `Analysis/FTC`; `∫_{[0,1]^(k+1)} ∂ᵢ g = ∫_{[0,1]^k} (g ∘ face(i, 1) - g ∘ face(i, 0))` (`integral_unit_cube_partial`), Stokes's theorem on the unit cube for a `k`-form on `R^(k+1)` (`stokes_unit_cube`), the divergence theorem on the unit cube and Green's theorem on the unit square as cases; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 5.11, p. 70, and Exercise 5.6 (ii) and (iii), p. 72, read on the rendered page; arXiv 2605.01028v1, section 2, for the shape (2026-11-05) |
-| `theories/Differential/PullbackPartials.v` | original over `Differential/PullbackExtDeriv`, `FormPartials` and `Analysis/ContinuityVec`; a form applied to a moving family is continuous (`continuous_at_form_apply`), and for `φ` of class `C²` from open `U` into open `V` and `w` of class `C¹` on `V`, `φ* w` is of class `C¹` on `U` with partials `pullback_partials` (`isformpartialson_pullback`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 5.11, p. 70, for the use (2026-11-05) |
-| `theories/Differential/StokesCube.v` | original over `Differential/StokesBox`, `PullbackExtDeriv` and `VecInsert`; faces of a cube and their Jacobians (`face`, `face_jacobian`), the integral of a `k`-form over a `k`-cube (`cube_integral`), `pullback_face`, and Stokes's theorem for one `C²` cube on all of `R^(k+1)` (`stokes_cube`), the partials of `c* w` from `Differential/PullbackPartials` since 2026-11-05; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), section 5.1, p. 63, section 5.2, pp. 66–67, and Theorem 5.11, p. 70; arXiv 2605.01028v1, section 2, for the shape (2026-11-05) |
-| `theories/Differential/StokesChain.v` | original over `Differential/StokesCube`; chains as lists of weighted cubes, their integral (`chain_integral`), the boundary of a cube and of a chain (`cube_boundary`, `chain_boundary`), and `∫_s d w = ∫_{∂s} w` (`stokes_chain`) for `C²` cubes on all of `R^(k+1)` and `w` of class `C¹` on all of `Rⁿ`; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), section 5.1, p. 65 (chains, which he takes as formal linear combinations), section 5.2, pp. 66–67 (boundaries, places counted from 1), and Theorem 5.11, pp. 70–71, for smooth cubes and forms (2026-11-05; pages corrected 2026-11-07) |
-| `theories/Differential/StokesBoxOn.v` | original over `Differential/StokesBox` and `PullbackPartials`; the clamp onto the unit cube (`cube_clamp`, `iscontinuous_clamp`, `rind_unit_cube_clamp`), `integral_unit_cube_partial_on` with the partial only on the cube, and Stokes on the unit cube for a form of class `C¹` on an open set containing it (`stokes_unit_cube_on`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 5.11, p. 70 (2026-11-05) |
-| `theories/Differential/StokesCubeOn.v` | original over `Differential/StokesChain`, `StokesCube` and `StokesBoxOn`; Stokes for a `C²` cube on an open `W` containing the unit cube into the open `U` of a `C¹` form (`stokes_cube_on`), and for chains of such cubes (`IsStokesCubeOn`, `stokes_chain_on`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 5.11, p. 70 (2026-11-05) |
-| `theories/Analysis/JointContinuityVec.v` | original over `Analysis/JointContinuity` and `ContinuityVec`; finite sums of jointly continuous functions (`cont2_sum_fin`), a function on `R`ⁿ composed with a jointly continuous path (`cont2_compose_vec`), slices (`cont2_slice_snd`) and paths (`continuity_pt_compose_vec`) (2026-11-05) |
-| `theories/Analysis/IntegralRel.v` | original over `Analysis/Integral` and `IntegralLinear`; the integral as a relation (`is_integral_ext_on`, `is_integral_plus`, `is_integral_scal`, `is_integral_sum_fin`, `integral_choice`) (2026-11-05) |
-| `theories/Analysis/RadialIntegral.v` | original over `Analysis/ParamDerivative`, `IntegralRel` and `JointContinuityVec`; star-shaped sets (`IsStarShaped`, `radial_point`), radial integrals and their partials (`radial_integrable`, `radial_partial`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Lemma 10.7, p. 128 (2026-11-05) |
-| `theories/Differential/VecPrepend.v` | original over `Differential/VecInsert`; a vector in the first slot (`fprepend`, `fprepend_zero`, `fprepend_skip`) and linearity there (`multilinear_fprepend`); prepending `0` is linear (`fprepend_plus`, `fprepend_scalar`) (2026-11-05) |
-| `theories/Differential/HomotopyOp.v` | original over `Analysis/RadialIntegral`, `Differential/VecPrepend` and `PullbackPartials`; the operator `K` of the Poincaré lemma (`IsHomotopyOp`, `homotopy_op_exists`) and its partials (`homotopy_op_partials_exist`, `homotopy_op_partials`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Lemma 10.7, p. 128, Theorem 10.17, p. 131 (2026-11-05) |
-| `theories/Differential/PrependAlternating.v` | original over `Differential/VecPrepend` and `Tensor/WedgeOne`; the sign `(-1)^i` of moving `vᵢ` to the first slot of an alternating map (`alternating_snoc_skip`, `alternating_prepend_skip`, `alternating_prepend_sum`), maps with the first vector fixed (`multilinear_fprepend_fixed`, `alternating_fprepend_fixed`), and the places of `Fin k.+2` after `fin_zero` (`sum_fin_first`, `fprepend_skip_skip`) (2026-11-05) |
-| `theories/Differential/HomotopyOpForm.v` | original over `Differential/HomotopyOp` and `PrependAlternating`; an integral of forms is a form (`integral_isform`), and the partials of `K w` are forms with the integrals as values (`homotopy_op_partials_isform`, `homotopy_op_partials_value`) (2026-11-05) |
-| `theories/Differential/Poincare.v` | original over `Differential/HomotopyOpForm`, `ExtDerivExpand` and `Analysis/FTC`; `d` at a prepended vector (`ext_deriv_prepend`, `prepend_basis_sum`), the homotopy formula `d(Kw) + K(dw) = w` for `w` of class `C¹` (`homotopy_formula`) and, for closed `w` on a star-shaped open set, `w = d η` with `η = K w` having partials, not stated to be a form or `C¹`, so not `IsExactOn` (`poincare_lemma`); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Lemma 10.7, p. 128, Theorem 10.8, p. 129, Theorem 10.17, p. 131, Exercise 10.3, p. 136, for smooth forms and a smooth primitive (2026-11-05; reworded 2026-11-07) |
-| `theories/Differential/Chart.v` | original over `Topology/Space` and `Analysis/OpenSubsets`; charts as unbundled data (`IsChart`, `chart_phi_inj`, `chart_psi_inj`), their transitions (`chart_transition_open`, `chart_transition_into`, `chart_transition_inv`) the identity chart on `R`ⁿ (`open_fvec`, `ischart_id`), and the agreement with `Differential/ModelChart` (`ischart_modelchart`, `modelchart_ischart`, 2026-11-20); Michor, *Topics in Differential Geometry* (2008), 1.1, p. 1; the AFP entry *Smooth Manifolds* (Immler and Zhan, 2018), theory `Chart`, for shapes only (2026-11-05) |
-| `theories/Differential/Atlas.v` | original over `Differential/Chart` and `SmoothOn`; smooth atlases (`IsSmoothAtlas`), second countability (`IsSecondCountable`), smoothness restricted to an open subset (`issmoothon_subset`), smooth functions on a manifold (`IsSmoothFunction`, `smooth_function`, constants, sums, products, `issmoothfunction_transition`) and the one-chart atlas on `R`ⁿ (`issmoothatlas_id`); Michor, *Topics in Differential Geometry* (2008), 1.1–1.4, pp. 1–4; the AFP entry *Smooth Manifolds*, locale `c_manifold`, for shapes only (2026-11-05) |
-| `theories/Differential/SmoothLocal.v` | original over `Differential/SmoothOn` and `Tensor/IteratedPartialsOpen`; smoothness on a subset of `R`ⁿ is local (`IsSmoothNear`, `LocalValue`, `local_family`, `issmoothon_local`, `issmoothmapon_local`), and passes to maps agreeing on the set (`issmoothon_ext`, `isiteratedpartialson_subset`) (2026-11-05) |
-| `theories/Differential/SmoothMap.v` | original over `Differential/Atlas` and `SmoothLocal`; smooth maps between manifolds (`IsSmoothMap`), the identity (`issmoothmap_idmap`), composition (`issmoothmap_compose`) and a smooth function after a smooth map (`issmoothfunction_compose`); Michor, *Topics in Differential Geometry* (2008), 1.3, p. 3 (author's PDF, rendered page) (2026-11-05) |
-| `theories/Analysis/RealPoly.v` | original over `Analysis/ExpPolyDecay` and `Derivatives`; real polynomials as coefficient lists (`rpoly_eval`, `rpoly_add`, `rpoly_scale`, `rpoly_deriv`), the derivative of the evaluation (`rpoly_eval_derivable`) and `uᵏ q(u) e^{-u} → 0` (`rpoly_exp_decay`) (2026-11-05) |
-| `theories/Analysis/SmoothStep.v` | original over `Analysis/RealPoly`, `ExpDerivative` and `Reciprocal`; the smooth step `e^{-1/t}` (`smooth_step`), its derivatives `p_k(1/t) e^{-1/t}` (`step_poly`, `step_deriv`), each the derivative of the last at every point (`step_formula_derivable`, `step_deriv_at_zero`, `step_deriv_derivable`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (author's PDF, rendered page) (2026-11-05) |
-| `theories/Differential/SmoothOne.v` | original over `Analysis/SmoothStep`, `Gradient` and `Differential/SmoothLocal`; a tower of derivatives on `R` gives a smooth map on `R`¹ (`issmoothon_tower`), and a tower at the points of `U` one on `U` (`issmoothon_tower_on`, added 2026-11-05), so the smooth step is smooth (`smooth_step_smooth`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (2026-11-05) |
-| `theories/Differential/SmoothBump.v` | original over `Differential/SmoothOne`, `SmoothOn` and `Atlas`; the step's values (`smooth_step_pos`, `smooth_step_le_one`), the bump `h(r² - \|x - c\|²)` on `R`ⁿ (`ball_bump`), smooth on any subset (`ball_bump_smooth`), in `[0, 1]`, positive exactly on the open ball (`ball_bump_pos`, `ball_bump_pos_inv`) and `0` off it (`ball_bump_zero`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (2026-11-05) |
-| `theories/Differential/ClosedBall.v` | original over `Differential/SmoothBump`, `Topology/CompactBox` and `EuclideanCompact`; the closed ball `\|y - c\|² ≤ r²` of `R`ⁿ (`vec_closed_ball`), its complement open (`isopenvec_closed_ball_compl`), inside a box (`vec_closed_ball_box`), compact for `open_fvec` (`vec_closed_ball_compact`); the open ball (`vec_open_ball`), open (`isopenvec_open_ball`), star-shaped about its centre (`isstarshaped_open_ball`), and one inside an open set around each of its points (`open_ball_inside`, added 2026-11-05); for Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (2026-11-05) |
-| `theories/Differential/ChartBump.v` | original over `Differential/ClosedBall`, `Atlas`, `SmoothLocal` and `Topology/Hausdorff`; the chart image of a compact set is compact (`chart_image_compact`), so `ψᵢ(B̄)` is closed (`chart_ball_closed`); Michor's `f_{α,x}`, `ball_bump c r ∘ φᵢ` on `Ucᵢ` and `0` off it (`chart_bump`), smooth on `M` (`chart_bump_smooth`), `≥ 0`, positive at its centre (`chart_bump_pos`), `0` off `ψᵢ(B̄)` (`chart_bump_zero`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (2026-11-05) |
-| `theories/Differential/BumpCover.v` | original over `Differential/ChartBump` and `Topology/Lindelof`; a smooth function on `M` is continuous (`issmoothfunction_open`); bumps in an open set (`IsBumpIn`); at a point of an open set, a bump in it positive there (`bump_at`); for an open cover of a second-countable Hausdorff `M`, a sequence of chart bumps, each in a member of the cover, whose positive sets cover `M` (`bump_cover`), where Michor covers by the interiors of the supports; Michor, *Topics in Differential Geometry* (2008), proof of 1.5, pp. 4–5 (2026-11-05) |
-| `theories/Differential/SmoothInv.v` | original over `Differential/SmoothOne`, `SmoothOn`, `Atlas` and `Analysis/Reciprocal`; the derivatives `c_k (1/t)^(k+1)` of `1/t` (`rinv_deriv`, `rinv_deriv_derivable`), so `1/t` is smooth on `t > 0` (`rinv_smooth`); on a manifold, a map smooth on an open set of `R` after a smooth function with values there (`issmoothfunction_post`), the reciprocal and quotient by a positive smooth function (`issmoothfunction_inv`, `issmoothfunction_div`), the smooth step after a smooth function (`issmoothfunction_step`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 5 (2026-11-05) |
-| `theories/Differential/LocalSum.v` | original over `Differential/SmoothLocal` and `Atlas`; a function equal near each point to a smooth function is smooth (`issmoothfunction_local`); finite sums and products of smooth functions (`issmoothfunction_sum_range`, `issmoothfunction_prod_range`); locally finite sequences (`IsLocallyFinite`), their sum (`lf_sum`, by the unique value at which the partial sums stop, `StopValue`), equal near each point to a finite sum (`lf_sum_eq`) and smooth (`issmoothfunction_lf_sum`); Michor, *Topics in Differential Geometry* (2008), author's PDF, proof of 1.5, p. 5 (2026-11-05) |
-| `theories/Differential/BumpSum.v` | original over `Differential/BumpCover`, `SmoothInv` and `LocalSum`; the least positive term of a sequence `≥ 0` (`least_pos`); Michor's `gₖ = h(fₖ) Π_{i<k} h(1/(k+1) - fᵢ)` (`michor_g`), smooth, `≥ 0`, positive where `fₖ` is and every earlier `fᵢ` is `0`, `0` where `fₖ ≤ 0` or an earlier `fᵢ ≥ 1/(k+1)`; for `fₖ ≥ 0` whose positive sets cover `M`, the `gₖ` are locally finite (`michor_g_locally_finite`) with positive sum (`michor_sum_pos`); Michor, *Topics in Differential Geometry* (2008), author's PDF, proof of 1.5, p. 5 (2026-11-05) |
-| `theories/Differential/Partition.v` | original over `Differential/BumpSum`, `BumpCover` and `LocalSum`; locally finite with sum one (`IsLocallySumOne`); `gₖ / g` (`partition_fun`), smooth, `≥ 0`, `0` where `fₖ ≤ 0`, locally summing to `1`; for an open cover of a Hausdorff `M` with a countable base, a sequence of smooth functions, each a bump in a member of the cover or `0`, locally finite with sum `1` (`smooth_partition_of_unity`), indexed by `nat`; Michor, *Topics in Differential Geometry* (2008), author's PDF, Theorem 1.5 and its proof, pp. 4–5 (2026-11-05) |
-| `theories/Differential/LabelSum.v` | original; with equality on a set decided by excluded middle, the mask `[α k = j]` (`label_mask`), the labels below `N` each once (`label_list`, `label_list_spec`), and `Σ_{j ∈ l} Σ_{k < N} [α k = j] c k = Σ_{k < N} c k` (`label_sum`); for Michor, *Topics in Differential Geometry* (2008), author's PDF, end of the proof of Theorem 1.5, p. 5 (2026-11-05) |
-| `theories/Differential/PartitionCover.v` | original over `Differential/Partition`, `LocalSum` and `LabelSum`; Michor's re-indexing `φ_j = Σ_{k : α k = j} ρₖ` (`cover_fun`), smooth, `≥ 0`, a bump in `W j` (its support the complement of the interior of its zero set), `0` off the list of labels near each point and summing to `1` over it (`IsLocallySumOneOn`); the partition of unity indexed by the cover (`smooth_partition_of_unity_cover`), for a Hausdorff `M` with a countable base where Michor's is separable and metrizable; Michor, *Topics in Differential Geometry* (2008), author's PDF, end of the proof of Theorem 1.5, p. 5 (2026-11-05) |
-| `theories/Differential/Tangent.v` | original over `Differential/Atlas`; finite combinations (`tangent_combination`); smooth functions a set (`path_smooth_function`); derivations at a point, linear with Leibniz's rule at `p` (`IsDerivationAt`), the tangent space (`tangent_space`, `path_tangent_space`), derivations kill constants (`derivation_one`, `derivation_const`), derivations of finite sums (`derivation_plus`, `derivation_sum`, added 2026-11-05), and the tangent space a left `R`-module (`isleftmodule_tangent_space`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.7–1.8, p. 6, with the shape of the AFP entry *Smooth Manifolds*, theory `Tangent_Space` (2026-11-05) |
-| `theories/Differential/ChartDerivation.v` | original over `Differential/Tangent`; the partial of a smooth map on an open set at one of its points, unique, so taken without choice (`rpartial_value`); the partial of `f ∘ ψᵢ` at `φᵢ(p)` (`chart_partial`) and Michor's `∂/∂uʲ\|ₚ` as a tangent vector (`chart_derivation`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.8, p. 7 (2026-11-05) |
-| `theories/Differential/TangentLocal.v` | original over `Differential/Tangent` and `BumpCover`; on a Hausdorff manifold a derivation at `p` is `0` on a function `0` near `p` (`derivation_zero_near`), by a bump `b` with `b(p) > 0`, and agrees on functions equal near `p` (`derivation_local`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.8, p. 6 (2026-11-05) |
-| `theories/Analysis/RadialContinuity.v` | original over `Analysis/RadialIntegral`, `ParamCover` and `ParamContinuity`; the moved segment and its bound (`radial_point_shift`, `radial_shift_bound`), one radius for the whole segment by the tube lemma (`radial_uniform`), and the radial integral `∫₀¹ tᵐ c(x₀ + t(x - x₀)) dt` continuous in `x` on a star-shaped open set (`radial_integral_continuous`); for Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.7, p. 6 (2026-11-05) |
-| `theories/Differential/Hadamard.v` | original over `Analysis/RadialIntegral`, `RadialContinuity` and `FTC`; `gⱼ(x) = ∫₀¹ ∂ⱼf(c + t(x - c)) dt` with its family of iterated partials (`hadamard_family`, `hadamard_family_smooth`), `f(x) = f(c) + Σⱼ (xⱼ - cⱼ) gⱼ(x)` (`hadamard_decomposition`), `gⱼ(c) = ∂ⱼf(c)` (`hadamard_center`), and Hadamard's lemma on an open set star-shaped about `c` (`hadamard`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.7, p. 6 (2026-11-05) |
-| `theories/Differential/ChartExtend.v` | original over `Differential/ChartBump`; a function on a chart cut off by a ball bump and extended by `0` (`chart_extend`), smooth on `M` when the function is smooth on an open set holding the closed ball (`chart_extend_smooth`); for Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.7–1.8, p. 6 (2026-11-05) |
-| `theories/Differential/TangentChart.v` | original over `Differential/Hadamard`, `ChartExtend` and `ChartDerivation`; the extended chart coordinates (`chart_coord`), `β² f = β² f(p) + Σⱼ Yⱼ Gⱼ` on `M` (`chart_expand_identity`), and `β(p) X f = Σⱼ ∂ⱼ(f ∘ ψᵢ)(φᵢ p) X(Yⱼ)` for a derivation `X` at `p` (`derivation_chart_expand`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.7–1.8, p. 6 (2026-11-05) |
-| `theories/Differential/TangentBasis.v` | original over `Differential/TangentChart` and `ChartDerivation`; `v ↦ Σⱼ vⱼ ∂/∂uʲ\|ₚ` (`chart_vector`), linear, sending the standard basis to the chart derivations; `∂/∂uᵏ\|ₚ Yⱼ = β(p) δⱼₖ` (`chart_coord_partial`); the map an equivalence (`chart_vector_isequiv`, `tangent_space_chart`), linear, with `X = Σⱼ (e X)ⱼ ∂/∂uʲ\|ₚ` (`tangent_chart_expand`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.7 (p. 6) and 1.8 (pp. 6–7) (2026-11-05) |
-| `theories/Differential/Cotangent.v` | original over `Differential/Tangent` and `TangentBasis`; the dual of the tangent space (`cotangent_space`), a module; the differential (`differential`, `differential_mult`); a chart makes it `Rⁿ` (`cotangent_space_chart`), the components of `df` being the partials; Michor, *Topics in Differential Geometry* (2008), author's PDF, 3.3 (p. 22), where `X(x)(f) = df(X(x))`, and 9.1 (p. 115) for the cotangent bundle as the dual and its frame `(duʲ)` (2026-11-05) |
-| `theories/Differential/VectorField.v` | original over `Differential/Tangent`, `TangentLocal` and `TangentBasis`; derivations of the algebra of smooth functions (`IsVectorField`, `vector_field`), a module, multiplied by smooth functions; the same as families of tangent vectors smooth on each function (`equiv_vector_field_section`); `vector_field_local`, `vector_field_chart`; Michor, *Topics in Differential Geometry* (2008), author's PDF, 3.1 (p. 21) and 3.3 (p. 22) (2026-11-05) |
-| `theories/Differential/TangentMap.v` | original over `Differential/Tangent` and `SmoothMap`; the tangent map on derivations (`tangent_map`), linear and functorial (`tangent_map_compose`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.11 (p. 8) (2026-11-05) |
-| `theories/Differential/ManifoldForm.v` | original over `Differential/Tangent`, `Cotangent` and `Tensor/Wedge`; forms as fields of alternating maps on tangent spaces (`manifold_form`, `IsManifoldForm`), without the smooth dependence on the point that Michor's and Sjamaar's forms have, which is `SmoothForm`'s `IsSmoothForm`; sums, multiples, the wedge, graded commutative and associative; functions and the differential as forms; Michor, 9.4 (p. 117), Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), 7.16 (p. 99) (2026-11-05) |
-| `theories/Differential/ManifoldFormPullback.v` | original over `Differential/TangentMap` and `ManifoldForm`; the pullback (`mform_pullback`), multiplicative and functorial; Michor, 9.5 (p. 117) (2026-11-05) |
-| `theories/Differential/ChartJacobian.v` | original over `Differential/TangentMap`, `TangentBasis` and `Analysis/OpenSubsets`; the chain rule at a point for any values of the partials (`rpartial_compose_value`); the Jacobian of a map read in charts (`read_jacobian`), the matrix of the tangent map (`tangent_map_chart_vector`); Michor, 1.11 (p. 8) (2026-11-05) |
-| `theories/Differential/FormChart.v` | original over `Differential/ManifoldFormPullback`, `ChartJacobian` and `Pullback`; a form read in a chart (`chart_form`, `isformon_chart_form`); the pullback and the transformation law in charts (`chart_form_pullback`, `chart_form_transition`); the components of `df` are the partials (`chart_form_differential`), an expansion Michor does not write; the readings determine the form (`mform_chart_read`, `mform_path_chart`); Sjamaar, 7.16 (p. 99), Michor, 1.11 (p. 8) (2026-11-05) |
-| `theories/Differential/SmoothSum.v` | original over `Differential/SmoothOn` and `CkOn`; finite sums and products of smooth functions (`issmoothon_sum_fin`, `issmoothon_prod_fin`, `issmoothon_fsum`) and the partials of a smooth function (`issmoothon_partial`) (2026-11-05) |
-| `theories/Differential/SmoothForm.v` | original over `Differential/FormChart`, `ChartJacobian` and `SmoothSum`; smooth forms (`IsSmoothForm`, `issmoothform_iff_basis`), closed under sums, multiples, the wedge and differentials; the Jacobian smooth and the pullback (`issmoothon_read_jacobian`, `issmoothform_pullback`); Michor, 9.4-9.5 (p. 117), Sjamaar, 7.16 (p. 99) (2026-11-05) |
-| `theories/Differential/ChartExtDeriv.v` | original over `Differential/SmoothForm` and `PullbackExtDeriv`; one family of partials for a form with smooth coefficients (`form_family`); `d` of a reading (`chart_ext_deriv`), a form with smooth coefficients; its law under pullback and between charts (`ext_deriv_of_pullback_on`, `chart_ext_deriv_pullback`, `chart_ext_deriv_transition`); Sjamaar, section 7.1 (p. 92), Michor, 9.8 (pp. 120-121) (2026-11-05) |
-| `theories/Differential/ManifoldExtDeriv.v` | original over `Differential/ChartExtDeriv` and `FormChart`; the exterior derivative on a manifold (`mform_d`), independent of the chart (`mform_d_read_chart`), read in charts (`chart_form_mform_d`), a smooth form; `d ∘ d = 0` (`mform_d_mform_d`), `f* ∘ d = d ∘ f*` (`mform_d_pullback`), the differential on functions (`mform_d_function`); Sjamaar, section 7.1 (p. 92), Michor, 9.8, 9.9 (3), (4) (pp. 120-121) (2026-11-05) |
-| `theories/Differential/TransitionJacobian.v` | original over `Differential/ChartJacobian` and `LinearAlgebra/DetMult`; the Jacobian of a transition (`transition_jacobian`), the identity on one chart and the chain rule on three (`transition_jacobian_self`, `transition_jacobian_compose`); its determinant invertible, of one sign in both directions (`det_transition_inverse`, `det_transition_pos`); Michor, 10.6 (p. 127) (2026-11-05) |
-| `theories/Differential/Orientation.v` | original over `Differential/TransitionJacobian`, `FormChart` and `Tensor/AlternatingDet`; oriented atlases (`IsOrientedAtlas`), orientations as normed sections of `Or(M)` (`IsOrientation`, `isorientation_one_iff`, `isorientation_opp`, `orientation_pos`, `orientation_neg`); the top reading under a transition (`chart_form_top_transition`, `chart_form_top_pos`); Michor, 10.6-10.7 (p. 127), Sjamaar, section 8.2 (pp. 105-106) (2026-11-05) |
-| `theories/Differential/ReflectCoord.v` | original over `LinearAlgebra/Determinant`; the reflection of one coordinate (`reflect_coord`, `flip_coord`), an involution preserving `dot`, smooth, and its effect on a determinant (`det_flip_coord`); reals of square `1` (`sign_of_square`, `sign_near`); the tool of `Differential/OrientationAtlas` (2026-11-05) |
-| `theories/Differential/ReflectedChart.v` | original over `Differential/ReflectCoord`, `Orientation` and `TransitionJacobian`; charts over `I × Bool` split by sign and reflected (`sign_part`, `ischart_reflected`), a smooth atlas (`reflected_atlas`); Michor, 10.7 (p. 127), which calls the statement obvious (2026-11-05) |
-| `theories/Differential/OrientationAtlas.v` | original over `Differential/ReflectedChart`; the Jacobians of the reflected atlas (`reflected_jacobian`, `det_reflected_jacobian`), oriented (`isorientedatlas_reflected`) and of the same smooth structure (`issmoothmap_reflected_to`, `issmoothmap_reflected_from`), in every dimension (`oriented_atlas_of_orientation`); Michor, 10.7 (p. 127) (2026-11-05) |
-| `theories/Differential/TransitionDiffeo.v` | original over `Differential/TransitionJacobian`, `C1Diffeo` and `SmoothForm`; a transition of a smooth atlas with its Jacobians is a C¹ diffeomorphism (`isc1diffeoon_transition`); Michor, 10.3 (p. 125) (2026-11-05) |
-| `theories/Differential/ChartIntegral.v` | original over `Differential/DiffeoIntegral`, `TransitionDiffeo` and `Orientation`; measurability of a function continuous on an open set (`measurable_rind_continuous_on`); the integral of a top form through a chart (`chart_top`, `chart_integral`); one value and one integrability through two charts of an oriented atlas (`chart_integral_transition`, `chart_integrable_transition`); Michor, 10.3 (p. 125), 10.7 (p. 128) (2026-11-05) |
-| `theories/Differential/CompactIntegrable.v` | original over `Measure/BoxContinuous` and `Differential/ChartIntegral`; a function continuous on an open set and `0` off a compact set inside it, cut off by the indicator, is continuous and integrable (`continuous_at_rind_compact`, `integrable_rind_compact`); a chart's image of a compact set (`compact_chart_image`); a top form's reading (`integrable_chart_top`); Michor, 10.3 (p. 125) (2026-11-05) |
-| `theories/Differential/ChartSum.v` | original over `Differential/ChartIntegral`; multiples of a form, their support and reading; the integral through one chart of a sum of multiples (`chart_integral_sum`); Michor, 10.3 (p. 125) (2026-11-05) |
-| `theories/Differential/PartitionValue.v` | original over `Differential/LabelSum` and `ChartSum`; the integral through finite partitions over any chart integral and multiples (`partition_value`), Michor's double sum (`partition_value_unique`), the value every partition gives (`PartitionValue`, `ishprop_partitionvalue`, `partition_value_of`, `partition_value_of_eq`, `partition_value_of_const`), its two instances `PartitionIntegral`/`ManifoldIntegral` and `HalfPartitionIntegral`/`HalfIntegral`; Michor, 10.3 (p. 125), the double sum, and 10.7 (p. 128) (S24-5, 2026-11-13) |
-| `theories/Differential/PartitionIntegral.v` | original over `Differential/ChartSum`, `CompactIntegrable` and `Orientation`; finite partitions and their integrals (`IsPartitionOf`, `partition_integral`, `IsCompactlySupported`); one value through two partitions (`partition_integral_unique`) and through one chart (`partition_integral_chart`); Michor, 10.3 (p. 125), 10.7 (p. 128), whose `f_α` are a partition of unity indexed by the atlas, where a partition here is a finite list of bumps summing to `1` where the form is not `0` (2026-11-05) |
-| `theories/Differential/PartitionExists.v` | original over `Differential/Partition` and `PartitionIntegral`; a finite partition on a compact set (`bump_list`, `exists_partition_on`, `exists_partition`); Michor, Theorem 1.5 (p. 4) and the sequence `gₙ` of its proof (p. 5), 10.3 (p. 125) (2026-11-05) |
-| `theories/Differential/ManifoldIntegral.v` | original over `Differential/PartitionIntegral` and `PartitionExists`; the integral of a compactly supported smooth top form on an oriented atlas (`IntegralValue`, `manifold_integral`, `manifold_integral_eq`), through one chart (`manifold_integral_chart`), additive (`manifold_integral_plus`); Michor, 10.3 (p. 125), 10.7 (p. 128) (2026-11-05) |
-| `theories/Differential/CrossChart.v` | original over `Differential/FormChart`, `DiffeoIntegral` and `ChartIntegral`, the shape of `TransitionDiffeo` and `ChartIntegral` for a diffeomorphism between two atlases; `isc1diffeoon_cross`, `IsOrientationPreserving`, `chart_top_pullback`, `chart_integral_pullback`; Michor, 10.3 (p. 125) (2026-11-05) |
-| `theories/Differential/DiffeoManifoldIntegral.v` | original over `Differential/CrossChart` and `ManifoldIntegral`; the double sum between two atlases (`partition_integral_pullback`); invariance under an orientation-preserving diffeomorphism (`manifold_integral_pullback`) and independence of the atlas (`manifold_integral_atlas`); Michor, the lemma of 10.3 (p. 125), for a density and two atlases (2026-11-05) |
-| `theories/Differential/HalfSpace.v` | original over `Differential/SmoothOn` and `C1On`; the half-space (`halfspace`), its open subsets (`IsOpenHalf`), smoothness by local extension (`IsSmoothHalf`); Michor, 10.8 (p. 128), asking the extension near each point rather than on a whole neighbourhood of the domain (2026-11-05) |
-| `theories/Differential/HalfJacobian.v` | original over `HalfSpace`, `C1On` and `Analysis/VecChainRule`; `HasHalfJacobian`, `rpartial_half_unique`, `hashalfjacobian_unique`, `hashalfjacobian_of_smooth`, `hashalfjacobian_compose`; for Michor, 10.10 (p. 129), the Jacobian at a boundary point (2026-11-05) |
-| `theories/Differential/HalfAtlas.v` | original, the shape of `Differential/Chart` and `Atlas` over `HalfSpace`; `IsHalfChart`, `IsHalfAtlas`, the transitions, the half-space as a manifold with boundary (`ishalfatlas_model`); Michor, 10.8 (p. 128), for one atlas, without his second countable metrizable `M`, which is asked where used (2026-11-05) |
-| `theories/Differential/HalfBoundary.v` | original over `HalfSpace`, `HalfAtlas` and `Analysis/Rolle`; `half_inverse_boundary`, `half_transition_boundary_iff`, `boundary_point`, `boundary_point_chart`; Michor, 10.8 (p. 128), by a local maximum and the chain rule where Michor cites the inverse function theorem (2026-11-05) |
-| `theories/Differential/BoundaryChart.v` | original over `HalfBoundary`, `Differential/VecPrepend` and `Topology/Subspace`; `fdrop`, `boundary_space`, `boundary_index`, `boundary_phi`, `boundary_psi`, `boundary_cod`, `ischart_boundary`; Michor, 10.8 (p. 128) (2026-11-05) |
-| `theories/Differential/BoundaryAtlas.v` | original over `BoundaryChart` and `Differential/SmoothLocal`; `issmoothatlas_boundary`, `ishausdorff_sub`, `issecondcountable_sub`, `ishausdorff_boundary`, `issecondcountable_boundary`; Michor, 10.8 (p. 128), which states it without proof; one atlas, Hausdorff with a countable base, for Michor's equivalence class on a second countable metrizable space, as in `HalfAtlas` (2026-11-05) |
-| `theories/Differential/DetFirstRow.v` | original over `Tensor/AlternatingDet` and `Differential/PrependAlternating`; `det_prepend_zero`, `det_first_row` (2026-11-05) |
-| `theories/Differential/HalfJacobianTop.v` | original over `HalfJacobian` and `DetFirstRow`; `deriv_nonneg_left_max`, `halfjacobian_line`, `halfjacobian_top_zero`, `halfjacobian_top_nonneg`, `det_halfjacobian`, `halfjacobian_factors_pos`; Michor, Lemma 10.10 (p. 129), its proof, with `λ ≥ 0` read off `- e₀` and `λ > 0` from `det J > 0`, where Michor reads `λ > 0` off `- e₁` (2026-11-05) |
-| `theories/Differential/HalfOrientation.v` | original over `HalfJacobianTop` and `HalfBoundary`; `IsOrientedHalfAtlas`, `half_transition_factors_pos`, `isorientedhalfatlas_model`; Michor, Lemma 10.10 (p. 129) (2026-11-05) |
-| `theories/Differential/BoundaryOrientation.v` | original over `HalfOrientation`, `BoundaryAtlas` and `Differential/TransitionJacobian`; `boundary_jacobian_rest`, `isorientedatlas_boundary`, `isorientedatlas_dim_zero`; Michor, Lemma 10.10 (p. 129), the conclusion of its proof, that the restricted atlas is oriented; the lemma's "canonical" is not proved (2026-11-05) |
-| `theories/Differential/StokesBoxGeneral.v` | original over `StokesBox`; `integral_box_partial`, `stokes_box`; Sjamaar, Theorem 5.11 (p. 70), the step of its proof for one cube, here the identity on any box, with continuous partials and no chains (2026-11-05) |
-| `theories/Differential/CompactSupportForm.v` | original over `ExtDerivExpand`; `HasCompactSupport`, `partial_vanishes`, `ext_deriv_vanishes`, `face_hi`, `face_lo`, `slice_vanishes`; Sjamaar, Theorem 9.9, step 1 (p. 119) (2026-11-05) |
-| `theories/Differential/StokesHalf.v` | original over `StokesBoxGeneral`, `CompactSupportForm` and `HalfSpace`; `stokes_halfspace`, `stokes_compact_support`; Sjamaar, Theorem 9.9, step 1 (p. 119), Michor, 10.11 (p. 129), the computation in one chart of its proof (p. 130); a `C¹` form on all of `R^(n+1)`, for Sjamaar's smooth form on the half-space (2026-11-05) |
-| `theories/Differential/SmoothPlateau.v` | original over `SmoothBump` and `SmoothInv`; `ball_plateau`, `ball_plateau_smooth`, `1` on a ball and `0` off a larger one (2026-11-05) |
-| `theories/Differential/HalfExtDeriv.v` | original over `HalfJacobian` and `ExtDeriv`; `IsHalfExtension`, `IsHalfExtDeriv`, `halfextension_partial_eq`, `ishalfextderiv_value`, `ishalfextderiv_unique`, what Sjamaar's smooth form on the half-space means on an open subset of it, Theorem 9.9, step 1 (p. 119) (2026-11-05) |
-| `theories/Differential/FormCutoff.v` | original over `SmoothPlateau` and `CompactSupportForm`; `cut_form`, `cut_partials`, `cut_isformon`, `cut_ispartials`, `cut_compact` (2026-11-05) |
-| `theories/Differential/StokesHalfChart.v` | original over `StokesHalf`, `FormCutoff` and `HalfExtDeriv`; `stokes_half_chart`; Sjamaar, Theorem 9.9, step 2 (p. 120), its third equality, for a form supported where one extension serves (2026-11-05) |
-| `theories/Differential/HalfHull.v` | original over `HalfSpace` and `SmoothPlateau`; `half_hull`, `IsSmoothHalfFun`, `issmoothhalffun_local`, `half_ball`, `half_ball_inside`; Michor, 10.8 (p. 128), with an extension near each point for his one extension (2026-11-05) |
-| `theories/Differential/HalfForm.v` | original over `Forms` and `HalfAtlas`; `half_form`, `IsHalfForm`, `IsHalfSmoothFunction`, `IsSmoothHalfForm`, `hform_plus`, `hform_mult`, `IsHalfSupportedIn`; Michor, 10.8, and Sjamaar, Theorem 9.9 (2026-11-05) |
-| `theories/Differential/HalfBump.v` | original over `HalfAtlas`, `HalfForm` and `SmoothPlateau`, the half-space case of `ChartBump`; `half_image_compact`, `half_plateau`, `half_plateau_smooth`, `IsHalfBumpIn`; Michor, proof of 1.5 and 10.8 (2026-11-05) |
-| `theories/Differential/HalfPartition.v` | original over `HalfBump`; `half_sweep`, `half_partition_on`, `half_partition_exists`; Michor, proof of 1.5 (p. 5), whose `gₙ` are divided by their sum, and Sjamaar, Theorem 9.9, step 2 (p. 120), whose partition is locally finite and subordinate to the atlas (p. 118); here finite, on a compact set (2026-11-05) |
-| `theories/Differential/HalfInterior.v` | original over `HalfSpace`, `HalfHull` and `HalfBoundary`; `half_interior`, `compact_bound_local`, `integrable_half_compact`, `half_transition_diffeo`; Michor, 10.8 (2026-11-05) |
-| `theories/Differential/HalfChartIntegral.v` | original, the half-space case of `ChartIntegral`; `half_top`, `half_chart_integral`, `half_top_transition`, `half_chart_integral_transition`; Michor, 10.3 and 10.7-10.8, stated without boundary, which 10.11 uses through charts with boundary; the integral here is over the chart's interior (2026-11-05) |
-| `theories/Differential/HalfPartitionIntegral.v` | original, the half-space case of `PartitionIntegral` and `ChartSum`; `IsHalfPartitionOf`, `half_partition_integral`, `half_partition_integral_unique`, `half_partition_integral_chart`; Michor, 10.3 and 10.7-10.8, for one atlas, whose `f_α` are a partition of unity indexed by the atlas, where a partition here is a finite list of bumps summing to `1` where the form is not `0` (2026-11-05) |
-| `theories/Differential/HalfIntegral.v` | original, the half-space case of `ManifoldIntegral`; `half_integral`, `half_integral_chart`, `half_integral_plus`; Michor, 10.3 and 10.7-10.8, stated without boundary, which 10.11 uses on a manifold with boundary (2026-11-05) |
-| `theories/Differential/HalfFormDeriv.v` | original, the case with boundary of `ExtDeriv`; `IsSmoothHalfReading`, `half_ext_deriv`, `half_ext_deriv_plus`, `half_ext_deriv_vanish`, `issmoothhalfreading_half_ext_deriv`; Michor, 10.11 (2026-11-05) |
-| `theories/Differential/HalfAtlasExtDeriv.v` | original, the case with boundary of `ManifoldExtDeriv`; `half_d`, `half_d_transition`, `ishalfform_half_d`, `issmoothhalfform_half_d`, `half_d_plus`, `ishalfsupportedin_half_d`, `iscompactlysupported_half_d`; moved from `HalfFormDeriv` (S24-7, 2026-11-13); Michor, 10.11 (2026-11-05) |
-| `theories/Differential/BoundaryForm.v` | original, the descent of `ManifoldExtDeriv` on the boundary atlas; `boundary_reading`, `boundary_reading_transition`, `boundary_form`, `chart_form_boundary_form`, `ismanifoldform_boundary_form`, `issmoothform_boundary_form`, `boundary_form_plus`, `closed_boundary_point`, `iscompactlysupported_boundary_form`; Michor, Lemma 10.10 and 10.11 (2026-11-05) |
-| `theories/Differential/HalfNull.v` | original; `hyperplane`, `hyperplane_null`, `integral_half_interior`; Michor, 10.11 (p. 130), integrates over the half-open `u(U)`, where 10.7 speaks of an open subset; that the two agree is not said there (2026-11-05) |
-| `theories/Differential/StokesHalfReading.v` | original, the second split of the theorem in one chart; `StokesReading`, `stokes_reading_plus`, `stokes_reading_ball`, `stokes_half_reading`; Sjamaar, 9.9, step 2 (p. 120), and Michor, 10.11 (pp. 129-130) (2026-11-05) |
-| `theories/Differential/StokesManifold.v` | original; `StokesFor`, `stokes_one_chart`, `partial_sum`, `stokes_partial_sum`, `stokes_manifold`; Michor, 10.11 (pp. 129-130), and Sjamaar, 9.9, step 2 (pp. 119-120), on one oriented atlas with boundary on a Hausdorff space, for Michor's class of atlases on a second countable metrizable space; the boundary orientation is the restricted atlas's (2026-11-05) |
-| `theories/Differential/ClosedForms.v` | original over `Differential/ChartExtDeriv`, `SmoothForm` and `FormSums`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135), read in the authors' PDFs (2026-11-05); smoothness as form plus smooth coefficients, as `HalfForm` has it, and `d` through every family of first partials (restated: the hint's single family at every order dropped) |
-| `theories/Differential/DeRham.v` | original over `Differential/ClosedForms`; Michor, 11.1-11.2 (p. 131), and Sjamaar, section 10.3 (p. 135), read in the authors' PDFs (2026-11-05); of 11.2's `H⁰` as the locally constant functions, only that different constants have different classes (`derham_const_inj`) |
-| `theories/Differential/DeRhamPullback.v` | original over `Differential/DeRham` and `ChartExtDeriv`; Michor, 11.1 (p. 131); a smooth map with any Jacobian, not the hint's family of partials; a map of sets in each degree, where Michor's `f*` is a homomorphism of algebras |
-| `theories/Analysis/CylinderIntegral.v` | original, as `Analysis/RadialIntegral` and `RadialContinuity` with the parameter on a cylinder; Sjamaar, p. 128 (read 2026-11-05) |
-| `theories/Analysis/CylinderPartial.v` | original, as `Analysis/RadialIntegral`'s `radial_partial` on a cylinder; Sjamaar, p. 128 (read 2026-11-05) |
-| `theories/Differential/CylinderSmooth.v` | original over `Analysis/CylinderIntegral` and `Differential/CkOn`; integrating over the segments of a cylinder keeps smoothness |
-| `theories/Differential/CylinderOp.v` | original over `Differential/CylinderSmooth` and `ClosedForms`; Sjamaar, p. 128, the operator `κ`, on `U × R` for Sjamaar's `M × [0, 1]` |
-| `theories/Differential/CylinderExact.v` | original over `Differential/CylinderOp` and `Poincare`; Sjamaar, Lemma 10.7 (p. 128) (restated: for closed forms only, `i₁* - i₀* = d κ`, and the proof in coordinates is worked out here; on `U × R` for Sjamaar's `M × [0, 1]`) |
-| `theories/Differential/DeRhamHomotopy.v` | original over `Differential/CylinderOp` and `DeRhamPullback`; Michor, 11.4 (p. 132), with the homotopy smooth on all of `U × R`, and Sjamaar, 10.8-10.9 (p. 129), both for manifolds, here for open sets of `Rⁿ` |
-| `theories/Differential/StarContraction.v` | original over `Differential/SmoothPlateau`; the contraction Sjamaar's proof of 10.17 (p. 131) assumes, for a star-shaped open set of `Rⁿ` |
-| `theories/Differential/DeRhamStar.v` | original over `Differential/DeRhamHomotopy`; Sjamaar, 10.17 (p. 131) and 10.25 (p. 135), and Michor, 11.12 (p. 138), restated for a star-shaped open set of `Rⁿ` with a smooth reparametrisation of the ray |
-| `theories/Differential/ManifoldClosedForms.v` | original over `Differential/ManifoldExtDeriv` and `ClosedForms`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135); his `Z(M)` and `B(M)` in one degree, without the algebra and ideal; Michor's `M` second countable and metrizable, possibly with boundary, here Hausdorff with one smooth atlas, without boundary |
-| `theories/Differential/ManifoldDeRham.v` | original over `Differential/ManifoldClosedForms`, the shape of `Differential/DeRham`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135); a set quotient, without the vector space or Michor's algebra; Michor's `M` second countable and metrizable, possibly with boundary, here Hausdorff with one smooth atlas, without boundary |
-| `theories/Differential/ManifoldDeRhamPullback.v` | original over `Differential/ManifoldDeRham`, the shape of `Differential/DeRhamPullback`; Michor, 11.1 (p. 131); a map of sets in each degree, where Michor's `f*` is a homomorphism of algebras; `M` and `N` Hausdorff, each with one smooth atlas, without boundary |
-| `theories/Differential/CylinderAtlas.v` | original over `Differential/Atlas` and `Analysis/CylinderIntegral`; Michor, 1.14 (p. 11), for the factor `R`, and his `ins_t`, 11.4 (p. 133), with the factors swapped; Hausdorff, with second countability not shown, where Michor's product is again second countable and metrizable |
-| `theories/Differential/CylinderField.v` | original over `Differential/CylinderAtlas` and `TangentBasis`; Michor's `T` in the proof of 11.4 (p. 133), a vector field on `R × M`, here a tangent vector at each point of `M × R`, not shown to form a smooth vector field |
-| `theories/Differential/ManifoldCylinderOp.v` | original over `Differential/CylinderField` and `CylinderOp`; Michor's `I₀¹ ∘ i_T`, proof of 11.4 (p. 133), on `M × R` for his `R × M`, for `M` Hausdorff with one smooth atlas |
-| `theories/Differential/ManifoldDeRhamHomotopy.v` | original over `Differential/ManifoldCylinderOp`, the shape of `Differential/DeRhamHomotopy`; Michor, 11.4 (pp. 132-133), with `H` on `M × R` for his `h` on `R × M`, and `M` and `N` Hausdorff, each with one smooth atlas, without boundary, for his second countable metrizable manifolds |
-| `theories/Differential/FDeriv.v` | original over `Functional/BoundedLinear`, `NormedInstances`, `Analysis/Sequences`; Wang, *Banach Calculus* (dated 2012-04-26), section 2.1, p. 4 (the definition, Exercise 6, a linear map), and 2.1.1, p. 4, for the statements, read in the author's PDF on 2026-11-07, for total maps on normed spaces where Wang's are on an open `U` of a Banach space; Mathlib's `HasFDerivAt` and Coquelicot's `filterdiff` for the shape (no text adapted) |
-| `theories/Differential/FDerivChain.v` | original over `Differential/FDeriv`, following `Analysis/VecChainRule`; Wang (2012), section 2.1, p. 4, and 2.1.4, p. 5, for the statements, read in the author's PDF on 2026-11-07, for total maps on normed spaces where Wang's `f`, `g` are on open sets of Banach spaces |
-| `theories/Differential/FDerivEuclid.v` | original over `Differential/FDerivChain`, `Analysis/FrechetDerivative`, `VectorBounds`, `Sqrt`, `Topology/InnerNorm` |
-| `theories/Differential/FDerivBilinear.v` | original over `Differential/FDerivChain`, `Functional/ProductNorm`, `Algebra/Bilinear`; Wang (2012), 2.1.2, p. 5, for the statement, read in the author's PDF on 2026-11-07, for total maps on normed spaces where Wang's are on an open set of a Banach space |
-| `theories/Differential/Gateaux.v` | original over `Differential/FDeriv`, `Analysis/Rolle`; Liberzon, *Calculus of Variations and Optimal Control Theory*, preliminary copy, 1.3.2, p. 16, (1.33)–(1.37), for the statements, read in the author's PDF (dated August 9, 2011) on 2026-11-07 |
-| `theories/Differential/FundamentalLemma.v` | original over `Analysis/IntegralPositive`, `IntegrationRules`, `Primitive`, `Reals/Clamp.clamp` (its `continuity_pt_clamped` moved to `Analysis/SubstitutionOn` on 2026-11-12); Liberzon, *Calculus of Variations and Optimal Control Theory*, preliminary copy, Lemma 2.1, p. 30, and Lemma 2.2, p. 33, for the statements, read in the author's PDF (dated August 9, 2011) on 2026-11-07, with variations differentiable on `R`, a weaker hypothesis; the fundamental lemma through du Bois-Reymond, not Liberzon's bump |
-| `theories/Differential/Lagrangian.v` | original over `Analysis/JointContinuity`, `Derivatives`; the shape of `JointContinuity` and of `derivable_pt_lim_quadratic`; split from `Differential/EulerLagrange` by subject |
-| `theories/Differential/EulerLagrange.v` | original over `Differential/FundamentalLemma`, `Lagrangian`, `Analysis/ParamDerivative`, `Rolle`; Liberzon, preliminary copy, 2.3.1, pp. 28–30, (2.14), and 2.3.3, p. 33, (2.23), for the statements, read in the author's PDF (dated August 9, 2011) on 2026-11-07 |
-| `theories/Differential/C1Interval.v` | original over `Topology/IntervalSup`, `Functional/Normed`, `Analysis/MeanValue`; Liberzon, preliminary copy, 1.3.1, pp. 14–15, for the norm (1.31), p. 15, read in the author's PDF (dated August 9, 2011) on 2026-11-07, for `n = 1`; the carrier is the hint's `C1ab` |
-| `theories/Differential/C1Complete.v` | original over `Differential/C1Interval`, `Analysis/CauchyComplete`, `UniformDerivative`, `UniformConvergence`; Liberzon, preliminary copy, 1.3.1, pp. 14–15, for the space, read in the author's PDF (dated August 9, 2011) on 2026-11-07, for `n = 1`; completeness is not in Liberzon |
-| `theories/Differential/LagrangianUniform.v` | original over `Differential/Lagrangian`, `Topology/CompactInterval`, `MetricCompact.list_rmin`, `Analysis/MeanValue`; the textbook compactness argument |
-| `theories/Differential/ActionDerivative.v` | original over `Differential/LagrangianUniform`, `C1Interval`, `C1Complete`, `FDeriv`, `Gateaux`; Liberzon, preliminary copy, 1.3.1, pp. 14–15, 1.3.2, pp. 16–17, and 2.3.1, (2.14), p. 29, read in the author's PDF (dated August 9, 2011) on 2026-11-07; `action_fderiv` is the first part of Exercise 2.3, p. 29, (2.14) in the sense of (1.38), for `n = 1` |
-| `theories/Differential/OperatorInverse.v` | original over `Functional/Neumann`, `BoundedLinear`; Wang (2012), Exercise 3, p. 2, read in the author's PDF on 2026-11-13: its second part, the invertible elements open, for the bounded operators `E → F` with a bounded inverse (`E` complete) in place of the units of a Banach algebra; the perturbation bounds are the hint's |
-| `theories/Differential/InverseDeriv.v` | original over `Differential/OperatorInverse`, `Functional/BoundedLinearSpace`, `BoundedLinearComplete`; Wang (2012), 2.1.3, p. 5, read in the author's PDF on 2026-11-13, for bounded operators `E → F` with a bounded inverse, without completeness, in place of Wang's Banach algebra; the bounds are the hint's |
-| `theories/Differential/MeanValueCurve.v` | original over `Differential/FDeriv`, `FDerivChain`, `Reals/Completeness`; Wang (2012), 2.2.3, p. 7, read in the author's PDF on 2026-11-07, a weaker form: a bound `M` on every derivative where Wang has `‖f' (c)‖` at some `c`; the continuous induction is the hint's route, decided by `Rle_lt_dec` |
-| `theories/Differential/MeanValueIneq.v` | original over `Differential/MeanValueCurve`, `FDerivChain`; Wang (2012), 2.2.3, p. 7, read in the author's PDF on 2026-11-07, in the weaker form with a bound `M` where Wang has `‖f' (c)‖` at some `c`, and Lebl, *Basic Analysis II*, version 6.3, Proposition 8.4.2, p. 46, read on the text on 2026-11-07 |
-| `theories/Functional/NormBall.v` | original over `Topology/CompactSubspace`, `ClosedLimit`, `Functional/Normed`; the statement is step 4 of the mean value hint in `docs/hints/23-calculus.md` |
-| `theories/Differential/StrictDeriv.v` | original over `Differential/MeanValueIneq`; Mathlib's `HasStrictFDerivAt` for the notion only, no proof read; Wang (2012), 3.2, p. 10, read in the author's PDF on 2026-11-07, for the estimate |
-| `theories/Differential/InverseFunction.v` | original over `Differential/StrictDeriv`, `Functional/NormBall`, `Topology/Contraction`; Wang (2012), 3.2, pp. 10–11, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.1, p. 51, read in the author's PDF and the text on 2026-11-07, for the contraction; the conclusion weaker, a local inverse unique in a closed ball, with no open `V`, `W` and no regularity of the inverse; the hypothesis weaker, strict differentiability at `x₀` |
-| `theories/Differential/InverseFunctionDeriv.v` | original over `Differential/InverseFunction`; Wang (2012), 3.2, p. 11, read in the author's PDF on 2026-11-07, the case `b = f x₀` of `(f⁻¹)' (b) = f' (f⁻¹ (b))⁻¹`, which Wang proves at every `b`, with `f⁻¹` of class `Cᵖ` |
-| `theories/Functional/ProductBanach.v` | original over `Functional/ProductNorm`, `Topology/CompleteMetric`; the statement is step 7 of the mean value hint in `docs/hints/23-calculus.md` |
-| `theories/Differential/ImplicitLift.v` | original over `Differential/StrictDeriv`, `Functional/ProductNorm`; Wang (2012), 3.3, p. 11, the lift of its proof, read in the author's PDF on 2026-11-07, and Lebl, *Basic Analysis II*, version 6.3, the remark after Proposition 8.5.5, p. 55, read in the text on 2026-11-07 |
-| `theories/Differential/ImplicitFunction.v` | original over `Differential/ImplicitLift`, `InverseFunctionDeriv`, `Functional/ProductBanach`; Wang (2012), 3.3, p. 11, read in the author's PDF on 2026-11-07, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, read in the text on 2026-11-07; `g` unique pointwise in a closed ball and differentiable at `a` only, no continuity or `Cᵖ` |
-| `theories/Differential/InverseFunctionRn.v` | original over `Differential/InverseFunctionDeriv`, `FDerivEuclid`, `Topology/Hilbert`; Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.1, p. 51, read in the text on 2026-11-07, for the statement; `g` has a derivative at `f x₀` only, where Lebl's is `C¹` on an open `W` |
-| `theories/Differential/ImplicitFunctionRn.v` | original over `Differential/ImplicitFunction`, `InverseFunctionRn`; Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, read in the text on 2026-11-07, for the statement; `g` has a derivative at `a` only, where Lebl's is `C¹` on an open `W` |
-| `theories/Differential/Gradient.v` | original over `Topology/Riesz`, `Measure/L2Hilbert`, `LinearAlgebra/Dual`, `Differential/FDeriv`; the statement is step 4 of the calculus of variations (b) route in `docs/hints/23-calculus.md` |
-| `theories/Differential/SecondVariation.v` | original over `Differential/Lagrangian`, `FundamentalLemma`, `Analysis/ParamDerivative`, `MeanValue`, `Rolle`; Liberzon, *Calculus of Variations and Optimal Control Theory*, preliminary copy, 2.6, pp. 46–48, read in the author's PDF (dated August 9, 2011) on 2026-11-07, pp. 47–48 rendered: `second_variation_nonneg` is `δ²J ≥ 0` (p. 47) in (2.57)'s form, not (2.61), which integrates the mixed term by parts |
-| `theories/Differential/Plateau.v` | original over `Measure/Tent`, `Analysis/Primitive`, `FTC`, `IntegralAdditive`; Liberzon, preliminary copy, 2.6.1, Figure 2.12, p. 49, draws the test function; the formula is this file's |
-| `theories/Differential/Legendre.v` | original over `Differential/SecondVariation`, `Plateau`, `Analysis/ExtremeValue`; Liberzon, preliminary copy, 2.6.1, pp. 47–49, (2.58)–(2.62), for the statement; the bound on the cross term is this file's |
-| `theories/Differential/MultiplierPlane.v` | original over `Differential/Lagrangian`, `Analysis/IntermediateValue`; the rule is Liberzon, preliminary copy, 1.2.2, pp. 9–11, in two variables; the proof through the intermediate value theorem is this file's |
-| `theories/Differential/LagrangeMultiplier.v` | original over `Differential/MultiplierPlane`, `Gateaux`, `ActionDerivative`, `C1Interval`; Liberzon, preliminary copy, 2.5.1, pp. 42–44, (2.50), read in the author's PDF (dated August 9, 2011) on 2026-11-07: the first variation of `J + λ C` vanishes, where Liberzon's conclusion (p. 43, Exercise 2.9, p. 44) is the Euler–Lagrange equation for `L + λ M`; the hypothesis is some `η₀` with `δC (η₀) ≠ 0`, where his is that `y` is not an extremal of `C`; a minimum only |
-| `theories/Differential/PicardMap.v` | original over `Functional/ContinuousMaps`, `ContinuousNormed`, `Analysis/Primitive`, `ExtremeValue`, `Topology/Hilbert`; Teschl, *Ordinary Differential Equations and Dynamical Systems*, author's preliminary version (preface dated April 2012), section 2.2, (2.11) and (2.13), p. 36, read in the text on 2026-11-07, for the map |
-| `theories/Differential/PicardBounds.v` | original over `Differential/PicardMap`, `Functional/ContinuousMapsComplete`, `Analysis/IntegralLinear`, `ParamContinuity`; Teschl, author's preliminary version, section 2.2, (2.15)–(2.20), pp. 36–37, read in the text on 2026-11-07 (p. 37 rendered), for the estimates, there without the factor `n` |
-| `theories/Differential/PicardLindelof.v` | original over `Differential/PicardBounds`, `Functional/NormBall`, `Topology/Contraction`; Teschl, author's preliminary version, section 2.2, Theorem 2.2, p. 38 (rendered 2026-11-07), existence as section 2.2 proves it, with `T₀ < L⁻¹`, here `n L T₀ < 1` and `T₀ = min {T, δ / (n M + 1), 1 / (n L + 1)}`; `f` continuous on all of `R × Rⁿ` (`U = Rⁿ⁺¹`); forward in time only |
-| `theories/Differential/PicardUnique.v` | original over `Differential/PicardLindelof`, `Analysis/FTC`, `Combinatorics/FiniteDecidable` (`finite_choice`); Teschl, author's preliminary version, section 2.2, Theorem 2.2, p. 38 (rendered 2026-11-07), uniqueness only among solutions that stay in the ball, which the theorem does not assume, for `f` continuous on all of `R × Rⁿ`; and (2.11), p. 36 |
-| `theories/Differential/PicardDependence.v` | original over `Differential/PicardUnique`, `Analysis/Gronwall`; Teschl, author's preliminary version, section 2.4, (2.43), p. 44, the case `f = g` of Theorem 2.8, p. 43 (rendered 2026-11-07), with `n L` for `L` and `V = [a, b] × Rⁿ`, so `f` Lipschitz on all of it |
-| `theories/Differential/VariationalEquation.v` | original over `Differential/PicardDependence`, `Algebra/ModuleHom`; Teschl, author's preliminary version, section 2.4, the first variational equation (2.49)–(2.50), p. 46 (rendered 2026-11-07), linear there without proof; for any bounded continuous linear field `A`, with its solutions from each vector assumed, not the matrix solution of (2.50) |
-| `theories/Differential/VariationalMatrix.v` | original over `Differential/PicardGlobal`, `VariationalEquation`, `Algebra/MatrixRing`; Teschl, author's preliminary version, (2.49) and (2.50), p. 46 [159] |
-| `theories/Differential/DependenceRemainder.v` | original over `Differential/VariationalEquation`, `PicardUnique`, `Analysis/Gronwall`; Teschl, author's preliminary version, section 2.4, proof of Theorem 2.10 for `k = 1`, pp. 46–47 (p. 46 rendered 2026-11-07), with the remainder bound after (2.52) as a hypothesis and `n L`, `n K` for `L`, `‖A‖` |
-| `theories/Differential/DifferentiableDependence.v` | original over `Differential/DependenceRemainder`, `FDerivEuclid`; Teschl, author's preliminary version, section 2.4, pp. 46–47 (p. 46 rendered 2026-11-07, re-read 2026-11-07 for the citation sweep): one step of the proof of Theorem 2.10 for `k = 1`, `y ↦ φ y t` differentiable at one point `x₀` with the initial time fixed, assuming the solutions `φ y`, `Ψ v`, a global Lipschitz bound, `A` bounded and continuous, and `uniformly_linearized` in place of `f ∈ C¹`; not the theorem's joint `C¹` in `(t, s, x)` |
-| `theories/Differential/LinearizeAlong.v` | original over `Differential/MeanValueIneq` (`lipschitz_near`), `DifferentiableDependence`; Teschl, author's preliminary version, section 2.4, (2.52) and the estimate after it, p. 47 (rendered 2026-11-07), through the mean value inequality in place of the integral remainder; `differentiable_dependence_deriv` is the same step of the proof of Theorem 2.10 as `DifferentiableDependence`, with `uniform_deriv_along` assumed |
-| `theories/Differential/DependenceSine.v` | original over `Differential/LinearizeAlong`, `PicardLindelof`, `Analysis/Gradient` (`deriv_lift1`), `TrigBounds`; the example `x' = sin x` at the equilibrium `0`, whose variational equation (2.49) of Teschl, author's preliminary version, section 2.4, p. 46 (rendered 2026-11-07), is `Ψ' = Ψ`; every hypothesis of `differentiable_dependence_deriv` discharged |
-| `theories/Differential/UniformDerivAlong.v` | original over `Differential/LinearizeAlong`, `PicardUnique`, `Topology/CompactInterval` [141] |
-| `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.11, and 2.1.6 (a) for `c = 1` and opposites; (a) for other `c` and quotients not stated |
-| `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6 (b), and (c) for reciprocals only; products and reciprocals, split from `Complex/CLimit` (S25-3) |
-| `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
-| `theories/Complex/CDerivativeRational.v` | original over `Complex/CDerivative`; Beck 2.2.5 (c), and (d) for positive `n` only; reciprocals, quotients, powers, polynomials, split from `Complex/CDerivative` (S25-3) |
-| `theories/Complex/CauchyRiemann.v` | original over `Complex/CDerivative`, `Complex/CPath`, `Analysis/MeanValue`; Beck 2.3.1, under `ExcludedMiddle` for (b) |
-| `theories/Complex/CSeriesAlgebra.v` | original over `Analysis/ComplexCauchy`, `ComplexSeries`; sums, tails, bounds of limits |
-| `theories/Complex/CPowerRemainder.v` | original over `Complex/CDerivative`, `CDerivativeRational`; the bound for Beck 8.1.2's proof here |
-| `theories/Complex/CPowerDerivative.v` | original over `Complex/CPowerRemainder`, `Analysis/ComplexExp`; Beck 8.1.2, with the derived series' sum assumed and its radius only bounded below |
-| `theories/Complex/CIntegral.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`, `IntegralPiecewise`, `IntegralContinuous`; Beck (4.1), 4.1.8 (a) and (d) |
-| `theories/Complex/CPath.v` | original over `Complex/CDerivative`, `CIntegral`; Beck, section 4.1; the chain rule along a path by the continuous slope |
-| `theories/Complex/CPathIntegral.v` | original over `Complex/CPath`; Beck 4.1.1, 4.1.8 (a) and (c) |
-| `theories/Complex/CPathPrimitive.v` | original over `Complex/CPathIntegral`, `Analysis/FTC`; Beck 4.1.8 (d), 4.2.5, 4.2.7 |
-| `theories/Complex/CCircle.v` | original over `Complex/CPathPrimitive`, `Analysis/TrigDerivative`, `TrigIdentities`, `Tan`; Beck 4.1.7, 4.2.8 |
-| `theories/Complex/CSegment.v` | original over `Complex/CPathPrimitive`, `Analysis/Primitive`; Tao, Notes 3 (2016-10-02), the segments of a triangle; the primitive along a line by clamping |
-| `theories/Complex/CSegmentSplit.v` | original over `Complex/CSegment`; reversing and splitting a segment, collinear points, the bound |
-| `theories/Complex/CTriangle.v` | original over `Complex/CSegmentSplit`; Tao, Notes 3, Theorem 8, the split at the midpoints and the chosen part |
-| `theories/Complex/CGoursatNested.v` | original over `Complex/CTriangle`, `Analysis/ComplexCauchy`; Tao, Notes 3, Theorem 8, the nested triangles |
-| `theories/Complex/CGoursatConvex.v` | original over `Complex/CGoursatNested`; Tao, Notes 3, Theorem 8, on a closed convex set, without a contradiction |
-| `theories/Complex/CHalfBall.v` | original over `Complex/CSegment`; the closed convex set that misses the exceptional point |
-| `theories/Complex/CGoursatVertex.v` | original over `Complex/CGoursatConvex`, `CHalfBall`; the exceptional point as a vertex, cut off, and the collinear case |
-| `theories/Complex/CGoursat.v` | original over `Complex/CGoursatVertex`; Tao, Notes 3, Theorem 8, with an exceptional point, by a fan |
-| `theories/Complex/CDiscPrimitive.v` | original over `Complex/CGoursat`, `CPathPrimitive`; Tao, Notes 3, Corollary 13 on a disc, for piecewise C¹ closed paths, without path independence; Beck 4.3.4 on a disc |
-| `theories/Complex/CStarTube.v` | original over `Complex/CGoursatConvex`, `CSegment`; Tao, Notes 3 (2016), Exercise 16, and Theorem 8 on a tube about a segment from the centre [166] |
-| `theories/Complex/CStarPrimitive.v` | original over `Complex/CStarTube`, `CSegmentSplit`, `CPathPrimitive`; Tao, Notes 3 (2016), Corollary 13 on a star-shaped open set; Beck, edition 1.6, Theorem 4.2.9, p. 66 [167] |
-| `theories/Complex/CPathFormula.v` | original over `Complex/CLaurent`, `CIntegralFormula`, `CStarPrimitive`; Tao, Notes 3 (2016), Theorem 41 and Exercise 42 [168] |
-| `theories/Complex/CWindingArc.v` | original over `Complex/CStarPrimitive`, `CCircle`; the winding integral `2πi` of a circle with a notch; Tao, Notes 3, Definition 40 [169] |
-| `theories/Complex/CWinding.v` | original over `Complex/CCircle`, `CGoursatNested`; the integral of `1 / (z - w)` round a circle, by a quadratic bound and midpoints, not from a source |
-| `theories/Complex/CIntegralFormula.v` | original over `Complex/CDiscPrimitive`, `CWinding`; Beck 4.4.1 (the centre) and Tao, Notes 3, Theorem 17 |
-| `theories/Analysis/IntegralUniform.v` | original over `Analysis/IntegralLinear`, `UniformConvergence`; the integral of a uniform limit |
-| `theories/Complex/CCoefficient.v` | original over `Complex/CCircle`; Beck 8.1.13 and Tao, Notes 3, Corollary 29, stated for the coefficient |
-| `theories/Complex/CAnalytic.v` | original over `Complex/CCoefficient`, `CIntegralFormula`; Tao, Notes 3, Corollary 20 on a disc, by a finite sum and its remainder; Beck 8.1.8 with the coefficients on one circle of radius `r`, the sum inside it only |
-| `theories/Complex/CAnalyticDeriv.v` | original over `Complex/CAnalytic`, `CPowerDerivative`; the derivative of a holomorphic function is holomorphic |
-| `theories/Complex/CAnnulus.v` | original over `Complex/CCircle`, `CAnalyticDeriv`; the annulus of Beck 8.3.5; a derivative on it continuous |
-| `theories/Complex/CCircleJoint.v` | original over `Complex/CCircle`, `Analysis/JointContinuity`; the circle jointly in radius and parameter; no source |
-| `theories/Complex/CCircleRadius.v` | original over `Complex/CAnnulus`, `CCircleJoint`, `Analysis/ParamDerivative`; radius independence in place of Beck's homotopy Theorem 4.3.4, by differentiating under the integral |
-| `theories/Complex/CSeriesOutside.v` | original over `Complex/CAnalytic`; the inner half of Beck 8.3.5, by a finite sum and its remainder |
-| `theories/Complex/CLaurent.v` | original over `Complex/CCircleRadius`, `CSeriesOutside`, `CDiscPrimitive`; Beck 8.3.5, through the slope, with no path around the annulus |
-| `theories/Complex/CPrincipalPart.v` | original over `Complex/CLaurent`; Beck 9.2.1's coefficient as a principal part's integral, and the split of a pole by induction on its order |
-| `theories/Complex/CResidue.v` | original over `Complex/CPrincipalPart`; residues as integrals around small circles, following Beck 8.3.9 and 9.2.1, and poles |
-| `theories/Complex/CPoleRemoved.v` | original over `Complex/CResidue`; a principal part subtracted; no source |
-| `theories/Complex/CResidueTheorem.v` | original over `Complex/CPoleRemoved`, `CIsolatedSplit`; Beck 9.2.2 on a circle, for a given finite list of singularities, all inside it, where Beck proves finiteness and allows singularities outside the path; by induction on the list |
-| `theories/Complex/CArgument.v` | original over `Complex/CResidue`; Beck 9.3.2 on a circle, for a given factorization with zeros listed by repetition |
-| `theories/Complex/CRouche.v` | original over `Complex/CArgument`; Beck 9.3.3 on a circle, a primitive of `1 / w` on the disc about `1` in place of `Log` |
-| `theories/Complex/CDiscCompact.v` | original over `Topology/CompactProduct`, `CompactInterval`; a closed disc in `C` through `R * R`; no source |
-| `theories/Complex/CZeroOrder.v` | original over `Complex/CIdentityDisc`; the factorization in Beck 9.3.2's proof, by slopes, with the coefficients integrals of holomorphic functions |
-| `theories/Complex/CZerosFactor.v` | original over `Complex/CDiscCompact`, `CZeroOrder`, `CRouche`; Beck 9.3.2 and 9.3.3 for a count that exists; Beck's Example 9.3.4 |
-| `theories/Complex/CPrincipalSeries.v` | original over `Complex/CPowerDerivative`, `CPrincipalPart`; Beck 9.2.1 for the coefficient; integrals by a primitive past the first term |
-| `theories/Complex/CIsolatedSplit.v` | original over `Complex/CLaurent`, `CPrincipalSeries`, `CResidue`; Beck 9.2.1 and the proof of 9.2.2; `exp (1 / (z - p))` as the example |
-| `theories/Fourier/TrigIntegrals.v` | original over `Analysis/TrigIdentities`, `Tan`, `FTC`; the computations Axler (2020) leaves after 11.1 |
-| `theories/Fourier/CircleMeasure.v` | original over `Measure/WithDensity`, `LebesgueRiemann`, `Fourier/TrigIntegrals`; the measure of Axler (2020) 11.1, on `[−π, π)` |
-| `theories/Fourier/TrigFunctions.v` | original over `Analysis/TrigBounds`, `Measure/Borel`; Axler (2020) 11.1, its enumeration after the `trigonometric_set` of Paulson's Isabelle AFP entry `Fourier`, for the shape |
-| `theories/Fourier/TrigSystem.v` | original over `Fourier/TrigFunctions`, `CircleMeasure`, `LinearAlgebra/Orthonormal`; Axler (2020) 11.1 |
-| `theories/Fourier/RiemannLebesgue.v` | original over `Fourier/TrigSystem`, `Measure/IntegrableTruncation`; Axler (2020) 8.57 and 11.10, truncations in place of his 3.44; Lebl, v6.3, 11.8.9 |
-| `theories/Fourier/FejerKernel.v` | original over `Fourier/TrigIntegrals`; the closed forms of the Dirichlet kernel (Proposition 170, p. 81) and the Fejér kernel (Proposition 173, p. 83) in the MIT 18.102 notes (2021), with a different proof |
-| `theories/Fourier/KernelProperties.v` | original over `Fourier/FejerKernel`; the Fejér kernel's properties (1) and (2) of Proposition 173 in the same notes, p. 83, with a different proof; the Dirichlet kernel's evenness and periodicity and both kernels' continuity are original steps |
-| `theories/Fourier/FejerIntegral.v` | original over `Fourier/FejerKernel`, `CircleMeasure`; properties (3) and (4) of the same proposition |
-| `theories/Fourier/Periodic.v` | original over `Analysis/NatRound`, `UniformContinuity`; the first steps of Theorem 174's proof in the MIT 18.102 notes (2021), p. 85 |
-| `theories/Fourier/KernelProduct.v` | original over `Fourier/TrigFunctions`, `FejerKernel`; toward the means of Proposition 173 in the same notes, p. 83 |
-| `theories/Fourier/PartialSums.v` | original over `Fourier/KernelProduct`, `FejerKernel`, `FejerIntegral`, `RiemannLebesgue`, `CircleReflect`; the means of Proposition 173 in the same notes, p. 83, as convolutions |
-| `theories/Fourier/MeanPolynomial.v` | original over `Fourier/PartialSums` |
-| `theories/Fourier/Fejer.v` | original over `Fourier/PartialSums`, `Periodic`; Theorem 174 of the same notes, p. 85, on any interval |
-| `theories/Fourier/PeriodicExtend.v` | original over `Fourier/Periodic`; the extension of a function with zero ends that the MIT 18.102 notes (2021), p. 85, assert |
-| `theories/Fourier/CircleDense.v` | original over `Measure/ContinuousDense`, `Fourier/PeriodicExtend`, `Fejer`; continuous periodic functions and trigonometric polynomials dense in `L²` of the circle, as used in the same notes, p. 85 and Theorem 177, p. 87 |
-| `theories/Fourier/Parseval.v` | original over `Fourier/CircleDense`, `LinearAlgebra/Orthonormal`; Lebl, *Basic Analysis II*, v6.3, 11.8.13, for real `L²` functions; Axler (2020), 11.30, his for the complex system `zⁿ` on the unit circle; the route of the same notes' Theorem 177, with best approximation in place of their Proposition 176 |
-| `theories/Fourier/CircleWindow.v` | original over `Fourier/CircleMeasure`, `Periodic`, for an integrable `f` |
-| `theories/Fourier/CircleReflect.v` | original over `Fourier/CircleWindow`; the substitution in the proof of Lebl, v6.3, 11.8.10, pp. 202-203, done there for Riemann integrals |
-| `theories/Fourier/DirichletQuotient.v` | original over `Fourier/RiemannLebesgue`, `FejerKernel`, `FejerIntegral`, `Periodic`, `CircleWindow`; the proof of Lebl, *Basic Analysis II*, v6.3, 11.8.10, pp. 202-203 |
-| `theories/Fourier/QuotientBound.v` | original over `Fourier/DirichletQuotient` |
-| `theories/Fourier/SquareWave.v` | original over `Measure/RealSign`, `LebesgueRiemann`, `Fourier/CircleWindow`, `CircleReflect`, `KernelProperties` |
-| `theories/Fourier/Pointwise.v` | original over `Fourier/QuotientBound`, `SquareWave`, `PartialSums`; Lebl, v6.3, 11.8.10 and 11.8.11, p. 202, for a real `f` integrable on the circle, where Lebl's is complex and Riemann integrable; the jump is stated in no text read |
-| `theories/Fourier/Transform.v` | original over `Measure/ComplexIntegral`, `IntegralTranslate`, `IntegralDilate`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), 11.47, 11.49, 11.55, for the statements |
-| `theories/Fourier/TransformUniform.v` | original over `Fourier/Transform`, `Measure/DominatedConvergence`; Axler (2020), 11.49, for the statement of uniform continuity (split from `Fourier/TransformDecay` on 2026-11-14) |
-| `theories/Fourier/RiemannLebesgueLine.v` | original over `Fourier/Transform`, `Measure/TranslateContinuous`; Axler (2020), 11.49, for the statement; the decay proof is not his (split from `Fourier/TransformDecay` on 2026-11-14) |
-| `theories/Fourier/Multiplication.v` | original over `Measure/ComplexFubini`, `Fourier/Transform`; Axler (2020), 11.59, for the statement |
-| `theories/Fourier/TransformDerivative.v` | original over `Fourier/Transform`, `Measure/DerivableIntegral`; Axler (2020), 11.50, for the statement, by real and imaginary parts; the derivative's continuity is `Fourier/TransformUniform`'s `fourier_transform_uniform` |
-| `theories/Fourier/Gaussian.v` | original over `Fourier/Transform`, `Measure/IntegralDilate`, `Probability/NormalTrig`; Axler (2020), 11.51, for the statement; the proof is not his |
-| `theories/Fourier/GaussKernel.v` | original over `Fourier/Gaussian`, `Fourier/Multiplication`; Mathlib's `Analysis.Fourier.Inversion` for the shape |
-| `theories/Fourier/GaussApprox.v` | original over `Fourier/GaussKernel`, `Measure/DominatedConvergence`; Mathlib's `Analysis.Fourier.Inversion` for the shape |
-| `theories/Fourier/Inversion.v` | original over `Fourier/GaussApprox`; Mathlib's `Analysis.Fourier.Inversion` for the statement at a continuity point; Axler (2020), 11.76, states the almost-everywhere form, in `Fourier/InversionAE` |
-| `theories/Fourier/GaussL1.v` | original over `Fourier/GaussApprox`, `Measure/ShearedPlane`, `ShearedPlaneLimit`, following Axler (2020), 11.74, with the Gaussian in place of the Poisson kernel |
-| `theories/Fourier/InversionAE.v` | original over `Fourier/GaussL1`, `Fourier/Inversion` and `Measure/L1Subsequence`, following Axler (2020), 11.76 and 11.80, with the Gaussian in place of the Poisson kernel |
-| `theories/Fourier/TranslatePairing.v` | original over `Measure/LpTranslate`, `Measure/TranslateContinuous`, `Measure/L2Inner`, following the role of Axler (2020), 11.74 at `p = 2` in 11.82 |
-| `theories/Fourier/GaussPlane.v` | original over `Fourier/TranslatePairing`, `Measure/Fubini`, `Measure/ShearedPlane`; the Fubini step of `Fourier/GaussL2` |
-| `theories/Fourier/GaussL2.v` | original over `Fourier/GaussPlane`, `Measure/ShearedPlane`, `Measure/DominatedConvergence`, following the role of Axler (2020), 11.74 at `p = 2` in 11.82, with the Gaussian in place of the Poisson kernel and the pairing in place of the norm of the smoothing |
-| `theories/Fourier/PlancherelDamped.v` | original over `Fourier/GaussKernel`, `Fourier/Multiplication`; the first step of `Fourier/Plancherel` |
-| `theories/Fourier/PlancherelLimit.v` | original over `Fourier/PlancherelDamped`, `Fourier/GaussL2`, `Fourier/Inversion`; the second step of `Fourier/Plancherel` |
-| `theories/Fourier/Plancherel.v` | original over `Fourier/PlancherelLimit`, `Measure/IncreasingLimit`; Axler (2020), 11.82 (p. 375), for the statement; his proof takes the case `f̂ ∈ L¹` by inversion first, and this one needs no case |
-| `theories/Fourier/PlancherelL2.v` | original over `Fourier/Plancherel`, `Measure/L2Complex`, `Measure/L2Truncate`, `Topology/IsometricExtension`; Axler (2020), 11.86 (p. 376), for the isometry and the agreement with `f̂`; his linearity is not stated |
-| `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
-| `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
-| `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
-| `theories/Analysis/Gronwall.v` | original over `Analysis/Primitive`, `MeanValue`, `ImproperExp`; Teschl, *Ordinary Differential Equations and Dynamical Systems*, author's preliminary version, section 2.4, (2.37)–(2.38), p. 43, with `γ = 0` (the constant case of Lemma 2.7, p. 42) and for `β > 0` (rendered 2026-11-20), for `φ` continuous on `R` |
-| `theories/Analysis/PositivityFunctions.v` | original; `positivity` hints for `exp`, `sqrt`, `Rpower`, finite sums, and `linarith` last |
-| `theories/Complex/CIdentityDisc.v` | original over `Complex/CAnalytic`, `CPsIdentity`, `CSegment`; Beck 8.2.2 on a disc, by a finite chain of balls along a segment |
-| `theories/Complex/CMaxModulus.v` | original over `Analysis/IntegralPositive`, `Complex/CIntegralFormula`, `CIdentityDisc`; Beck 4.4.2's first equation, for `f` and not its real and imaginary parts, and 8.2.4 on a disc with the maximum at the centre, without the logarithm |
-| `theories/Complex/CPolyBound.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexSeries`; Beck 5.3.1, down the list of coefficients instead of by a limit |
-| `theories/Complex/CFta.v` | original over `Complex/CPolyBound`, `CDerivativeRational`, `CIntegralFormula`, `CCoefficient`; Beck 5.3.2, through `cauchy_estimate` at `k = 0` |
-| `theories/Complex/CSqrt.v` | original over `Analysis/Sqrt`, `ComplexModulus`; the explicit formula |
-| `theories/Complex/COddRoot.v` | original over `Complex/CPolyBound`, `Analysis/IntermediateValue`, `PolyFun`; a sign change, the point found by a search over `nat` |
-| `theories/Complex/CRoot.v` | original over `Complex/CPolyBound`, `CSqrt`, `COddRoot`; the route written here, not from GWZ's sources, which were not read |
-| `theories/Complex/KneserTop.v` | original over `Complex/CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 2, an exact maximum and an induction on the index's bound in place of their sequences |
-| `theories/Complex/KneserMain.v` | original over `Complex/KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 3, the instance at `a O - eps` of a form with no `eps` |
-| `theories/Complex/CPolySum.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexModulus`; a polynomial as a sum of terms, the triangle inequality on it |
-| `theories/Complex/CPowerSeriesCentre.v` | original over `Analysis/ComplexPowerSeries`, `Radius`, `AbsoluteSeries` and `Complex/CPolySum`; Beck, Marchesi, Pixton and Sabalka, edition 1.6 (August 2025), Definition 7.4.1 and Theorem 7.4.3, p. 111, rendered 2026-11-13: (a) and (c) at any centre, (b) for a closed disc of radius `0 ≤ r < ρ` with the terms bounded at `ρ` and, under `ExcludedMiddle`, below the radius, and the case `R = ∞` as bounded terms at every radius; the M-test (Beck 7.3.7) argued in the proof |
-| `theories/Complex/CExpAdd.v` | original over `Analysis/CauchyProduct`, `ExpBinomial`, `ComplexSeries` and `ComplexExp`; Beck, Marchesi, Pixton and Sabalka, edition 1.6 (August 2025), Definition 3.4.1, p. 47, Proposition 3.4.2 (a) and (b), p. 48, and Proposition 1.3.3 (i), p. 10, rendered 2026-11-13: the definition is a theorem about the power series `Cexp`, (b) is stated as `exp z exp (−z) = 1`, and the addition law is proved from the series (Cauchy product and binomial identity) rather than from the definition; under `ExcludedMiddle` |
-| `theories/Complex/Kneser.v` | original over `Complex/KneserMain`, `CPolySum`, `CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 4, with their `q` |
-| `theories/Complex/KneserSeq.v` | original over `Algebra/PolyTranslate`, `Complex/CLimit`, `KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5, the sequence of translates and the root at its limit |
-| `theories/Complex/KneserFta.v` | original over `Complex/KneserSeq`, `Kneser`, `CDerivativeRational`, `Analysis/ComplexSeries`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5 and Theorem 1, a comparison with a geometric series for the limit, the top nonzero coefficient divided out in place of their Lemma 6, reversal and induction on length |
-| `theories/Complex/CFactor.v` | original over `Algebra/PolyLinearProduct`, `Complex/KneserFta`, `CArgument`; Beck 5.3.2, p. 86, and 1.1.4 [170] |
-| `theories/Complex/CPartialFractions.v` | original over `Complex/CFactor`, `Algebra/PolyRootGroup`, `PartialFractions`, `PartialFractionsEval`, `PartialFractionsUnique`; Beck Exercise 5.4.11, de Oliveira Theorem 1 [171] |
-| `theories/Complex/CImproperDerivative.v` | original over `Analysis/ImproperComplex` and `Complex/CPowerDerivative`; differentiation under an improper integral in a complex parameter by a dominated second-order remainder, lemma 11 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); no source, under `ExcludedMiddle` |
-| `theories/Complex/CGammaPower.v` | original over `Analysis/GammaComplex`, `Complex/CExpAdd` and `Complex/CPowerDerivative`; the complex power `tˢ` as `exp (s ln t)`, its sum rule, modulus and derivative in `s`, the bound `\|eʷ − 1 − w\| ≤ \|w\|² e^\|w\|` for every `w` (through a modulus comparison for complex series), its instance at `w = h ln t`, and `\|ln t\|` against powers of `t`; lemmas 1-8 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); no source, under `ExcludedMiddle` |
-| `theories/Complex/CGammaIntegrand.v` | original over `Analysis/GammaComplex`, `Analysis/ImproperComplex` and `Complex/CGammaPower`; the integrand `tˢ⁻¹ e⁻ᵗ` of `Γ` and `ln t · tˢ⁻¹ e⁻ᵗ` as maps to `C`, the sum rule `euler_C (s + h) = euler_C s · tʰ`, the modulus, the second-order increment's bound, and the halves of `Γ` and of `Γ'` as complex improper integrals; lemmas 12-16 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); the integral is Flajolet and Sedgewick (2009), appendix B.3, p. 744, (10), which does not differentiate it; under `ExcludedMiddle` |
-| `theories/Complex/CGammaDerivative.v` | original over `Complex/CGammaIntegrand`, `Complex/CImproperDerivative` and `Analysis/GammaComplexRecurrence`; `Γ` holomorphic on `Re s > 0` with `Γ' s = ∫₀^∞ ln t · tˢ⁻¹ e⁻ᵗ dt`, by dominating the increment on `(0, 1]` and `[1, ∞)`, and `Γ (s + 1) = s Γ s` for the total map; lemmas 17-20 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); Flajolet and Sedgewick (2009), appendix B.3, p. 744, (10)-(11), which continues `Γ` and does not prove it analytic; under `ExcludedMiddle` |
-| `theories/Functional/Normed.v` | original over `Algebra/Module`, `Topology/CompleteMetric`; Axler (2020), 6.33 (p. 163), 6.36 (p. 164), 6.37 (p. 165), for the statements |
-| `theories/Functional/NormedInstances.v` | original over `Functional/Normed`, `Topology/InnerNorm`, `Hilbert`, `Analysis/ComplexCauchy` |
-| `theories/Functional/BoundedLinear.v` | original over `Functional/NormedInstances`, `Algebra/ModuleHom`, `Topology/MetricLimit`, `LinearFunctional`; Axler (2020), 6.42 (p. 167), 6.48 (p. 169), for the statements, over `R` and `C`; continuous ⇒ bounded under `IsAbsSurjective`, which they satisfy, and 6.43's boundedness, a finite unit-ball supremum, is `IsBoundedLinear` there (`bound_of_scaled`) |
-| `theories/Functional/OperatorNorm.v` | original over `Functional/BoundedLinear`, `Reals/Completeness`, `LinearAlgebra/TraceBounds`; Axler (2020), 6.43 (p. 167), for the statement, his unit-ball supremum under `IsAbsSurjective` (`op_norm_lub`); Mathlib's `opNorm` for the shape (no text adapted) |
-| `theories/Functional/BoundedLinearSpace.v` | original over `Functional/OperatorNorm`, `LinearAlgebra/LinearMap`; Axler (2020), 6.46 (p. 168), for the statement |
-| `theories/Functional/BoundedLinearComplete.v` | original over `Functional/BoundedLinearSpace`, `Topology/CompleteMetric`; Axler (2020), 6.47 (pp. 168-169), for the statement and the route |
-| `theories/Functional/Neumann.v` | original over `Topology/Contraction`, `Functional/BoundedLinear`; Wang, *Banach Calculus* (dated 2012-04-26), Exercise 3, p. 2, read in the author's PDF on 2026-11-13: its first part, `1 + a` invertible for `\|a\| < 1`, in the Banach algebra of bounded operators on `E` only; the fixed-point route is the hint's |
-| `theories/Functional/ProductNorm.v` | original over `Functional/BoundedLinear`, `Algebra/ProductModule`; Mathlib's `Prod.norm_def` at commit `56a0058` for the choice of the max norm (no text adapted) |
-| `theories/Functional/ContinuousNormed.v` | original over `Functional/Normed`, `Topology/MetricLimit`, `RealContinuous`; Lebl, *Basic Analysis II*, version 6.3, Exercise 11.2.3, p. 151 (rendered 2026-11-13; p. 148 until the citation sweep), which takes `C(X, C)` to be a vector space, as the closure lemmas here prove |
-| `theories/Functional/ContinuousMaps.v` | original over `Functional/ContinuousNormed`, `Topology/ContinuousMap`, `RealContinuous`, `Reals/Completeness`; Axler (2020), 6.38 (p. 165), the norm only, and Lebl, *Basic Analysis II*, version 6.3, Exercise 11.2.3, p. 151, rendered 2026-11-13, for the statements (until the citation sweep it also named Corollary 11.2.9, completeness, which is `ContinuousMapsComplete`'s) |
-| `theories/Functional/ContinuousMapsComplete.v` | original over `Functional/ContinuousMaps`, `Topology/CompleteMetric`, `ClosedLimit`, `CompactSubspace`, `CompactInterval`; Lebl, *Basic Analysis II*, version 6.3, Corollaries 11.2.8 and 11.2.9, p. 148 (rendered 2026-11-13), for the statements and the route, 11.2.8 only for the limit of a sup-norm Cauchy sequence on a compact `X`, and Axler (2020), 6.38 (p. 165), for `C([a, b])`, both read in the text on 2026-11-07 |
-| `theories/Analysis/PowerIncrement.v` | original over `Analysis/IncrementBound`, `ChainRule`, `ExpSeries`; Teschl, author's preliminary version, pp. 40–41 [142] |
-| `theories/Differential/PicardGlobal.v` | original over `Differential/PicardBounds`, `Topology/ContractionIter`, `Analysis/PowerIncrement`; Teschl, Corollary 2.6, p. 41 [143] |
-| `theories/Differential/IvpTwoSided.v` | original over `Differential/PicardDependence`, `PicardGlobal`; Teschl, Theorem 2.8, (2.40), p. 43 [144] |
-| `theories/Differential/Flow.v` | original over `Differential/PicardGlobal`, `IvpTwoSided`; Teschl, section 6.2, (6.8)–(6.11), pp. 189–190 [145] |
-| `theories/Differential/LieBracket.v` | original over `Differential/VectorField`, `Atlas`, `Tangent`; Michor (2008), author's PDF, 3.4 and its Theorem, pp. 22–23 [146] |
-| `theories/Differential/CurveNormBound.v` | original over `Analysis/PowerIncrement`, `Topology/InnerNorm`; for Teschl, Theorem 2.2, p. 38 [147] |
-| `theories/Differential/BallRetract.v` | original over `Topology/InnerNorm`, `Reals/MinMax`; for Teschl, Theorem 2.2, p. 38 [148] |
-| `theories/Differential/PicardBox.v` | original over `Differential/PicardGlobal`, `CurveNormBound`, `BallRetract`; Teschl, Theorem 2.2, p. 38 [149] |
-| `theories/Differential/IntervalInduction.v` | original over `Reals/Completeness`, `Analysis/Continuity`; for Teschl, Theorem 2.2, p. 38 [150] |
-| `theories/Differential/PicardLocal.v` | original over `Differential/PicardBox`, `IvpTwoSided`, `IntervalInduction`; Teschl, Theorem 2.2 and the definition before it, pp. 37–38 [151] |
-| `theories/Differential/CurveChain.v` | original over `Differential/Hadamard`, `Analysis/JointContinuityVec`, `LineDerivative`; for Michor (2008), author's PDF, Lemma 3.6, p. 23 [152] |
-| `theories/Differential/LipschitzC1.v` | original over `Differential/C1On`, `MeanValueIneq`, `PicardLocal`; Teschl, author's preliminary version, the remark after Theorem 2.2 and Problem 2.5, p. 38 [153] |
-| `theories/Differential/ChartField.v` | original over `Differential/VectorField`, `TangentChart`, `TangentBasis`, `SmoothInv`; Michor (2008), author's PDF, the proof of Lemma 3.6, p. 23 [154] |
-| `theories/Differential/IntegralCurve.v` | original over `Differential/ChartField`, `CurveChain`; Michor (2008), author's PDF, 3.5, p. 23 [155] |
-| `theories/Differential/IntegralCurveExists.v` | original over `Differential/IntegralCurve`, `LipschitzC1`, `PicardLocal`, `IntervalInduction`, `BumpCover`; Michor (2008), author's PDF, Lemma 3.6 and its proof, p. 23 [156] |
-| `theories/Differential/IntegralCurveGlue.v` | original over `Differential/IntegralCurveExists`, `Analysis/ChainRule`; for Michor (2008), author's PDF, the proofs of Lemma 3.6, p. 23, and of 3.7, p. 24 [157] |
-| `theories/Differential/MaximalFlow.v` | original over `Differential/IntegralCurveGlue`; Michor (2008), author's PDF, 3.7, its Theorem and proof, p. 24 [158] |
-| `theories/Analysis/GronwallGeneral.v` | original over `Analysis/Primitive`, `MeanValue`, `ChainRule`; Teschl, author's preliminary version, Lemma 2.7, p. 42 [160] |
-| `theories/Differential/PicardPerturb.v` | original over `Differential/PicardDependence`, `CurveNormBound`, `Analysis/Gronwall`; Teschl, author's preliminary version, Theorem 2.8, p. 43 [161] |
-| `theories/Differential/DependenceTwoSided.v` | original over `Differential/PicardPerturb`, `IvpTwoSided`; Teschl, author's preliminary version, (2.43), p. 44 [162] |
-| `theories/Differential/FlowLocal.v` | original over `Differential/PicardBox`, `PicardLocal`, `DependenceTwoSided`, `CurveNormBound`; Teschl, author's preliminary version, Theorem 2.9 and (2.44), pp. 44–45 [163] |
-| `theories/Differential/FieldMap.v` | original over `Differential/PicardLocal`, `PicardBox`, `C1On`, `CkOnCompose`, `Analysis/OpenVec`; Teschl, author's preliminary version, Theorem 2.2 and Problem 2.5, pp. 38–39 [164] |
-| `theories/Differential/FieldLipschitz.v` | original over `Differential/FieldMap`, `LipschitzC1`, `MeanValueIneq`, `ClosedBall`, `Topology/CompactProduct`; Teschl, author's preliminary version, Problem 2.5, pp. 38–39 [165] |
-| `theories/Functional/BoundedMultilinear.v` | original over `Tensor/Multilinear`, `Functional/BoundedLinear`, `LinearAlgebra/PermSum`; Wang 1.2, pp. 2–3 [172] |
-| `theories/Functional/BoundedMultilinearSpace.v` | original over `Functional/BoundedMultilinear`; Wang 1.2, p. 3 [172] |
-| `theories/Functional/BoundedMultilinearComplete.v` | original over `Functional/BoundedMultilinearSpace`, `BoundedLinearComplete`; Wang 1.2, p. 3 [172] |
-| `theories/Functional/BoundedMultilinearCurry.v` | original over `Functional/BoundedMultilinearSpace`, `BoundedLinearSpace`, `Tensor/MultilinearExpand`; Wang 1.2, Exercise 4, p. 3 [173] |
-| `theories/Differential/DerivTower.v` | original over `Functional/BoundedMultilinearCurry`, `Differential/FDerivChain`; Wang 2.3, p. 7 [174] |
-| `theories/Differential/Schwarz.v` | original over `Differential/DerivTower`, `MeanValueCurve`, `MeanValueIneq`; Wang 2.3.1, p. 7 [175] |
-| `theories/Differential/DerivTowerSymmetric.v` | original over `Differential/Schwarz`, `Algebra/Transpositions`; Wang 2.3.2, Exercise 10, p. 8 [176] |
-| `theories/Differential/TaylorCurve.v` | original over `Differential/FDerivBilinear`, `MeanValueIneq`, `Analysis/TaylorPoly` |
-| `theories/Differential/TaylorLittleO.v` | original over `Differential/DerivTower`, `MeanValueCurve`, `TaylorCurve`; Wang 2.3.3, p. 8 [177] |
-| `theories/Differential/TaylorIntegral.v` | original over `Differential/DerivTower`, `TaylorLittleO`, `Analysis/FTC`; Wang 2.3.3, p. 8 [178] |
-| `theories/Differential/DerivTowerRn.v` | original over `Differential/DerivTower`, `FDerivEuclid`, `Tensor/HigherDerivative`; Wang 2.4.1, p. 8 [179] |
-| `theories/Differential/FaaDiBrunoReal.v` | original over `Combinatorics/SetPartition`, `Differential/FormSums`; Hardy 4.3 (10), p. 8 [180] |
-| `theories/Functional/BoundedMultilinearPartition.v` | original over `Functional/BoundedMultilinearSpace`, `Combinatorics/SetPartition`; Hardy Proposition 1, p. 4 [181] |
-| `theories/Differential/FDerivMultilinear.v` | original over `Differential/FDerivBilinear`, `Functional/BoundedLinearSpace`, `Tensor/Multilinear` |
-| `theories/Differential/FDerivPartition.v` | original over `Differential/FDerivMultilinear`, `Functional/BoundedMultilinearPartition`; Hardy section 3, p. 5 [182] |
-| `theories/Differential/FaaDiBrunoTerm.v` | original over `Differential/FDerivPartition`, `DerivTower`, `Combinatorics/SetPartition`; Hardy section 3, p. 5 [183] |
-| `theories/Differential/FaaDiBrunoTower.v` | original over `Differential/FaaDiBrunoTerm`, `FaaDiBrunoReal`, `DerivTower`; Hardy Proposition 1 and section 3 [184] |
-| `theories/Differential/DerivTowerOn.v` | original over `Differential/DerivTower`, `FaaDiBrunoTower` |
-| `theories/Differential/ModelChart.v` | original over `Topology/Space`; charts onto open sets of a model space (`IsModelChart`), their transitions and the identity chart; section 24's `Differential/Chart` is the case `R`ⁿ (`ischart_modelchart`, `modelchart_ischart`); Kriegl and Michor 27.1, p. 264 [185] |
-| `theories/Differential/BanachAtlas.v` | original over `Differential/ModelChart`, `DerivTowerOn`, `FaaDiBrunoTower`, `Topology/Metric`; open sets of a normed space (`open_normed`), smooth atlases modelled on it (`IsBanachAtlas`), smooth functions and the change of chart (`banach_read_transition`); Kriegl and Michor 27.1, p. 264 [185] |
-| `theories/Functional/NormEquivRn.v` | original over `Functional/Normed`, `Topology/EuclideanCompact`, `CompactMin`, `Hilbert`; every norm on `R`ⁿ between two multiples of the Euclidean one, any two equivalent, complete, linear maps out of `R`ⁿ bounded; Lebl Proposition 8.2.4 and Exercises 8.2.12–8.2.13, pp. 32–33 [186] |
-| `theories/Functional/NormFinBasis.v` | original over `Functional/NormEquivRn`, `LinearAlgebra/VectorSpace`; a space with a finite basis: coordinates, any two norms equivalent, complete, linear maps out of it bounded; Lebl Exercises 8.2.12–8.2.13, pp. 32–33 [187] |
-| `theories/Functional/HahnBanachStep.v` | original over `Functional/Normed`, `Algebra/Submodule`, `Reals/Completeness`; one Hahn–Banach step, `U` to `U + Rh`; Axler 6.63–6.66, p. 178 [188] |
-| `theories/Functional/McShane.v` | original over `Functional/HahnBanachStep`, `Reals/Completeness`; McShane's extension of a dominated functional, linear over a dense subspace [189] |
-| `theories/Functional/HahnBanachSeparable.v` | original over `Functional/McShane`, `HahnBanachStep`, `Topology/Dense`; Hahn–Banach for a separable space, no choice; Axler 6.69, 6D.17 [189] |
-| `theories/Functional/HahnBanachFinite.v` | original over `Functional/HahnBanachStep`, `Hierarchy/LatticeHom`; extensions to `U + span l`, no finite meet empty; after Axler 6.63, 6.69 [190] |
-| `theories/Functional/HahnBanachPrime.v` | original over `Functional/HahnBanachFinite`, `McShane`, `Hierarchy/LatticeHom`, `Subsets`; Hahn–Banach, real case, from the prime filter principle by the limit along an ultrafilter; Axler 6.69 [191] |
-
-Notes:
-
-1. (`continuity_pt` as the limit at the value, as in Stdlib; the full-neighbourhood form by `R_decidable_paths`; Stdlib `Ranalysis1` names)
-2. (`derivable_pt_lim` as `limit_pt` of the difference quotient at 0; Stdlib `Ranalysis1` names; `derivable_pt_lim_quadratic`, a derivative from an error bound quadratic in the increment)
-3. (`Cauchy_crit`; `R_complete` from the completeness axiom applied to the reals eventually below the sequence, constructively)
-4. (under `ExcludedMiddle`: `lub_approx`; `interval_cover`, local bounds of a class closed under maximum give a global bound, by the supremum argument)
-5. (`(1 - h) (exp h - 1 - h) ≤ h * h` from the stub axioms, then `derivable_pt_lim_quadratic`; Stdlib `Exp_prop` names, proof different: Stdlib differentiates the power series)
-6. (`(1 + t) (t - ln (1 + t)) ≤ t * t` from the stub axioms; Stdlib `Rpower` names, proof different: Stdlib inverts the derivative of `exp`)
-7. (`Heine_cor2` under `ExcludedMiddle` by the supremum of the points with a modulus; Stdlib `Rtopology`, `RiemannInt` names, proof different: Stdlib uses compactness)
-8. (lower and upper sums inductive over a partition with any bounding constant per piece); since 2026-10-19 a lower sum bounds the function below and an upper sum above
-9. (`Riemann_integrable` as the Darboux criterion, `RiemannInt` by `completeness` on the lower sums; Stdlib `RiemannInt` names, proof different: Stdlib uses step functions)
-10. (`continuity_implies_RiemannInt` under `ExcludedMiddle` through `Heine_cor2` and `archimedes`; Stdlib `RiemannInt` name, proof different)
-11. (`lower_sum_shift`; `lower_sum_plus` over two partitions by splitting one at the points of the other; `upper_sum_plus` by negation)
-12. (under `ExcludedMiddle` for `f` continuous everywhere, the oriented `primitive` by `Rle_lt_dec`; Stdlib `primitive`, `RiemannInt_P9`, `P28` statements, proof different)
-13. (`FTC_Riemann` through the increment bounds of `Analysis/IncrementBound`, where they moved from this file by S14-8 (2026-11-11); under `ExcludedMiddle`, as is the example's integrability of `exp`; Stdlib `FTC_Riemann` statement, proof different)
-14. (improper integrals over the line as a joint limit, and from two halves by Chasles); since 2026-10-19 the integrals over `[-n, n]` tend to the improper integral
-15. (under `ExcludedMiddle`: integration by parts by the product rule and `FTC_Riemann`; substitution by the chain rule into the oriented `primitive`)
-16. (`Rfact` from the kernel's `factorial`; the derivative of the Taylor polynomial in its centre telescopes to `D (S n) t (x - t)^n / n!`)
-17. (the comparison test through the Cauchy criterion; the geometric series absolutely; tails of a series from any index, partial sums of non-negative terms at most the sum, moved from `Analysis/ProductBounds` on 2026-10-20)
-18. (under `ExcludedMiddle`: differentiation of a uniform limit by the mean value theorem, without continuity of the derivatives)
-19. (the Cauchy coefficients of the exponential are the binomial theorem divided by `n!`, without binomial coefficients)
-20. (the functional equation by Mertens' theorem; the record `ExpModel` of the four `Analysis/Exp` axioms and `exp_series_model`)
-21. (the logarithm by the intermediate value theorem; the record `LnModel` of the two `Analysis/Ln` axioms and `ln_series_model`)
-22. (improper integrals along affine substitutions by `RiemannInt_substitution_le`, of derivatives vanishing at infinity)
-23. (squared norms in `R`ⁿ: `|u + v|² ≤ 2 |u|² + 2 |v|²`, coordinates below the norm, Cauchy-Schwarz for coordinatewise sums, `|A h|² ≤ K |h|²` with `K` the sum of squared entries, for matrices and through `matrix_of_hom` for linear maps; Mathlib `Matrix.frobenius_norm_mul`, for a product of two matrices, for the shape)
-24. (`HasDerivativeAt`: a linear map with remainder `|r h|² ≤ ε |h|²` near `0`, squared so that no square root is needed; constants, linear maps, sums and scalars; continuity at the point; Spivak, *Calculus on Manifolds*, chapter 2; Mathlib `HasFDerivAt` for the shape)
-25. (directional and partial derivatives through `derivable_pt_lim`; a derivative gives them, so it is unique and is the Jacobian of the partials; linear maps have their entries as partials; Spivak, chapter 2, theorem 2-7; Mathlib `HasFDerivAt.hasLineDerivAt`, `HasFDerivAt.unique` for the shapes)
-26. (the chain rule: `g ∘ f` has the derivative `M ∘ L`, through the remainder `r_g k + M (r_f h)` and the bound `|f (x + h) - f x|² ≤ C |h|²` near `0`; Spivak, *Calculus on Manifolds*, chapter 2, theorem 2-2; Mathlib `HasFDerivAt.comp` for the shape)
-27. (`HasGradientAt`: maps `R`ⁿ `→ R` as maps into `fvec 1` with derivative `v ↦ dot g v`; the gradient is the vector of partials and is unique; constants, `dot a`, `dot y y`, sums and scalars; one-variable derivatives as derivatives on `fvec 1`; the gradient of `φ ∘ f`; Spivak, chapter 2; Mathlib `HasGradientAt` for the shape)
-28. (partials of real-valued maps; `|f (x + h) - f x - Σ c_j h_j| ≤ η Σ |h_j|` when the partials on the box of `h` are within `η` of `c`, by induction on `n` and the mean value theorem along the last coordinate; Spivak, chapter 2, the proof of theorem 2-8)
-29. (partials that exist near `x` and are continuous at `x` give the gradient, and for maps into `R`ᵐ the derivative as the Jacobian of the partials; `(Σ |h_j|)² ≤ n |h|²` by Cauchy-Schwarz; a common radius for finitely many coordinates; Spivak, chapter 2, theorem 2-8)
-30. (points `x + s eᵢ + t eⱼ` of a coordinate plane; partials as one-variable derivatives along its lines; the second difference `Δ`, symmetric in `(i, s)` and `(j, t)`; `|Δ - s t c| ≤ η |s| |t|` when the mixed partial stays within `η` of `c`, by the one-variable increment twice; Spivak, *Calculus on Manifolds*, chapter 2, problem 2-24)
-31. (Schwarz's theorem: second partials that exist near `x`, with rows continuous at `x`, form a symmetric matrix at `x`, from the second difference on a square of side `ρ` with `4 ρ² < m`; Spivak, chapter 2, problem 2-24)
-32. (the derivative of `t ↦ f (x + t h)` is `∇f · h`; derivatives of sums over `Fin n`; the derivative of `t ↦ D (x + t h) · h` is section 11's `quad_form` of the gradients of the partials; Spivak, chapter 2)
-33. (Taylor's theorem to second order: `f (x + h) - f x - D x · h - hᵀ H(x) h / 2` at most `ε |h|²` near `0` when the partials have gradients near `x` with rows continuous at `x`, by the one-variable increment twice along `t ↦ x + t h`; `|hᵀ M h| ≤ e |h|²` when the squared entries of `M` sum to at most `e²`; Apostol, *Mathematical Analysis*, theorem 12.14)
-34. (`IsLocalMin`; the gradient vanishes at a local minimum; the Hessian is positive semidefinite there, section 11's `matrix_psd`; a stationary point with `hᵀ H(x) h ≥ c |h|²` has `f (x + h) ≥ f x + c |h|² / 4` near `x`, so is a strict local minimum; Apostol, chapter 13, theorems 13.1 and 13.10; Mathlib `IsLocalMin.hasFDerivAt_eq_zero` for the first shape)
-35. (`Σ 1/(k + 1)²` converges, by comparison with twice the telescoping series `Σ (1/(k + 1) - 1/(k + 2))`)
-36. (each `n` as `K² + d` with `d ≤ 2K`; splitting and bounds of finite sums; a sum over `m < a` as a sum over a longer range of the terms with `m < a`; the finite Cauchy-Schwarz bound `(Σ_{i < m} aᵢ)² ≤ m Σ aᵢ²`)
-37. (Cesàro means: if `uₙ → l` then the averages `(u₀ + ... + uₙ) / (n + 1)` tend to `l`)
-38. (the indices `kₙ₊₁ = kₙ + ⌊kₙ / (j + 1)⌋ + 1`, growing by a factor between `1 + 1/(j + 1)` and that factor plus one; the tail bound `Σ_{n : m < kₙ} 1/kₙ² ≤ C / (m + 1)²`; a telescoping bound over an up-closed set)
-39. (for non-decreasing non-negative `T` with `T kₙ / kₙ → μ` along every `index j`, `T (m + 1) / (m + 1) → μ`; Durrett, section 2.4, for the argument)
-40. (the non-negative reals under `Rmax` a commutative monoid, so `fsum` in it is a maximum over a finite type with no chosen enumeration; `fmax f` bounds `f`, is non-negative and below every non-negative bound)
-41. (an argmax along `Fin (S m)` by the decidable order; on a merely inhabited finite type an argmax merely exists and the maximum `amax` is one real, bounded, attained, monotone and 1-Lipschitz in the family)
-42. (summation by parts, Abel's inequality, Cauchy sums under non-increasing weights in `[0, 1]`, statements after Knopp, *Theory and Application of Infinite Series*, section 43; for the lemma of Derman and Sacks)
-43. (the real inequality of Hoeffding's lemma, `(1 - p) e^{-p h} + p e^{(1 - p) h} ≤ e^{h²/8}` for `p ∈ [0, 1]`, by the sign of the second derivative `(1/2 - q)²` of `h²/8 + p h - ln (1 - p + p e^h)`; the chord bound of `exp (λ x)` on `[a, b]` and its bound by the values at the ends; Boucheron, Lugosi and Massart, *Concentration Inequalities*, Lemma 2.2, for the statement)
-44. (polynomial functions `R -> R` as the class generated by the constants and the identity under sums and products; closure under negation, scaling, powers, finite sums and composition; continuity; agreement with `Algebra/PolyEval`'s evaluation of formal polynomials, added 2026-10-21 for S9-2)
-45. (an increasing bounded sequence converges; for non-negative `v`, `z`, `c` with `Σ c` bounded, `Σ_{k<t} c k - v t - Σ_{k<t} z k` convergent gives `v` convergent and `Σ z` finite; a non-negative convergent `y` with bounded `Σ a y` for `Σ a` divergent tends to 0; Robbins and Siegmund (1971) for the argument)
-46. (limits and derivatives of sums over a list, over `Fin n` and over a finite type, any instance of `(R, +, 0)`; a squeeze to zero; 2026-10-20; the limit of a sum over a list of converging sequences, 2026-10-20; nothing copied)
-47. (pointwise equal maps and equal gradients transported; the coordinate map's gradient the basis vector, from `grad_dot`; the square's gradient `2 f(x) ∇f(x)` from `grad_compose` with `derivable_pt_lim_mult`; Leibniz's rule by polarisation, `f g = ((f + g)² - f² - g²) / 2`; the gradient of a finite sum by induction with `grad_plus`; 2026-10-20; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
-48. (strictly increasing indices and their composition; peaks; every real sequence has a monotone subsequence, following Lebl, *Basic Analysis I*, version 6.3, Exercise 2.3.10 (a), page 81; 2026-10-21; nothing copied)
-49. (Bolzano–Weierstrass, Lebl, Theorem 2.3.8, page 78, proved through monotone subsequences rather than Lebl's route, the subsequence converging to the limit superior (Theorem 2.3.4, page 75); coordinatewise on `fvec n`, through `Sequences.Un_cv_subseq`, moved there from `ExpModel` the same day; 2026-10-21; nothing copied)
-50. (`sin` and `cos` as power series with signs `(c, s)` defined together, `(c_{k+1}, s_{k+1}) = (- s_k, c_k)`; their derivatives termwise; `sin² + cos² = 1`, parity and the addition formulas from one lemma, `f' = h` and `h' = - f` giving `f² + h²` constant; textbook statements; 2026-10-21; nothing copied)
-51. (limits and derivatives of `1 / g` and `f / g` up to agreement near the point; `sin x ≤ x`, `1 - x² / 2 ≤ cos x`, `x - x³ / 6 ≤ sin x`, `cos x ≤ 1 - x² / 2 + x⁴ / 24` by comparing derivatives, so `cos 2 < 0` and the first zero of `cos` in `(0, 2)`; `π = 2 z` by substituting `x = tan t` in `Pi`'s `∫₀¹ dx / (1 + x²)`; `arctan` from the zero of `sin t - y cos t` on `[- π / 2, π / 2]`, a primitive of `1 / (1 + x²)` by the same substitution; textbook statements; 2026-10-21; nothing copied)
-52. (the integrand `tⁿ e⁻ᵗ`, continuous; `∫₀ᵇ tⁿ⁺¹ e⁻ᵗ = - bⁿ⁺¹ e⁻ᵇ + (n + 1) ∫₀ᵇ tⁿ e⁻ᵗ` by parts; `Γ (n + 2) = (n + 1) Γ (n + 1)` at infinity by `poly_exp_decay`; `∫₀^∞ tⁿ e⁻ᵗ = n!`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, the remark after equations (10) and (11) that `Γ (n + 1) = n!`, with (11) only at `s = n + 1`, read 2026-10-21; nothing copied)
-53. (improper integrals over `(a, b]` as limits of integrals over `[c, b]` as `c → a⁺`, mirroring `Improper` and `ImproperComparison`: uniqueness for `a < b`, sums, multiples, the order of integrands kept (`improper_left_le`, added 2026-10-21 for the Gamma function (c1)), and comparison of non-negative functions by the least upper bound of their integrals; the derivative `s tˢ⁻¹` of `Rpower t s` for `t > 0`, `∫_c^b tˢ⁻¹ = (bˢ - cˢ) / s`, and `∫₀¹ tˢ⁻¹ = 1 / s` for `s > 0`; 2026-10-21; a primitive tending to `L` at the left end gives the improper integral `F b - L`, and `∫₀ᵇ tˢ⁻¹ = bˢ / s`, added 2026-10-23 for the Gamma function (d1); nothing copied)
-54. (integrals of functions agreeing on `[a, b]` equal, and so improper integrals over `[a, ∞)` and `(a, b]`; moving the lower end of an improper integral over `[a, ∞)` by Chasles' relation; a bounded integrable function's integral as its improper integral over `(a, b]`; `Γ s` for real `s > 0` as the improper integrals of `tˢ⁻¹ e⁻ᵗ` over `(0, 1]`, by comparison with `tˢ⁻¹`, and over `[1, ∞)`, its integrals merely below `n!` for `s - 1 ≤ n`; `Γ (n + 1) = n!` from `GammaNat`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (10), for complex `s` there and real `s` here, and the remark after (11), read for the statements; the Gamma function (b1), 2026-10-21)
-55. (`∫_c^b tˢ e⁻ᵗ = cˢ e⁻ᶜ - bˢ e⁻ᵇ + s ∫_c^b tˢ⁻¹ e⁻ᵗ` for `0 < c` by parts; the boundary term vanishing at `0` by `Rpower_small` and at infinity below `bⁿ e⁻ᵇ` by `poly_exp_decay`; `Γ (s + 1) = s Γ s` from `gamma_eq`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (11), for complex `s` there and real `s > 0` here, read for the statement; the Gamma function (b2), 2026-10-21)
-56. (`∫_c^b t^(-1/2) e⁻ᵗ = 2 (G √b - G √c)` for `0 < c`, `G` the Gaussian primitive, by substituting `t = x²` through `Rpower t (/ 2)`; the halves `2 G 1` and `2 (√π / 2 - G 1)` by `Rpower_small` with the continuity of `G` and by `gauss_G_limit`; `Γ (1 / 2) = √π` from `gamma_eq`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (12), read for the statement; the Gamma function (b3), 2026-10-21)
-57. (`e_s t = exp ((s - 1) ln t - t)`, at least `exp (- |s - 1| - 2)` on `[1, 2]`, so `Γ s > 0`; with `C = Γ x ^ λ Γ y ^ (1 - λ)`, `Young.convex_exp` gives `e_z ≤ C (λ e_x / Γ x + (1 - λ) e_y / Γ y)` for `z = λ x + (1 - λ) y`, and comparing the halves (`improper_left_le`, `improper_from_le`) gives `Γ z ≤ C`, so `ln Γ` is convex; the integral Hölder inequality done by hand; statement from E. Artin, *The Gamma Function* (transl. Butler, 1964), chapter 2, p. 13, by Theorem 1.9 of chapter 1, p. 10, checked against the book (S17-3); the Gamma function (c1), 2026-10-21)
-58. (an `H` convex on `(0, ∞)`, `IsConvexOn` since 2026-10-21, with `H (x + 1) = ln x + H x` lies at `N + x`, `0 < x ≤ 1`, between `H N + ln N - (1 - x) ln (N + x)` and `H N + x ln N`, an interval of width at most `1 / N`; the lower bound by the chord on `[N + x, N + x + 1]`, not Artin's at `n - 1`, and his formula (2.7) not proved; two such functions equal at `1` agree on `(0, ∞)`; the Bohr–Mollerup squeeze of E. Artin, *The Gamma Function* (transl. Butler, 1964), Theorem 2.1, p. 14, with J. A. Gubner, "The Gamma Function and Stirling's Formula" (2021), section 2, as a second source; checked against both (S17-3); 2026-10-21)
-59. (`gamma_ext`, `Γ` extended by `1` off `(0, ∞)`; the logarithm of a positive log-convex `f` is convex on `(0, ∞)`, as `IsConvexOn` since 2026-10-21; the Bohr–Mollerup theorem, `f x = Γ x` for positive log-convex `f` with `f 1 = 1` and `f (x + 1) = x f x`; statement from E. Artin, *The Gamma Function* (transl. Butler, 1964), Theorem 2.1, p. 14, with the conclusion on `(0, ∞)` only, credited (preface, p. vi) to Bohr and Mollerup, *Laerebog i matematisk Analyse* III (1922), pp. 149–164; Gubner (2021), section 2, a second source; checked (S17-3); 2026-10-21)
-60. (`2t / (2 + t) ≤ ln (1 + t) ≤ t - t²/2 + t³/3` for `t ≥ 0` by the sign of the derivative from `0`; the Stirling sequence `a n = ln m! - (m + 1/2) ln m + m` at `m = n + 1`, its step `(m + 1/2) ln (1 + 1/m) - 1` between `0` and `(1/m - 1/(m + 1)) / 2`, the gap `(5m + 2)(m - 1) / (12 m³ (m + 1))`; `a` decreasing and at least `1 / 2`, so `m! / (mᵐ e⁻ᵐ √m)` converges to `exp l ≥ exp (1 / 2)`; the usual elementary proof, written fresh; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), p. 4 (PDF page 18, rendered 2026-11-07), read for the statement of Stirling's formula, of which these files prove one step, that the limit exists (its value is `Stirling.v`); the Gamma function (e1), 2026-10-21)
-61. (`Γ (n + 1/2) 4ⁿ n! = (2n)! √π` by the recurrence from `Γ (1/2) = √π`; log-convexity at weight `1/2` squared, `Γ ((x + y)/2)² ≤ Γ x Γ y`, puts `m Γ (m + 1/2)²` between `(m!)² m / (m + 1/2)` and `(m!)²`; the Wallis ratio `W m = m Γ (m + 1/2)² / (m!)²` between `1 - 1/m` and `1`, and `W m s_m⁴ = 2π s_{2m}²` for the Stirling ratio `s`, so `s → √(2π)` and `m! / (mᵐ e⁻ᵐ √(2πm)) → 1`; Wendel's limit at the half-integers, the usual route, written fresh; Flajolet and Sedgewick (2009), p. 4, for the statement; 2026-10-21)
-62. (convex subsets of `R`, `Algebra/Convex`'s `IsConvex R` since 2026-10-20; closed intervals and the half-lines `[0, ∞)`, `(0, ∞)`; zero-sum weights and rescaling; finite convex combinations stay inside; Boyd and Vandenberghe, *Convex Optimization*, section 2.1; moved from `Optimization/` on 2026-10-21, fixing S14-3)
-63. (`IsConvexOn`, `Algebra/Convex`'s `IsConvexFun R` since 2026-11-04; smaller subsets, sums, non-negative multiples; affine maps, the square and the absolute value convex; Boyd and Vandenberghe, sections 3.1 and 3.2; moved from `Optimization/` on 2026-10-21)
-64. (`IsSupportedOn`: supporting lines give convexity; a convex function lies above its tangent where derivable, by a one-sided bound on the limit of the difference quotients along the chord; stationary points are minima; supported functions have monotone slopes; on the cuts under `ExcludedMiddle`; Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3; moved from `Optimization/` on 2026-10-21)
-65. (`C` a record of two reals, `Re` and `Im`; a commutative ring and a decidable field with `/ 0 = 0`, each law two `ring_paths` on the parts; decidable paths; `C_of_R` a ring map, `Ci² = -1`; on the cuts the inverse, the field and decidable paths under `ExcludedMiddle`; Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (2025), Definition 1.1.1 and Proposition 1.1.2 (p. 2), for the statements)
-66. (`Cconj` an involutive field automorphism, `z Cconj z` real; `Cmod` as `sqrt (Re z² + Im z²)`, multiplicative, `Rabs` on the reals; the triangle inequality by Beck et al.'s proof, the cross term `Re (z Cconj w)` at most `Cmod z Cmod w`; on the cuts under `ExcludedMiddle`; Beck et al., edition 1.6, Definitions 1.2.2 (p. 5) and 1.3.1 (p. 9), Proposition 1.3.3 (p. 10) but its (i), on `exp (i φ)`, and Proposition 1.3.4 (p. 11))
-67. (`C_cv` and `C_Cauchy_crit` by the modulus, the shapes of `Un_cv` and `Cauchy_crit`; both hold exactly when they hold for the parts; `C_complete` from `R_complete` on the parts, constructively; Beck et al., edition 1.6, Definition 7.1.1 (p. 101), for convergence)
-68. (`Csum` as `sum_range` at `C`, its parts the real partial sums; `C_infinite_sum` as `C_cv` of `Csum`, equivalent to the sums of the parts; absolute convergence by `sum_cv_compare` on each part; `Cmod_npow` by `npow_map`; Beck et al., edition 1.6, Definition 7.2.1 (p. 103) and Theorem 7.2.16 (p. 106), for the statements)
-69. (`C_ps_term a z k = a k zᵏ`; Abel's lemma and bounded terms through the real series `Σ Cmod (a k) xᵏ` of `Radius`, so its radius is the complex radius; Beck et al., edition 1.6, Definition 7.4.1 (p. 111) at the centre `0`, and Theorem 7.4.3 (p. 111) for a radius given as a real least upper bound: its (c), and its (a) under `ExcludedMiddle`, not its (b), uniform convergence, nor its case `R = ∞`; the radius bounds the `r` with `Cmod (a k) rᵏ` bounded, where Beck et al.'s bounds the `x` where `Σ a k xᵏ` converges; `C_ps_cv_bounded` then `C_abel_abs` are the steps of their Proposition 7.4.5 (pp. 111-112) at `0`)
-70. (`Cexp` the power series with coefficients `1 / k!`, convergent everywhere by `exp_bounded`; `Cexp (C_of_R x) = C_of_R (exps x)`; Euler's formula `Cexp_Ci` termwise, the parts of `Ciᵏ` being `TrigSeries`' `cos_sign` and `sin_sign`, on the cuts under `ExcludedMiddle`; `Cexp_Ci_pi` from `Tan`'s `cos_pi`, `sin_pi`; Beck et al., edition 1.6, Definition 3.4.1 (p. 47), whose formula is proved here on the imaginary axis)
-71. (a nondecreasing function on `R` continuous at some point of every open interval, by nested intervals halving the rise and the least upper bound of their left ends, on the cuts under `ExcludedMiddle`; Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 26, for the need, met there by counting atoms; 2026-10-21)
-72. (a derivative bounded by `B` in absolute value moves a function by at most `B |y - x|`; a second derivative bounded by `B` keeps it within `B t² / 2` of its tangent line, by monotone comparison functions on each side; under `ExcludedMiddle`; textbook statements (the mean value inequality and Taylor's theorem at order one, as bounds); 2026-10-21)
-73. (limits of real functions at `+∞` and `-∞`; uniqueness, bounds passing to the limit, and a Cauchy criterion through the completeness of `R` along the naturals; textbook statements; 2026-10-21)
-74. (the integrand `tˣ⁻¹ (1 - t)ʸ⁻¹`, its mirror at `1 - t` and its split by `t + (1 - t) = 1`; `(1 - t)ʸ⁻¹` between `2^(-|y - 1|)` and `2^|y - 1|` on `(0, 1/2]`; `B (x, y)` as the sum of the heads of `b (x, y)` and `b (y, x)` over `(0, 1/2]`, since Quince's improper integrals have a singular left end only, so symmetric by definition and positive; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, eq. (2.12); 2026-10-23)
-75. (`tˣ (1 - t)ʸ` a primitive of `x b (x, y + 1) - y b (x + 1, y)` tending to `0` at `0`, so `x h (x, y + 1) - y h (x + 1, y) = 2^(-x) 2^(-y)` for each head `h`, whose boundary terms cancel in `x B (x, y + 1) = y B (x + 1, y)`; with `B (x, y) = B (x + 1, y) + B (x, y + 1)` this gives `B (x + 1, y) = x / (x + y) · B (x, y)`; `B (1, y) = 1 / y` from a primitive continuous at `0`; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, who integrates by parts once, and p. 19 for `B (1, y) = 1 / y`; 2026-10-23)
-76. (`B (x, y)` log-convex in `x`, each head's integrand the exponential of an affine function of `x`, by the convexity of `exp` as for `Γ`; `x ↦ B (x, y) Γ (x + y) / Γ y` positive, log-convex, `1` at `1` and `f (x + 1) = x f x`, so `Γ` by Bohr–Mollerup, giving `B (x, y) = Γ x Γ y / Γ (x + y)`, and `B (1/2, 1/2) = π`; Artin, *The Gamma Function* (transl. Butler, 1964), eq. (2.13), p. 19, and Theorem 1.9, p. 10, as read for the hint; 2026-10-23)
-77. (`k! ≥ 2 · 3^(k-2)` for `k ≥ 2`; `e^z ≤ 1 + z + (z²/2) / (1 - |z|/3)` for `|z| < 3`, the tail of the series of `exp` from `k = 2` against the geometric series in `|z|/3`; Vershynin, *High-Dimensional Probability*, 1st ed. (2018; the author's PDF of 2024-05-20), the hint to Exercise 2.8.5, p. 38; 2026-10-23)
-78. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 14.7, Definitions 14.7.9, 14.7.13 and 14.7.15, read in the rendered page 632 on 2026-10-30, the last two on pp. 633 and 636 (corrected by the citation sweep, rendered 2026-11-07); CC BY-SA, statements only, no proof text.) `big_o f g` is eventually `|f n| ≤ c |g n|` over section 12's `eventually`, with absolute values on both sides so that it is a preorder with no sign hypothesis; `big_omega`, `big_theta` and `little_o` follow, with closure under multiples, sums, products, maxima and inner composition.
-79. (The same, Definition 14.7.1, p. 630, and Lemmas 14.7.7 and 14.7.8, p. 632, the latter read in the rendered page; Balbach, *The Cook-Levin theorem*, Archive of Formal Proofs, release 2026-02-06, section 2.1.4, BSD, statements only.) `little_o_big_o`, `little_o_not_big_o` (for `g` eventually nonzero), `big_o_nat_iff` (the `nat` form with a `nat` constant, through `archimedes` and `INR_le_inv`) and `little_o_iff_cv` (`o` as `f / g → 0` for `g` never zero). Added on 2026-10-30 with (b): `big_o_little_o_trans`, `little_o_big_o_trans` and `little_o_scal` (Lemma 14.7.2, (14.29), p. 630, read in the rendered page).
-80. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 14.7, Lemma 14.7.2 (14.30) and Lemma 14.7.3, p. 630, and Corollary 14.7.4, p. 631, read in the rendered pages on 2026-10-30; CC BY-SA, statements only, no proof text.) `power_little_o` (no `0 ≤ a` needed), `ln_little_o_power` and `log_little_o_power` (any base; MCS's `a > 1` is not used), `pow_little_o_exp` and `power_little_o_exp` (real exponent, Corollary 14.7.4), through `exp_ge_pow`.
-81. (Balbach, *The Cook-Levin theorem*, Archive of Formal Proofs, release 2026-02-06, section 2.1.4, `big-oh-poly`, `big-oh-poly-offset` and `big-oh-poly-composition`, read in the generated document on 2026-10-30; BSD, statements only.) `poly_bounded`, `poly_bounded_offset` (through `max_below`; without Balbach's `d > 0`, which `poly_bounded_offset_pos` adds, from the citation sweep of 2026-11-07) and `poly_bounded_compose`, with no monotonicity hypothesis. Split from `GrowthScale` on 2026-10-30 for length.
-82. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 22.4.4, Theorem 22.4.2 (the Master Theorem), p. 1015, read in the rendered page on 2026-10-30, whose first paragraph says floors do not change the asymptotic solution; CC BY-SA, statement only.) The recurrence over `nat` with the floor of `Combinatorics/NatDivMod`: `digits` (by fuel, with `digits_fuel_enough`), `digits_div`, `digits_pow_bounds` (`b^(L-1) ≤ n < b^L`), `master_unfold` (`T n = a^L T 0 + Σ_{j<L} a^j g (n / b^j)`), `crit_exp` and `pow_digits_theta` (`a^L = Θ(n^(log_b a))`, constant `exp |ln a|` both ways). The three cases of the theorem are later rows.
-83. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 22.4.4, Theorem 22.4.2 (the Master Theorem), case 3, p. 1015, read in the rendered page on 2026-10-30; CC BY-SA, statement only; the book gives no proof.) Over the recurrence of [82]: `master_nonneg` and `master_ge` (`T ≥ 0`, `g (S n) ≤ T (S n)`), `master_case3_upper` (`T ≤ K g` past a threshold, by strong induction, with the values below it bounded by `fold_range Rmax`), `master_case3_pos` (with `g` eventually positive) and `master_case3` (the book's hypotheses, with `g ≥ 0` and `T 0 ≥ 0` added; `ε` is not required to be positive, since the `Ω` bound serves only to make `g` eventually positive).
-84. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 22.4.4, Theorem 22.4.2 (the Master Theorem), case 1, p. 1015, read in the rendered page on 2026-10-30; CC BY-SA, statement only; the book gives no proof.) Over the recurrence of [82]: `master_lower` (`a^L T 0 ≤ T n`), `master_digits_upper` (`g n ≤ C r^L` with `0 < r < a` gives `T ≤ K a^L`, by strong induction on `T n ≤ K a^L - D r^L`), `master_case1_digits` (`g = O(r^L)`) and `master_case1` (the book's hypotheses, with `g ≥ 0` and `T 0 > 0` added; `r = exp (ln a - ε ln b)`).
-85. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 22.4.4, Theorem 22.4.2 (the Master Theorem), case 2, p. 1015, read in the rendered page on 2026-10-30; CC BY-SA, statement only; the book gives no proof.) Over the recurrence of [82]: `scale_theta` (`n^e (ln n)^k = Θ(a^L L^k)`), `case2_digits_upper`, `pow_succ_step`, `case2_digits_lower`, `master_case2_digits` and `master_case2` (the book's hypotheses for a natural `k`, the book's `k` being real, with `g ≥ 0` and `T 0 ≥ 0` added). The general lemmas it needs went into their own files: `digits_lt_pow`, `digits_lt`, `digits_pow_lt`, `ln_base_pos`, `ln_digits` and `ln_digits_theta` (`ln n = Θ(digits b n)`) into `Complexity/DivideConquer`, and `big_o_pow` into `Complexity/Asymptotic`.
-86. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 22.3, Theorem 22.3.1, p. 1004, and section 22.3.2, p. 1006, read in the rendered pages on 2026-10-30; CC BY-SA, statement only.) restated: over any commutative ring rather than the reals, and with `f (n + d) = Σ_{i<d} c i f (n + i)` for the book's `f(n) = a_1 f(n-1) + ... + a_d f(n-d)` (`c i` is `a_(d-i)`). `linrec_combination` is Theorem 22.3.1; `linrec_unique`, `linrec_sum`, `linrec_charpoly_root_iff`, `linrec_pow_iff` (both directions) and `linrec_sum_roots` are written here. The general lemma `ringhom_sum_range` went into `Algebra/RingHom`. Repeated roots (`n^j r^n`) are not covered.
-87. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Theorem 1, p. 2, read in the rendered page on 2026-10-30; statement only. The notes take "the unique real number `p` for which `Σ aᵢ bᵢ^p = 1`" and do not prove it exists.) restated: indices `0, ..., k-1`, and `bᵢ^p` as `Rpower (b i) p` (`ab_sum_power` relates it to `power`). Existence by `ivt_value_rev` between the explicit `ab_lo` and `ab_hi`; uniqueness by strict decrease, stated as `contr_ab_exponent`. The general lemma `ln_lt_0` went into `Analysis/Ln`.
-88. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Lemma 1, p. 3, and the polynomial-growth definition, p. 2, read in the rendered pages on 2026-10-30; statement and proof plan, the proof written fresh.) restated: the growth condition `poly_growth` for one ratio `b`, Lemma 1 for one ratio with the explicit constants `leighton_c3` and `leighton_c4` (`leighton_lemma1`), and the uniform constants over `i < k` (`leighton_lemma1_uniform`). The integral is the Riemann integral of section 5, and its existence on `[b x, x]` is a hypothesis, as the notes assume it. The notes' `c₃` bound has `c₂` where `c₁` is meant; `leighton_c3` uses `c₁`. `leighton_tight` shows both constants are attained at `g = 1`, `p = -1`.
-89. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Theorem 1, p. 2, the conditions of Equation 1, p. 2, and the proof of Theorem 1, p. 4, read in the rendered pages on 2026-10-30; statement and proof plan, the proof written fresh.) restated: indices `0, ..., k-1`; the base case "`Θ(1)` for `1 ≤ x ≤ x₀`" as `0 < m₀ ≤ T x ≤ M₀`; `x₀ ≥ 1` added (the notes' `x₀ ≥ 1/bᵢ` gives it when `k ≥ 1`); the integrability of `g(u)/u^(p+1)` on each `[1, x]` a hypothesis and `G` any function equal to that integral; `p` any real with `ab_sum k a b p = 1`. The induction over the notes' intervals `I_j` is an induction on `n` for the `x ≤ x₀ + n` (`lower_all`, `upper_all`); `akra_bazzi_bounds` gives `c₅`, `c₆` for every `x ≥ 1`, and `akra_bazzi_theta` the `Θ` along the naturals in `Complexity/Asymptotic`'s notation.
-90. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Section 3: Equation 2 and its conditions 1-4, p. 5, Lemma 2 and Theorem 2, p. 6, and the proof of Theorem 2, pp. 6-7, read in the rendered pages on 2026-10-30; statement and proof plan, the proof written fresh.) restated: the notes' `φ = 1 / log^(ε/2) x` and conditions 4(a)-(d) on `x₀` become any `φ` with `0 ≤ φ ≤ 1/2` on `[x₁, ∞)` (4(c), 4(d)) and two hypotheses in the form the induction uses, `bᵢ^p x^p (1 + φ x) ≤ y^p (1 + φ y)` and `y^p (1 - φ y) ≤ bᵢ^p x^p (1 - φ x)` for the argument `y = bᵢ x + hᵢ(x)`, since the notes' bound `(1 - 1/(bᵢ log^(1+ε) x))^p` on `(y / (bᵢ x))^p` holds for `p ≥ 0` only; the induction starts at `x₁ ≥ 1` with `T` between positive constants on `[x₁, x₀]`, since the stronger hypotheses fail near `x = 1`; the bound on `hᵢ` becomes `β x ≤ y ≤ β' x` with `0 < β ≤ β' < 1`, `x₁ ≤ β x₀` and `(1 - β') x₀ ≥ 1`; condition 3 is a hypothesis for `x > x₀` (until 2026-10-30, when (c4b2) landed, it was `poly_growth β`, which implies it); indices `0, ..., k-1`; integrability on each `[1, x]` a hypothesis. `leighton_lemma2` proves Lemma 2 for one window; `akra_bazzi_perturbed_bounds` gives `c₅`, `c₆` for every `x ≥ x₁`, and `akra_bazzi_perturbed_theta` the `Θ` along the naturals.
-91. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Section 3, condition 2 and conditions 4(a)-(d) with footnote 2, p. 5, read in the rendered page on 2026-10-30; statement only, the proof original, since the notes give none.) restated: `log` as `ln`; the bound `\|hᵢ(x)\| ≤ x / log^(1+ε) x` as `Rabs (h i x) ≤ x * Rpower (ln x) (-(1+ε))` for `x ≥ X₀`; the ratios inside `(β, β')` with `0 < β < β' < 1`; conditions 4(a)-(d) replaced by those of note 90 with `φ = ab_phi ε = ln^(-ε/2)`. `ab_phi_conditions` gives the threshold `X` explicitly, from a constant `c` with `φ ≤ c` once `ln x ≥ c^(-2/ε)` (`ab_phi_le`).
-92. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Section 3: Equation 2 and conditions 1-3, p. 5, and Theorem 2, p. 6, read in the rendered pages on 2026-10-30; statement only, the proof assembled from notes 90 and 91.) restated: `log` as `ln`; condition 1's well-definedness as every argument `bᵢ x + hᵢ(x)` in `[1, x - 1]` for `x > x₀`; condition 2 as `Rabs (h i x) ≤ x * Rpower (ln x) (-(1+ε))` for `x ≥ x₀`; condition 3 for `x > x₀` only; condition 4 dropped, since `ab_phi_conditions` finds the threshold the notes assume; `Θ(1)` on `[1, x₀]` as `0 < m₀ ≤ T x ≤ M₀`; integrability on each `[1, x]` a hypothesis; indices `0, ..., k-1`. `leighton_theorem2` gives `Θ` along the naturals, where the notes' `Θ` is over every real `x ≥ 1` (named by the citation sweep, 2026-11-07).
-93. (Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, p. 6: `hᵢ(x) = ⌈bᵢ x⌉ - bᵢ x`, with `\|hᵢ(x)\| < 1`, extends Theorem 1 to ceilings; read in the rendered page on 2026-10-30. The notes state no theorem over the naturals.) The statement is original: `T : nat → R` with `T n = Σ aᵢ T(r(bᵢ n)) + g n` for `n > n₀`, `r` a rounding within `1` of the identity on `[0, ∞)` (`ceil_nat` or `floor_nat`), condition 1 as every argument in `[1, n - 1]`, condition 3 for real `x > n₀` on `[r(bᵢ x), x]`; the proof extends `T` to the reals (`ab_extend`) and applies `leighton_theorem2` with `ε = 1` and a threshold `N` past which `bᵢ x > 2` and `(1 - bᵢ) x > 2`.
-94. (Danielsson, "Lightweight semiformal time complexity analysis for purely functional data structures", POPL 2008, author's version, section 3, p. 2; Niu, Sterling, Grodin and Harper, "A cost-aware logical framework", arXiv 2107.04663v2, section 1, p. 3; as read and recorded in `docs/hints/18-complexity.md`; statements only.) restated: the cost monad as the writer monad over a monoid, a `Monad` on `hset_precategory` under `Funext` with its `kleisli` category; Danielsson's `Thunk n a` as `IsCostBounded m n`, a bound on the first component of `Cost A = nat × A`; append with one tick per clause, at cost exactly `1 + 2 · length xs`.
-95. (Danielsson (2008), section 9.3, p. 8, the invariant `credit Σ₂ + n ≤ credit Σ₁ + time τ`; Erickson, *Algorithms*, lecture 9 "Amortized Analysis", Fall 2013, sections 9.1 and 9.2.4, p. 4; as read and recorded in `docs/hints/18-complexity.md`; statements only.) restated: the potential method in Danielsson's subtraction-free form over `nat`, per step `cost + Φ(after) ≤ aᵢ + Φ(before)`, giving `cost ≤ Σ aᵢ + Φ(start)`; the binary counter on little-endian `list Bool` with `Φ` the number of ones, `n` increments from `nil` costing at most `2 n`.
-96. (Morin, *Open Data Structures (in Java)*, edition 0.1G, section 11.1.4, the proof of Theorem 11.5, p. 237, rendered 2026-11-07; statements only.) The counting step of that proof, not the theorem. restated: decision trees over a query type `Q` with answers `ans : Q -> X -> Bool`; for a finite input type `X` on which evaluation is injective and every depth is at most `k`, `fcard X ≤ 2^k`, proved by sending each input to its path `Fin k -> Bool`; and some input `x` has `fcard X ≤ 2^(depth x)`. Morin's statement for comparison sorting is the map's row (b).
-97. (Morin, *Open Data Structures (in Java)*, edition 0.1G, section 11.1.4, Theorem 11.5, p. 237, rendered 2026-11-07; statements only.) The theorem's `log(n!) = n log n - O(n)` is not proved, only `Complexity/LogFactorial`'s weaker `Θ`. restated: the input is a permutation `s : Fin n <~> Fin n` (the relative order of `n` distinct keys, as in the source), a query `(i, j)` asks whether the key at `i` is below the key at `j`, and a tree sorts when the leaf reached on `s` is a right inverse of `s`; a sorting tree with every depth at most `k` has `n! ≤ 2^k`, and some `s` has `n! ≤ 2^(depth s)`. Added: `n! ≤ nⁿ ≤ (n!)⁴`, the second through `n = h + m` with `m` the upper half and `(h + 1)^m h! ≤ n!`.
-98. (Morin (0.1G), p. 235, `log(n!) = n log n - O(n)`, left as Exercise 11.11, p. 245, both rendered 2026-11-07; the file first said p. 237, where Theorem 11.5 restates it.) restated weaker: `ln n! = Θ(n ln n)` in the sense of `Complexity/Asymptotic`, from `ln n! ≤ n ln n ≤ 4 ln n!` for `n ≥ 1`; the `O(n)` error term of the exercise is not proved.
-99. (Forster, Kunze and Roth, "The weak call-by-value λ-calculus is reasonable for both time and space", arXiv 1902.07515v1, Definition 1, p. 2, Definitions 3 and 4 and section 2.1's size, p. 6, read in the LaTeX source and the text; definitions only.) restated: closed terms are `TypeTheory/Binding`'s `Tm lam_sig 0` and `s[0 := u]` is `TypeTheory/Substitution`'s `inst`, so Definition 3's capturing substitution is not defined; the step `lstep` keeps Definition 4's three rules; time and space are `time_bs` and `space_bs` over `Combinatorics/GraphPaths`' `gpaths_of_length`. Added: the step is a function, closed normal forms are the abstractions (under Funext, the paper's remark after Definition 4), and time and space are unique.
-100. (Forster, Kunze and Roth, "The weak call-by-value λ-calculus is reasonable for both time and space", arXiv 1902.07515v1, p. 3: computability by L in time `T` and space `S`, and `true := λxy.x`, read in the rendered page on 2026-10-30; Gäher and Kunze, "Mechanising complexity theory: the Cook-Levin theorem in Coq", ITP 2021, p. 5: the Scott encoding of first-order datatypes and Definition 2, read in the text; definitions only.) restated: the encodings of `Bool` and `list Bool` are the standard Scott encodings, which neither paper writes out, stated at every scope (`enc_bool_at`, `enc_list_at`); `IsLComputableIn` keeps the time bound and drops the space bound, takes the program to be an abstraction `λ s`, and measures the input by a given size. Added: the encodings are abstractions and injective, the size of an encoded string is within `[length x, 9 · length x + 4]`, the identity takes one step, bounds may be raised, composition costs the two times and one step more (under Funext), and negation and the empty-string test are computed.
-101. (Gäher and Kunze, "Mechanising complexity theory: the Cook-Levin theorem in Coq", ITP 2021, section 3, pp. 5-6: Definitions 1-6 and Lemma 7, read in the text and in the rendered p. 6 on 2026-10-30; definitions only.) restated: inputs and certificates are bit strings measured by `length`, not encodable types measured by encoding size, and, in Definition 4, not L-terms; polynomially bounded is `PolyBound.poly_bounded` (`O(n^d)`), with the paper's monotone bound recovered as `poly_bounded_le_poly_bound`; `IsPolyTime`, `InP`, `InNP` and `PolyReduces` are propositions (`merely`); NP's verifier decides on Scott-encoded pairs, and item 3's bound is taken on the input `x` (the paper prints `f ‖⌜y⌝‖`). Added: polynomial-time functions compose, P is closed under reductions, and `P ⊆ NP` with the empty certificate.
-102. (Gäher and Kunze, "Mechanising complexity theory: the Cook-Levin theorem in Coq", ITP 2021, section 3, p. 6: Definition 6 and Lemma 7.1-7.2, read in the rendered page on 2026-10-30; definitions only.) restated over bit strings with `ComplexityClasses`' `InNP` and `PolyReduces`; `NPHard` and `NPComplete` are types, not truncated. The verifier for Lemma 7.1 runs the reduction on a pair's first component, by the L-program `lam_map_fst` (`lcomputable_map_fst`, five steps more than the reduction). Added: an NP-complete problem reducing to a problem in NP makes it NP-complete, and an NP-hard problem in P puts NP into P.
-103. (the partial sums of `Σ_{k ≥ 1} k^(-s)` at most `1 + 1/(s - 1)` for real `s > 1`, by telescoping `(k+1)^(-s) ≤ (k^(1-s) - (k+1)^(1-s))/(s - 1)` from `exp x ≥ 1 + x` and `ln (k+1) - ln k ≥ 1/(k+1)`; the standard integral comparison done without integrals; written for row [109] of `Original-Probability.md`; 2026-11-01)
-104. (restated: a discrete Grönwall bound, `φ(t+1)² ≤ z(t) + h(t) φ(t) + φ(t)²` with `h, z ≥ 0` and `Σ h ≤ C` gives `φ(T)² ≤ e^C (φ(0)² + C + Σ_{t<T} z(t))`; the paper's iterated product `∏ (1 + h)` replaced by `e^{Σ h}` inside the induction, sums from `t = 0` and `φ(0)²` in place of the paper's `φ(1)`; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, Lemma 15 (p. 29) and its proof in Appendix C.6 (pp. 42-43), rendered, read 2026-11-01; 2026-11-01)
-105. (restated: Lemma 16, `t^(-ν₁) (log t)^(-ν₂) ⋯ (log∘ᴹ t)^(-ν_{M+1})` summable when the first `ν` not equal to `1` exceeds `1`, with `ν` indexed from `0`, `ln` for `log`, and the sum taken from any `a ≥ exp∘^(M)(1)`, where every level is at least `1`, in place of `t₁ > 0`; the integral test, the change of variables `y = log∘^(m₀-1) t` and the integration by parts of eqs. 77-78 replaced by telescoping `(ln∘ᵏ x)^(-ε)` with `s^(-ε) - y^(-ε) ≥ ε y^(-ε)(ln y - ln s)` and `ln∘ᵏ(x+1) - ln∘ᵏ(x) ≥ 1/∏_{r<k} ln∘ʳ(x+1)`, and the factors past `m₀` bounded by `δ^(-ν̃) G^(ε/2)` from `ln G ≤ G^δ/δ`; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, Lemma 16 (p. 29) and its proof (Appendix C.3, pp. 29-30), rendered, read 2026-11-01; 2026-11-01)
-106. (the increments of the iterated logarithm from above: `ln∘ᵏ(x+1) - ln∘ᵏ(x) ≤ 1/∏_{r<k} ln∘ʳ x`, so within `cₖ/x²` of `1/∏_{r<k} ln∘ʳ x`, `c₀ = 0`, `cₖ₊₁ = 2cₖ + 1`, and at most `1/(x ln x)` for `k ≥ 2`, while the levels `r ≤ M` at `x` are at least `1`; the discrete forms, without derivatives, of the scalar parts of eq. 82 (the terms `ŵ_m log∘ᵐ t` of `q`, with `q̇` of eq. 83) and of the bound `‖τ(t+1) - τ(t)‖ ≤ C_τ/(t log t)` before eq. 69; the paper states both without proof; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, Appendix C.2 (p. 28) and C.3, eqs. 79-83 (p. 31), rendered, read 2026-11-01; 2026-11-01)
-107. (the reciprocals of the segment products `∏_{j<n} ln∘ᵏ⁺ʲ x`: in `(0, 1]` and below the reciprocal of each factor, decreasing from `x` to `x + 1` by at most `n/(∏_{r<k+n-1} ln∘ʳ x · (ln∘ᵏ⁺ⁿ⁻¹ x)²)`, from `1 - A/B ≤ ln B - ln A` and the increments of `Analysis/IteratedLogStep`, with that bound's partial sums at most `n/ln∘ᵏ⁺ⁿ⁻¹ a` by `Analysis/IteratedLogSeries` at `ε = 1`; the scalar parts of `h_m` (eq. 81), of eq. 84 and of eq. 85 with `n = m - k`, which the paper states without proof; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 81 and 84-85 (p. 31) and eqs. 91-92 (p. 33), rendered, read 2026-11-01; 2026-11-01)
-108. (`|l t - l a - (t - a) l' a| ≤ M (t - a)²` for `|t - a| < δ` when `l'` and `l''` are the derivatives of `l` and `l'` within `δ` of `a` and `|l''| ≤ M` there; `segment_increment` twice, first for `s ↦ l' (a + s)` with slope `0`, then for `s ↦ l (a + s)` with slope `l' a` and tolerance `M |t - a|`; no factor `½`, unlike `taylor1_bound`, which is global; for hint 22's maximum likelihood (b2b); 2026-11-02)
-109. (T. Schmidt, *Calculus of Variations*, lecture notes, Universität Hamburg, version of 2020-03-09, section 2.3, p. 30, read in the text on 2026-11-04: "Theorem (sequential weak compactness)", stated for a reflexive Banach space without proof.) restated: for a Hilbert space with a dense sequence given as data (`IsDenseSeq`, `Topology/Dense`'s at `inner_dist ip`), weak convergence tested against `⟨z, -⟩`; the limit functional is represented by `riesz`, so the theorem takes `ExcludedMiddle` and `HasTrChoice 0 nat`. The dense sequence is a hypothesis Schmidt's weak version does not have; his footnote 11, p. 30, says sequential weak compactness needs no separability (read in the author's PDF, rendered, 2026-11-07). The route is `docs/hints/23-calculus.md`, "The direct method", steps 1-3.
-110. (T. Schmidt, *Calculus of Variations*, lecture notes, Universität Hamburg, version of 2020-03-09, section 2.1, pp. 15-16, the abstract existence theorem (II), and Garguichevich, Gariboldi, Marangunic and Pallara, *Direct Methods in the Calculus of Variations*, MAT Serie A 13 (2006), section 1, p. 6, Definitions 1.3 and 1.5 and Theorem 1.6, read in the text on 2026-11-04.) restated: in a Hilbert space with a dense sequence, for the weak topology, for `J` real-valued where Schmidt's `F` takes values in the extended reals and Garguichevich's in `]-∞, +∞]` (checked in the author's PDFs, pp. 15 and 7 rendered, 2026-11-07), with coercive meaning bounded sublevel sets, Schmidt's coercivity by his remark on p. 29; the minimiser is `merely` given, under `ExcludedMiddle` and `HasTrChoice 0 nat`. Theorem 1.6's proof assumes a minimising sequence and remarks that the infimum is then finite; `coercive_bounded_below` proves the lower bound first.
-111. (Garguichevich et al. (2006), section 1, Theorem 1.7 (i), p. 7, read in the text on 2026-11-04: convex and l.s.c. implies w-l.s.c., by Hahn–Banach.) restated: one direction, for `J` real-valued where theirs takes values in `]-∞, +∞]` (p. 7 rendered, 2026-11-07), with continuity for lower semicontinuity, in a Hilbert space; the separation is by the nearest point of the sublevel set, as `docs/hints/23-calculus.md`, "The direct method", step 5, proposes. Convexity of the functional is `Algebra/Convex`'s `IsConvexFun R ⊤ J` since 2026-11-04.
-112. (Lebl, *Basic Analysis II*, version 6.3, Theorem 8.3.7, p. 38, and Proposition 8.4.6, p. 48, read in the text on 2026-11-04: the chain rule for `U ⊂ Rⁿ`, `V ⊂ Rᵐ` open with `f(U) ⊂ V`, and `C¹` on open `U` iff the partials exist and are continuous there.) restated on `Analysis/OpenVec`'s open sets with maps total on `Rⁿ`: meets and preimages of open sets are open, the derivative is local, continuous partials on `U` give the derivative (and for a map into `R` the gradient) at each point of `U`, and the partials of `g ∘ f` are `Σₗ (∂ₗ g ∘ f) ∂ⱼ fₗ` for `f` and `g` with continuous partials on `U` and `V`, where Lebl's 8.3.7 asks only that they be differentiable at `p` and `f(p)` and also gives `g ∘ f` differentiable at `p` (rendered 2026-11-07); the proofs apply `ContinuousPartials` and `VecChainRule` on a ball inside `U`. Section 24's open-subsets row (a), as `docs/hints/24-manifolds.md` splits it.
-113. (Lebl, *Basic Analysis II*, version 6.3, Definition 8.6.1, p. 60, read in the text on 2026-11-04: `f` is `Cᵏ` on open `U` when all partials up to order `k` exist and are continuous on `U`.) restated as `Tensor/IteratedPartialsOpen`'s two predicates under a truncated existential, a map into `Rᵐ` coordinate by coordinate, smooth with one family for every order; the recursion through first partials builds the family `P (w ++ [j]) = Q j w` from the partials' families by finite choice. `Analysis/ContinuityVec` (new) gives the locality of `continuous_at_vec` and continuity of constants and sums; `Hierarchy/ListSnoc` (new) the family on words. Section 24's open-subsets row (b1), as split on 2026-11-04.
-114. (Sjamaar, *Manifolds and Differential Forms*, revised edition (Cornell, 2017), section B.3, Theorem B.2, p. 148, read in the author's PDF on 2026-11-04: for `U ⊆ Rⁿ`, `V ⊆ Rᵐ` open and `φ : U → V`, `ψ : V → Rˡ` of class `Cʳ`, `ψ ∘ φ` is `Cʳ` with `D(ψ ∘ φ)(x) = Dψ(φ(x)) Dφ(x)`; stated there without proof, as a review.) restated for `Differential/CkOn`'s `IsCkOn` and `IsCkMapOn`, with `φ` total on `Rⁿ` and `MapsInto U V φ`, and proved by induction on the order through `∂ⱼ(ψ ∘ φ) = Σₗ (∂ₗ ψ ∘ φ) ∂ⱼ φₗ` (`Analysis/OpenSubsets.rpartial_compose_on`) and products of `Cᵏ` maps (the Leibniz rule, also by induction); the continuity of the partials uses `Analysis/ContinuityVec`'s new coordinate, scaling, finite-sum and composite lemmas, and `OpenSubsets.continuous_of_partials_on` (new). Under `ExcludedMiddle`, which `OpenSubsets.deriv_of_partials_on` takes. Section 24's open-subsets row (b2), as split on 2026-11-04; smooth maps are (b3).
-115. (Sjamaar, *Manifolds and Differential Forms*, revised edition (Cornell, 2017), section B.3, Theorem B.2, p. 148, read in the author's PDF on 2026-11-04, at `r = ∞`.) restated for `Differential/CkOn`'s `IsSmoothOn`, which asks for one family of partials for every order; it agrees with `Cᴷ` for every `K` by gluing the families, unique on `U` by `Tensor/IteratedPartialsOpen.iterated_partials_on_unique`, through a proposition of values (`SmoothValue`) and `ExcludedMiddle` off `U`, in place of countable choice. Closure under sums, products and composition then follows from note 114 at every order. Section 24's open-subsets row (b3), as split on 2026-11-04.
-116. (Lebl, *Basic Analysis II*, version 6.3, section 10.7, Theorem 10.7.2, p. 134, read on the rendered page on 2026-11-04: for `U ⊂ Rⁿ` open, `S ⊂ U` compact and Jordan measurable, `g : U → Rⁿ` one-to-one and continuously differentiable with `J_g` never zero on `S`, and `f` Riemann integrable on `g(S)`, `∫_S f(g(x)) |J_g(x)| dx = ∫_{g(S)} f(u) du`; the proof, pp. 135–136, bounds the image of a small cube.) Restated for Lebesgue measure and a C¹ diffeomorphism between open sets with a C¹ inverse, as in Sjamaar, *Manifolds and Differential Forms*, revised 2017 edition, Theorem B.9, p. 151 (read on the rendered page on 2026-11-07: `U`, `V` open in `Rⁿ`, `p : U → V` bijective, `p` and its inverse continuously differentiable; here `g` and `h` are total on `Rⁿ` and read on `U` and `V`). This file holds the first steps only: the Jacobian identity, measurability of images as `V ⊓ preimage h E`, and Lebl's cube estimate, proved through `partial_increment` with no mean value theorem in normed spaces. Lebl bounds the operator norm `‖g'(x)⁻¹ g'(y) - I‖ < ε` and gets `(1 + 4√n ε)ⁿ` on a rectangle; `cube_image_le` bounds the entries of `B · Dg y - I` by `η` and gets `(1 + η n)ⁿ` on a cube about the point. Section 24's "Integration on `R`ⁿ (b1)", as split on 2026-11-04.
-117. No source of its own: it proves the two definitions agree, Differential/CkOn's (note 113) and Differential/C1Diffeo's (note 116; the class was in Differential/DiffeoCube until defect S24-3 moved it). Fixes the known defect S24-1, found by the review of section 24 on 2026-11-04. The citation sweep (2026-11-13) found the header crediting Sjamaar's Theorem B.9 to Differential/DiffeoCube and calling it a definition: its hypothesis is C1Diffeo's class. The agreement is Lebl's Proposition 8.4.6 (p. 48) with the derivative continuous row by row.
-118. (Lebl, *Basic Analysis II*, version 6.3, proof of Theorem 10.7.2, pp. 135–136, as in note 116: the image of each small rectangle is bounded by `|J_g(x_j)| V(R_j) (1 + 4√n ε)ⁿ`. Here the rectangles are the half-open cells of one grid level at a time, each bounded by `DiffeoCube`'s entrywise form of that estimate (note 116), and uniform continuity on a compact set is replaced by continuity at each point; 2026-11-04.)
-119. (`increment_ge_const` and `increment_le_const`, increments bounded by bounds on the derivative on `[u, c]`, by a continuous induction over `Reals/Completeness`'s least upper bound, the induction of `Differential/MeanValueCurve` on the line, under `ExcludedMiddle`; moved from `Analysis/FTC`, where they were proved by the mean value theorem, by defect S14-8, 2026-11-11)
-120. (the comparison test for an improper integral of a function of either sign: `|f| ≤ g` with `∫ g = L` over `[a, ∞)` or `(a, b]` gives `∫ f`, of modulus at most `L`, by comparing `g - f` with `2g`; a textbook step, written for the Gamma function (b4), 2026-11-12; no source read.)
-121. (`Γ s` for complex `s` with `Re s > 0` as two pairs of real improper integrals, the parts of `tˢ⁻¹ e⁻ᵗ` with `tˢ = tᵃ cos (b ln t) + i tᵃ sin (b ln t)` for real `t > 0`, each part at most `tᵃ⁻¹ e⁻ᵗ` in modulus; `|Re Γ s|, |Im Γ s| ≤ Γ (Re s)`; agreeing with `GammaReal`'s `gamma` at real `s`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (10), rendered 2026-11-12; statement only, the proof original. The book leaves the complex power undefined; here it is defined for real `t > 0` only. The Gamma function (b4).)
-122. (`Γ (s + 1) = s Γ s` for `Re s > 0`: the parts `U`, `V` of `tˢ e⁻ᵗ` have derivatives `a u - b v - U` and `a v + b u - V`, `u`, `v` the parts of `tˢ⁻¹ e⁻ᵗ`, and vanish at `0` and at infinity below `tᵃ e⁻ᵗ`; the fundamental theorem on each half in place of the book's integration by parts; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (11), rendered 2026-11-12; statement only, the proof original. The Gamma function (b4).)
-123. (log-convex as positive with `ln ∘ f` convex; products and pointwise limits positive on a convex set log-convex; `f (x + c)` and `f (c x)` log-convex on the corresponding sets, for any `c`; E. Artin, *The Gamma Function*, transl. M. Butler (1964), p. 7, the definition and Theorem 1.6, and p. 10, Theorem 1.10, rendered 2026-11-12; statements only, the proofs original. Artin works on intervals and asks `c ≠ 0`; weak log-convexity and the limit with convergent logarithms are in `LogConvexWeak` (note 125). The Gamma function (c1b).)
-124. (`x ↦ ∫ φ(t) tˣ⁻¹ dt` log-convex for `φ > 0` over `[a, b]` and `[a, ∞)` with `a > 0`, over `(0, b]`, and over `(0, ∞)` as a head and a tail, wherever the integrals exist and are positive; E. Artin, *The Gamma Function*, transl. M. Butler (1964), Theorem 1.9, p. 10, with the argument of p. 9, rendered 2026-11-12; statement only, the proof GammaConvex's Hölder bound in place of Artin's Riemann sums. Continuity of `φ` replaced by the integrals' existence, `φ` positive at the finite endpoints other than `0` too, so improper only at `0` and at infinity; their positivity a hypothesis; other finite improper ends are in `LogConvexImproper` (note 127). The Gamma function (c1b).)
-125. (midpoint convexity, Artin's weak convexity (1.7); weakly log-convex as positive with `ln ∘ f` midpoint convex; convex functions midpoint convex; products, and pointwise limits positive on a convex set, weakly log-convex; a pointwise limit of log-convex or weakly log-convex functions whose logarithms converge at each point log-convex or weakly log-convex, the limit `exp` of the logarithms' limit and so positive; none under `ExcludedMiddle`; E. Artin, *The Gamma Function*, transl. M. Butler (1964), p. 4, (1.7), p. 5, weak convexity, and p. 7, the definition, Theorem 1.6 and the remark after it, read on the rendered pages; any convex set in place of Artin's interval. The Gamma function (c1c), 2026-11-12.)
-126. (`is_improper_right f a b l`: `f` integrable on `[a, c]` for `a ≤ c < b`, the integrals tending to `l` as `c` increases to `b`; unique when `a < b`, monotone in the integrand, additive and homogeneous; the right-end mirror of `ImproperLeft`, without its comparison. The Gamma function (c1c), 2026-11-12.)
-127. (`x ↦ ∫ φ(t) tˣ⁻¹ dt` log-convex, wherever the integrals exist and are positive, over `(a, b]` improper at a finite left end `a`, over `[a, b)` improper at a finite right end `b`, and over `(a, b)` as a head over `(a, m]` and a tail over `[m, b)`; `φ > 0` on the interval less its improper ends; E. Artin, *The Gamma Function*, transl. M. Butler (1964), Theorem 1.9, p. 10, read on the rendered page, its continuity of `φ` replaced by the integrals' existence and their positivity a hypothesis, as in note 124; `a ≥ 0` not asked, `tˣ⁻¹` read through `Rpower`. The Gamma function (c1c), 2026-11-12.)
-128. (Legendre's duplication formula `2^(2s−1) Γ s Γ (s + 1/2) = √π Γ (2s)` for real `s > 0`; P. Flajolet and R. Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), Note B.9, p. 747, rendered 2026-11-12, stated there without proof or domain; statement only, here for real positive `s`. The proof original, the standard one through Bohr–Mollerup, no source read for it: `2^(x−1) Γ (x/2) Γ ((x+1)/2) / √π` has a convex logarithm, the recurrence and the value `1` at `1`. The Gamma function (c2b), 2026-11-12.)
-129. (Gauss's formula `Γ x = lim nˣ n! / (x (x + 1) ⋯ (x + n))` and `Γ` on the negative non-integers; E. Artin, *The Gamma Function* (transl. M. Butler, Holt, Rinehart and Winston, 1964), the library's scan rendered 2026-11-12: (2.3) and the definition (2.4), p. 12; Theorem 2.1, p. 14, here on the whole domain, the recurrence assumed at every point not `0, -1, -2, ...`; (2.7), p. 15, at every such point. The proofs Artin's, pp. 14–15, the bounds taken about `n + 1` instead of `n`, so the factor is `n / (n + 1)` instead of his `n / (x + n)`. The Gamma function (c3), 2026-11-12.)
-130. (`B (p, q) = ∫₀^∞ y^(p−1) / (1 + y)^(p+q) dy` for real `p, q > 0`; Flajolet and Sedgewick, *Analytic Combinatorics* (Cambridge University Press, 2009), the book site's PDF (page headers dated 2008/10/3), Note B.10, p. 747, rendered 2026-11-12, the second of its three integrals for `B`, stated there for complex `p, q` with positive real parts. The integral is split at `y = 1`: `beta_line_left`, the improper integral at `0`, is `BetaReal`'s first head by `t = y / (1 + y)`; `beta_line_right`, the one to `∞`, is the piece at `0` with `p` and `q` exchanged by `y = 1 / u`, so the second head; `beta_half_line` says any values of the two add up to `beta p q`. The substitutions are made on closed intervals inside `(0, ∞)` by `SubstitutionOn`, which replaces `f` by `f ∘ clamp c d` so that `IntegrationRules`'s rule, for `f` continuous everywhere, applies, and takes both orientations. The Wallis form `2 ∫₀^(π/2) cos^(2p−1) θ sin^(2q−1) θ dθ` is `BetaWallis` [131]; 2026-11-12.)
-131. (`B (p, q) = 2 ∫₀^(π/2) cos^(2p−1) θ sin^(2q−1) θ dθ` for real `p, q > 0`; Flajolet and Sedgewick, *Analytic Combinatorics* (Cambridge University Press, 2009), the book site's PDF (page headers dated 2008/10/3), Note B.10, p. 747, rendered 2026-11-13, the third of its three integrals for `B`, "known as a Wallis integral", stated there for complex `p, q` with positive real parts. The integral, improper at both ends, is split at `π/4` and stated as its two pieces, as `BetaHalfLine` states the one to `∞`: `wallis_left`, the piece at `0`, is half `BetaReal`'s head at `q, p` by `x = sin² θ`; `wallis_right`, the piece at `π/2`, is half the head at `p, q` by `x = cos² θ`, decreasing; `beta_wallis` says any values of the two pieces sum to half of `beta p q`. `sin²` and `cos²` are monotone on `[0, π/2)` by `CosZero`'s `cos_decreasing_02`, `sin² (π/4) = cos² (π/4) = 1/2` by `Tan`'s `tan_pi_quarter`, and the ends are reached through `sin θ ≤ θ` and `cos` being 1-Lipschitz; 2026-11-13.)
-132. (Stirling's formula with its error, `Γ (s + 1) = sˢ e⁻ˢ √(2πs) e^(θ/(12s))` with `0 < θ < 1`; Flajolet and Sedgewick, *Analytic Combinatorics* (Cambridge University Press, 2009), the book site's PDF (page headers dated 2008/10/3), p. 747, rendered 2026-11-13, where it is quoted from their reference [604, p. 253] and said to hold "for all `s ≥ 1`"; `stirling_error` proves it for every real `s > 0`, which contains that case. The proof is the textbook one through `μ s = ln Γ (s + 1) - (s + 1/2) ln s + s`: `stirling_mu_step` gives `μ s - μ (s + 1) = g s = (s + 1/2) ln (1 + 1/s) - 1`; `LnRatioBounds`'s strict bounds `2t < ln (1 + t) - ln (1 - t) < 2t + 2t³ / (3 (1 - t²))` for `0 < t < 1`, each by a gap with positive derivative from `0`, give `0 < g s < 1/(12 s) - 1/(12 (s + 1))` at `t = 1 / (2s + 1)` (`LnRatioBounds`'s `stirling_step_bounds`); `μ` at the integers is `StirlingSequence`'s `stirling_log`, whose limit is `ln √(2π)` by `Stirling`'s `stirling_formula`; `μ (s + n) - μ n → 0` by `GaussFormula`'s `gauss_formula`, which needs `Funext`, and `LnBounds`; so `0 < μ s - ln √(2π) < 1/(12 s)` (`stirling_mu_bounds`) and `θ = 12 s (μ s - ln √(2π))`; 2026-11-13.)
-133. (Power series in several variables, summed by degree; T. Gantumur, MATH 580 Lecture Notes 2: The Cauchy-Kovalevskaya theorem (2011, 17 pp.), rendered 2026-11-16: (23)–(24), p. 6, the paragraph before Exercise 11, pp. 6–7, (25), (28)–(29), p. 7, and Exercise 14, (30), p. 8; J. Lebl, *Tasty Bits of Several Complex Variables*, version 4.4, p. 20 (the geometric series in several variables), rendered 2026-11-16. The sum by total degree, the convergence on the diamond `|x_1| + ... + |x_n| < r`, the product of two series and the majorant `mlin` follow docs/hints/05-analysis.md, Power series (c); neither work proves them.)
-134. (Termwise partial derivatives of power series in several variables; J. Lebl, *Tasty Bits of Several Complex Variables*, version 4.4, the paragraph before Exercise 1.2.1 and the exercise, p. 21, and T. Gantumur, MATH 580 Lecture Notes 2 (2011), Theorem 5, p. 3 (one variable), both rendered 2026-11-16. The diamond in place of compact subsets of a polydisc, one coordinate at a time, and the coefficient bound `M / (r − ρ)` (sharper than the hint's `M r / (r − ρ)²`) follow docs/hints/05-analysis.md, Power series (d), form G1.)
-135. (The coefficients of a power series determined by its sum near the centre; T. Gantumur, MATH 580 Lecture Notes 2 (2011), the sentence before (25), p. 7, and J. Lebl, *Tasty Bits of Several Complex Variables*, version 4.4, Proposition 1.2.2 and the paragraph after it, p. 22, both rendered 2026-11-17 and both over C. The route along lines through the centre, from the one-variable identity theorem, follows docs/hints/05-analysis.md, Power series (d), form G2; the one-variable theorem takes one coefficient at a time as `Complex/CPsIdentity` does, with a geometric bound in place of the continuity of the sum. (25), the coefficients as Taylor coefficients, is not stated.)
-136. (Formal substitution of power series in several variables without constant term, form G3 and route step 4 of docs/hints/05-analysis.md, Power series (d), written there; T. Gantumur, MATH 580 Lecture Notes 2 (2011), pp. 5 and 7, uses substitution without a statement. The order, locality and majorant lemmas are stated at the indices `δ ≤ γ` only, as the hint's lemma 7 asks; the sum of the composite is row (d4).)
-137. (The sum of a composite power series in several variables, form G3, route step 5 and lemmas 6–8 of docs/hints/05-analysis.md, Power series (d), written there; T. Gantumur, MATH 580 Lecture Notes 2 (2011), pp. 5 and 7, uses it without a statement. `mps_subst_sum` takes the inner sums `u_i` as hypotheses and `mps_subst_inner_cv` supplies them; `θ` may be `0`. `mps_subst_var` is stated coefficientwise and takes `Funext` as a hypothesis, since the coefficients are an arbitrary function of the multi-index; so does `mps_subst_bounded`, through `MultiMajorant.mps_coef_bound`; no declaration uses `ExcludedMiddle` (Print Assumptions, 2026-11-17).)
-138. (A power series in several variables recentred at a point of its diamond, form H1, route steps 1–2 and lemmas 1–2 of docs/hints/05-analysis.md, Power series (e), written there; it follows the estimate in the proof of T. Gantumur, MATH 580 Lecture Notes 2 (2011), Lemma 4, statement p. 2 (rendered 2026-11-17), proof p. 3, which is one complex variable on a disc. `mps_recentre_bounded` is stated at any `y ≥ 0` with `Σ_i (|c_i| + y_i) < r`, bounding `|b_β| y^β` by `M / (1 − Σ_i (|c_i| + y_i) / r)`; the hint's `y = (s, …, s)` and `M r / (r − κ − n s)` are that case. The diamond replaces the hint's `|h_1| + … + |h_n| < r − κ` by `Σ_i (|c_i| + |h_i|) < r`, the same condition. No declaration uses `ExcludedMiddle` (Print Assumptions, 2026-11-17). Row (e) of the map was split into (e1)–(e3) along the hint's split.)
-139. (Real analytic functions of several variables, forms H2 and H3 and lemma 3 of docs/hints/05-analysis.md, Power series (e), written there, following J. Lebl, *Tasty Bits of Several Complex Variables*, version 4.4, Definition 3.1.1, p. 104, and T. Gantumur, MATH 580 Lecture Notes 2 (2011), Definition 12, p. 7, both rendered 2026-11-17. Lebl's functions are on an open set with complex values and Gantumur's are of complex variables; here the values are real, the function is total and `real_analytic_on` takes any family of points; the neighbourhood is a diamond and the family is asked to be bounded at its radius (`expansion_at`), which absolute convergence on any larger diamond gives. `expansion_at_recentre` gives the radius `(r − Σ_i |p_i|) / (n + 1)`, smaller than the hint's `r − κ`, through `mps_recentre_bounded` at `y = (s, …, s)`. No declaration uses `ExcludedMiddle`.)
-140. (The identity theorem for real analytic functions of several variables, form H4 and route step 3 of docs/hints/05-analysis.md, Power series (e), written there, following J. Lebl, *Tasty Bits of Several Complex Variables*, version 4.4, Exercise 3.1.1, p. 105 (a domain of `R`ⁿ, `f` zero on a nonempty open subset), and T. Gantumur, MATH 580 Lecture Notes 2 (2011), Theorem 13, p. 7 (complex variables, a connected open set), both rendered 2026-11-17. Convex in place of connected, and a diamond about `b` in place of an open subset, as the hint's H4 asks; `analytic_identity_segment` asks only that the segment from `b` to `x` lie in `U`. The proof runs along the segment by the least upper bound (`Reals/Completeness`), where both sources show that the set where all derivatives vanish is open and closed. `Funext` is a hypothesis (the predicate of the supremum quantifies over reals, and points of `R`ⁿ are functions); no declaration uses `ExcludedMiddle`, since `Rlt_trichotomy` decides the order.)
-141. (Teschl, author's preliminary version, section 2.4, p. 47 (rendered 2026-11-20): "uniform continuity of the partial derivatives", here along a curve over `[a, b]`, from joint continuity in operator norm and a finite subcover of `compact_interval`.) `differentiable_dependence_continuous` is `LinearizeAlong.differentiable_dependence_deriv` with `uniform_deriv_along`, the bound `K` and the continuity of `t ↦ D t (φ x₀ t)` discharged; the solutions `φ y`, `Ψ v` and the continuity of `φ x₀` on all of `R` stay hypotheses.
-142. (Teschl, author's preliminary version, section 2.3, the induction proving (2.29), p. 41 (rendered 2026-11-20): the step `∫₀ᵗ L L₁(s)ᵐ/m! ds = L₁(t)ᵐ⁺¹/(m+1)!` for constant `L`, as an increment bound `|F t − F t₀| ≤ A |t − t₀|ᵐ⁺¹/(m+1)` from `|F'(s)| ≤ A |s − t₀|ᵐ`, on either side of `t₀`, with no integral; and `cᵐ/m! < 1` for some `m`, from the exponential series' terms tending to `0`.)
-143. (Teschl, author's preliminary version, section 2.3, Theorem 2.5's estimate (2.29), p. 40, its proof, p. 41, and Corollary 2.6, p. 41, all rendered 2026-11-20. Constant `L` on `[a, b] × Rⁿ` in place of `L(t)` with `∫ L < ∞`; (2.29) with `n L` for `L`, the factor of the coordinatewise integral; the interval `[a, b]` holds `t₀` anywhere, so the solution runs before and after `t₀`, which Teschl's corollary states forward and Theorem 2.5 says holds analogously for `t < t₀`. Weissinger's Theorem 2.4 (p. 39) is replaced by Problem 2.10 (p. 42), as `Topology/ContractionIter` proves it. Uniqueness is not restated: `PicardDependence.ivp_unique_lipschitz` covers the forward part.)
-144. (Teschl, author's preliminary version, section 2.4, Theorem 2.8, (2.40), p. 43, rendered 2026-11-20: the case `f = g`, `x₀ = y₀`, for `f` Lipschitz on all of `[a, b] × Rⁿ`, with uniqueness on both sides of `t₀` and no exponential bound; the part before `t₀` by reflecting time, as Teschl's remark after Theorem 6.1, p. 190, replaces `f` by `-f`.)
-145. (Teschl, author's preliminary version, section 6.2, (6.8)–(6.11) and Theorem 6.1, p. 189, and the remark after it, p. 190, rendered 2026-11-20. `M = Rⁿ` and `f` Lipschitz on all of it, in place of `f ∈ Cᵏ(M, Rⁿ)`, `k ≥ 1` (p. 188), so `I_x = R` and `W = R × Rⁿ`; the openness of `W` and the smoothness of `Φ` are not proved.)
-146. (Michor, *Topics in Differential Geometry* (2008), author's PDF, 3.4, pp. 22–23, rendered 2026-11-20. The bracket on Quince's vector fields, which are derivations of the smooth functions (`VectorField`, Michor's 3.3); the Theorem's four properties as stated, `−[Y, X]` as `vector_field_neg`, `(Y f) X` as `vector_field_mult`. The chart formula of 3.4 is not proved.)
-147. (Teschl, author's preliminary version, Theorem 2.2, p. 38, rendered 2026-11-20, whose solution stays in `B̄_δ(x₀)` for `T₀ ≤ δ/M`: that needs `‖x(t) − x₀‖ ≤ M |t − t₀|` without the factor `n` of the coordinatewise integral. Proved here from `‖X'‖ ≤ φ'` by Cauchy–Schwarz on `s ↦ ⟨v, X s⟩`, with no integral; the sharp bound `‖∫ g‖ ≤ |∫ ‖g‖|` (the hint's L6) is a corollary.)
-148. (The radial retraction `x₀ + (δ / max(δ, ‖y − x₀‖)) (y − x₀)` onto `B̄_δ(x₀)`, `2`-Lipschitz by cases on `‖y − x₀‖`, `‖z − x₀‖` against `δ`; written for Teschl's Theorem 2.2, p. 38, whose field is given on a box only. Teschl does not use a retraction: his contraction runs in the closed ball of `C([t₀, t₀ + T₀], Rⁿ)`.)
-149. (Teschl, author's preliminary version, Theorem 2.2, second paragraph, p. 38, rendered 2026-11-20: on `[c, d] × B̄_δ(x₀)` with `c ≤ t₀ ≤ d`, `M (d − t₀) ≤ δ` and `M (t₀ − c) ≤ δ`, forward and backward at once; `M` any bound of `|f|` on the box, not its maximum; continuity asked at the points of the box. The two corollaries take `T₀ = min {T, δ/M}` forward and backward, for `M > 0`. Teschl's proof needs `T₀ < 1/L`, removed in his section 2.3; here Corollary 2.6 (`PicardGlobal.picard_global`) is applied to the field read through `clamp` and the retraction.)
-150. (Continuous induction on `[t₀, d]` and its reflection on `[c, t₀]`, by the least upper bound (`Reals/Completeness`) of the points up to which the property holds; written for the uniqueness in Teschl's Theorem 2.2, p. 38, whose proof shows uniqueness only within `B̄_δ(x₀)` and so does not use it. The closing lemma `zero_of_near` is for two continuous solutions that agree at points arbitrarily near `t`.)
-151. (Teschl, author's preliminary version, the definition of locally Lipschitz continuous before (2.18), p. 37, and Theorem 2.2, p. 38, rendered 2026-11-20. `U` is open in the sense that a closed box `[t − r, t + r] × B̄_r(y)` around each of its points lies in it; the Lipschitz condition is asked on the closed boxes inside `U`, which are compact, so Teschl's hypothesis implies it; continuity of a total `f` is asked at the points of `U`. Existence takes `M = ‖f(t₀, x₀)‖ + 1` on a small box and `T₀ = min {ρ, ρ/M}`. Uniqueness is among all solutions on an interval through `(t₀, x₀)` whose graph lies in `U` (one graph suffices), where Teschl's proof has it within `B̄_δ(x₀)`.)
-152. (The chain rule `(g ∘ y)'(t) = Σⱼ ∂ⱼ g(y t) vⱼ` for `g` smooth on an open set and a curve with coordinate derivatives `v` at `t`; written for Michor's Lemma 3.6, p. 23 (rendered 2026-11-20), whose solutions in a chart are carried to the manifold. The proof is by Hadamard's lemma on a ball about `y t` and a product rule for a factor that vanishes at `t`, with no Fréchet derivative.)
-153. (Teschl, author's preliminary version, p. 38, rendered 2026-11-20: "`f ∈ C¹(U, Rⁿ)` implies that `f` is locally Lipschitz continuous in the second argument", with Problem 2.5's bound by the supremum of `‖∂f/∂x‖` on the segment. Here for an autonomous `F : Rⁿ → Rⁿ` with continuous partials on an open set: Lipschitz on a ball about each point, the supremum replaced by `√B`, `B = Σᵢ (2 + 2 ‖D x₀ i‖²)`, from the rows of the Jacobian staying within `1` of their values at `x₀`. The ball as `PicardLocal`'s open region with the field continuous and locally Lipschitz.)
-154. (Michor (2008), author's PDF, the proof of Lemma 3.6, p. 23, rendered 2026-11-20: "In a chart (U, u) on M with x ∈ U the equation c'(t) = X(c(t)) is a system of ordinary differential equations". The system is written as `Fⱼ = (X Yⱼ − (yⱼ − cⱼ) X β) / β` on a ball of the chart, with `Yⱼ` and `β` the cut-off coordinate and bump of `TangentChart`, since Quince has no bump equal to `1` near a point; smooth on the ball, and equal there to the chart coordinates of `X`.)
-155. (Michor (2008), author's PDF, 3.5, p. 23, rendered 2026-11-20: an integral curve is a smooth `c : J → M` with `c'(t) = X(c(t))` for all `t ∈ J`, `c'(t) = T_t c.1`. Here `J = (a, b)` is open, `c'(t)` is the derivation `f ↦ (f ∘ c)'(t)`, so no tangent bundle is used and no smoothness of `c` is asked. Includes Michor's 3.12 at `t = 0` as an Example (the hint's L12).)
-156. (Michor (2008), author's PDF, Lemma 3.6, p. 23, rendered 2026-11-20: for each `x` an open interval `Jₓ ∋ 0` and an integral curve with `cₓ(0) = x`, unique if `Jₓ` is maximal. Existence is stated on `(−ε, ε)` under `merely`; uniqueness for any two integral curves on an open interval that meet at one point, on a Hausdorff `M`, which is what uniqueness of the maximal curve rests on; the maximal curve is the next row. A manifold with an atlas is shown to be a set (`ishset_atlas`), so agreement at a point is a proposition.)
-157. (Michor (2008), author's PDF, the proofs of Lemma 3.6, p. 23, and of 3.7, p. 24, text read 2026-11-20: integral curves are prolonged and glued in the prose; here restriction, time shift, agreement on an overlap and gluing on the union of two intervals are lemmas, the glued curve defined piecewise by excluded middle on the order.)
-158. (Michor (2008), author's PDF, 3.7, p. 24, text read 2026-11-20: `Fl^X(t, x) = cₓ(t)` on `D(X) = ⋃ₓ Jₓ × {x}`, smooth on the open `D(X)`; `Fl(t + s, x) = Fl(t, Fl(s, x))` with the right side's existence giving the left's, and, for `s, t` of one sign, the left's giving the right's. Here `Jₚ` is the predicate `flow_domain` (some integral curve through `p` reaches `t`, so it may be all of `R`) and `mflow` is total, `p` off the domain. Both clauses are proved; the second also for any `s` in `Jₚ` (`mflow_add_back`). Smoothness of `Fl^X` and openness of `D(X)` in `R × M` are row (d); only each `Jₚ` is shown open. The hint's real-valued endpoints `alpha`, `omega` were not used: a complete field such as the zero field has no real endpoint.)
-159. (Teschl, author's preliminary version, section 2.4, (2.49) and (2.50), p. 46, text read 2026-11-20, where a solution of the matrix equation is said to follow by "similar fixed point techniques as before"; here by Corollary 2.6, p. 41 (`picard_global`), for any jointly continuous field `A` of linear maps bounded by `K` on `[a, b]`, with `t₀ = a` and the matrix solved forward. (2.49) and (2.50) hold entrywise; the integral is `RiemannInt` on `[a, t]`, its integrability shown from continuity there. Uniqueness among matrix functions from `I` solving (2.49). Upstream lines: none, original.)
-160. (Teschl, author's preliminary version, section 2.4, Lemma 2.7 (Generalized Gronwall's inequality), (2.34)–(2.36), p. 42, its proof, p. 43, both rendered 2026-11-20, and Problem 2.11, p. 48, for (2.36). On `[a, b]` for Teschl's `[0, T]`; `α`, `β`, `ψ` continuous on `R`, which Teschl does not state but his proof uses, since it differentiates `∫₀ᵗ β ψ`; `β ≥ 0` on `[a, b]` only; `exp (∫ₛᵗ β)` written `e^{B t − B s}` with `B = ∫ₐ β`. The proof multiplies Teschl's by `e^{B t}`, for a fixed `t`, so that it divides by nothing. Upstream lines: none, original.)
-161. (Teschl, author's preliminary version, section 2.4, Theorem 2.8, (2.39)–(2.41), p. 43, rendered 2026-11-20. Forward from `t₀ = a` on `[a, b]`; Teschl's `L` and `M`, suprema over a set `V` holding both graphs, replaced by the two bounds along the graphs the proof uses, `‖f (t, X t) − f (t, Y t)‖ ≤ L ‖X t − Y t‖` and `‖f (t, Y t) − g (t, Y t)‖ ≤ M`; `0 < L`, since (2.40) divides by `L`; no continuity of `f`, `g`. The integral inequality comes from `curve_increment_norm_le`, so the constant is Teschl's `L`, not `n L`. Upstream lines: none, original.)
-162. (Teschl, author's preliminary version, section 2.4, (2.43), p. 44, rendered 2026-11-20. From any initial time `τ ∈ [c, d]`, after it by Theorem 2.8 with `g = f` and before it by reflecting time; `L > 0` a Lipschitz bound along the two graphs only. Upstream lines: none, original.)
-163. (Teschl, author's preliminary version, section 2.4, Theorem 2.9, (2.44), (2.45) and the proof, pp. 44–45, rendered 2026-11-20. `L` and `M` are bounds on a box `[t₀ - δ, t₀ + δ] × B̄_δ(x₀)` inside `U`, not Teschl's supremum and maximum (2.45), and `L` is made positive; `I = [t₀ - ε, t₀ + ε]` with `ε = min {δ, δ/(4M)}` and `B = B̄_{δ/2}(x₀)`, chosen so that `φ` exists on `I × I × B` (Teschl's `I = [t₀ - ε/2, t₀ + ε/2]` gives `φ(t, s, x)` only for `|t - s| ≤ ε/2`); `φ` picks the solution by excluded middle; the middle term of (2.44) through (2.43) from `s'` instead of Gronwall; continuity of `φ` left implicit in (2.44). Upstream lines: none, original.)
-164. (Teschl, author's preliminary version, section 2.2, Theorem 2.2, p. 38, and Problem 2.5, pp. 38–39, rendered 2026-11-20. Teschl's `U ⊆ Rⁿ⁺¹` with time first is an `IsOpenVec` set with time last, the point `(y, t)` being `fin_snoc y t`; continuity, and the partial derivative in `x`, read off the map `field_map f` of `Rⁿ⁺¹`. Upstream lines: none, original.)
-165. (Teschl, author's preliminary version, section 2.2, Problem 2.5, pp. 38–39, rendered 2026-11-20. The constant on a closed box `[c, d] × B̄_ρ(z)` inside `U` is `√M`, `M` a bound over the box on the sum of squares of the partials, which bounds Teschl's supremum of the matrix norm; the box is compact as an image of a product, and finitely many balls give `M`. The local Lipschitz condition is `PicardLocal`'s, a constant for each closed box inside `U`. Upstream lines: none, original.)
-166. (Tao, Math 246A Notes 3 (2016), the web page, read 2026-11-20: Exercise 16 defines star-shaped sets; Corollary 13 runs on a convex open set. Here the open set is star-shaped about `c`, `U : C -> Type`, and Goursat's theorem (Theorem 8, as `goursat_convex`) is applied on a closed tube about the segment from `c` to a point of `U`, which is convex and closed under limits; the tube and its construction are not in Tao. Upstream lines: none, original.)
-167. (Tao, Notes 3 (2016), Corollary 13, read 2026-11-20, for a star-shaped open set in place of a convex one and piecewise C¹ paths in place of rectifiable curves; Beck, Marchesi, Pixton and Sabalka, edition 1.6 (August 2025), Theorem 4.2.9 and its proof, p. 66, rendered 2026-11-20, whose step (4.2) is `primitive_of_segments`. The primitive integrates along the segment from the centre, not Beck's any path; it is `0` off `U`, by excluded middle on `merely (U z)`. Upstream lines: none, original.)
-168. (Tao, Math 246A Notes 3 (2016), the web page, read 2026-11-20: Definition 40, (6), the winding number; Theorem 41, the general Cauchy integral formula, for `U` simply connected; Exercise 42, its higher order form, with the first hint, a partial Taylor expansion. Here `U` is replaced by the hypothesis that every function holomorphic on `U` integrates to `0` along the path, `W` is `∫_γ dz / (z - z₀)` without the factor `1 / 2πi`, and the coefficient `aₖ` of a small circle about `z₀` stands for `f⁽ᵏ⁾(z₀) / k!`; the induction runs through the slope `C_slope f z₀ (f′ z₀)`. Upstream lines: none, original.)
-169. (Tao, Notes 3 (2016), Definition 40 and the remark after it, read 2026-11-20, that the winding number is `1` for a path homotopic to a circle about `z₀` in `C ∖ {z₀}`. Not in Tao: the homotopy is replaced by an arc of the circle and Cauchy's theorem on an open star-shaped set missing the centre (`star_path_independent`), for a path that leaves the circle only inside such a set; the half-plane `Re z > x₀` is such a set. Upstream lines: none, original.)
-170. (Beck, Marchesi, Pixton and Sabalka, edition 1.6 (August 2025), Theorem 5.3.2 (p. 85) and the paragraph after its proof (p. 86), rendered 2026-11-20, and Theorem 1.1.4 (p. 4), page text read 2026-11-20. The roots are `fta`'s, given as values; the leading coefficient is written, which Beck's paragraph leaves out, and the constant polynomials are included. Upstream lines: none, original.)
-171. (Beck, Marchesi, Pixton and Sabalka, edition 1.6 (August 2025), Exercise 5.4.11 (p. 89), and de Oliveira, arXiv 1803.11250v1, Theorem 1 (p. 6), both rendered 2026-11-20. The roots are distinct and `n = 0` is included, where Beck takes `n > 0`. De Oliveira's `f` is a power series and his denominator monic of positive degree; here `f` is a polynomial, the denominator any polynomial with its top coefficient divided out, the hypothesis `q(z) ≠ 0`, and his derivative formula for the constants is not proved. Uniqueness is for the factorization given; that the factorization is unique up to order is not proved. Upstream lines: none, original.)
-172. (C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan University, dated 2012-04-26, 1.2, pp. 2–3, rendered 2026-11-20: a `k`-linear map continuous exactly when `f(x₁, …, x_k) ≤ C |x₁| ⋯ |x_k|` (written there without the norm on the left), its norm defined as for linear maps, `L(E₁, …, E_k; G)` a normed space, Banach when `G` is. Not in Wang: one space `E` for every argument; the norm as the supremum of ratios at a positive product, as `op_norm`; continuity not proved.)
-173. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 1.2, p. 3, rendered 2026-11-20: the natural bijective linear map `L(E₁, L(E₂, …, E_k; G)) → L(E₁, …, E_k; G)`, `f_φ(x₁, …, x_k) = φ(x₁)(x₂, …, x_k)`, and Exercise 4, that it is a norm preserving isomorphism. Not in Wang: the last argument curried, not the first; one space `E` for every argument.)
-174. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3, p. 7, rendered 2026-11-20: the second derivative as the derivative of `x ↦ f' (x)` into `L(E, L(E, F)) = L(E, E; F)`, for `f` in `C¹(U, F)`. Not in Wang: a tower of every order at once, with `f` total and only differentiable; `L(E, L^k)` identified with `L^(k+1)` by the last argument, where Wang uses the first; uniqueness and the towers of constants and bounded linear maps.)
-175. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.1, p. 7, rendered 2026-11-20: for `f` in `C²(U, F)`, `f''(x)(h, k) = f''(x)(k, h)`, through the limit of the second difference over `ts`. Not in Wang: the proof by the mean value inequality, so that `f` need only be differentiable with `f'` differentiable at `x`; the exchange of the last two arguments of `D (k + 2) x` in a tower.)
-176. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.2, Exercise 10, p. 8, rendered 2026-11-20: for `f` in `Cᵖ(U, F)`, `f⁽ᵖ⁾(x)` is in `Sᵖ(E, F)`, the symmetric continuous `p`-linear maps. Not in Wang: the statement for a tower of order `n` and every `k ≤ n`, with no continuity of the derivatives; the proof, by induction on `k` through the decomposition of a permutation of `Fin (k + 1)` as one fixing the last place followed by a transposition with it.)
-177. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.3, p. 8, rendered 2026-11-20: for `Cᵖ⁺¹` maps, `f(x + h) = Σ_{k ≤ p} f⁽ᵏ⁾(x) h⁽ᵏ⁾ / k! + ∫₀¹ (1 - t)ᵖ / p! f⁽ᵖ⁺¹⁾(x + th) h⁽ᵖ⁺¹⁾ dt`. Not in Wang: the remainder as little-o of `‖h‖ⁿ⁺¹` for a tower of order `n + 1`, with no continuity of the derivatives; the proof, by the mean value inequality along `t ↦ x + t h` applied to the difference for fixed first arguments, by induction on the order.)
-178. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.3.3, p. 8, rendered 2026-11-20: for `Cᵖ⁺¹` maps into a Banach space, `f(x + h) = Σ_{k ≤ p} f⁽ᵏ⁾(x) h⁽ᵏ⁾ / k! + ∫₀¹ (1 - t)ᵖ / p! f⁽ᵖ⁺¹⁾(x + th) h⁽ᵖ⁺¹⁾ dt`. Not in Wang: real values only, since section 5's integral is real-valued; a tower of order `p + 1` with the integrand's integrability as a hypothesis, in place of `Cᵖ⁺¹`; the proof by one application of the fundamental theorem of calculus to section 5's Taylor polynomial along `t ↦ x + t h`. Exercise 11's bound is not stated.)
-179. (C.-L. Wang, *Banach Calculus*, dated 2012-04-26, 2.4.1, p. 8, rendered 2026-11-20: if `f'(x)` exists then each partial `Dᵢf(x)` exists and `Dᵢf(x)hᵢ = f'(x)(0, …, 0, hᵢ, 0, …, 0)`. Not in Wang: its use at every order of a derivative tower on `Rⁿ` with the Euclidean norm, to identify `D k y` with section 16's form of the iterated partials, and the symmetry of that form under every permutation without continuous partials.)
-180. (Hardy, "Combinatorics of Partial Derivatives", Electron. J. Combin. 13 (2006) #R1, arXiv math/0601149v1, for section 23's row "Faà di Bruno's formula (d2a)", 2026-11-20: section 4.3, equation (10), p. 8, rendered, `dᵏ/dxᵏ f(y) = Σ_π f⁽|π|⁾(y) Π_{B∈π} (d/dx)^|B| y` over the partitions of `{1, …, k}`; Proposition 1, section 2, p. 4, and its proof, section 3, p. 5, from the PDF text and the LaTeX source; the remark on differentiability, p. 12, from the PDF text. Hardy names no hypothesis; here towers of order `n` on the whole line. The product rule over `Fin j` is `Differential/FormSums.derivable_pt_lim_prod_fin`.)
-181. (Hardy, as in note 180, for section 23's row "Faà di Bruno's formula (d2b1)", 2026-11-20: the composite of a `k`-linear map with one multilinear map per block of a partition of `{1, …, n}` is the shape of the terms of Proposition 1, where Hardy multiplies scalar partial derivatives over the blocks. Not in Hardy: multilinear maps between normed spaces, the multilinearity of the composite, and its bound `‖Q‖ Π_B ‖P_B‖`; the proof is written here.)
-182. (Hardy, as in note 180, for section 23's row "Faà di Bruno's formula (d2b2)", 2026-11-20: the proof of Proposition 1 (section 3, p. 5) differentiates a term in a new variable by the product rule over the blocks' factors; here the factors are bounded multilinear maps and the product is the composite of note 181. Not in Hardy: derivatives in operator norm, and the product rule for a bounded multilinear map of differentiable arguments (`Differential/FDerivMultilinear`); the proofs are written here.)
-183. (Hardy, as in note 180, for section 23's row "Faà di Bruno's formula (d2b3a)", 2026-11-20: in the proof of Proposition 1 (section 3, p. 5, read in the arXiv source) the derivative of the term of `π` in `x_{n+1}` is a first term, `{n+1}` added as a new block, plus one term for each block `B` with `n+1` added to it. Not in Hardy: maps between normed spaces, derivatives in operator norm, and terms as composites of bounded multilinear maps; the proof is written here.)
-184. (Hardy, as in note 180, for section 23's row "Faà di Bruno's formula (d2b3b)", 2026-11-20: Proposition 1 (section 2, equation (main) in the arXiv source) gives `∂ⁿ f(y) / ∂x₁⋯∂xₙ` as the sum over the partitions `π` of `{1, …, n}` of `f^(|π|)(y) Π_{B∈π} ∂^|B| y / Π_{j∈B} ∂x_j`; its proof (section 3) differentiates each term in `x_{n+1}` and observes that the new terms are those of all partitions of `{1, …, n+1}`. Read in the arXiv source. Not in Hardy: maps between normed spaces, the multilinear arguments in place of distinct variables, towers of a finite order as the differentiability hypothesis, and sums in a commutative monoid; the proof is written here.)
-185. (Kriegl and Michor, *The Convenient Setting of Global Analysis*, AMS Mathematical Surveys and Monographs 53 (1997), the authors' PDF, for section 23's row "Infinite-dimensional geometry (h1b)", 2026-11-20: 27.1, p. 264, rendered: a chart `(U, u)` on a set `M` is a bijection `u : U → u(U) ⊆ E_U` onto a `c^∞`-open subset of a convenient vector space; the chart changing `u_αβ := u_α ∘ u_β⁻¹ : u_β(U_αβ) → u_α(U_αβ)`; an atlas is a family of charts covering `M` whose chart changings are defined on `c^∞`-open subsets, and a `C^∞`-atlas one whose chart changings are smooth. Not in Kriegl and Michor: the model a normed space with its metric topology, smoothness by Fréchet derivative towers, and `M` a space whose charts are homeomorphisms, in the form of section 24's `Differential/Chart`.)
-186. (Lebl, *Basic Analysis II*, version 6.3, for section 27's row "Normed spaces (b3a)", 2026-11-20: Proposition 8.2.4, p. 32, read in the text: a linear map out of a finite-dimensional normed space has finite operator norm, proved there for `Rⁿ` with the Euclidean norm, the general case left to Exercise 8.2.12; Exercise 8.2.13 (a) and (b), p. 33, rendered: `m‖c‖ ≤ ‖c₁x₁ + ⋯ + cₙxₙ‖_X ≤ M‖c‖` with `m, M > 0`, and any two norms on `X` bound each other. Here `X = Rⁿ` with its standard basis; completeness under any norm is not stated by Lebl and is proved here from `Topology/Hilbert.iscomplete_dot`; the lower bound is the norm's minimum on the Euclidean unit sphere (`Topology/CompactMin`), where Exercise 8.2.12 (b) asks for it.)
-187. (Lebl, *Basic Analysis II*, version 6.3, for section 27's row "Normed spaces (b3b)", 2026-11-20: Exercise 8.2.12, p. 32, read in the text: for a finite-dimensional normed space `X` with basis `x₁, …, xₙ`, `f(c) = ‖c₁x₁ + ⋯ + cₙxₙ‖_X` is continuous on `Rⁿ`, bounded above and below on the Euclidean unit sphere, and (d) every `A ∈ L(X, Y)` has `‖A‖ < ∞`; Exercise 8.2.13 (a) and (b), p. 33: `m‖c‖ ≤ ‖c₁x₁ + ⋯ + cₙxₙ‖_X ≤ M‖c‖` with `m, M > 0`, and any two norms on `X` bound each other. Here `f` is `basis_norm`, a norm on `Rⁿ` by independence, so (a) and (b) follow from `Functional/NormEquivRn`; the coordinates are unique, so no choice is used. Completeness is not stated by Lebl and is proved here from `iscomplete_norm_rn`.)
-188. (Axler, *Measure, Integration & Real Analysis* (2020), author's PDF, for section 27's row "Hahn–Banach (a1)", 2026-11-20: 6.63 (Extension Lemma) and its proof through 6.64–6.66, p. 178, read on the rendered page: for a real normed space `V`, a subspace `U`, a bounded linear functional `ψ : U → R` and `h ∈ V \ U`, `ψ` extends to a bounded linear functional `φ` on `U + Rh` with `‖φ‖ = ‖ψ‖`; the value `c = φ(h)` lies between `sup_f (−‖ψ‖ ‖f + h‖ − ψ(f))` and `inf_g (‖ψ‖ ‖g + h‖ − ψ(g))`. Here the bound is any `c ≥ 0` for `‖ψ‖`, functionals are total maps linear and bounded on the subspace, `h ∈ U` is allowed, and the value at `h` is the supremum. Upstream lines: none; port kind original.)
-189. (Axler, *Measure, Integration & Real Analysis* (2020), author's PDF dated 12 June 2026, for section 27's row "Hahn–Banach (a2)", 2026-11-20: 6.69 (Hahn–Banach Theorem), p. 179, read in the text: a bounded linear functional on a subspace of a normed space extends to a bounded linear functional on the whole space with the same norm, by Zorn's lemma for `F = R`; exercise 17 of section 6D, p. 183, read on the rendered page: for a separable normed space, explain how 6.69 can be proved without results that depend on the Axiom of Choice. The route, extensions along a dense sequence by 6.63 and then McShane's formula `Φ v = sup_{w ∈ W} (φ w − c ‖w − v‖)` from the dense union, is the repository's hint; McShane's formula is cited from memory. The bound is any `c ≥ 0` for `‖ψ‖`, and the functional on `U` is a total map linear and dominated on `U`, as in [188]. No upstream file.)
-190. (Axler, *Measure, Integration & Real Analysis* (2020), author's PDF dated 12 June 2026, for section 27's row "Hahn–Banach (b1)", 2026-11-20: 6.69, p. 179, read in the text, extends by Zorn's lemma over the Extension Lemma 6.63, p. 178 (see [188]); the file proves only the finite stage, finitely many applications of 6.63, and the family of extension sets with no finite meet empty, which is the repository's hint's route to 6.69 from the prime filter principle. No upstream file.)
-191. (Axler, *Measure, Integration & Real Analysis* (2020), author's PDF dated 12 June 2026, for section 27's row "Hahn–Banach (b2)", 2026-11-20: 6.69, p. 179, as read for [189] and [190]; not re-read. The file proves the real case of 6.69 with any bound `c ≥ 0` in place of `‖ψ‖`, from `HasPrimeFilters` on the subsets of `V → R` in place of Zorn's lemma; the route is the repository's hint's, original. That the theorem follows from the Boolean prime ideal theorem (Luxemburg, 1962) is from memory, not read. No upstream file.)
+| Quince file |
+| --- |
+| `theories/Analysis/AbelSummation.v` |
+| `theories/Analysis/AbsoluteSeries.v` |
+| `theories/Analysis/AnalyticIdentity.v` |
+| `theories/Analysis/Arctan.v` |
+| `theories/Analysis/BetaGamma.v` |
+| `theories/Analysis/BetaHalfLine.v` |
+| `theories/Analysis/BetaReal.v` |
+| `theories/Analysis/BetaRecurrence.v` |
+| `theories/Analysis/BetaWallis.v` |
+| `theories/Analysis/BohrMollerup.v` |
+| `theories/Analysis/BolzanoWeierstrass.v` |
+| `theories/Analysis/BoundedDifferences.v` |
+| `theories/Analysis/BoundedOscillation.v` |
+| `theories/Analysis/CauchyComplete.v` |
+| `theories/Analysis/CauchyProduct.v` |
+| `theories/Analysis/Cesaro.v` |
+| `theories/Analysis/ChainRule.v` |
+| `theories/Analysis/Complex.v` |
+| `theories/Analysis/ComplexCauchy.v` |
+| `theories/Analysis/ComplexExp.v` |
+| `theories/Analysis/ComplexModulus.v` |
+| `theories/Analysis/ComplexPowerSeries.v` |
+| `theories/Analysis/ComplexSeries.v` |
+| `theories/Analysis/Continuity.v` |
+| `theories/Analysis/ContinuityDet.v` |
+| `theories/Analysis/ContinuityVec.v` |
+| `theories/Analysis/ContinuousPartials.v` |
+| `theories/Analysis/ConvexFunction.v` |
+| `theories/Analysis/ConvexSet.v` |
+| `theories/Analysis/ConvexTangent.v` |
+| `theories/Analysis/CosPi.v` |
+| `theories/Analysis/CosZero.v` |
+| `theories/Analysis/CosineSum.v` |
+| `theories/Analysis/CylinderIntegral.v` |
+| `theories/Analysis/CylinderPartial.v` |
+| `theories/Analysis/DarbouxAlgebra.v` |
+| `theories/Analysis/DarbouxPlus.v` |
+| `theories/Analysis/DarbouxSums.v` |
+| `theories/Analysis/DerivativeBound.v` |
+| `theories/Analysis/Derivatives.v` |
+| `theories/Analysis/DiagonalSubsequence.v` |
+| `theories/Analysis/DirectionalDerivative.v` |
+| `theories/Analysis/DiscreteGronwall.v` |
+| `theories/Analysis/Exp.v` |
+| `theories/Analysis/ExpBernsteinBound.v` |
+| `theories/Analysis/ExpBinomial.v` |
+| `theories/Analysis/ExpBounds.v` |
+| `theories/Analysis/ExpDerivative.v` |
+| `theories/Analysis/ExpModel.v` |
+| `theories/Analysis/ExpPolyDecay.v` |
+| `theories/Analysis/ExpSeries.v` |
+| `theories/Analysis/ExtremeValue.v` |
+| `theories/Analysis/FTC.v` |
+| `theories/Analysis/FiniteArgmax.v` |
+| `theories/Analysis/FiniteMax.v` |
+| `theories/Analysis/FrechetDerivative.v` |
+| `theories/Analysis/FunctionLimits.v` |
+| `theories/Analysis/GammaChordBounds.v` |
+| `theories/Analysis/GammaComplex.v` |
+| `theories/Analysis/GammaComplexRecurrence.v` |
+| `theories/Analysis/GammaConvex.v` |
+| `theories/Analysis/GammaDuplication.v` |
+| `theories/Analysis/GammaHalf.v` |
+| `theories/Analysis/GammaHalfInt.v` |
+| `theories/Analysis/GammaNat.v` |
+| `theories/Analysis/GammaNegative.v` |
+| `theories/Analysis/GammaReal.v` |
+| `theories/Analysis/GammaRecurrence.v` |
+| `theories/Analysis/GaussFormula.v` |
+| `theories/Analysis/GaussFormulaAll.v` |
+| `theories/Analysis/Gaussian.v` |
+| `theories/Analysis/GaussianDerivative.v` |
+| `theories/Analysis/GaussianTail.v` |
+| `theories/Analysis/GeometricIndices.v` |
+| `theories/Analysis/GeometricInterpolation.v` |
+| `theories/Analysis/GeometricSeries.v` |
+| `theories/Analysis/Gradient.v` |
+| `theories/Analysis/GradientProduct.v` |
+| `theories/Analysis/Gronwall.v` |
+| `theories/Analysis/GronwallGeneral.v` |
+| `theories/Analysis/HalfPow.v` |
+| `theories/Analysis/HoeffdingBound.v` |
+| `theories/Analysis/Improper.v` |
+| `theories/Analysis/ImproperAbsolute.v` |
+| `theories/Analysis/ImproperAlgebra.v` |
+| `theories/Analysis/ImproperComparison.v` |
+| `theories/Analysis/ImproperComplex.v` |
+| `theories/Analysis/ImproperExp.v` |
+| `theories/Analysis/ImproperLeft.v` |
+| `theories/Analysis/ImproperLimit.v` |
+| `theories/Analysis/ImproperLine.v` |
+| `theories/Analysis/ImproperPiecewise.v` |
+| `theories/Analysis/ImproperPower.v` |
+| `theories/Analysis/ImproperRight.v` |
+| `theories/Analysis/ImproperShift.v` |
+| `theories/Analysis/ImproperSubstitution.v` |
+| `theories/Analysis/IncrementBound.v` |
+| `theories/Analysis/Integral.v` |
+| `theories/Analysis/IntegralAdditive.v` |
+| `theories/Analysis/IntegralContinuous.v` |
+| `theories/Analysis/IntegralDerivative.v` |
+| `theories/Analysis/IntegralLinear.v` |
+| `theories/Analysis/IntegralPiecewise.v` |
+| `theories/Analysis/IntegralPositive.v` |
+| `theories/Analysis/IntegralReflect.v` |
+| `theories/Analysis/IntegralRel.v` |
+| `theories/Analysis/IntegralUniform.v` |
+| `theories/Analysis/IntegrationRules.v` |
+| `theories/Analysis/IntermediateValue.v` |
+| `theories/Analysis/IntervalCover.v` |
+| `theories/Analysis/InverseSquares.v` |
+| `theories/Analysis/IteratedLog.v` |
+| `theories/Analysis/IteratedLogError.v` |
+| `theories/Analysis/IteratedLogRecip.v` |
+| `theories/Analysis/IteratedLogRecipStep.v` |
+| `theories/Analysis/IteratedLogSeries.v` |
+| `theories/Analysis/IteratedLogStep.v` |
+| `theories/Analysis/IteratedLogTerm.v` |
+| `theories/Analysis/JointContinuity.v` |
+| `theories/Analysis/JointContinuityVec.v` |
+| `theories/Analysis/LimitAlgebra.v` |
+| `theories/Analysis/LimitAtInfinity.v` |
+| `theories/Analysis/LimitFiniteSum.v` |
+| `theories/Analysis/LimitOrder.v` |
+| `theories/Analysis/LineDerivative.v` |
+| `theories/Analysis/LipschitzIntegrable.v` |
+| `theories/Analysis/Ln.v` |
+| `theories/Analysis/LnBounds.v` |
+| `theories/Analysis/LnDerivative.v` |
+| `theories/Analysis/LnModel.v` |
+| `theories/Analysis/LnRatioBounds.v` |
+| `theories/Analysis/LogConvex.v` |
+| `theories/Analysis/LogConvexImproper.v` |
+| `theories/Analysis/LogConvexIntegral.v` |
+| `theories/Analysis/LogConvexUnique.v` |
+| `theories/Analysis/LogConvexWeak.v` |
+| `theories/Analysis/MeanValue.v` |
+| `theories/Analysis/MonotoneContinuity.v` |
+| `theories/Analysis/MonotoneConvergence.v` |
+| `theories/Analysis/MonotoneInverse.v` |
+| `theories/Analysis/MonotoneSubsequence.v` |
+| `theories/Analysis/MultiBinomial.v` |
+| `theories/Analysis/MultiCauchyProduct.v` |
+| `theories/Analysis/MultiDelta.v` |
+| `theories/Analysis/MultiDeriv.v` |
+| `theories/Analysis/MultiIdentity.v` |
+| `theories/Analysis/MultiIndex.v` |
+| `theories/Analysis/MultiMajorant.v` |
+| `theories/Analysis/MultiPartial.v` |
+| `theories/Analysis/MultiPolydisc.v` |
+| `theories/Analysis/MultiPower.v` |
+| `theories/Analysis/MultiPowerSeries.v` |
+| `theories/Analysis/MultiPowerSum.v` |
+| `theories/Analysis/MultiRecentre.v` |
+| `theories/Analysis/MultiSubst.v` |
+| `theories/Analysis/MultiSubstBound.v` |
+| `theories/Analysis/MultiSubstSum.v` |
+| `theories/Analysis/MultiSumExchange.v` |
+| `theories/Analysis/MultiVar.v` |
+| `theories/Analysis/Multinomial.v` |
+| `theories/Analysis/NatRound.v` |
+| `theories/Analysis/OpenSubsets.v` |
+| `theories/Analysis/OpenVec.v` |
+| `theories/Analysis/PSeries.v` |
+| `theories/Analysis/ParamContinuity.v` |
+| `theories/Analysis/ParamCover.v` |
+| `theories/Analysis/ParamDerivative.v` |
+| `theories/Analysis/PartialIncrement.v` |
+| `theories/Analysis/Pi.v` |
+| `theories/Analysis/PolyFun.v` |
+| `theories/Analysis/PositivityFunctions.v` |
+| `theories/Analysis/PowLimit.v` |
+| `theories/Analysis/PowerIncrement.v` |
+| `theories/Analysis/PowerSeries.v` |
+| `theories/Analysis/PowerSeriesTerms.v` |
+| `theories/Analysis/Primitive.v` |
+| `theories/Analysis/ProductRange.v` |
+| `theories/Analysis/PsIdentity.v` |
+| `theories/Analysis/RadialContinuity.v` |
+| `theories/Analysis/RadialIntegral.v` |
+| `theories/Analysis/Radius.v` |
+| `theories/Analysis/RatioTest.v` |
+| `theories/Analysis/RealAnalytic.v` |
+| `theories/Analysis/RealPoly.v` |
+| `theories/Analysis/RealsUncountable.v` |
+| `theories/Analysis/Reciprocal.v` |
+| `theories/Analysis/RiemannSum.v` |
+| `theories/Analysis/RisingProduct.v` |
+| `theories/Analysis/RobbinsSiegmundPath.v` |
+| `theories/Analysis/Rolle.v` |
+| `theories/Analysis/Rpower.v` |
+| `theories/Analysis/SecondDifference.v` |
+| `theories/Analysis/SecondOrder.v` |
+| `theories/Analysis/SecondPartials.v` |
+| `theories/Analysis/Sequences.v` |
+| `theories/Analysis/Series.v` |
+| `theories/Analysis/SmoothStep.v` |
+| `theories/Analysis/Sqrt.v` |
+| `theories/Analysis/SquareSums.v` |
+| `theories/Analysis/Stirling.v` |
+| `theories/Analysis/StirlingError.v` |
+| `theories/Analysis/StirlingSequence.v` |
+| `theories/Analysis/SubsequenceLimit.v` |
+| `theories/Analysis/SubstitutionOn.v` |
+| `theories/Analysis/Tan.v` |
+| `theories/Analysis/Taylor.v` |
+| `theories/Analysis/Taylor2.v` |
+| `theories/Analysis/TaylorLocal.v` |
+| `theories/Analysis/TaylorPoly.v` |
+| `theories/Analysis/TriSeries.v` |
+| `theories/Analysis/TrigBounds.v` |
+| `theories/Analysis/TrigDerivative.v` |
+| `theories/Analysis/TrigIdentities.v` |
+| `theories/Analysis/TrigSeries.v` |
+| `theories/Analysis/UniformContinuity.v` |
+| `theories/Analysis/UniformConvergence.v` |
+| `theories/Analysis/UniformDerivative.v` |
+| `theories/Analysis/VecChainRule.v` |
+| `theories/Analysis/VectorBounds.v` |
+| `theories/Complex/CAnalytic.v` |
+| `theories/Complex/CAnalyticDeriv.v` |
+| `theories/Complex/CAnnulus.v` |
+| `theories/Complex/CArgument.v` |
+| `theories/Complex/CCircle.v` |
+| `theories/Complex/CCircleJoint.v` |
+| `theories/Complex/CCircleRadius.v` |
+| `theories/Complex/CCoefficient.v` |
+| `theories/Complex/CDerivative.v` |
+| `theories/Complex/CDerivativeRational.v` |
+| `theories/Complex/CDiscCompact.v` |
+| `theories/Complex/CDiscPrimitive.v` |
+| `theories/Complex/CExpAdd.v` |
+| `theories/Complex/CFactor.v` |
+| `theories/Complex/CFta.v` |
+| `theories/Complex/CGammaDerivative.v` |
+| `theories/Complex/CGammaIntegrand.v` |
+| `theories/Complex/CGammaPower.v` |
+| `theories/Complex/CGoursat.v` |
+| `theories/Complex/CGoursatConvex.v` |
+| `theories/Complex/CGoursatNested.v` |
+| `theories/Complex/CGoursatVertex.v` |
+| `theories/Complex/CHalfBall.v` |
+| `theories/Complex/CIdentityDisc.v` |
+| `theories/Complex/CImproperDerivative.v` |
+| `theories/Complex/CIntegral.v` |
+| `theories/Complex/CIntegralFormula.v` |
+| `theories/Complex/CIsolatedSplit.v` |
+| `theories/Complex/CLaurent.v` |
+| `theories/Complex/CLimit.v` |
+| `theories/Complex/CLimitAlgebra.v` |
+| `theories/Complex/CLiouville.v` |
+| `theories/Complex/CMaxModulus.v` |
+| `theories/Complex/COddRoot.v` |
+| `theories/Complex/CPartialFractions.v` |
+| `theories/Complex/CPath.v` |
+| `theories/Complex/CPathFormula.v` |
+| `theories/Complex/CPathIntegral.v` |
+| `theories/Complex/CPathPrimitive.v` |
+| `theories/Complex/CPoleRemoved.v` |
+| `theories/Complex/CPolyBound.v` |
+| `theories/Complex/CPolySum.v` |
+| `theories/Complex/CPowerDerivative.v` |
+| `theories/Complex/CPowerRemainder.v` |
+| `theories/Complex/CPowerSeriesCentre.v` |
+| `theories/Complex/CPrincipalPart.v` |
+| `theories/Complex/CPrincipalSeries.v` |
+| `theories/Complex/CPsIdentity.v` |
+| `theories/Complex/CResidue.v` |
+| `theories/Complex/CResidueTheorem.v` |
+| `theories/Complex/CRoot.v` |
+| `theories/Complex/CRouche.v` |
+| `theories/Complex/CSegment.v` |
+| `theories/Complex/CSegmentSplit.v` |
+| `theories/Complex/CSeriesAlgebra.v` |
+| `theories/Complex/CSeriesOutside.v` |
+| `theories/Complex/CSqrt.v` |
+| `theories/Complex/CStarPrimitive.v` |
+| `theories/Complex/CStarTube.v` |
+| `theories/Complex/CTriangle.v` |
+| `theories/Complex/CWinding.v` |
+| `theories/Complex/CWindingArc.v` |
+| `theories/Complex/CZeroOrder.v` |
+| `theories/Complex/CZerosFactor.v` |
+| `theories/Complex/CauchyRiemann.v` |
+| `theories/Complex/Kneser.v` |
+| `theories/Complex/KneserFta.v` |
+| `theories/Complex/KneserMain.v` |
+| `theories/Complex/KneserSeq.v` |
+| `theories/Complex/KneserTop.v` |
+| `theories/Complexity/AkraBazzi.v` |
+| `theories/Complexity/AkraBazziCorrection.v` |
+| `theories/Complexity/AkraBazziExponent.v` |
+| `theories/Complexity/AkraBazziNat.v` |
+| `theories/Complexity/AkraBazziNatSteps.v` |
+| `theories/Complexity/AkraBazziPerturbed.v` |
+| `theories/Complexity/AkraBazziPerturbedSteps.v` |
+| `theories/Complexity/AkraBazziTheorem1.v` |
+| `theories/Complexity/AkraBazziTheorem2.v` |
+| `theories/Complexity/Amortised.v` |
+| `theories/Complexity/Asymptotic.v` |
+| `theories/Complexity/AsymptoticSmall.v` |
+| `theories/Complexity/ComplexityClasses.v` |
+| `theories/Complexity/Cost.v` |
+| `theories/Complexity/DecisionTree.v` |
+| `theories/Complexity/DivideConquer.v` |
+| `theories/Complexity/GrowthScale.v` |
+| `theories/Complexity/LComputable.v` |
+| `theories/Complexity/LeightonLemma.v` |
+| `theories/Complexity/LeightonLemma2.v` |
+| `theories/Complexity/LinearRecurrence.v` |
+| `theories/Complexity/LogFactorial.v` |
+| `theories/Complexity/MasterCase1.v` |
+| `theories/Complexity/MasterCase2.v` |
+| `theories/Complexity/MasterTheorem.v` |
+| `theories/Complexity/NPHardness.v` |
+| `theories/Complexity/PolyBound.v` |
+| `theories/Complexity/ScottEncoding.v` |
+| `theories/Complexity/SortingBound.v` |
+| `theories/Complexity/WeakCbv.v` |
+| `theories/Complexity/WeakCbvMeasures.v` |
+| `theories/Differential/ActionDerivative.v` |
+| `theories/Differential/Atlas.v` |
+| `theories/Differential/BallRetract.v` |
+| `theories/Differential/BanachAtlas.v` |
+| `theories/Differential/BoundaryAtlas.v` |
+| `theories/Differential/BoundaryChart.v` |
+| `theories/Differential/BoundaryForm.v` |
+| `theories/Differential/BoundaryOrientation.v` |
+| `theories/Differential/BumpCover.v` |
+| `theories/Differential/BumpSum.v` |
+| `theories/Differential/C1Complete.v` |
+| `theories/Differential/C1Diffeo.v` |
+| `theories/Differential/C1Interval.v` |
+| `theories/Differential/C1On.v` |
+| `theories/Differential/Chart.v` |
+| `theories/Differential/ChartBump.v` |
+| `theories/Differential/ChartDerivation.v` |
+| `theories/Differential/ChartExtDeriv.v` |
+| `theories/Differential/ChartExtend.v` |
+| `theories/Differential/ChartField.v` |
+| `theories/Differential/ChartIntegral.v` |
+| `theories/Differential/ChartJacobian.v` |
+| `theories/Differential/ChartSum.v` |
+| `theories/Differential/CkOn.v` |
+| `theories/Differential/CkOnCompose.v` |
+| `theories/Differential/ClosedBall.v` |
+| `theories/Differential/ClosedForms.v` |
+| `theories/Differential/CompactIntegrable.v` |
+| `theories/Differential/CompactSupportForm.v` |
+| `theories/Differential/ConvexWeakLSC.v` |
+| `theories/Differential/Cotangent.v` |
+| `theories/Differential/CrossChart.v` |
+| `theories/Differential/CurveChain.v` |
+| `theories/Differential/CurveNormBound.v` |
+| `theories/Differential/CylinderAtlas.v` |
+| `theories/Differential/CylinderExact.v` |
+| `theories/Differential/CylinderField.v` |
+| `theories/Differential/CylinderOp.v` |
+| `theories/Differential/CylinderSmooth.v` |
+| `theories/Differential/DeRham.v` |
+| `theories/Differential/DeRhamHomotopy.v` |
+| `theories/Differential/DeRhamPullback.v` |
+| `theories/Differential/DeRhamStar.v` |
+| `theories/Differential/DependenceRemainder.v` |
+| `theories/Differential/DependenceSine.v` |
+| `theories/Differential/DependenceTwoSided.v` |
+| `theories/Differential/DerivTower.v` |
+| `theories/Differential/DerivTowerOn.v` |
+| `theories/Differential/DerivTowerRn.v` |
+| `theories/Differential/DerivTowerSymmetric.v` |
+| `theories/Differential/DetFirstRow.v` |
+| `theories/Differential/DetMeasurable.v` |
+| `theories/Differential/DiffeoCells.v` |
+| `theories/Differential/DiffeoCube.v` |
+| `theories/Differential/DiffeoGood.v` |
+| `theories/Differential/DiffeoGrid.v` |
+| `theories/Differential/DiffeoIntegral.v` |
+| `theories/Differential/DiffeoLsc.v` |
+| `theories/Differential/DiffeoManifoldIntegral.v` |
+| `theories/Differential/DiffeoMeasurable.v` |
+| `theories/Differential/DiffeoMeasurableEq.v` |
+| `theories/Differential/DiffeoOpen.v` |
+| `theories/Differential/DiffeoOpenEq.v` |
+| `theories/Differential/DifferentiableDependence.v` |
+| `theories/Differential/DirectMethod.v` |
+| `theories/Differential/EulerLagrange.v` |
+| `theories/Differential/ExtDeriv.v` |
+| `theories/Differential/ExtDerivExpand.v` |
+| `theories/Differential/FDeriv.v` |
+| `theories/Differential/FDerivBilinear.v` |
+| `theories/Differential/FDerivChain.v` |
+| `theories/Differential/FDerivEuclid.v` |
+| `theories/Differential/FDerivMultilinear.v` |
+| `theories/Differential/FDerivPartition.v` |
+| `theories/Differential/FaaDiBrunoReal.v` |
+| `theories/Differential/FaaDiBrunoTerm.v` |
+| `theories/Differential/FaaDiBrunoTower.v` |
+| `theories/Differential/FieldLipschitz.v` |
+| `theories/Differential/FieldMap.v` |
+| `theories/Differential/Flow.v` |
+| `theories/Differential/FlowLocal.v` |
+| `theories/Differential/FormChart.v` |
+| `theories/Differential/FormCutoff.v` |
+| `theories/Differential/FormPartials.v` |
+| `theories/Differential/FormSums.v` |
+| `theories/Differential/Forms.v` |
+| `theories/Differential/FundamentalLemma.v` |
+| `theories/Differential/Gateaux.v` |
+| `theories/Differential/Gradient.v` |
+| `theories/Differential/Hadamard.v` |
+| `theories/Differential/HalfAtlas.v` |
+| `theories/Differential/HalfAtlasExtDeriv.v` |
+| `theories/Differential/HalfBoundary.v` |
+| `theories/Differential/HalfBump.v` |
+| `theories/Differential/HalfChartIntegral.v` |
+| `theories/Differential/HalfExtDeriv.v` |
+| `theories/Differential/HalfForm.v` |
+| `theories/Differential/HalfFormDeriv.v` |
+| `theories/Differential/HalfHull.v` |
+| `theories/Differential/HalfIntegral.v` |
+| `theories/Differential/HalfInterior.v` |
+| `theories/Differential/HalfJacobian.v` |
+| `theories/Differential/HalfJacobianTop.v` |
+| `theories/Differential/HalfNull.v` |
+| `theories/Differential/HalfOrientation.v` |
+| `theories/Differential/HalfPartition.v` |
+| `theories/Differential/HalfPartitionIntegral.v` |
+| `theories/Differential/HalfSpace.v` |
+| `theories/Differential/HomotopyOp.v` |
+| `theories/Differential/HomotopyOpForm.v` |
+| `theories/Differential/ImplicitFunction.v` |
+| `theories/Differential/ImplicitFunctionRn.v` |
+| `theories/Differential/ImplicitLift.v` |
+| `theories/Differential/IntegralCurve.v` |
+| `theories/Differential/IntegralCurveExists.v` |
+| `theories/Differential/IntegralCurveGlue.v` |
+| `theories/Differential/IntervalInduction.v` |
+| `theories/Differential/InverseDeriv.v` |
+| `theories/Differential/InverseFunction.v` |
+| `theories/Differential/InverseFunctionDeriv.v` |
+| `theories/Differential/InverseFunctionRn.v` |
+| `theories/Differential/IvpTwoSided.v` |
+| `theories/Differential/LabelSum.v` |
+| `theories/Differential/LagrangeMultiplier.v` |
+| `theories/Differential/Lagrangian.v` |
+| `theories/Differential/LagrangianUniform.v` |
+| `theories/Differential/Legendre.v` |
+| `theories/Differential/LieBracket.v` |
+| `theories/Differential/LinearizeAlong.v` |
+| `theories/Differential/LipschitzC1.v` |
+| `theories/Differential/LocalSum.v` |
+| `theories/Differential/ManifoldClosedForms.v` |
+| `theories/Differential/ManifoldCylinderOp.v` |
+| `theories/Differential/ManifoldDeRham.v` |
+| `theories/Differential/ManifoldDeRhamHomotopy.v` |
+| `theories/Differential/ManifoldDeRhamPullback.v` |
+| `theories/Differential/ManifoldExtDeriv.v` |
+| `theories/Differential/ManifoldForm.v` |
+| `theories/Differential/ManifoldFormPullback.v` |
+| `theories/Differential/ManifoldIntegral.v` |
+| `theories/Differential/MaximalFlow.v` |
+| `theories/Differential/MeanValueCurve.v` |
+| `theories/Differential/MeanValueIneq.v` |
+| `theories/Differential/ModelChart.v` |
+| `theories/Differential/MultiplierPlane.v` |
+| `theories/Differential/OperatorInverse.v` |
+| `theories/Differential/Orientation.v` |
+| `theories/Differential/OrientationAtlas.v` |
+| `theories/Differential/Partition.v` |
+| `theories/Differential/PartitionCover.v` |
+| `theories/Differential/PartitionExists.v` |
+| `theories/Differential/PartitionIntegral.v` |
+| `theories/Differential/PartitionValue.v` |
+| `theories/Differential/PicardBounds.v` |
+| `theories/Differential/PicardBox.v` |
+| `theories/Differential/PicardDependence.v` |
+| `theories/Differential/PicardGlobal.v` |
+| `theories/Differential/PicardLindelof.v` |
+| `theories/Differential/PicardLocal.v` |
+| `theories/Differential/PicardMap.v` |
+| `theories/Differential/PicardPerturb.v` |
+| `theories/Differential/PicardUnique.v` |
+| `theories/Differential/Plateau.v` |
+| `theories/Differential/Poincare.v` |
+| `theories/Differential/PrependAlternating.v` |
+| `theories/Differential/Pullback.v` |
+| `theories/Differential/PullbackExtDeriv.v` |
+| `theories/Differential/PullbackPartials.v` |
+| `theories/Differential/ReflectCoord.v` |
+| `theories/Differential/ReflectedChart.v` |
+| `theories/Differential/Schwarz.v` |
+| `theories/Differential/SecondVariation.v` |
+| `theories/Differential/SmoothBump.v` |
+| `theories/Differential/SmoothForm.v` |
+| `theories/Differential/SmoothInv.v` |
+| `theories/Differential/SmoothLocal.v` |
+| `theories/Differential/SmoothMap.v` |
+| `theories/Differential/SmoothOn.v` |
+| `theories/Differential/SmoothOne.v` |
+| `theories/Differential/SmoothPlateau.v` |
+| `theories/Differential/SmoothSum.v` |
+| `theories/Differential/StarContraction.v` |
+| `theories/Differential/StokesBox.v` |
+| `theories/Differential/StokesBoxGeneral.v` |
+| `theories/Differential/StokesBoxOn.v` |
+| `theories/Differential/StokesChain.v` |
+| `theories/Differential/StokesCube.v` |
+| `theories/Differential/StokesCubeOn.v` |
+| `theories/Differential/StokesHalf.v` |
+| `theories/Differential/StokesHalfChart.v` |
+| `theories/Differential/StokesHalfReading.v` |
+| `theories/Differential/StokesManifold.v` |
+| `theories/Differential/StrictDeriv.v` |
+| `theories/Differential/Tangent.v` |
+| `theories/Differential/TangentBasis.v` |
+| `theories/Differential/TangentChart.v` |
+| `theories/Differential/TangentLocal.v` |
+| `theories/Differential/TangentMap.v` |
+| `theories/Differential/TaylorCurve.v` |
+| `theories/Differential/TaylorIntegral.v` |
+| `theories/Differential/TaylorLittleO.v` |
+| `theories/Differential/TransitionDiffeo.v` |
+| `theories/Differential/TransitionJacobian.v` |
+| `theories/Differential/UniformDerivAlong.v` |
+| `theories/Differential/VariationalEquation.v` |
+| `theories/Differential/VariationalMatrix.v` |
+| `theories/Differential/VecInsert.v` |
+| `theories/Differential/VecPrepend.v` |
+| `theories/Differential/VectorField.v` |
+| `theories/Differential/WeakCompact.v` |
+| `theories/Differential/WeakLimit.v` |
+| `theories/Fourier/CircleDense.v` |
+| `theories/Fourier/CircleMeasure.v` |
+| `theories/Fourier/CircleReflect.v` |
+| `theories/Fourier/CircleWindow.v` |
+| `theories/Fourier/DirichletQuotient.v` |
+| `theories/Fourier/Fejer.v` |
+| `theories/Fourier/FejerIntegral.v` |
+| `theories/Fourier/FejerKernel.v` |
+| `theories/Fourier/GaussApprox.v` |
+| `theories/Fourier/GaussKernel.v` |
+| `theories/Fourier/GaussL1.v` |
+| `theories/Fourier/GaussL2.v` |
+| `theories/Fourier/GaussPlane.v` |
+| `theories/Fourier/Gaussian.v` |
+| `theories/Fourier/Inversion.v` |
+| `theories/Fourier/InversionAE.v` |
+| `theories/Fourier/KernelProduct.v` |
+| `theories/Fourier/KernelProperties.v` |
+| `theories/Fourier/MeanPolynomial.v` |
+| `theories/Fourier/Multiplication.v` |
+| `theories/Fourier/Parseval.v` |
+| `theories/Fourier/PartialSums.v` |
+| `theories/Fourier/Periodic.v` |
+| `theories/Fourier/PeriodicExtend.v` |
+| `theories/Fourier/Plancherel.v` |
+| `theories/Fourier/PlancherelDamped.v` |
+| `theories/Fourier/PlancherelL2.v` |
+| `theories/Fourier/PlancherelLimit.v` |
+| `theories/Fourier/Pointwise.v` |
+| `theories/Fourier/QuotientBound.v` |
+| `theories/Fourier/RiemannLebesgue.v` |
+| `theories/Fourier/RiemannLebesgueLine.v` |
+| `theories/Fourier/SquareWave.v` |
+| `theories/Fourier/Transform.v` |
+| `theories/Fourier/TransformDerivative.v` |
+| `theories/Fourier/TransformUniform.v` |
+| `theories/Fourier/TranslatePairing.v` |
+| `theories/Fourier/TrigFunctions.v` |
+| `theories/Fourier/TrigIntegrals.v` |
+| `theories/Fourier/TrigSystem.v` |
+| `theories/Functional/BoundedLinear.v` |
+| `theories/Functional/BoundedLinearComplete.v` |
+| `theories/Functional/BoundedLinearSpace.v` |
+| `theories/Functional/BoundedMultilinear.v` |
+| `theories/Functional/BoundedMultilinearComplete.v` |
+| `theories/Functional/BoundedMultilinearCurry.v` |
+| `theories/Functional/BoundedMultilinearPartition.v` |
+| `theories/Functional/BoundedMultilinearSpace.v` |
+| `theories/Functional/ContinuousMaps.v` |
+| `theories/Functional/ContinuousMapsComplete.v` |
+| `theories/Functional/ContinuousNormed.v` |
+| `theories/Functional/HahnBanachFinite.v` |
+| `theories/Functional/HahnBanachPrime.v` |
+| `theories/Functional/HahnBanachSeparable.v` |
+| `theories/Functional/HahnBanachStep.v` |
+| `theories/Functional/McShane.v` |
+| `theories/Functional/Neumann.v` |
+| `theories/Functional/NormBall.v` |
+| `theories/Functional/NormEquivRn.v` |
+| `theories/Functional/NormFinBasis.v` |
+| `theories/Functional/Normed.v` |
+| `theories/Functional/NormedInstances.v` |
+| `theories/Functional/OperatorNorm.v` |
+| `theories/Functional/ProductBanach.v` |
+| `theories/Functional/ProductNorm.v` |

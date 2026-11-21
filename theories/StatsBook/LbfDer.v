@@ -10,6 +10,9 @@
     Source: StatProofBook P137 (lbf-der), "Derivation of the log Bayes factor", Joram Soch, 2020-07-22,
     https://statproofbook.github.io/P/lbf-der.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P137 (lbf-der); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 23 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem's formula, the Bayes factor a definition);
     see the LICENSE file in this directory and

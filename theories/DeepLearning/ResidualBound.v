@@ -38,6 +38,8 @@
 
     Layer: DeepLearning.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core Spaces.Nat.Core Types.Universe.

@@ -22,6 +22,10 @@
 
     Layer: OrderTheory.
 
+    Provenance: Coq-HoTT; module HoTT.Sets.Ordinals (Section Image, limit,
+    le_on_Ordinal, limit_is_upper_bound); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 840 upstream lines; reproved.
+
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)
 

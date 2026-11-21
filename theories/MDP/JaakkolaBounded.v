@@ -43,6 +43,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector
+    (`Jaakkola_alpha_beta_bounded`, lines 2936-3010, 3046-3305, 3412-3680 and
+    3945-4137 read; `almost_is_lim_nth_maxabs` and `condexp_condexp_diff_0`,
+    lines 2862-2935, off the path); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

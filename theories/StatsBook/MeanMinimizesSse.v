@@ -9,6 +9,9 @@
     of its own; reached through the ledger's StatProofBook route (a
     Rocq Stdlib proof kept outside the repository, then the HoTT port).
     Layer: StatsBook.
+    Provenance: StatProofBook; module (original, no page); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 111 upstream lines; adapted.
+
     License: CC BY-SA 4.0, the license of this directory; see the
     LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

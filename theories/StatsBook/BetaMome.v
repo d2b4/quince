@@ -7,6 +7,9 @@
     Source: StatProofBook P28 (beta-mome), "Method of moments for beta-distributed data", Joram Soch, 2020-01-22,
     https://statproofbook.github.io/P/beta-mome.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P28 (beta-mome); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 59 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

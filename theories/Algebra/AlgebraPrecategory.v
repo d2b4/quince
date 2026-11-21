@@ -26,6 +26,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbGroups.AbelianGroup
+    (`equiv_path_abgroup`), with HoTT.Algebra.Groups.Group
+    (`equiv_path_group'`); the precategory of abelian groups; commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 1644 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -26,6 +26,12 @@
 
     Layer: OrderTheory.
 
+    Provenance: Coq-HoTT; module HoTT.Sets.Ordinals (lt_Ordinal,
+    is_mere_relation_lt_on_Ordinal, bound, bound_property,
+    isembedding_initial_segment, Ordinal_is_ordinal,
+    isomorphism_to_initial_segment, ordinal_initial); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 840 upstream lines; reproved.
+
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)
 

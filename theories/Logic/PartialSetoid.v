@@ -36,6 +36,13 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERs (sections 1, 2, 4
+    and `eq_per`: `per_axioms`, `per_sym`, `per_trans`, `partial_setoid`,
+    `partial_setoid_refl_l`, `partial_setoid_refl_r`, `eq_per`, `prod_per`,
+    `prod_partial_setoid`); commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94;
+    784 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

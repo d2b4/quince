@@ -21,6 +21,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLinf
+    (`uniformly_convergent_cauchy_almostR2`, `Linf_sequential_complete`, lines
+    1790-2110 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2634
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

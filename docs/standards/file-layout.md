@@ -33,7 +33,15 @@ stating, in this order:
    The citation is stated as the source states it, or names each
    difference ([review-checklist.md](../process/review-checklist.md)).
 3. The layer (the `theories/` subdirectory).
-4. A `License:` line naming the file's license and where its notice is
+4. A `Provenance:` line for each source the file follows, just before
+   the `License:` line: `Provenance: original.` when no upstream proof
+   was adapted, and otherwise `Provenance: <source>; module <module>;
+   commit <commit>; <n> upstream lines; <kind>.` (owner, 2026-11-20,
+   evening, so that a rename or a move costs no ledger edit).
+   `<source>` names its ledger file, `<n>` is `wc -l` of the upstream
+   module at `<commit>`, and `<kind>` is one of the port kinds the
+   ledger index defines. `scripts/ledger.py` gives the exact form.
+5. A `License:` line naming the file's license and where its notice is
    kept, per [licensing.md](licensing.md):
    - no upstream proof adapted:
      `License: MIT (this repository's LICENSE). Written here.`, or
@@ -48,15 +56,16 @@ stating, in this order:
    - an Apache-2.0 source: the three header items of
      [licensing.md](licensing.md).
 
-The header and the file's ledger row say where the file came from, and
-must agree. What a row holds, and which ledger file it goes in, is in
-the index [`docs/sources/ledger.md`](../sources/ledger.md). `scripts/check_standards.py` checks that every file has a row and
-every row names a file. A ported file's License line must name the
-notice of its row's source, and an original file's must say MIT and
-name no notice. An original row must sit in the file the index lists
-for its directory.
+The header says where the file came from; the ledger's tables are
+generated from the `Provenance:` lines by `python3 scripts/ledger.py
+--write`, and `scripts/check_standards.py` fails when a line is
+malformed or a ledger file's table is not the one the headers give
+(the index [`docs/sources/ledger.md`](../sources/ledger.md) says which
+ledger file a row goes in). A ported file's License line must name the
+notice of its source, and an original file's must say MIT and name no
+notice.
 
-`scripts/check_standards.py` checks items 3 and 4: the header has a
+`scripts/check_standards.py` checks items 3 to 5: the header has a
 line `Layer: <Dir>`, naming the file's subdirectory of `theories/` (any
 layer for a file directly under it).
 

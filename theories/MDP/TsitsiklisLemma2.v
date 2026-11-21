@@ -34,6 +34,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Tsitsiklis (`lemma2_part1`,
+    `lemma2_part2`, `lemma2`, `lemma2_alpha_pos`, `lemma2_almost`,
+    `lemma2_almost_alpha_pos` and their `_beta` forms, lines 1110-1491 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 11973 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

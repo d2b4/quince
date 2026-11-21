@@ -16,6 +16,8 @@
 
     Layer: Probability.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.

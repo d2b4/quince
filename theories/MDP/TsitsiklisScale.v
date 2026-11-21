@@ -24,6 +24,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Tsitsiklis (the sequences `M` and
+    `G` and the assertions on them inside `Tsitsiklis1`, lines 3239-3560
+    read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 11973 upstream
+    lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -34,6 +34,11 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.Categories.Category.Sigma.Core,
+    Sigma.OnObjects, Sigma.OnMorphisms, Subcategory.Full, Subcategory.Wide;
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 414 upstream lines;
+    reproved.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

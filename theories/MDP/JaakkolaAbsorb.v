@@ -35,6 +35,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector (the margin `C`,
+    the bound `‖|δ| + ε‖ ≤ (C + 1)/C ‖δ‖` and the case analysis inside
+    `Jaakkola_alpha_beta_bounded`, lines 3306-3355 and 3681-3944 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

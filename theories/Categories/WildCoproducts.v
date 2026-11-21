@@ -32,6 +32,11 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.WildCat.Coproducts (indexed coproducts,
+    the coproduct functor, coproducts in `Type`, coproducts to products);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 454 upstream lines;
+    reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

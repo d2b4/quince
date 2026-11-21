@@ -33,6 +33,10 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.WildCat.ZeroGroupoid (the wild category
+    of 0-groupoids, its equivalences, induced 0-groupoids); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 333 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

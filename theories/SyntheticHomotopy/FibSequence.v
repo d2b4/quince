@@ -25,6 +25,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.Sequential (lines 266–370:
+    FibSequence, sig_seq, fib_seq_to_seq, equiv_fib_seq_to_seq,
+    fib_seq_to_type_fam, seq_colim_sum_to_sum_seq_colim); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 91 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -18,6 +18,8 @@
     2. The round trip from a skew-monoid is a path
     3. The equivalence
     Layer: Categories.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.

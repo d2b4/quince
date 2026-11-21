@@ -23,6 +23,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.BaerSum
+    (`abses_trinary_baer_sum` to `baer_sum_pullback`), with
+    HoTT.Algebra.AbGroups.Biproduct (`ab_triagonal`, `ab_cotriagonal`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 617 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

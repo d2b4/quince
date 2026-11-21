@@ -12,6 +12,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.Colimit_Flattening (lines
+    81–233: cocone_extends, cocone_isretr, cocone_issect, unicocone_cocone_E',
+    flattening_lemma); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 209
+    upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -32,6 +32,15 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.dependent-universal-property-pushouts
+    (`dependent-universal-property-pushout`),
+    synthetic-homotopy-theory.sections-descent-data-pushouts
+    (`section-descent-data-pushout`,
+    `is-equiv-section-descent-data-section-family-cocone-span-diagram`);
+    commit 75518656f287c203b41cb7f71df46e02b987a084; 275, 431 upstream lines;
+    reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

@@ -30,6 +30,12 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module
+    HoTT.Classes.implementations.field_of_fractions (`nonzero_num`,
+    `mult_num_den`, `recip_den_num`, `inject_injective`, `Frac.lift`,
+    `FracField.Lift`); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 97
+    upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

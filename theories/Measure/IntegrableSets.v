@@ -22,6 +22,11 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/ConditionalExpectation
+    (`is_conditional_expectation_unique`, `is_conditional_expectation_ale`,
+    lines 482-535 and 1459-1470 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 9121 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

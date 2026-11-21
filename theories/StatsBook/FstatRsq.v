@@ -12,6 +12,9 @@
     F-statistic and R²", Joram Soch, 2024-03-15,
     https://statproofbook.github.io/P/fstat-rsq.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P442 (fstat-rsq); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 23 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the first part of the stated theorem, in terms of sums of squares);
     see the LICENSE file in this directory and

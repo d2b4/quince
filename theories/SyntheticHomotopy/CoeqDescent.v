@@ -34,6 +34,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.flattening-lemma-coequalizers
+    (`flattening-lemma-coequalizer`), with the descent statements of the
+    pushout modules above stated for coequalizers; commit
+    75518656f287c203b41cb7f71df46e02b987a084; 197 upstream lines; reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

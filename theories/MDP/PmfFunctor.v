@@ -27,6 +27,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/pmf_monad
+    (`dist_bind_outcomes_alt`, `dist_bind_outcomes_alt_comm`, `Pmf_bind_comm`,
+    `Pmf_map`, `Pmf_map_id`, `Pmf_map_ret`, `Pmf_map_bind`, `Pmf_map_comp`,
+    `Pmf_prod`, lines 300-450 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 909 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

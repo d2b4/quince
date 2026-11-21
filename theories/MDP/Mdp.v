@@ -42,6 +42,13 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/mdp (`MDP`, `dec_rule`,
+    `bind_stoch_iter`, `bind_stoch_iter_1`, `step_expt_reward`, `expt_reward`,
+    `expt_reward0_eq_reward`, `expt_reward_succ`, `expt_reward_le_max_Rabs`,
+    `sum_mult_geom`, `ex_series_ltv`, `ltv`, `Pmf_bind_comm_stoch_bind`,
+    `ltv_corec`, lines 1-220 and 1087-1209 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 1737 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

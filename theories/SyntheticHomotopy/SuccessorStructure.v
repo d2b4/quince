@@ -22,6 +22,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.SuccessorStructure (lines
+    1–110: SuccStr, NatSucc, BinIntSucc, StratifiedType, stratified_succ,
+    Stratified, ss_add, ss_add_succ, ss_add_sum, ssFam, ssForall, ssfam_const,
+    ssfam_sshomotopy, ssHomotopy); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 79 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

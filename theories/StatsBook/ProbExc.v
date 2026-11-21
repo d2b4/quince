@@ -10,6 +10,9 @@
     exclusivity", Joram Soch, 2021-07-23,
     https://statproofbook.github.io/P/prob-exc.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P242 (prob-exc); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

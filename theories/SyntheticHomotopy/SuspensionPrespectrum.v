@@ -36,6 +36,15 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.suspension-prespectra
+    (`suspension-Prespectrum`), synthetic-homotopy-theory.sphere-prespectrum
+    (`sphere-Prespectrum`), synthetic-homotopy-theory.connective-prespectra
+    (`is-connective-Prespectrum`, `is-prop-is-connective-Prespectrum`),
+    synthetic-homotopy-theory.connective-spectra (`is-connective-Spectrum`);
+    commit 75518656f287c203b41cb7f71df46e02b987a084; 76, 46, 144, 167 upstream
+    lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

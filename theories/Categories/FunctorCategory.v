@@ -15,6 +15,9 @@
 
     Layer: Categories.
 
+    Provenance: UniMath; module UniMath.CategoryTheory.FunctorCategory; commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 626 upstream lines; reproved.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

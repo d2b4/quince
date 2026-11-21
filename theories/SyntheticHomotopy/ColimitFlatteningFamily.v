@@ -16,6 +16,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.Colimit_Flattening (lines 1–79:
+    E', transport_E', transport_E'_V, transport_E'_V_E', cocone_E'); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 209 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

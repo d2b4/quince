@@ -25,6 +25,8 @@
     3. A free last column
     4. The bases
     Layer: LinearAlgebra.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.

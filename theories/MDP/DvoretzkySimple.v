@@ -45,6 +45,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Dvoretzky (`DS_X`, `DS_X1`,
+    `DS_Xn_v`, `DS_Xnd_v`, `DS_Xdn_v_rv`, `DS_Tdn_adapted`,
+    `Dvoretzky_DS_extended_simpl` to `Dvoretzky_DS_extended_simple_vec_theta`,
+    lines 2529-3291 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    4167 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

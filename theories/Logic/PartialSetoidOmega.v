@@ -35,6 +35,15 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERSubobjectClassifier
+    (sections 1 to 3: `omega_per_form`, `omega_per_axioms`, `omega_per`,
+    `omega_partial_setoid`, `eq_in_omega_partial_setoid`,
+    `from_eq_in_omega_partial_setoid`, `from_eq_in_omega_partial_setoid_left`,
+    `from_eq_in_omega_partial_setoid_right`, `omega_partial_setoid_true_form`,
+    `omega_partial_setoid_true_laws`, `omega_partial_setoid_true`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1420 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

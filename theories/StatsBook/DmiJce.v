@@ -12,6 +12,9 @@
     to joint and conditional entropy", Joram Soch, 2020-01-13,
     https://statproofbook.github.io/P/dmi-jce.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P21 (dmi-jce); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 17 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the algebra of the last step of the stated theorem's proof);
     see the LICENSE file in this directory and

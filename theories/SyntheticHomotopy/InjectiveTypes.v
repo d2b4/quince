@@ -26,6 +26,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.InjectiveTypes.InjectiveTypes
+    (lines 1–133: IsInjectiveType, IsAlgebraicInjectiveType, alg_inj_contr,
+    not_alg_inj_empty, alg_inj_Type_sigma, alg_inj_Type_forall,
+    alg_inj_retract, alg_inj_forall, retract_alg_inj_embedding,
+    retract_power_universe_alg_usuinj); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 382 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

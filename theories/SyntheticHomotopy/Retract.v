@@ -17,6 +17,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Idempotents (lines 1–132: RetractOf,
+    retractof_equiv, retractof_hfiber, PathRetractOf, equiv_path_retractof);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 852 upstream lines;
+    adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

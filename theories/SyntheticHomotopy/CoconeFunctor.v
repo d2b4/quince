@@ -12,6 +12,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Diagrams.Cocone (lines 93–258: section
+    FunctorialityCocone); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 258
+    upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

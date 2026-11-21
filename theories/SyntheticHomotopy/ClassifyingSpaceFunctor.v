@@ -23,6 +23,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ClassifyingSpace.Core
+    (pClassifyingSpace_rec, pClassifyingSpace_rec_beta_bloop,
+    ClassifyingSpace_rec_homotopy, is0functor_pclassifyingspace,
+    ap_fmap_b_beta_bloop, bloop_natural, is1functor_pclassifyingspace); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 773 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

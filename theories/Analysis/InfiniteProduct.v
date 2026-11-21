@@ -41,6 +41,15 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/infprod (`part_prod_n`, `part_prod`,
+    `pos_part_prod_n`, `pos_part_prod`, `part_prod_n_S`, `ln_part_prod_n`,
+    `ln_part_prod`, `initial_seg_prod`, `initial_seg_prod2`,
+    `part_prod_n_shift`, `pos_sq_fun`, `part_prod_pos_sq_pos`,
+    `inf_prod_sq_0`, `inf_prod_m_0`, `inf_prod_n_m_0`, `exp_sum_prod_f_R0`,
+    `prod_sq_bounded_1`, `exp_sum`, `part_prod_le2`, lines 1-404, 678-690 and
+    916-1010 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2035
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -18,6 +18,10 @@
 
     Layer: Combinatorics.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Nat.Factorial (factorial,
+    nat_factorial_zero to nat_divides_factorial_mul_factorial_add'); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 95 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -15,6 +15,10 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module utils/RealAdd (`derivable_pt_lim_power'`,
+    lines 1978-2010 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    7114 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

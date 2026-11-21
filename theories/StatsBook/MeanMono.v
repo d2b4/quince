@@ -10,6 +10,9 @@
     value", Joram Soch, 2020-02-17,
     https://statproofbook.github.io/P/mean-mono.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P54 (mean-mono); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the last step of the stated theorem's proof);
     see the LICENSE file in this directory and

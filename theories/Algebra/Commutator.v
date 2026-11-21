@@ -30,6 +30,10 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.Groups.Commutator (commutators
+    of elements, sections through `issubgroup_precomp_commutator_r`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 490 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

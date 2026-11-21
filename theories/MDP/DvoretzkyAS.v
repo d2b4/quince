@@ -41,6 +41,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Dvoretzky
+    (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`,
+    lines 1616-1904 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    4167 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

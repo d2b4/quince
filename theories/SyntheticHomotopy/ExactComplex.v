@@ -24,6 +24,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ExactSequence (lines 1–134:
+    IsComplex, cxfib, pfib_cxfib, iscomplex_ptr, iscomplex_loops,
+    iscomplex_iterated_loops, iscomplex_homotopic_i, iscomplex_homotopic_f,
+    iscomplex_cancelL, iscomplex_equiv_i, iscomplex_equiv_fiber,
+    iscomplex_trivial, ishprop_iscomplex_hset); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 117 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

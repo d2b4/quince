@@ -23,6 +23,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector (`pos_to_nneg`,
+    `Rvector_clip`, `Rvector_clip_le`, `vecrvclip`, `vecrvclip_alt`,
+    `Rvector_clip_scale`, `vecrvclip_not_0`, `vecrvclip_choice`,
+    `vecrvclip_rv`, lines 1-166 and 2236-2363 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

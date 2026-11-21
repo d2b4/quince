@@ -18,6 +18,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Syllepsis (lines 726–1026:
+    generalize_goal, equiv_helper, equiv_path_ind_moveL_Mp, eh_V_p_pp_gen,
+    eh_V_p_pp; with concat_pp_p_p_pp, lines 201–205); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 261 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -33,6 +33,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module synthetic-homotopy-theory.descent-circle
+    (`descent-data-circle`, `descent-data-family-circle`,
+    `family-for-descent-data-circle`, `equiv-descent-data-circle`,
+    `is-equiv-equiv-eq-descent-data-circle`, `unique-family-property-circle`);
+    commit 75518656f287c203b41cb7f71df46e02b987a084; 412 upstream lines;
+    reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

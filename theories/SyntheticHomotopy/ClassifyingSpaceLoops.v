@@ -23,6 +23,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ClassifyingSpace.Core (section
+    EncodeDecode: codes, encode, codes_transport, decode, decode_encode,
+    isequiv_bloop, equiv_g_loops_bg, grp_iso_g_pi1_bg); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 773 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -28,6 +28,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module foundation.epimorphisms
+    (`is-epimorphism`, `is-equiv-codiagonal-map-is-epimorphism`,
+    `is-epimorphism-is-equiv-codiagonal-map`, `is-epimorphism-comp`,
+    `is-epimorphism-left-factor`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 206 upstream lines; adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

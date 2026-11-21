@@ -34,6 +34,8 @@
     3. The identity pseudo cwf-morphism
     4. Strict preservation gives pseudo preservation
     Layer: TypeTheory.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.

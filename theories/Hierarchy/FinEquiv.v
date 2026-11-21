@@ -17,6 +17,10 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Finite.Fin (lines 244–368:
+    fin_equiv to nat_eq_fin_equiv); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 113 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

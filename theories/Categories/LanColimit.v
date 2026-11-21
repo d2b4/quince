@@ -27,6 +27,8 @@
     2. Pointwise extensions from colimits
     3. Cocomplete precategories
     Layer: Categories.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.

@@ -39,6 +39,10 @@
     5. The uniform distribution
 
     Layer: StatsBook.
+    Provenance: StatProofBook; module P57 (ent-nonneg), P113 (kl-ent), P117
+    (kl-nonneg), P411 (duni-maxent); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 109 upstream lines; reproved.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorems); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

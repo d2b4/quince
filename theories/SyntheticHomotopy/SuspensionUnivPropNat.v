@@ -37,6 +37,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Suspension (lines 337–450:
+    section UnivPropNat to Susp_ind_inv_nat, Susp_ind_data'',
+    functor_Susp_ind_data'', equiv_Susp_ind_data', functor_Susp_ind_data',
+    functor_Susp_ind_data, functor_Susp_ind_type, their 0-functors); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 98 upstream lines; mechanical.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

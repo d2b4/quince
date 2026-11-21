@@ -95,8 +95,6 @@ MAP_STATES = {"present", "partial", "defect", "absent"}
 # The source ledger (docs/sources/ledger.md): its index, the files it
 # lists, and the notices a ported file's License line names.
 LEDGER_INDEX = "docs/sources/ledger.md"
-LEDGER_FILE_CELL_RE = re.compile(r"`theories/[^`]+\.v`(, `theories/[^`]+\.v`)*")
-LEDGER_INDEX_ROW_RE = re.compile(r"^\| `ledger/(?P<stem>[\w-]+)\.md` \| (?P<what>.*) \|$")
 
 # One name, one statement (standards: naming.md).
 DECL_KW = (
@@ -601,32 +599,37 @@ class Checker:
                 self.report(f"{PACKED_ALLOWED} lists {d}, which no longer packs a carrier")
 
     def check_ledger(self, files):
-        # The ledger agrees with the tree and the headers (owner,
-        # 2026-11-19, the first step of "The source ledger generated from
-        # the headers"): every file under theories/ has a row in a file of
-        # docs/sources/ledger/, and every row names a file that exists. A
-        # ported file's License paragraph names the notice of its row's
+        # The ledger's tables are generated from the headers (owner,
+        # 2026-11-20, evening: "The source ledger generated from the
+        # headers", option (b)): every file under theories/ has a
+        # Provenance line of the form scripts/ledger.py gives, and every
+        # ledger file's table is the one scripts/ledger.py generates from
+        # them. A ported file's License paragraph names the notice of its
         # source, docs/sources/licenses/<source>.*, the longest notice
-        # name that begins the ledger file's name; an original file's
-        # says MIT and names no notice. An original row is in the
-        # Original- file that the index lists for the file's top-level
-        # directory, and the index lists the ledger files that exist.
-        # A tree with no ledger, as the test fixtures' base is, is not
-        # checked.
+        # name that begins the source's name; an original file's says MIT
+        # and names no notice. The index lists the ledger files that
+        # exist. A tree with no ledger, as the test fixtures' base is, is
+        # not checked.
         out = subprocess.run(["git", "ls-files", "docs/sources/ledger/*.md"], cwd=self.root,
                              capture_output=True, text=True, check=True).stdout
         if not out.split() and not os.path.isfile(self.path(LEDGER_INDEX)):
             return
-        index_lines, _ = self.read_lines(LEDGER_INDEX)
-        listed, owner = set(), {}
-        for line in index_lines:
-            m = LEDGER_INDEX_ROW_RE.match(line)
-            if not m:
-                continue
-            listed.add(m.group("stem"))
-            if m.group("stem").startswith("Original-"):
-                for item in re.findall(r"`([^`]+)`", m.group("what")):
-                    owner[item.rstrip("/")] = m.group("stem")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ledger
+        listed, _ = ledger.index_owners(self.root)
+        for stem in sorted(listed):
+            if f"docs/sources/ledger/{stem}.md" not in out.split():
+                self.report(f"{LEDGER_INDEX} lists ledger/{stem}.md, which does not exist")
+        for md in out.split():
+            if os.path.splitext(os.path.basename(md))[0] not in listed:
+                self.report(f"{md} is not listed in {LEDGER_INDEX}")
+        provs, texts, errors = ledger.generate(self.root, files)
+        for e in errors:
+            self.report(e)
+        for md, text in texts.items():
+            with open(self.path(md), encoding="utf-8") as fh:
+                if fh.read() != text:
+                    self.report(f"{md} is not the table the headers give; run python3 scripts/ledger.py --write")
         notices = sorted(os.path.splitext(os.path.basename(n))[0]
                          for n in glob.glob(self.path("docs/sources/licenses/*")))
         headers = {}
@@ -639,43 +642,18 @@ class Checker:
             text = "\n".join(head)
             i = text.find("License:")
             headers[f] = " ".join(text[i:].split()) if i >= 0 else ""
-        for stem in sorted(listed):
-            if f"docs/sources/ledger/{stem}.md" not in out.split():
-                self.report(f"{LEDGER_INDEX} lists ledger/{stem}.md, which does not exist")
-        rowed = set()
-        for md in out.split():
-            stem = os.path.splitext(os.path.basename(md))[0]
-            if stem not in listed:
-                self.report(f"{md} is not listed in {LEDGER_INDEX}")
-            lines, _ = self.read_lines(md)
-            for nr, line in enumerate(lines, 1):
-                if not line.startswith("|"):
+        for f, ms in sorted(provs.items()):
+            lic = headers[f]
+            for m in ms:
+                if m.group("orig"):
+                    if not lic.startswith("License: MIT") or "docs/sources/licenses/" in lic:
+                        self.report(f"{f} is original, but its License line does not say MIT without a notice")
                     continue
-                cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
-                cell = next((c for c in cells if LEDGER_FILE_CELL_RE.fullmatch(c)), None)
-                if cell is None:
-                    continue
-                for f in re.findall(r"`([^`]+)`", cell):
-                    rowed.add(f)
-                    if f not in headers:
-                        self.report(f"{md}:{nr} names {f}, which does not exist")
-                        continue
-                    lic = headers[f]
-                    if stem.startswith("Original"):
-                        top = f.split("/")[1]
-                        if owner.get(top) != stem:
-                            self.report(f"{md}:{nr} {f} is original, and {LEDGER_INDEX} lists {top} under {owner.get(top, 'no file')}")
-                        if not lic.startswith("License: MIT") or "docs/sources/licenses/" in lic:
-                            self.report(f"{md}:{nr} {f} is original, but its License line does not say MIT without a notice")
-                    else:
-                        names = [n for n in notices if stem.startswith(n)]
-                        if not names:
-                            self.report(f"{md} has rows, and no notice in docs/sources/licenses/ begins its name")
-                        elif f"docs/sources/licenses/{max(names, key=len)}." not in lic:
-                            self.report(f"{md}:{nr} {f}'s License line does not name docs/sources/licenses/{max(names, key=len)}")
-        for f, _ in files:
-            if f not in rowed:
-                self.report(f"{f} has no row in docs/sources/ledger/ ({LEDGER_INDEX} says which file)")
+                names = [n for n in notices if m.group("src").startswith(n)]
+                if not names:
+                    self.report(f"{f} names source {m.group('src')}, and no notice in docs/sources/licenses/ begins its name")
+                elif f"docs/sources/licenses/{max(names, key=len)}." not in lic:
+                    self.report(f"{f}'s License line does not name docs/sources/licenses/{max(names, key=len)}")
 
     def run(self):
         vfiles = self.vfiles()

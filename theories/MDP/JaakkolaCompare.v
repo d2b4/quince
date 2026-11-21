@@ -29,6 +29,13 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector
+    (`lemma3_helper_vector_forall`, `vecrvclip_le`,
+    `lemma3_vector_forall_eventually_almost`, the comparison inside
+    `lemma3_vector_forall_eventually_alt_almost`, lines 773-810 and 1176-1432
+    read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream
+    lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -18,6 +18,8 @@
 
     Layer: Tensor.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core Types.Universe.

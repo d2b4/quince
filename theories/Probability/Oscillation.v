@@ -25,6 +25,11 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/MartingaleConvergence (the
+    pointwise step of `martingale_convergence`, lines 2748-2756 and 2850-2880
+    read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 3763 upstream
+    lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

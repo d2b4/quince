@@ -19,6 +19,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.TriJoin (lines 534–650:
+    the 0-groupoid of TriJoinRecData, its 1-functor to 0-groupoids,
+    trijoinrecdata_0gpd_fun); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    106 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

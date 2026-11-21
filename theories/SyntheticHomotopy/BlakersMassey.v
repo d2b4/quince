@@ -23,6 +23,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.BlakersMassey (lines 525–end:
+    blakers_massey_connected_paths, blakers_massey, blakers_massey',
+    blakers_massey_total_map, blakers_massey_po, blakers_massey_po',
+    freudenthal); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 101
+    upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

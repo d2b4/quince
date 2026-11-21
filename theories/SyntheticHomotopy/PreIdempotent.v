@@ -17,6 +17,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Idempotents (lines 134–249:
+    retract_idem, Splitting, IsPreIdempotent, PreIdempotent,
+    split_preidem_set, split_preidem_wconst, split_preidem_splitsupp,
+    splitsupp_split_isemb); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    852 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

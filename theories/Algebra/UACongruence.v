@@ -27,6 +27,10 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.Universal.Congruence,
+    Classes.theory.ua_first_isomorphism, Algebra.Universal.TermAlgebra; commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 748 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

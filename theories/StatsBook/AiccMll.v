@@ -7,6 +7,9 @@
     criterion in terms of maximum log-likelihood", Joram Soch,
     2022-03-11, https://statproofbook.github.io/P/aicc-mll.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P315 (aicc-mll); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 24 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

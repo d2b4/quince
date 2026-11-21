@@ -24,6 +24,12 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.Pullback
+    (`is0functor_abses'10` to `is1functor_abses10`), AbSES.Pushout
+    (`is0functor_abses'01` to `is1functor_abses01`), AbSES.BaerSum
+    (`is0bifunctor_abses'`, `is1bifunctor_abses'`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 69 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

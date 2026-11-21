@@ -30,6 +30,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Bouquet (Bouquet,
+    isconnected_bouquet, natequiv_pi1bouquet_rec, equiv_pi1bouquet_rec,
+    is1natural_equiv_pi1bouquet_rec, pi1bouquet_incl,
+    isfreegroupon_pi1bouquet), HoTT.Pointed.pSusp (loop_susp_adjoint, at a
+    pointified type), HoTT.Pointed.Core (equiv_pointify_map); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 89 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

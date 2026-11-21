@@ -19,6 +19,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.Core (lines 574–676:
+    section FunctorJoin, functor_join, its laws, equiv_functor_join, the
+    bifunctor instances); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 91
+    upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

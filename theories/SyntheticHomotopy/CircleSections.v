@@ -27,6 +27,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.sections-descent-circle
+    (`fixpoint-descent-data-circle`, `ev-fixpoint-descent-data-circle`,
+    `is-equiv-ev-fixpoint-descent-data-circle`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 266 upstream lines; reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

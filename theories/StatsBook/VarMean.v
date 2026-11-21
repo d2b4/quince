@@ -9,6 +9,9 @@
     expected values", Joram Soch, 2020-05-19,
     https://statproofbook.github.io/P/var-mean.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P104 (var-mean); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 20 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

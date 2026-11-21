@@ -29,6 +29,12 @@
 
     Layer: Combinatorics.
 
+    Provenance: agda-unimath; module foundation.cantors-theorem (lines
+    131–198), foundation.double-negation-stable-propositions,
+    logic.de-morgan-propositions; commit
+    75518656f287c203b41cb7f71df46e02b987a084; 223, 466, 354 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

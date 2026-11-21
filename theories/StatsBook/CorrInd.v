@@ -9,6 +9,9 @@
     are uncorrelated", Joram Soch, 2024-09-27,
     https://statproofbook.github.io/P/corr-ind.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P472 (corr-ind); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 18 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

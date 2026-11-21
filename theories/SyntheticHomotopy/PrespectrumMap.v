@@ -30,6 +30,15 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module synthetic-homotopy-theory.prespectra
+    (`pointed-structure-map-Prespectrum`), synthetic-homotopy-theory.spectra
+    (`is-spectrum-Prop`; its `pointed-structure-equiv-Spectrum` is
+    `SyntheticHomotopy/Spectrum`'s `equiv_glue`, not restated here),
+    synthetic-homotopy-theory.maps-of-prespectra (`coherence-map-Prespectrum`,
+    `map-Prespectrum`, `id-map-Prespectrum`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 117, 143, 128 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

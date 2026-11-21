@@ -19,6 +19,10 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/pmf_prob (`pmf_PMF_fun`,
+    `pmf_infinite_sum_finite`, `pmf_PMF`, lines 1-347 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 664 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

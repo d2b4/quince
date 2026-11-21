@@ -23,6 +23,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector
+    (`Jaakkola_alpha_unbounded_N`, `Jaakkola_alpha_unbounded_uniformly_N`,
+    lines 5807-5921 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    7583 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

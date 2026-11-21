@@ -17,6 +17,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Pointed.pTrunc (lines 102–159:
+    ptr_loops, ptr_iterated_loops, ptr_loops_eq, path_Tr_commutes,
+    ptr_loops_commutes, pequiv_ptr_prod); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 53 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

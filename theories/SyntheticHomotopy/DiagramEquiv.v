@@ -12,6 +12,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Diagrams.Diagram (lines 140–213:
+    diagram_equiv, diagram_equiv_inv, diagram_inv_is_section,
+    diagram_inv_is_retraction, the equivalence-relation instances); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 213 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

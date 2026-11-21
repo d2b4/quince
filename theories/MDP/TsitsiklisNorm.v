@@ -17,6 +17,10 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module ProbTheory/RealVectorHilbert
+    (`Rvector_max_abs`, line 60 read, as used by QLearn/Tsitsiklis); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 1724 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

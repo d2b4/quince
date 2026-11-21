@@ -16,6 +16,11 @@
 
     Layer: Combinatorics.
 
+    Provenance: agda-unimath; module set-theory.uncountable-sets,
+    set-theory.cantor-space, set-theory.baire-space; commit
+    75518656f287c203b41cb7f71df46e02b987a084; 45, 96, 125 upstream lines;
+    adapted.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

@@ -25,6 +25,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.SuccessorStructure (lines
+    111–end: isgraph_ss, isgraph_ssforall, is2graph_ssforall, is2graph_ss,
+    is3graph_ss, is01cat_ss, is01cat_ssforall, is0gpd_ssforall, is1cat_ss; the
+    Ltac sselim); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 137
+    upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -15,6 +15,8 @@
 
     Layer: Complex.
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core ExcludedMiddle.

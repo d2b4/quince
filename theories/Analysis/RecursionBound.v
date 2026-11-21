@@ -42,6 +42,12 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/infprod (`Dvoretzky4_0`,
+    `sum_bound_prod_A`, `sum_bound_prod_A_sigma1`, `Dvoretzky4_A`,
+    `Dvoretzky4_A_Vpos`, `Dvoretzky4B`, `Dvoretzky4B_Vpos`, lines 724-914 and
+    1109-1580 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2035
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

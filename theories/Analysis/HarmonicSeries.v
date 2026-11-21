@@ -38,6 +38,10 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/infprod (section
+    `Generalized_Harmonic_Series`, lines 1582-1911 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2035 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

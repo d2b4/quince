@@ -28,6 +28,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.cofibers-of-maps (`cofiber`, `equiv-up-cofiber`,
+    `dependent-cogap-cofiber`, `is-contr-cofiber-is-equiv`,
+    `compute-cofiber-point`); commit 75518656f287c203b41cb7f71df46e02b987a084;
+    146 upstream lines; reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

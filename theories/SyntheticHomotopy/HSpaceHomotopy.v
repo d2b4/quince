@@ -23,6 +23,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.HSpace.Core (lines 117–193:
+    phomotopy_from_path_arrow, phomotopy_from_homotopy,
+    hspace_phomotopy_from_homotopy, hspace_path_pforall_from_path_arrow,
+    ishspace_equiv_hspace, ishspace_loops); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 70 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

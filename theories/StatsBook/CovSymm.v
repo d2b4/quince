@@ -7,6 +7,9 @@
     Source: StatProofBook P353 (cov-symm), "Symmetry of the covariance",
     Joram Soch, 2022-09-26, https://statproofbook.github.io/P/cov-symm.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P353 (cov-symm); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 14 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

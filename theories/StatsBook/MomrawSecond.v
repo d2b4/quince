@@ -11,6 +11,9 @@
     equals squared mean plus squared standard deviation", Joram Soch,
     2020-10-08, https://statproofbook.github.io/P/momraw-2nd.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P172 (momraw-2nd); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 14 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a step of the stated theorem's proof, in terms of moments);
     see the LICENSE file in this directory and

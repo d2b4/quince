@@ -19,6 +19,8 @@
     1. The colimit of a diagram of sets
     2. Sets are cocomplete
     Layer: Categories.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient.

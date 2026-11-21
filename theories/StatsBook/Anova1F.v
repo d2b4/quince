@@ -12,6 +12,9 @@
     Source: StatProofBook P370 (anova1-f), "F-test for main effect in one-way analysis of variance", Joram Soch, 2022-11-06,
     https://statproofbook.github.io/P/anova1-f.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P370 (anova1-f); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 58 upstream lines; reproved.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     an identity behind the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -50,6 +50,18 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERMonomorphisms
+    (sections 1 and 2: `formula_to_per_form`, `formula_to_per_axioms`,
+    `formula_to_partial_setoid`, `eq_in_formula_to_partial_setoid`,
+    `formula_to_partial_setoid_incl_laws`, `formula_to_partial_setoid_incl`,
+    `isMonic_formula_to_partial_setoid_incl`,
+    `proof_to_partial_setoid_morphism_form`,
+    `proof_to_partial_setoid_morphism_laws`,
+    `proof_to_partial_setoid_morphism`,
+    `proof_to_partial_setoid_morphism_eq`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1484 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

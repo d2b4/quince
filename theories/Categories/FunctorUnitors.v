@@ -27,6 +27,13 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module
+    HoTT.Categories.NaturalTransformation.Composition.Laws (`associator_1`,
+    the `left_identity_natural_transformation`s and
+    `right_identity_natural_transformation`s),
+    NaturalTransformation.Isomorphisms (`iso_whisker_l`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 347 upstream lines; reproved.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

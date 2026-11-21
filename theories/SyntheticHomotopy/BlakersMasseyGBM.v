@@ -31,6 +31,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.BlakersMassey (lines 1–524:
+    transport_singleton, section GBM: frobnicate, the codes, codeglue,
+    bm_code, center_code, contraction_code, contr_code_inhab); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 439 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

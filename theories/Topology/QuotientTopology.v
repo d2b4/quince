@@ -21,6 +21,8 @@
     3. Quotient spaces
     4. Preconnected quotients
     Layer: Topology.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness

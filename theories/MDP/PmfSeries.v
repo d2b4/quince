@@ -23,6 +23,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/pmf_monad (`expt_value_sum_f_R0`,
+    `expt_value_sum_comm`, `expt_val_bdd_aux`, `expt_value_Series`,
+    `expt_value_ex_series`, lines 528-670 and 795-814 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 909 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

@@ -32,6 +32,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.CoeqUnivProp (lines 119–228:
+    section UnivPropNat, functor_Coeq_ind_data, functor_Coeq_ind_type, their
+    0-functors, Coeq_ind_inv_nat); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 100 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

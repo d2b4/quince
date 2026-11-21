@@ -15,6 +15,10 @@
 
     Layer: Numbers.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Nat.Paths (code_nat, idcode_nat,
+    path_nat, isequiv_path_nat, equiv_path_nat); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 39 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

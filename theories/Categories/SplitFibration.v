@@ -29,6 +29,11 @@
 
     Layer: Categories.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.DisplayedCats.Fibrations (is_split_id,
+    is_split_comp, is_split, is_discrete_fibration, unique_lift); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 3053 upstream lines; reproved.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

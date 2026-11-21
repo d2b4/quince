@@ -20,6 +20,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.InjectiveTypes.InjectiveTypes
+    (lines 297–437: inj_alg_inj, inj_merely_alg_inj, inj_retract,
+    merely_retract_inj_embedding, inj_arrow, merely_alg_inj_inj,
+    alg_flab_pointed_lem, decidable_alg_flab_hprop,
+    lem_pointed_types_alg_flab); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 382 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

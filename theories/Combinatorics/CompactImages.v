@@ -15,6 +15,10 @@
 
     Layer: Combinatorics.
 
+    Provenance: Coq-HoTT; module HoTT.Misc.CompactTypes (issearchable_hprop to
+    issearchable_suspension); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    434 upstream lines; adapted.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

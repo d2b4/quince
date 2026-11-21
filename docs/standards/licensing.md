@@ -51,7 +51,7 @@ existing notice file.
 
 **Attribution is per file, not per repository.** A ported file names
 the upstream module or page, its author, and, for CC-licensed
-sources, the page URL and date. The ledger row carries the commit.
+sources, the page URL and date. The header's `Provenance:` line carries the commit.
 
 **A source is admitted only after the license gate**, recorded in the
 ledger before any file is written:

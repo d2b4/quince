@@ -28,6 +28,14 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ClassifyingSpace.Maps
+    (b_centralizer_grp_image_to_map_bg, centralizer_grp_image_to_loops_map_bg,
+    centralizer_grp_image_to_pi1_map_bg,
+    pi1_map_bg_to_centralizer_group_image,
+    isequiv_pi1_map_bg_to_centralizer_group_image,
+    equiv_pi1_map_bg_to_centralizer_group_image); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 241 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

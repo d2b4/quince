@@ -17,6 +17,10 @@
 
     Layer: OrderTheory.
 
+    Provenance: UniMath; module UniMath.OrderTheory.DCPOs.Basis.Basis
+    (sections 6-8); commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 620
+    upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

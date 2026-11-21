@@ -25,6 +25,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Cofiber (lines 61–162:
+    functor_cofiber, functor_cofiber_homotopy, functor_cofiber_idmap,
+    functor_cofiber_compose, isconnected_cofiber, fiber_to_path_cofiber,
+    isconnected_fiber_to_cofiber, isconnmap_isconnected_cofiber); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 90 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -15,6 +15,9 @@
     https://statproofbook.github.io/P/anova2-fme. The data is indexed
     by three natural numbers, the page's y_ijk.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P372 (anova2-fme); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 38 upstream lines; reproved.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the statistics of the stated theorem, defined); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

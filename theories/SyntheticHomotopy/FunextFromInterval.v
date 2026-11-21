@@ -21,6 +21,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Metatheory.IntervalImpliesFunext,
+    HoTT.Metatheory.TruncImpliesFunext; commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 12, 53 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

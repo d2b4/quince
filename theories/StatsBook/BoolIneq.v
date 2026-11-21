@@ -8,6 +8,9 @@
     Source: StatProofBook P483 (bool-ineq), "Boole's inequality", Joram
     Soch, 2025-01-10, https://statproofbook.github.io/P/bool-ineq.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P483 (bool-ineq); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 16 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

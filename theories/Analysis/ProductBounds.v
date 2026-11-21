@@ -31,6 +31,12 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/Dvoretzky (`xm1_exp`,
+    `part_prod_n_le_h`, `part_prod_n_le`, `Rmult_le_mult_1`, `prod_bounded_1`,
+    `exp_part_prod`, `exp_part_prod_n`, `Fprod_not_0`, `pos1`,
+    `prod_exp_bound`, `Fprod_B`, `Fprod_B2`, lines 197-700 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4167 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

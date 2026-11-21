@@ -34,6 +34,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/mdp (`bellman_op`,
+    `is_contraction_bellman_op`, `ltv_bellman_eq_ltv`, `ltv_bellman_op_fixpt`,
+    `bellman_op_monotone_le`, `bellman_op_monotone_ge`, lines 1211-1325 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 1737 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

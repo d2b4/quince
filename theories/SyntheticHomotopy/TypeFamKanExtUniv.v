@@ -18,6 +18,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.InjectiveTypes.TypeFamKanExt
+    (lines 143–239: univ_property_leftkanfam, univ_property_rightkanfam and
+    their contractibility, leftadjoint_leftkanfam, rightadjoint_rightkanfam);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 281 upstream lines;
+    adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

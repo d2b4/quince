@@ -19,6 +19,11 @@
 
     Layer: OrderTheory.
 
+    Provenance: UniMath; module
+    UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness and ScottContinuous
+    (section 9); commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 254 upstream
+    lines; mechanical.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

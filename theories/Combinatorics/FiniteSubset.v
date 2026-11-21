@@ -23,6 +23,10 @@
 
     Layer: Combinatorics.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Finite.Finite (lines 494–629:
+    finite_detachable_subset to fcard_quotient); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 126 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

@@ -23,6 +23,19 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Diagrams.Span; commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 35 upstream lines; adapted.
+
+    Provenance: Coq-HoTT; module HoTT.Diagrams.ParallelPair (parallel_pair,
+    the cocone; parallel_pair_graph covered by Combinatorics/Graph's
+    `parallel_pair_graph`); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    34 upstream lines; adapted.
+
+    Provenance: Coq-HoTT; module HoTT.Diagrams.Sequence (Sequence,
+    Build_Sequence, equiv_sequence; sequence_graph covered by
+    Categories/Chain's `nat_graph`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 52 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

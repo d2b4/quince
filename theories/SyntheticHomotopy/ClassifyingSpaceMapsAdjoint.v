@@ -20,6 +20,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ClassifyingSpace.Maps (lines
+    219–243: pi0_map_bg_groupreps_pi1, pi1_map_bg_groupreps_pi1); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 241 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

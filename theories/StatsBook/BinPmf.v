@@ -11,6 +11,9 @@
     Source: StatProofBook P97 (bin-pmf), "Probability mass function of the binomial distribution", Joram Soch, 2020-05-11,
     https://statproofbook.github.io/P/bin-pmf.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P97 (bin-pmf); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 18 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     a fact about the stated theorem's formula); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

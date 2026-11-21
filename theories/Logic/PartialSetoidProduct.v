@@ -47,6 +47,17 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERBinProducts
+    (sections 1 to 5: `partial_setoid_pr1_form`, `partial_setoid_pr1_laws`,
+    `partial_setoid_pr1`, `partial_setoid_pr2_form`,
+    `partial_setoid_pr2_laws`, `partial_setoid_pr2`,
+    `pair_partial_setoid_morphism_form`, `pair_partial_setoid_morphism_laws`,
+    `pair_partial_setoid_morphism`, `pair_partial_setoid_morphism_pr1`,
+    `pair_partial_setoid_morphism_pr2`, `pair_partial_setoid_morphism_unique`,
+    `binproducts_partial_setoid`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 1077 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

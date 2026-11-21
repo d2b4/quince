@@ -24,6 +24,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.Core (lines 296–448: the
+    0-groupoid of JoinRecData, joinrecdata_0gpd_fun, join_rec_inv_natequiv,
+    join_rec_natequiv, join_rec_nat, Join_rec_homotopic, Join_rec_nat); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 134 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

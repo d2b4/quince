@@ -43,6 +43,19 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: agda-unimath; module
+    synthetic-homotopy-theory.descent-pushouts
+    (`equiv-family-cocone-descent-data-pushout`,
+    `is-equiv-descent-data-family-cocone-span-diagram`,
+    `family-with-descent-data-pushout-descent-data-pushout`),
+    synthetic-homotopy-theory.equivalences-descent-data-pushouts
+    (`equiv-descent-data-pushout`, `equiv-eq-descent-data-pushout`,
+    `extensionality-descent-data-pushout`),
+    synthetic-homotopy-theory.flattening-lemma-pushouts
+    (`flattening-lemma-pushout`); commit
+    75518656f287c203b41cb7f71df46e02b987a084; 307, 364, 798 upstream lines;
+    reproved.
+
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 

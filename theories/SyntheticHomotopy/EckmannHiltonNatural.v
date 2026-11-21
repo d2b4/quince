@@ -22,6 +22,12 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Syllepsis (lines 164–281:
+    ehlnat, ehrnat, ehlnat_1p, ehrnat_p1, whiskerL_pp, whiskerR_pp, ulnat_pp,
+    urnat_pp, ehlnat_pp, ehrnat_pp, wlrnat_p_pp, wlrnat_pp_p, wlrnat_V);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 103 upstream lines;
+    adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

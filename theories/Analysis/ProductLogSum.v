@@ -25,6 +25,12 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module QLearn/infprod (`series_seq`,
+    `log_product_iff_sum_logs`, `derivable_pt_ln`, `log_product_iff_product`,
+    `is_product_iff_is_log_sum`, `is_lim_seq_pos`,
+    `ex_product_iff_ex_log_sum`, lines 406-480 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2035 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

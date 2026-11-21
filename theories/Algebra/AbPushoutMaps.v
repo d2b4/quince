@@ -15,6 +15,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbGroups.AbPushout
+    (`ab_pushout_embedding_inl`, `ab_pushout_surjection_inr`,
+    `functor_ab_pushout`); commit fd312335d7949eb2b29aa33ad8552d5f49018a32;
+    193 upstream lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

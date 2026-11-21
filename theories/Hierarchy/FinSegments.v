@@ -15,6 +15,10 @@
 
     Layer: Hierarchy.
 
+    Provenance: Coq-HoTT; module HoTT.Spaces.Finite.Fin (lines 369–439:
+    nat_fin to sperners_lemma_1d); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 64 upstream lines; mechanical.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

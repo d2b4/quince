@@ -30,6 +30,11 @@
 
     Layer: Analysis.
 
+    Provenance: FormalML; module utils/Sums (`no_best_diverge`, lines
+    2495-2531 read), QLearn/Dvoretzky (`Dvoretzky_DS_scale_prop`, lines
+    2296-2361 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4167
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

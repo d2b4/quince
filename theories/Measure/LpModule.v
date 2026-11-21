@@ -18,6 +18,10 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLpR
+    (`LpRRVq_AbelianGroup`, `LpRRVq_ModuleSpace`, lines 860-950 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4680 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

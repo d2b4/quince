@@ -12,6 +12,9 @@
     in terms of Bayes factors", Joram Soch, 2020-03-03,
     https://statproofbook.github.io/P/pmp-bf.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P74 (pmp-bf); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 18 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem's proof after its first step, for two models);
     see the LICENSE file in this directory and

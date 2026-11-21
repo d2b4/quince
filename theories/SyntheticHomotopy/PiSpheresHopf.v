@@ -32,6 +32,13 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Hopf (lines 79–101:
+    isequiv_Pi_connected_hspace, grp_iso_Pi_connected_hspace) and
+    HoTT.Homotopy.PiSpheres (sections Pi2S2 to Pi3S2, lines 50–143: pi2_s2,
+    pin_sn, hopf_pr1, fiberseq_hopf, pequiv_hopf_total_s3, grp_iso_pi_s2_s3,
+    pi3_s2); commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 93 upstream
+    lines; reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

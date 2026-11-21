@@ -33,6 +33,12 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module CertRL/finite_time (`all_lists_upto`,
+    `all_lists_upto_total`, `all_lists_upto_prod`,
+    `Rmax_list_prod_equivlist_split`, `Rmax_list_dec_rule_split`,
+    `max_ltv_fin`, `max_ltv_corec`, lines 21-192 and 292-406 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 406 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

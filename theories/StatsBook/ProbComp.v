@@ -11,6 +11,9 @@
     complement", Joram Soch, 2021-07-30,
     https://statproofbook.github.io/P/prob-comp.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P245 (prob-comp); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 13 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the last step of the stated theorem's proof);
     see the LICENSE file in this directory and

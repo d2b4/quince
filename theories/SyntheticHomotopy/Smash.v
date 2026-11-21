@@ -19,6 +19,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Smash (lines 1–218: Smash, its
+    glue paths, Smash_ind, Smash_rec and their computation rules); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 184 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

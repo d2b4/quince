@@ -28,6 +28,14 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/VectorConditionalExpectation
+    (`vector_FiniteCondexp_nneg`, `vector_FiniteCondexp_const`,
+    `vector_FiniteCondexp_Expectation`, `vector_FiniteCondexp_ale`,
+    `vector_FiniteCondexp_scale`, `vector_FiniteCondexp_opp`,
+    `vector_FiniteCondexp_plus`, `vector_FiniteCondexp_minus`,
+    `vector_FiniteCondexp_tower`, lines 160-390 and 634-739 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 739 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

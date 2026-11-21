@@ -34,6 +34,8 @@
     3. Distinct eigenvalues
     4. Over the two-element field
     Layer: LinearAlgebra.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.

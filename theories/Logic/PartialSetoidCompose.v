@@ -30,6 +30,14 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PERCategory (sections
+    1 and 2: `id_partial_setoid_morphism_form`,
+    `id_partial_setoid_morphism_laws`, `id_partial_setoid_morphism`,
+    `partial_setoid_comp_morphism_form`, `partial_setoid_comp_morphism_laws`,
+    `partial_setoid_comp_morphism`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 581 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

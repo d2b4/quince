@@ -56,6 +56,23 @@
 
     Layer: Logic.
 
+    Provenance: UniMath; module
+    UniMath.CategoryTheory.Hyperdoctrines.PartialEqRels.PEREqualizers
+    (sections 1 to 5: `equalizer_per_form`, `equalizer_per_axioms`,
+    `equalizer_per`, `equalizer_partial_setoid`,
+    `eq_in_equalizer_partial_setoid`, `from_eq_in_equalizer_partial_setoid`,
+    `equalizer_partial_setoid_morphism_form`,
+    `equalizer_partial_setoid_morphism_laws`,
+    `equalizer_partial_setoid_morphism`,
+    `equalizer_partial_setoid_morphism_eq`,
+    `morphism_to_equalizer_partial_setoid_form`,
+    `morphism_to_equalizer_partial_setoid_laws`,
+    `morphism_to_equalizer_partial_setoid`,
+    `morphism_to_equalizer_partial_setoid_eq`,
+    `morphism_to_equalizer_partial_setoid_unique`,
+    `equalizers_partial_setoid`); commit
+    5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94; 840 upstream lines; adapted.
+
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 

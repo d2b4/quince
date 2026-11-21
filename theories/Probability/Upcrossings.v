@@ -27,6 +27,11 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/MartingaleConvergence
+    (`upcrossing_times`, `upcrossing_var`, `upcrossing_bound`,
+    `upcrossing_bound_transform_ge`, lines 40-160 and 1560-1960 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 3763 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

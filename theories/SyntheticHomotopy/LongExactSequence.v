@@ -29,6 +29,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.ExactSequence (lines 619–689:
+    LongExactSequence, trunc_les, les_pequiv, loops_carrier, loops_les,
+    Pi_les_pset, classify_fiberseq); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 61 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

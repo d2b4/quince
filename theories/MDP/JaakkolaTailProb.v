@@ -40,6 +40,14 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/jaakkola_vector
+    (`lemma3_helper_vector_forall_almost_eventually_le`, `rvmaxabs_vecrvclip`,
+    `lemma3_vector_forall_eventually_cond_prob_almost`, `_prob_inter_almost`,
+    `_prob_almost`, `_prob_iter_almost`, `_prob_iter_alt_almost`, lines
+    811-846 and 1433-1788 read), QLearn/vecslln (`conv_as_prob_1_forall`,
+    `conv_as_prob_1_eps_forall`, lines 58-109 and 304-322 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 7583 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

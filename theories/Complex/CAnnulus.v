@@ -9,6 +9,8 @@
 
     Layer: Complex/ (above Analysis/).
 
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle Types.Universe.

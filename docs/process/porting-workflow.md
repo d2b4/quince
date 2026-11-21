@@ -51,20 +51,22 @@ For one file from an already-selected source.
    on a duplicated or carrier-packing structure
    ([hierarchy.md](../standards/hierarchy.md)).
 
-7. **Record the metrics** in the ledger row, in the file under
-   `docs/sources/ledger/` that the index `docs/sources/ledger.md`
-   names: the upstream line count and one of `mechanical` (import and
-   tactic renames only), `adapted` (new helper lemmas, same proof
-   shape), `reproved` (different proof), or `original` (no upstream
-   proof). These show how much
-   adaptation each source needed. A row records no Quince line count,
-   because every refactor would make it stale.
+7. **Record the metrics** in the header's `Provenance:` line
+   ([file-layout.md](../standards/file-layout.md), item 4): the source,
+   module and commit, the upstream line count and one of `mechanical`
+   (import and tactic renames only), `adapted` (new helper lemmas, same
+   proof shape) or `reproved` (different proof), or `Provenance:
+   original.` when no upstream proof was adapted. These show how much
+   adaptation each source needed. Then run `python3 scripts/ledger.py
+   --write`, which regenerates the ledger's tables from the headers. No
+   Quince line count is recorded, because every refactor would make it
+   stale.
 
 8. **Verify, check, commit.** `git add` every new file first, since
    `check_standards` reads `git ls-files`. Run
    `python3 scripts/verify.py` in the foreground, then go through the
    [review checklist](review-checklist.md), then commit the `.v` file,
-   the ledger row, and the concept map's state change together. Do not
+   the regenerated ledger, and the concept map's state change together. Do not
    background `make verify` and poll its log. After a change low in the
    import graph the run can take most of its bound; the pitfalls file
    on builds says what to do when it times out twice.

@@ -11,6 +11,10 @@
 
     Layer: Categories.
 
+    Provenance: Coq-HoTT; module HoTT.Categories.Category.Sigma.OnObjects
+    (`sig_obj_as_sig` to `sig_obj_eq`); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 81 upstream lines; reproved.
+
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 

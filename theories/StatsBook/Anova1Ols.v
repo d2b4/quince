@@ -9,6 +9,9 @@
     Source: StatProofBook P369 (anova1-ols), "Ordinary least squares for one-way analysis of variance", Joram Soch, 2022-11-06,
     https://statproofbook.github.io/P/anova1-ols.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P369 (anova1-ols); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 56 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem's minimising property, not uniqueness); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

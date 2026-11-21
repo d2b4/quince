@@ -17,6 +17,10 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Homotopy.Join.TriJoin (lines 395–533:
+    triangle_ind, isinj_trijoin_rec_inv, prism_ind and the tactics); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 126 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

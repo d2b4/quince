@@ -30,6 +30,12 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module QLearn/Dvoretzky
+    (`isfe_almost_condexp_sqr_bounded` to `isfe_rvsqr_rvmult_almost_01`, the
+    second-moment bound inside `Dvoretzky_converge_W_alpha_beta_isf_seq_sum`,
+    lines 3293-3700 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886;
+    4167 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

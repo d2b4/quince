@@ -31,6 +31,14 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Pointed.pSusp (lines 1–197:
+    ispointed_susp, ispointed_path_susp, ispointed_path_susp', psusp,
+    is0functor_psusp, is1functor_psusp,
+    Book_Loop_Susp_Adjunction.loop_susp_adjoint, loop_susp_unit,
+    conn_map_loop_susp_unit, pequiv_ptr_loop_psusp, loop_susp_unit_natural,
+    loop_susp_counit, loop_susp_counit_natural); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 176 upstream lines; adapted.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

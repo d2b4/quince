@@ -27,6 +27,14 @@
 
     Layer: Probability.
 
+    Provenance: FormalML; module ProbTheory/Martingale (`IsStoppingTime`,
+    `stopping_time_pre_event`, `is_stopping_time_as_alt`,
+    `is_stopping_time_constant`, `is_stopping_time_min`, lines 842-1030 read),
+    ProbTheory/SigmaAlgebras (`IsFiltration`, `is_filtration_le`, lines
+    2190-2215 read), ProbTheory/RandomVariable (`IsAdapted`, line 840 read);
+    commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 2185 upstream lines;
+    reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

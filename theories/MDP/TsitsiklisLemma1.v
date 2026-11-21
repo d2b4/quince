@@ -33,6 +33,11 @@
 
     Layer: MDP.
 
+    Provenance: FormalML-MDP; module QLearn/Tsitsiklis
+    (`lemma1_bounded_alpha_beta`, `lemma1_bounded_alpha_beta_uniform`, lines
+    1-161 read); commit 8ee433dc802fca35f6bceb6dacb69d3c1315e886; 11973
+    upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

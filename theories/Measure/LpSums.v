@@ -17,6 +17,10 @@
 
     Layer: Measure.
 
+    Provenance: FormalML; module ProbTheory/RandomVariableLpR (the finite sums
+    inside `islp_Rbar_lim_telescope_abs`, lines 1860-1930 read); commit
+    8ee433dc802fca35f6bceb6dacb69d3c1315e886; 4680 upstream lines; reproved.
+
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 

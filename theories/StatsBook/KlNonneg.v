@@ -9,6 +9,9 @@
     Source: StatProofBook P117 (kl-nonneg), "Non-negativity of the Kullback-Leibler divergence", Joram Soch, 2020-05-31,
     https://statproofbook.github.io/P/kl-nonneg.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P117 (kl-nonneg); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 17 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the first part of the stated theorem);
     see the LICENSE file in this directory and

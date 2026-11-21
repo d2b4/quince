@@ -11,6 +11,9 @@
     model probability", Joram Soch, 2020-07-28,
     https://statproofbook.github.io/P/pmp-der.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P139 (pmp-der); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; mechanical.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the last substitution of the stated theorem's proof, for two models);
     see the LICENSE file in this directory and

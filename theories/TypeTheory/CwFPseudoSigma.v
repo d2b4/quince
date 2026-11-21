@@ -24,6 +24,8 @@
     2. The isomorphism [s_{A,B}]
     3. The first projection
     Layer: TypeTheory.
+    Provenance: original.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.

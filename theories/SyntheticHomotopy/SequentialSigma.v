@@ -22,6 +22,11 @@
 
     Layer: SyntheticHomotopy.
 
+    Provenance: Coq-HoTT; module HoTT.Colimits.Sequential (lines 371–578:
+    seq_colim_sum_ind, seq_colim_sum_rec, seq_colimit_sum_uniq,
+    equiv_seq_colim_sum_to_sum_seq_colim); commit
+    fd312335d7949eb2b29aa33ad8552d5f49018a32; 179 upstream lines; adapted.
+
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

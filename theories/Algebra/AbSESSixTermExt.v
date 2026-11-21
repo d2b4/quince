@@ -29,6 +29,11 @@
 
     Layer: Algebra.
 
+    Provenance: Coq-HoTT; module HoTT.Algebra.AbSES.SixTerm
+    (`isexact_ext_contra_sixterm_iv_mor` to `isexact_ext_contra_sixterm_v`);
+    commit fd312335d7949eb2b29aa33ad8552d5f49018a32; 248 upstream lines;
+    reproved.
+
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 

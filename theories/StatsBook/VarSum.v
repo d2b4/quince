@@ -9,6 +9,9 @@
     random variables", Joram Soch, 2020-07-07,
     https://statproofbook.github.io/P/var-sum.
     Layer: StatsBook.
+    Provenance: StatProofBook; module P128 (var-sum); commit
+    c93146bfb023d90e0f1037d48b88bf354e87494a; 15 upstream lines; adapted.
+
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
