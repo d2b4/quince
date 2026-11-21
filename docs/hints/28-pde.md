@@ -837,6 +837,13 @@ not operators); sub-node (c) adds the continuous-coefficient case.
 - (c) A non-symmetric equation by Lax–Milgram: step 7. Locators: Hunter,
   (4.20) (p. 102), Theorems 4.21 and 4.22 (pp. 103, 105); van Neerven,
   Theorem 11.64 (p. 428).
+  - (c) landed in `PDE/MultiplicationL2` and `PDE/DirichletElliptic`.
+    `mult_l2 a` multiplies by `a (clamp 0 1 x)`, so `a` need only be continuous
+    on `[0, 1]`; the product is in `L²` by `islp_dominated` under a merely known
+    bound. The bounds `⟨a g, g⟩ ≥ θ ‖g‖²` and `‖a g‖ ≤ M ‖g‖` need no integral
+    inequality beyond `integral_nonneg`: products compose as classes. Existence
+    eliminates the merely known bounds of `a` and `c` into the solution type,
+    a proposition by uniqueness. Van Neerven's Theorem 11.64 was not read.
 
 **Faults in the source.**
 

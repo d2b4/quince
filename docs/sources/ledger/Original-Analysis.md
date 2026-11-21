@@ -666,12 +666,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
 | `theories/PDE/DirichletClassical.v` |
+| `theories/PDE/DirichletElliptic.v` |
 | `theories/PDE/DirichletGreen.v` |
 | `theories/PDE/DirichletRegular.v` |
 | `theories/PDE/DirichletWeak.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
 | `theories/PDE/IntegrationByParts.v` |
+| `theories/PDE/MultiplicationL2.v` |
 | `theories/PDE/Poincare.v` |
 | `theories/PDE/SmoothPlateau.v` |
 | `theories/PDE/SmoothTest.v` |
