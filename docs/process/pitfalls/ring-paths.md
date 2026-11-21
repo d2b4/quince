@@ -116,6 +116,10 @@ then quotes the old error, "not a valid ring equation".
     s): state it over a variable `h` with `2 * h = 1`, prove `LHS = RHS
     + (2 * h - 1) * Q` by `cring_paths`, `rewrite` the hypothesis, and
     apply that at `h := 1 / 2`.
+  - an identity that only moves a division, such as
+    `a / (a + b) * c = a * c / (a + b)` with `b` holding inverses of
+    its own: `cfield_paths` timed out, and `cring_paths` proves it at
+    once, since `/ (a + b)` is an atom to it (2026-11-21).
 
   Find the call with truncated copies under `timeout`, not by
   rebuilding the file (2026-11-17).
