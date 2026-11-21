@@ -45,7 +45,6 @@ From Quince.Analysis Require Import Sqrt.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.LinearAlgebra Require Import InnerProductNorm.
-From Quince.Topology Require Import FilterLimit.
 From Quince.Topology Require Import RealMetric.
 From Quince.Topology Require Import MetricLimit.
 From Quince.Topology Require Import CompleteMetric.

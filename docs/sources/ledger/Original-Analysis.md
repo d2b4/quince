@@ -665,6 +665,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/UniformBoundedness.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
+| `theories/PDE/Poincare.v` |
 | `theories/PDE/SobolevH1.v` |
+| `theories/PDE/SobolevH10.v` |
 | `theories/PDE/SobolevH1Complete.v` |
 | `theories/PDE/SobolevH1Embedding.v` |

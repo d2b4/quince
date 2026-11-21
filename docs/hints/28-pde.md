@@ -507,8 +507,22 @@ Missing, and what replaces each here:
     concluding `snd p = snd q` needs that classes orthogonal to every
     `χ_[0, x)` vanish, which is du Bois-Reymond in `L²` (step 7), or the
     integration by parts of step 6 against `[γ]`. Prove it in (d).
-- (c) also proves the two `Topology/` lemmas listed under sub-node (b)
-  above, `ishilbert_submodule` and `iscomplete_equiv_inner`.
+- (c) `H¹₀` and the Poincaré inequality, with the two `Topology/` lemmas
+  listed under sub-node (b): step 5.
+  - (c) landed in `PDE/SobolevH10`, `PDE/Poincare`,
+    `Topology/HilbertSubmodule` and `Topology/CompleteEquiv`, under the
+    names proposed above, with these departures. `h1_zero` is the
+    conjunction of the kernels of `h1_eval 0` and `h1_eval 1`, so
+    `closed_h1_zero` is `closed_and` of two `closed_kernel`s.
+    `ishilbert_submodule` takes the submodule as `V -> HProp` and its
+    closedness for `open_metric (inner_dist ip)`; the restricted inner
+    product is `sub_inner`. `iscomplete_equiv_inner` is stated with norms,
+    `‖v‖₁ ≤ a ‖v‖₂` and `‖v‖₂ ≤ b ‖v‖₁` with `a, b > 0`, as a corollary of
+    `iscomplete_equiv_dist` for any two metrics. `poincare_interval` needs
+    only `h1_fun p 0 = 0`; `poincare_interval_sq` is the squared form.
+    `h10_norm_equiv` is Hunter's `‖u‖₀ ≤ ‖u‖₁ ≤ √2 ‖u‖₀`, squared.
+    `isinnerproduct_h10_dirichlet` is a lemma, not an instance. Not done:
+    `poincare_interval_half` (van Neerven's `½`), marked optional above.
 - (c) `H¹₀` and the Poincaré inequality: step 5. Locators: Hunter, Example 4.8
   (p. 97), Theorem 4.9 (p. 98), Corollary 4.10 (p. 99); van Neerven, Theorem
   11.43 (p. 411); H–N, Definition 10.23 (p. 265).

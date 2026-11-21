@@ -227,6 +227,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/CompactProduct.v` |
 | `theories/Topology/CompactProductTop.v` |
 | `theories/Topology/CompactSubspace.v` |
+| `theories/Topology/CompleteEquiv.v` |
 | `theories/Topology/CompleteMetric.v` |
 | `theories/Topology/CompleteTotallyBounded.v` |
 | `theories/Topology/Components.v` |
@@ -239,6 +240,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/EuclideanCompact.v` |
 | `theories/Topology/FunctionAlgebra.v` |
 | `theories/Topology/Hausdorff.v` |
+| `theories/Topology/HilbertSubmodule.v` |
 | `theories/Topology/InnerNorm.v` |
 | `theories/Topology/Interior.v` |
 | `theories/Topology/IntervalConnected.v` |
