@@ -6,13 +6,15 @@ is written and when to add one.
 ## Names
 
 - "Syntax error: [simple_intropattern] expected" at `pose proof (...) as o`,
-  "Syntax error: [name] expected after '('" at `Context (o : B)`, or
-  "Syntax error: [identref] expected after 'Section'" at `Section
+  "Syntax error: [name] expected after '('" at `Context (o : B)`,
+  "Syntax error: [term level 200] expected after '('" at `assert (o : ...)`,
+  or "Syntax error: [identref] expected after 'Section'" at `Section
   Theorem.`: the name is a notation (`o` is composition) or a keyword. Pick
-  another name, as `Main` for a section (2026-11-06).
+  another name, as `Main` for a section (2026-11-20).
 - "Syntax error: illegal begin of vernac" in the line after a comment
-  holding `ins₀*)`: the `*)` closes the comment. Write no `*` directly
-  before `)` in a comment (2026-11-05).
+  holding `ins₀*)`, or "Lexer: Undefined token" in a header holding
+  `(null S*)`: the `*)` closes the comment. Write no `*` directly before
+  `)` in a comment (2026-11-20).
 - "H is already used", "ua is already used", "u is already used", or
   "Error: H already exists" at a `Context (H : ...)`: a section variable's
   name may not be reused by `destruct ... as`, `pose proof ... as`,
@@ -28,15 +30,23 @@ is written and when to add one.
 
 ## Arguments: position, implicitness and instances
 
-- A positional `@`-application off by one, or a type mismatch at the next
-  argument: a section variable or generalized instance binder is an
-  argument only if the statement or proof uses it, so `@hinterp` takes no
-  `Le`, and a section over `{u : Bool} `{Univalence}` adds an argument to
-  every `@name _ X`. Read the arguments with `About` first; a review's claim
-  that a lemma needs `Funext` should be checked the same way. To pass an
-  instance by name (the error lists the possible names), use the generated
-  binder name of a `!Class` binder, `IsMultilinear0`, `IsMultilinear1`,
-  not `H1` (2026-11-05).
+- A positional `@`-application off by one, a type mismatch at the next
+  argument ("The term "ip" has type "V -> V -> R" while it is expected to
+  have type "V -> V""), or `srefine` leaving goals for `Univalence` or
+  `PropResizing` ahead of upstream's bullets: a section variable or
+  generalized instance binder is an argument only if the statement or
+  proof uses it, so `@hinterp` takes no `Le`, a lemma of a section over
+  `ip` that never uses it takes no `ip`, a section over `{u : Bool}
+  `{Univalence}` adds an argument to every `@name _ X`, and in a port that
+  splits an upstream section over several files the section's `Context`
+  classes become implicit arguments of the earlier files' definitions.
+  Read the arguments with `About` first, as a review should before
+  claiming a lemma needs `Funext`; close leading instance goals first,
+  `1-4: exact _`; redeclare the section's universes in each file so
+  upstream's `@{}` annotations carry over. To pass an instance by name
+  (the error lists the possible names), use the generated binder name of
+  a `!Class` binder, `IsMultilinear0`, `IsMultilinear1`, not `H1`
+  (2026-11-20).
 - `inner_norm_triangle _ _` or `rewrite inner_norm_zero`, "has type forall
   v : ?V" or "2 goals are focused": the lemmas of `Topology/InnerNorm` take
   the inner product first. Write `inner_norm_triangle dot _ _`,
@@ -65,23 +75,15 @@ is written and when to add one.
   lost when it closes. Give `Arguments Build_LinfFun {lem ua} ...` inside
   the section for its own uses and the full one,
   `Arguments Build_LinfFun {X H} mu {lem ua} linf_fun linf_fun_islinf.`,
-  after `End` (2026-11-19).
-  The record's eliminators (`_rect`, `_ind`, `_rec`, `_sind`) lose the
-  implicit `lem ua` the same way, which `Search _ inside` shows but no
-  build catches: give each `Arguments LpFun_rect {X H} mu p {lem ua} P f l.`
-  after `End` as well (Measure/LpSpace, 2026-11-19).
-  A `Class` does the same (Optimization/StochasticUnbiased, 2026-11-19);
-  its projections keep `lem ua` implicit. When the eliminator's motive
+  after `End`. The record's eliminators (`_rect`, `_ind`, `_rec`,
+  `_sind`) lose the implicit `lem ua` the same way, which `Search _ inside`
+  shows but no build catches: give each `Arguments LpFun_rect {X H} mu p
+  {lem ua} P f l.` after `End` as well. A `Class` does the same; its
+  projections keep `lem ua` implicit. When the eliminator's motive
   has the name of a section variable (both `P`), `Arguments` takes the
   name twice, as `About` prints it. An anonymous `Context` instance that
   `About` names `H1` keeps that name when bound on each declaration as
-  `{H1 : IsConditionallyUnbiased}`.
-- `srefine` leaving goals for `Univalence` or `PropResizing` ahead of
-  upstream's bullets, in a port that splits an upstream section over several
-  files: the section's `Context` classes become implicit arguments of the
-  earlier files' definitions. Close them first, as `1-4: exact _`. Upstream's
-  universe annotations `@{}` carry over when each file redeclares the section's
-  universes (2026-10-23).
+  `{H1 : IsConditionallyUnbiased}` (2026-11-19).
 - A section variable `Context {rx : forall {a b : C}, hom a b -> P b -> P
   a}` loses the implicit binders, "`f` has type `hom a b` while it is
   expected to have type `cat_ob C`": bind `rx0 : forall a b : C, ...` and
@@ -214,34 +216,26 @@ is written and when to add one.
 
 ## Unification that does not end
 
-- A `refine`, `exact` or `pose proof` not finishing (45 s, 90 s, the
-  server restarting), "Stack overflow", or running out of memory (status
-  137), where unification meets a large term: a hypothesis `hω : ~ E δ ω`
-  whose `E` unfolds to the lemma's event, `refine (L … _ _ …)^` through a
-  large unfolded definition, a lemma's proof term inline in `refine
-  (transport (fun w => 0 ≤ w) _ (lemma ...))`, a `path_contr` with both
-  endpoints as holes in `refine (p @ _ @ q)`, `pb_lift_pr1 P _ _ _` with a
-  local lemma, a hole against a characteristic map, as in `omega_and φ ψ`.
-  Restate the hypothesis in the lemma's form (`assert (hω' : ~ <event> ω)
-  by exact hω`); state the step as a lemma over variable inputs, or keep the
-  application in one definition and refer to the constant; `pose proof` the
-  lemma and `generalize` its term; give one endpoint; `unfold` the
-  composites first; close the `ap` step separately (2026-11-06).
-- Over `R` as the cuts of `Reals/Dedekind`, a compile killed with status
-  137, a `Timeout`, "Stack overflow", or "Unable to unify "?Goal n" with
-  ..." at a `refine` or `transport` that the axioms of the reals answered
-  at once: an elaboration whose first unification fails goes on unfolding
-  the cut operations. Seen at `refine (transport (fun w => Un_cv _ w) _
-  (CV_scal (/ h) _ 0 Un_cv_inv_INR))`; at `refine (transport (fun r => _ ≤
-  Rabs r) _ (lemma ...))` with the lemma stated by `Rdist`; at `refine
+- A `refine`, `exact`, `pose proof` or `transport` not finishing (45 s,
+  90 s, the server restarting), "Stack overflow", running out of memory
+  (status 137), or, over `R` as the cuts of `Reals/Dedekind`, "Unable to
+  unify "?Goal n" with ..." at a step the axioms of the reals answered at
+  once: unification meets a large term and goes on unfolding it (the cut
+  operations, once a first unification fails). Seen with a hypothesis
+  `hω : ~ E δ ω` whose `E` unfolds to the lemma's event, `refine (L … _ _
+  …)^` through a large unfolded definition, a lemma's proof term inline
+  in `refine (transport (fun w => 0 ≤ w) _ (lemma ...))`, a `path_contr`
+  with both endpoints as holes, `pb_lift_pr1 P _ _ _` with a local lemma,
+  a hole against a characteristic map (`omega_and φ ψ`), and `refine
   (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _)) (lemma
-  ...))` once binders moved from the section to the theorem. Give the
-  path's type (`(_ : / h * 0 = 0)`) and every function `refine` would
-  infer (`Un_cv_squeeze ... (fun n => pow a (S n)) ...`); or `pose proof`
-  the lemma as `h`, `unfold Rdist` in it or rewrite its argument with an
-  `assert` proved by `cring_paths`, then `refine (transport (fun u =>
-  Un_cv u _) _ h)` and `apply path_forall`. Find the step with truncated
-  copies under a memory cap (2026-11-18).
+  ...))`. Restate the hypothesis in the lemma's form (`assert (hω' : ~
+  <event> ω) by exact hω`); give the path's type (`(_ : / h * 0 = 0)`)
+  and every function `refine` would infer; `pose proof` the lemma as `h`,
+  `unfold` or rewrite in it (an `assert` proved by `cring_paths`), then
+  `refine (transport (fun u => Un_cv u _) _ h)`; state the step as a
+  lemma over variable inputs, or refer to a constant; give one endpoint;
+  `unfold` composites first; close the `ap` step separately. Find the
+  step with truncated copies under a memory cap (2026-11-18).
 - A file over the cuts whose tactics all run but whose `Qed` runs out of
   memory: the kernel's conversion unfolded a cut operation before the
   definition that would have closed it (`Rplus` before `INR` in `1 + INR
@@ -249,23 +243,19 @@ is written and when to add one.
   operations makes them unfold last. To find such a `Qed`, compile copies
   cut at a step and ended with `all: admit. Admitted.`, which skip the
   kernel: when every one passes, the `Qed` is the culprit (2026-11-18).
-- `change (iso_mor i).1 with (cat_comp a.1 (cat_comp b.1 c.1))`, or a
-  `refine (assoc _ _ _ @ ap (fun w => cat_comp w _) (_ : _ = X) @ ...)`
-  whose `X` names large composites (`pm_theta (cm_pseudo_data F) γ A`,
-  `pi_tm_map` terms), running past the 30 s limit of the rocq MCP server:
-  the conversion check unfolds the components. `unfold` the definition and
-  `cbn [iso_mor iso_comp pr1]`, then `refine (ap (fun w => cat_comp w _)
-  (idpath : _ = cat_comp a.1 (cat_comp b.1 c.1)) @ _)`; or `set` the large
-  subterms (`set (L := (pi_tm_map N Q' _ _ _).1)`), `assert` the
-  intermediate equation and `rewrite` with it (2026-11-16).
-- Over a product of objects computed by a `Fixpoint` (`ctx_ob Γ`,
-  `famprod A`), `exact (assoc _ _ _ @ ap (fun w => cat_comp w _)
-  (term_unique tz _ _))`, `refine (assoc _ _ _ @ ap (...) _ @ assoc' _ _ _)`
-  and `ctx_proj_irr M _ _ _ _` (an index `fst ?x` against `X`) run until
-  the compile is killed for memory, with no error; `apply` of a lemma
-  whose arrow is `pbpr1` against `ctx_ob ?Δ` fails to unify. Give the
-  arrows and indices explicitly (`assoc ρ _ _`, `term_unique tz
-  (cat_comp ρ (term_mor tz _)) (term_mor tz _)`, `ctx_proj_irr M Γ (X, i)
-  _ _`), split a chain into `refine (assoc _ _ _ @ _ @ (assoc _ _ _)^)`
-  then `apply (ap ...)`, and `refine` the lemma with its contexts named
-  (2026-11-16).
+- A `change`, `exact` or `refine` along a chain of large composites
+  running past the server's 30 s, or until the compile is killed for
+  memory with no error, or `apply` of a lemma whose arrow is `pbpr1`
+  failing to unify against `ctx_ob ?Δ`: the conversion check unfolds the
+  components. Seen at `change (iso_mor i).1 with (cat_comp a.1 (cat_comp
+  b.1 c.1))`, at `refine (assoc _ _ _ @ ap (fun w => cat_comp w _) (_ : _
+  = X) @ ...)` with `X` naming `pm_theta (cm_pseudo_data F) γ A` or
+  `pi_tm_map` terms, and over products computed by a `Fixpoint`
+  (`ctx_ob Γ`, `famprod A`) at `term_unique tz _ _` or `ctx_proj_irr M _
+  _ _ _`. `unfold` the definition and `cbn [iso_mor iso_comp pr1]`, then
+  `refine (ap (fun w => cat_comp w _) (idpath : _ = cat_comp a.1 (cat_comp
+  b.1 c.1)) @ _)`; `set` the large subterms, `assert` the intermediate
+  equation and `rewrite` with it; give the arrows and indices explicitly
+  (`assoc ρ _ _`, `term_unique tz (cat_comp ρ (term_mor tz _)) (term_mor
+  tz _)`, `ctx_proj_irr M Γ (X, i) _ _`); split a chain into `refine
+  (assoc _ _ _ @ _ @ (assoc _ _ _)^)` then `apply (ap ...)` (2026-11-16).

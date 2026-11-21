@@ -134,8 +134,8 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 **S4-27: an import `Reals/Pow` does not use.**
 - `Reals/Pow` imports `Reals/Order` and uses no name of it; a scratch
   copy without it compiles.
-- 1,261 files import `Reals/Pow`, so the edit rebuilds them all for no
-  change of statement.
+- Most of the library imports `Reals/Pow` (`scripts/importers.py`
+  counts them), so the edit rebuilds it for no change of statement.
 - *Fix:* Waits: `Reals/Pow`. Drop `Order` from its `From Quince.Reals
   Require Import` line in the next batch that edits the file, and
   build the library.
@@ -145,8 +145,9 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   both state `(n + 1)%nat = S n`, by the kernel's `nat_add_succ_r` and
   `nat_add_zero_r`. `Algebra/` may not import `Analysis/`, so the one
   statement has to go below both.
-- 1,345 files import `Analysis/Sequences`; the move rebuilds them all
-  for no change of statement.
+- Most of the library imports `Analysis/Sequences`
+  (`scripts/importers.py` counts them); the move rebuilds it for no
+  change of statement.
 - *Fix:* Waits: `Analysis/Sequences`. In the next batch that edits it,
   move the lemma, named `nat_add_one_r`, to `Hierarchy/Fin` (loaded by
   both files), delete both copies, rename the uses of `nat_add_1` in

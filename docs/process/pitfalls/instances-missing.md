@@ -126,10 +126,13 @@ are in [instances-cuts.md](instances-cuts.md).
   `filter_meet _ _` or `filter_imply` at a hypothesis `filter_image f F P`, whose image
   filter is taken as the class's `F`; `cring_paths` failing about unequal lists after
   `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`, `kronecker`'s `Zero`
-  and `One` left evars. Name the arguments: `(op := plus) (e := zero) (inv := neg)`, or
+  and `One` left evars; `rewrite group_inv_unit`, "Could not find an instance for
+  IsGroup ?op (- 0) ..."; goals `IsHilbert V ip` and `IsBoundedLinear ...` with `?Zero`
+  and `?Scalar` left by a `refine` whose explicit arguments never mention them, which
+  `exact _` then closes. Name the arguments: `(op := plus) (e := zero) (inv := neg)`, or
   `(op := subgroup_mul Q) (e := subgroup_one Q) (inv := subgroup_neg Q)` in a `pose
   proof`; `(complement K)` for the `_`; `@filter_meet _ F _ P Q a b`; `pose` the matrix
-  first, with `kronecker (R := R)` (2026-11-05).
+  first, with `kronecker (R := R)` (2026-11-20).
 - `ismodulehom_qm_rec` not typing at an algebra's structure: a quotient of
   an algebra by an ideal has two non-convertible module structures,
   `plus_qm`, `scalar_qm` and `plus_qr`, `scalar_qa`. Prove the instance by
