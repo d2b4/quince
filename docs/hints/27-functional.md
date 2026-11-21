@@ -1335,6 +1335,27 @@ Theorem hahn_banach_separable `{ExcludedMiddle} (sep : IsSeparable (norm_dist nr
 **Split.** (a1) steps 1–2, one-step extension; (a2) steps 3–5. One
 batch each.
 
+**Landed (a1), 2026-11-20.** `Functional/HahnBanachStep`. Departures
+from the proposed shapes:
+
+- Subspaces are `U : V -> Type` with `IsSubmodule`, which already makes
+  each `U v` a proposition, not `V -> HProp`.
+- Every declaration of the step takes `0 ≤ c` (`hc`): without it, at
+  `U = 0` no value at `h` exists.
+- `extend_line` is the map `V -> R` (the value off `U + Rh` is `0`);
+  `extend_line_linear`, `extend_line_dominated` and `extend_line_on`
+  are its properties, and `extension_lemma` packages the three in the
+  hint's sigma shape. Each takes the arguments
+  `nrm c hc U phi lp dp h` in that order.
+- The coordinates of `u + a h` come from `add_line_coord`, through
+  `add_line_unique` (the coefficient of `h` is unique when `h ∉ U`).
+- `Rabs`, and so `dominated_on`, need `ExcludedMiddle` and
+  `Univalence`; the instance `IsAbsValue Rabs` is in
+  `Functional/NormedInstances`.
+
+For (a2), `extend_seq` recurses with `extend_line`, whose
+`extend_line_on` gives `extend_seq_agree`.
+
 **Checked against.** Axler, pp. 178–179 (text); nLab "Hahn-Banach
 theorem" (source); the choice-free route is this hint's suggestion;
 Bishop and Bridges not read; the statements typechecked at `05b6a89`.
