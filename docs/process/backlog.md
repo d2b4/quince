@@ -76,6 +76,12 @@ folds it removes the line.
 
 ## Open work
 
+- 2026-11-20: `Functional/McShane`'s header and ledger note 189 name
+  the formula `Φ v = sup_{w ∈ W} (φ w − c ‖w − v‖)` after McShane from
+  memory; no work of McShane's was read. Find his paper on extending
+  Lipschitz functions (from memory: *Extension of range of functions*,
+  Bull. Amer. Math. Soc. 40, 1934), check the formula there, and cite
+  it with its page, or drop the attribution.
 - 2026-11-20: section 21's "Over-parametrised gradient descent (b)" and
   "The neural tangent kernel" are blocked: (b) needs Gaussian vectors
   in `R`ᵈ and matrix concentration for the Gram matrix at

@@ -70,3 +70,9 @@ search, check the entry on records at a product's structure below.
   unification. Each `abgroup_minus_interchange` rewrite makes a new `(a + b) - (c + d)`, and
   each `tensor_map_tmul` match unfolds the tensor maps. Give the arguments and rewrite once
   per occurrence (2026-11-14).
+- `pose proof (normed_minus_split nrm u v w)` killed at the memory cap, and a timeout in
+  coq-lsp: `Functional/Normed.normed_minus_split` (like `normed_minus_sym`, `normed_neg`
+  and `normed_norm_zero`) takes the absolute value `abs` explicitly, so `nrm` lands in
+  `abs`'s place and the search for the norm structure does not end. Write
+  `normed_minus_split Rabs nrm u v w`; `normed_triangle` and `normed_scalar` take it
+  implicitly, as `(abs := Rabs)` (2026-11-20).

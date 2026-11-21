@@ -1356,6 +1356,30 @@ from the proposed shapes:
 For (a2), `extend_seq` recurses with `extend_line`, whose
 `extend_line_on` gives `extend_seq_agree`.
 
+**Landed (a2), 2026-11-20.** `Functional/McShane` (step 4) and
+`Functional/HahnBanachSeparable` (steps 3 and 5). Departures from the
+proposed shapes:
+
+- No `IsSeparable`: the theorem takes `merely {s : nat -> V &
+  IsDenseSeq (norm_dist nrm) s}`, with `Topology/Dense.IsDenseSeq`.
+- `extend_seq_data` is the recursion, carrying linearity and the bound
+  that the next `extend_line` consumes; `extend_seq` is its map.
+  `extend_seq_agree` is stated as `extend_seq (k + m) v = extend_seq m
+  v` for `v` in `span_seq U s m`, and `extend_seq_agree2` compares any
+  two indices.
+- The union `span_union U s` gets its own functional `extend_union`:
+  the common value is a proposition (`ishprop_union_value`), so it is
+  read off the mere index, and `LEM` gives `0` off the union.
+- `mcshane` takes `0 ≤ c`; `mcshane_le` and `mcshane_ge` are the
+  supremum's two properties, `mcshane_linear` takes the density
+  hypothesis and proves `Φ (a v + b v') = a Φ v + b Φ v'` by
+  `eq_zero_of_abs_le_mult`, and `mcshane_modulehom` is `IsModuleHom`.
+- `hahn_banach_map s` is the extension along a given dense sequence,
+  `hahn_banach_seq` its three properties, untruncated, and
+  `hahn_banach_separable` the truncated theorem. The functional on `U`
+  stays a total map linear and dominated on `U`, as in (a1); no form
+  over `submodule_carrier U` was added.
+
 **Checked against.** Axler, pp. 178–179 (text); nLab "Hahn-Banach
 theorem" (source); the choice-free route is this hint's suggestion;
 Bishop and Bridges not read; the statements typechecked at `05b6a89`.
