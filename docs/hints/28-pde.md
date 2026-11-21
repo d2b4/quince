@@ -1813,7 +1813,8 @@ none waits on a source.
 7. (f2) The scalar majorant equation: `ck_major_coef` to
    `ck_major_identity`. Gantumur (46)–(51), p. 10, by steps 6–7.
    Needs Power series (a), (b) only. Ready.
-8. (g) The theorem: `ck_major` to `cauchy_kowalevski_unique`.
+8. (g) The theorem: `ck_major` to `cauchy_kowalevski_unique`; split in the map into
+   (g1)–(g4), below.
    Gantumur, Theorem 18, p. 9, and (52), p. 10; Warnick, Theorem 1,
    p. 2, steps 7–8. Needs (f1), (f2), Power series (c), (d).
 9. (e) Systems of ordinary equations, with dependence on `z`:
@@ -1947,6 +1948,34 @@ hypotheses `0 < M`, `0 < ρ`, `a' M < r`, `2 a' ω ≤ r − a' M` and
 meets these hypotheses; (g) proves it or picks its own. (g) also has to build `w`
 and `v` as functions on the disc, for instance from `Radius.abel_cv` by cases on
 `|σ| < s`.
+
+**(g) split and (g1) landed** on 2026-11-21. The map splits (g) into (g1) (step 6's
+majorant on families and step 8's sums), (g2) (`U` solves the formal system for `F`:
+the rest of step 8, with step 10's lemma), (g3) (step 9, CK2 for `(f_j)_0 = 0`) and (g4)
+(steps 10–11, CK2 and CK3). (g1): `Analysis/MlinSum`: `sum_fin_mline`,
+`mhom_deriv_mlin` (the degree-`d` part of `∂_i (mlin v λ)` is `λ_i (d + 1) v_(d+1) (λ ·
+y)ᵈ`, by uniqueness of the derivative along `y + t e_i` from `mhom_deriv`, so no
+multinomial identity), `mlin_sum`, `mlin_deriv_sum`, `mlin_nonneg`.
+`PDE/CauchyKowalevskiMajorantFamily`: `ck_weight σ ρ` (`1 / ρ` at a slot `ck_z (inr
+tt)`, else `1`), `ck_major_geom` (`M / r^k`, `0` at `k = 0`), `ck_major_F`,
+`ck_major_majorises` (hypotheses `0 < ρ ≤ 1`, `f_β = 0` at `|β| = 0`), `ck_major_F_sum`
+(`M ℓ / (r − ℓ)` for `|ℓ| < r`), `ck_uweight`, `ck_major_U = mlin (ck_major_coef M r ρ
+m n') (ρ, …, ρ, 1)`, `ck_major_U_sum`, `ck_major_dU_sum` (from the scalar sums `v`,
+`w` as hypotheses, the shape of `MajorantScalarCoefSum`). For (g2):
+- ℓ at `(z, U (z), ∂' U (z))` is `X (L) + a' w (L)` only when every slot occurs once:
+  take `σ` an equivalence `Fin N ≃ ck_slot n' m`, or state (g2) with hypotheses that
+  count the slots of each kind (`n'` slots `z_i`, `i ≤ n'`, one `z_n`, `m` slots `u_k`,
+  `n' m` slots `p_ik`), and reindex `sum_fin N` by the counts.
+- Then `ck_major_coef_solves` gives `w (L) = M ℓ / (r − ℓ)`, `ck_major_F_sum` the sum
+  of `F` at the sums of `I (U)`, `MultiSubstSum.mps_subst_sum` (with `A = F`,
+  `G = I (U)`, both non-negative: `mlin_nonneg`, `ck_major_v_nonneg`, and
+  `CauchyKowalevskiMajorant.mps_deriv_abs_le` against `0`) the sum of `F ∘ I (U)`, and
+  `MultiIdentity.mps_unique` the equality of coefficients with `∂_n U`.
+- `hG0` of `mps_subst_sum` needs `I (U)` zero in degree 0: `v_0 = 0` (as
+  `ck_major_U_zero` computes) and `v_1 = w_0 = 0` (`MajorantScalar.ck_major_w_0` with
+  `ck_major_v_succ`).
+- The name `ck_major_formal` proposed below is taken by `Analysis/MajorantScalar`;
+  call (g2)'s theorem `ck_major_system`.
 
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in

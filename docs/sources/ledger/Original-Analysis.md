@@ -155,6 +155,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MajorantSubst.v` |
 | `theories/Analysis/MajorantSubstSum.v` |
 | `theories/Analysis/MeanValue.v` |
+| `theories/Analysis/MlinSum.v` |
 | `theories/Analysis/MonotoneContinuity.v` |
 | `theories/Analysis/MonotoneConvergence.v` |
 | `theories/Analysis/MonotoneInverse.v` |
@@ -683,6 +684,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/UniformBoundedness.v` |
 | `theories/PDE/CauchyKowalevskiFormal.v` |
 | `theories/PDE/CauchyKowalevskiMajorant.v` |
+| `theories/PDE/CauchyKowalevskiMajorantFamily.v` |
 | `theories/PDE/DirichletClassical.v` |
 | `theories/PDE/DirichletElliptic.v` |
 | `theories/PDE/DirichletGreen.v` |
