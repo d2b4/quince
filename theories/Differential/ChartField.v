@@ -34,15 +34,13 @@
 
     License: MIT (this repository's LICENSE). Written here. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Orders Subsets CRingTactic
-  CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities.
-From Quince.Numbers Require Import Linarith.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec OpenSubsets.
+From Quince.Analysis Require Import Derivatives PartialIncrement.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal Chart Atlas SmoothBump
   ClosedBall ChartBump ChartExtend Tangent ChartDerivation TangentChart TangentBasis SmoothInv

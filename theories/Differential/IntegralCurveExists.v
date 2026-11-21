@@ -31,17 +31,17 @@
 
     License: MIT (this repository's LICENSE). Written here. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Orders Subsets CRingTactic.
-From Quince.Reals Require Import Axioms Laws Derived Ring Order Inequalities Abs Dist MinMax.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives OpenVec.
-From Quince.Topology Require Import Space FilterLimit Compact InnerNorm.
-From Quince.Differential Require Import Chart Atlas SmoothBump ClosedBall ChartBump BumpCover
-  VectorField PicardBox PicardGlobal PicardLocal IntervalInduction InverseFunctionRn CurveChain
-  LipschitzC1 ChartField IntegralCurve.
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.Analysis Require Import Continuity Derivatives.
+From Quince.Topology Require Import Space FilterLimit InnerNorm.
+From Quince.Differential Require Import Chart Atlas ClosedBall ChartBump BumpCover VectorField
+  PicardBox PicardLocal IntervalInduction InverseFunctionRn CurveChain LipschitzC1 ChartField
+  IntegralCurve.
 
 Local Open Scope hierarchy_scope.
 

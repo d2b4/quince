@@ -152,29 +152,3 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Analysis/Sequences`, `MDP/Mdp` and `MDP/ChainPoisson` and of the
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
-
-**S24-12: forty-four imports that nothing in their file uses, in five files.**
-- Each name below, removed alone from a scratch copy, compiles against
-  the built tree with every declaration's printed statement unchanged,
-  also under `Set Printing All`; each file's names removed together do
-  too:
-  - `Differential/IntegralCurve`: `Universes.TruncType`; `Orders`;
-    `Laws`, `Derived`, `Inequalities`; `FiniteSum`, `FiniteSumRing`;
-    `DotProduct`; `FunctionLimits`, `PartialIncrement`, `OpenVec`;
-    `Tangent`.
-  - `Differential/IntegralCurveExists`: `Universes.TruncType`; `Monoid`,
-    `Orders`; `Laws`, `Reals/Order`; `EuclideanNorm`; `FunctionLimits`,
-    `OpenVec`; `Compact`; `SmoothBump`, `PicardGlobal`.
-  - `Differential/ChartField`: `Universes.TruncType`; `Monoid`,
-    `Orders`; `Inequalities`; `Linarith`; `OpenVec`, `OpenSubsets`.
-  - `Differential/CurveChain`: `Reals/Order`; `Linarith`; `FiniteSum`,
-    `FiniteSumRing`; `SmoothOn`.
-  - `Differential/LipschitzC1`: `Abs`, `Dist`; `FiniteSum`,
-    `FiniteDecidable`; `ModuleHom`; `Hilbert`; `NormedInstances`,
-    `BoundedLinear`; `FDeriv`.
-- `Operations`, `Tangent` in `ChartField`, and `FinSets` in
-  `CurveChain` and `LipschitzC1` compile away but change printed
-  statements, so they stay.
-- Each file has at most four importers, so the fix rebuilds little.
-- *Fix:* drop the names, and add to any importer that relied on one of
-  them the import it uses; build the library.

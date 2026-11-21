@@ -27,14 +27,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
-From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives PartialIncrement OpenVec
   JointContinuityVec LineDerivative.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn Atlas ClosedBall Hadamard BumpCover.
+From Quince.Differential Require Import CkOn CkOnCompose Atlas ClosedBall Hadamard BumpCover.
 
 Local Open Scope hierarchy_scope.
 

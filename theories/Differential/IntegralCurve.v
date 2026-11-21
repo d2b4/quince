@@ -27,19 +27,16 @@
 
     License: MIT (this repository's LICENSE). Written here. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic
-  CFieldTactic.
-From Quince.Reals Require Import Axioms Laws Derived Order Inequalities Abs Dist MinMax.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives Reciprocal PartialIncrement
-  OpenVec.
+From Quince.Analysis Require Import Continuity Derivatives Reciprocal.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import Chart Atlas SmoothBump ClosedBall ChartBump ChartExtend
-  Tangent ChartDerivation TangentChart VectorField CurveChain ChartField.
+  ChartDerivation TangentChart VectorField CurveChain ChartField.
 
 Local Open Scope hierarchy_scope.
 

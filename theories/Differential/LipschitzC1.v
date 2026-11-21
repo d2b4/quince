@@ -29,16 +29,15 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid OrderedSquares CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FiniteTypes FiniteDecidable.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing FiniteTypes.
+From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt FrechetDerivative OpenVec VectorBounds.
-From Quince.Topology Require Import InnerNorm Hilbert.
-From Quince.Functional Require Import NormedInstances BoundedLinear.
-From Quince.Differential Require Import FDeriv FDerivEuclid MeanValueIneq CkOn C1On PicardBox
-  PicardUnique PicardLocal UniformDerivAlong InverseFunctionRn.
+From Quince.Topology Require Import InnerNorm.
+From Quince.Differential Require Import FDerivEuclid MeanValueIneq CkOn C1On PicardBox PicardUnique
+  PicardLocal UniformDerivAlong InverseFunctionRn.
 
 Local Open Scope hierarchy_scope.
 
