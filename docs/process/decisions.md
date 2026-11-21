@@ -91,3 +91,28 @@ the decision itself allows until the trial of item 4 is answered. Item 3
 applies at once to new files, so the batch in progress writes its new
 files' imports one module per line.
 
+#### Addendum, 2026-11-20 (evening): the conventions checked and pointed to
+
+Relayed by the same session during the same batch, to be folded together
+with the entry above. The relay's text, as sent:
+
+> Owner request of 2026-11-20 (evening), an addendum to `e8fd7abd`'s decision on instances and imports: make sure future sessions follow the conventions, not only find them in a standards file that no session reads at the start. Record this with `e8fd7abd`'s entry and fold both together.
+>
+> 1. **A script check where a script can judge,** following `AGENTS.md`'s rule 4, a script-checked standard before a guideline. `scripts/check_standards.py`, with tests in `scripts/test_check_standards.py`, fails `make verify` on lines a batch adds:
+>    - an import command that names more than one module;
+>    - a `Global Instance`, `#[global] Instance` or `Global Existing Instance` without a comment on the same or the previous line saying why inference is the intended interface.
+>
+>    Scope the check to the batch's added lines, against the commit the batch starts from, so that existing files pass until they are touched or converted, and no allowlist file is needed. The trial and any later conversion remove the old cases.
+> 2. **Where sessions look:**
+>    - one line in `AGENTS.md`'s "Rules that apply everywhere", naming the three conventions and the check;
+>    - the step of `porting-workflow.md` that writes a file's imports points to the rules;
+>    - `review-checklist.md` gains a line for what no script judges: no orphan instances, and a global instance's reason holds;
+>    - `pitfalls/instances-missing.md` gains an entry: an instance not found after the change to `#[export]` means the file must import the instance's module.
+>
+> If an item conflicts with the repository or with a decision you think still stands, leave that item, and say why in the commit message and in one backlog line under the owner's questions. The full text is saved at the relaying session's notes.
+
+Conflict noticed on recording: item 2's first point edits `AGENTS.md`,
+which `CLAUDE.md` links to, and an agent's own rules forbid it to edit
+its `CLAUDE.md` on another session's request. The fold leaves that line
+to a session the owner asks directly, and says so under "Questions for
+the owner".
