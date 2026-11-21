@@ -1900,6 +1900,21 @@ with `u` and `f` given as functions with their series) and `analytic_ode_unique`
 that `Σ |c'_n| yⁿ ≤ 4 K q < r`, and gets the derived series' sum as a function with
 `LEM` on `|x| < s`, for `ps_derivative`.
 
+**(f1) landed** on 2026-11-21, by steps 4 and 5 as planned, in `PDE/` since it is (40)'s
+own. The argument slots of `f_j` are named by any map `σ : Fin N → ck_slot n' m`
+(constructors `ck_z i`, `ck_u k`, `ck_p i k`), so no bijection `Fin N ≃ slots` is needed
+yet; (g) may fix one. `PDE/CauchyKowalevskiFormal`: `ck_inner σ u`, `ck_inner_local`,
+`ck_subst_local`; `ck_coef` through the truncations `ck_upto` (as `ode_ps_upto`), with
+`ck_coef_slice`, `ck_coef_succ`, `ck_coef_step` (stated as
+`mps_deriv (S n') (inr tt) (ck_coef σ f j) = mps_subst … (ck_inner σ (ck_coef σ f))`
+pointwise) and `ck_coef_unique` (zero slice plus the system). Tests at `n' = 1`, `m = 1`:
+`f = 1` gives coefficient `1` at `(0, 1)`; `f = z_1 + p` gives `1` at `(1, 1)` and
+`2 u_(0,2) = 1`. The last test uses `cbn -[ck_coef]` and rewrites the computed
+coefficients: a plain `cbn` there takes 20 s, and `lazy` ran out of memory.
+`PDE/CauchyKowalevskiMajorant`: `mps_deriv_abs_le`, `mdelta_nonneg`, `ck_inner_le`,
+`ck_inner_majorises`, `ck_majorises` (hypotheses: `F_j ≫ f_j`, `U_j ≥ 0` where
+`α_n = 0`, and `U` solves the system for `F`).
+
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in
 exact rational arithmetic when the hint was written.

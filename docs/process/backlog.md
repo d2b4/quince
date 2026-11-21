@@ -54,6 +54,10 @@ folds it removes the line.
 
 ## Open work
 
+- 2026-11-21: Section 28, The Cauchy–Kowalevski theorem by majorants (c') is blocked: the
+  closed form `r − √(r² − 2 M r t)` needs a power series for the square root (the binomial
+  series), which has no row in the map; the sum of `ode_ps_coef` agreeing with it, and the
+  radius `r / (2 M)`, need that series. The row is optional; selection passes it.
 - 2026-11-21: Section 28, The heat equation on an interval (f2b): the cosine coefficients
   of an odd `2π`-periodic `G ∈ L²` vanish, but `integral_circle_reflect` cannot prove it:
   its two integrals sit at strictly ordered universe levels, so `−∫ h = ∫ h` does not

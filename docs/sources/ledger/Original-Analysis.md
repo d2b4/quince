@@ -677,6 +677,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumNonempty.v` |
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
+| `theories/PDE/CauchyKowalevskiFormal.v` |
+| `theories/PDE/CauchyKowalevskiMajorant.v` |
 | `theories/PDE/DirichletClassical.v` |
 | `theories/PDE/DirichletElliptic.v` |
 | `theories/PDE/DirichletGreen.v` |
