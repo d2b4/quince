@@ -1185,6 +1185,16 @@ row was split: (b3b), step 6 (spaces with a basis), is left.
 Pitfall: `cbn in hk |- *` on a goal `preimage u (ball (norm_dist nrm) x e) k`
 ran until the build was killed; `change` to the unfolded inequality works.
 
+**Landed (b3b), 2026-11-20.** `Functional/NormFinBasis`. Departures from
+step 6: the basis is not turned into an equivalence with `R`ⁿ. The norm
+is pulled back along `fvec_rec` (`basis_norm`, a norm by independence),
+and the coordinates `basis_coord` are taken out of `span`'s mere
+existence, since independence makes them unique and `E` is a set. The
+proofs pass the instance `isnormed_basis_norm hi` by name: it takes the
+independence hypothesis, so instance search cannot find it. Writing
+`normed_nonneg _` for the pulled-back norm made unification run until
+the build was killed; give `(nrm := nE)` and the vector.
+
 ## Hahn–Banach (a)
 
 **Statements.**

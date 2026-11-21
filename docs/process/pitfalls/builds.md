@@ -105,3 +105,14 @@ is written and when to add one.
   k`: `cbn` unfolds the norm's real arithmetic without end. `change` the
   hypothesis and the goal to the inequality `nrm (x - u k) < e` instead
   (`Functional/NormEquivRn`, 2026-11-20).
+- A build killed ("Command got signal KILL") at `exact (normed_nonneg _)`
+  for a goal `0 ≤ basis_norm c`, a norm defined as `nE (f c)`: the
+  unifier unfolds the real arithmetic looking for the norm. Name it:
+  `normed_nonneg (nrm := nE) (f c)` (`Functional/NormFinBasis`,
+  2026-11-20).
+- "Could not find an instance for the following existential variables:
+  ?H : Plus R ... ?IsAbsValue0 : IsAbsValue Rabs" at `is_lim_metric_iff
+  (norm_dist nE) (IsMetric0 := ismetric_norm_dist Rabs nE)`: the file
+  does not import `Functional/NormedInstances` (for `IsAbsValue Rabs`)
+  or `Reals/Structure` (for `R_ring`). The error lists every instance,
+  not only the missing ones (`Functional/NormFinBasis`, 2026-11-20).
