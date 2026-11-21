@@ -529,6 +529,23 @@ Missing, and what replaces each here:
 - (d) Integration by parts and weak derivatives, (i) ⇔ (ii): steps 6–7.
   Locators: Hunter, Definition 3.1 (p. 47), Proposition 3.6 (p. 49), Theorems
   3.62 and 3.63 (pp. 79–80); H–N, p. 264.
+  - (d) landed in `PDE/IntegrationByParts`, `PDE/WeakDerivative`,
+    `PDE/WeakDerivativeUnique` and `Analysis/PolyFunDeriv`, under the
+    names proposed above, with these departures. Density is one lemma,
+    `l2i_dense_zero`: a functional Lipschitz for the norm that vanishes on
+    the classes of continuous functions zero off `(0, 1)` vanishes;
+    `lint_by_parts` applies it twice to the defect of (3.19), once in each
+    argument. `IsTestFun phi dphi` is a record (`test_deriv`, `test_cont`,
+    `test_zero`, `test_one`), with classes `test_class` and
+    `test_der_class`. `weak_deriv_unique` was not a corollary of
+    `h1_of_weak_deriv`: it needs the test functions themselves dense
+    (`test_dense`), which no step above gives. It is proved by Weierstrass
+    (`Probability/Weierstrass`): a polynomial within `r` of a continuous
+    `f` vanishing at `0` and `1`, minus the line through its endpoint
+    values, is a test function within `3 r` of `f` (`test_approx`), and a
+    polynomial is `C¹` by `Analysis/PolyFunDeriv.derivable_polyfun`. Also
+    proved: `h1_class_injective`, from which `h1_cmap_injective` follows.
+    `weak_deriv_iff` is stated with `{c : R & u = h1_class (c, v)}`.
 - (e) `C¹` functions are dense: step 8. Locators: H–N, Theorem 10.22 (p. 264);
   Hunter, Theorem 3.24 (p. 59).
 - (f) Later: agreement with `C_c^∞ ((0, 1))` test functions, and

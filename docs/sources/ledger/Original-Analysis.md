@@ -178,6 +178,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/PartialIncrement.v` |
 | `theories/Analysis/Pi.v` |
 | `theories/Analysis/PolyFun.v` |
+| `theories/Analysis/PolyFunDeriv.v` |
 | `theories/Analysis/PositivityFunctions.v` |
 | `theories/Analysis/PowLimit.v` |
 | `theories/Analysis/PowerIncrement.v` |
@@ -665,8 +666,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/UniformBoundedness.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
+| `theories/PDE/IntegrationByParts.v` |
 | `theories/PDE/Poincare.v` |
 | `theories/PDE/SobolevH1.v` |
 | `theories/PDE/SobolevH10.v` |
 | `theories/PDE/SobolevH1Complete.v` |
 | `theories/PDE/SobolevH1Embedding.v` |
+| `theories/PDE/WeakDerivative.v` |
+| `theories/PDE/WeakDerivativeUnique.v` |
