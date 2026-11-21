@@ -579,6 +579,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TransformDerivative.v` |
 | `theories/Fourier/TransformUniform.v` |
 | `theories/Fourier/TranslatePairing.v` |
+| `theories/Fourier/TrigDerivative.v` |
 | `theories/Fourier/TrigFunctions.v` |
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigSystem.v` |
@@ -670,6 +671,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/DirichletGreen.v` |
 | `theories/PDE/DirichletRegular.v` |
 | `theories/PDE/DirichletWeak.v` |
+| `theories/PDE/HeatWeights.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
 | `theories/PDE/IntegrationByParts.v` |

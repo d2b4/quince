@@ -1171,6 +1171,21 @@ other map section lists the heat equation.
 
 Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d).
 
+**(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
+`PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
+`nat`, and its bounds are stated in `R` (`trig_freq_twice`:
+`n ≤ 2ν ≤ n + 1`; `trig_freq_lower`: `INR (S n) ≤ 4 * INR ν` for
+`0 < n`). The derivative is a definition, `trig_deriv`, with its bound
+`trig_deriv_bound` (`≤ INR ν * / sqrt pi`) a lemma of its own;
+`trig_second_deriv` gives `- pow (INR ν) 2 * trig n x`. `periodic_trig`
+and `periodic_trig_deriv` use `Fourier/Periodic.periodic`. The weights
+are written `pow (pow (INR ν) 2) j * exp (- (pow (INR ν) 2 * t))`, and
+`heat_weight_bound`'s right side is
+`16 * pow (INR (S j) / t0) (S j) * / (INR (S n) * INR (S n))`, the shape
+of `inverse_squares_summable`; it rests on `heat_decay_pow`
+(`s^{j+1} exp (−s t) ≤ ((j + 1)/t₀)^{j+1}` for `s ≥ 0`). (b) should
+write `exp (− ν² t)` in the same form.
+
 **Faults in the source.**
 
 - H&N, p. 162, display before "Thus, the solution operator":
