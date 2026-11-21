@@ -1490,6 +1490,24 @@ Theorem hahn_banach_prime
 **Split.** (b1) steps 1–2; (b2) steps 3–5 and the complex case. One
 batch each, after section 12's prime filter class.
 
+**Landed (b1), 2026-11-20.** `Functional/HahnBanachFinite`. Departures
+from the proposed shapes:
+
+- As in (a1) and (a2), the functional on `U` is `phi : V -> R` with
+  `linear_on U phi` and `dominated_on nrm c U phi`, not `psi` on
+  `submodule_carrier U`; `extension_set l` asks agreement on `U`
+  (`forall u, U u -> phi' u = phi u`). `span_list` takes `U` and
+  returns `V -> Type`, a submodule by `issubmodule_span_list`.
+- `extend_list_data` recurses like (a2)'s `extend_seq_data`;
+  `extension_set_inhabited` is untruncated, its witness `extend_list`.
+- `extension_set_meet` puts `extend_list (fold_right app nil ls)` in
+  the meet, through `list_meet_extension_set` and
+  `extension_set_restrict`.
+
+For (b2), `prime_filter_above` takes `extension_set` and
+`extension_set_meet` as they stand. The `(V -> R) -> HProp`
+operations are `Hierarchy/Subsets`' instances.
+
 **Checked against.** Axler, pp. 178–180 (text); the route is from
 memory; Luxemburg and Pincus not read; the statements typechecked at
 `05b6a89`.
