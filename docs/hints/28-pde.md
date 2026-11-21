@@ -548,6 +548,15 @@ Missing, and what replaces each here:
     `weak_deriv_iff` is stated with `{c : R & u = h1_class (c, v)}`.
 - (e) `C¹` functions are dense: step 8. Locators: H–N, Theorem 10.22 (p. 264);
   Hunter, Theorem 3.24 (p. 59).
+  - (e) landed in `PDE/SobolevH1Dense`, with these departures. The `C¹`
+    functions are `Differential/C1Interval`'s `C1ab 0 1` (derivative
+    constant off `[0, 1]`), sent into `H1` by `h1_of_c1 u = (u 0, [u'])`;
+    `h1_fun_of_c1` says its function is `u` on `[0, 1]`, by `FTC_Riemann`.
+    The approximant of `(c, g)` is `c1_primitive c f`, `c + ∫₀ˣ f ∘ clamp`
+    for a continuous `f` near `g`, so `p − h1_of_c1 u = (0, g − [f])` and
+    `h1_norm_le` bounds it by `2 ‖g − [f]‖`. The density of continuous
+    classes is `PDE/IntegrationByParts.l2i_dense`, from which
+    `l2i_dense_zero` is now proved. `test_approx` was not needed.
 - (f) Later: agreement with `C_c^∞ ((0, 1))` test functions, and
   `H¹₀` as the closure of `C_c^∞ ((0, 1))`: step 9. Locators: van Neerven,
   Remark 11.5 (p. 379); H–N, Definition 10.23 (p. 265).

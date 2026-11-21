@@ -1,8 +1,9 @@
 (** Integration by parts in [L²(0, 1)]: for classes [g], [h],
     [⟨[∫₀ˣ g], h⟩ + ⟨g, [∫₀ˣ h]⟩ = (∫₀¹ g) (∫₀¹ h)] ([lint_by_parts]).
-    The proof is by density: a functional on [L²(0, 1)] that is
-    Lipschitz for the norm and vanishes on the classes of continuous
-    functions zero off [(0, 1)] vanishes ([l2i_dense_zero]), and for
+    The proof is by density: the classes of continuous functions zero
+    off [(0, 1)] are dense in [L²(0, 1)] ([l2i_dense]), so a functional
+    on [L²(0, 1)] that is Lipschitz for the norm and vanishes on them
+    vanishes ([l2i_dense_zero]), and for
     continuous functions the identity is the Riemann integration by
     parts ([lint_by_parts_continuous]). Classes of continuous functions
     that agree on [[0, 1]] are equal ([l2i_class_agree]).
@@ -138,6 +139,23 @@ Section IntegrationByParts.
 
   (** * 2. A density principle *)
 
+  (** Classes of continuous functions zero off [(0, 1)] are dense in
+      [L²(0, 1)]. *)
+  Theorem l2i_dense `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : Lp mu 2) (eps : R) (he : 0 < eps)
+    : merely {f : R -> R & {hf : forall x, continuity_pt f x &
+        ((forall x, (x ≤ 0) + (1 ≤ x) -> f x = 0)
+         * (inner_norm (l2_qinner mu) (u - l2i_class f hf) < eps))%type}}.
+  Proof.
+    revert u. srapply Quotient_ind_hprop. intros f. cbn beta.
+    pose proof (continuous_dense_l2_interval 0 1 f eps he) as d.
+    strip_truncations. destruct d as [g [[gc gz] gn]].
+    refine (tr (g; (gc; (gz, _)))).
+    rewrite <- (inner_norm_lp_class f (Build_LpFun mu 2 g (islp_interval_continuous 0 1 g gc)))
+      in gn.
+    exact gn.
+  Qed.
+
   (** A functional on [L²(0, 1)], Lipschitz for the norm, that vanishes on
       the classes of continuous functions zero off [(0, 1)] vanishes. *)
   Theorem l2i_dense_zero `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -148,26 +166,21 @@ Section IntegrationByParts.
     (u : Lp mu 2)
     : F u = 0.
   Proof.
-    revert u. srapply Quotient_ind_hprop. intros f.
-    assert (a : Rabs (F (lp_class mu 2 f)) ≤ 0).
+    assert (a : Rabs (F u) ≤ 0).
     { apply Rle_of_le_plus. intros eps he.
       assert (C1 : 0 < C + 1) by linarith.
       pose (r := eps / (C + 1)).
       assert (hr : 0 < r) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ C1)).
-      pose proof (continuous_dense_l2_interval 0 1 f r hr) as d.
-      strip_truncations. destruct d as [g [[gc gz] gn]].
-      rewrite <- (inner_norm_lp_class f (Build_LpFun mu 2 g (islp_interval_continuous 0 1 g gc)))
-        in gn.
-      pose proof (hF (lp_class mu 2 f) (l2i_class g gc)) as b.
+      pose proof (l2i_dense u r hr) as d.
+      strip_truncations. destruct d as [g [gc [gz gn]]].
+      pose proof (hF u (l2i_class g gc)) as b.
       rewrite (h0 g gc gz) in b.
-      assert (z : F (lp_class mu 2 f) - 0 = F (lp_class mu 2 f)) by cring_paths.
+      assert (z : F u - 0 = F u) by cring_paths.
       rewrite z in b.
       pose proof (Rmult_le_compat_l _ _ _ hC (Rlt_le_incl _ _ gn)) as m.
       assert (e : C * r + r = eps) by (unfold r; cfield_lra).
-      change (l2i_class g gc) with (lp_class mu 2 (Build_LpFun mu 2 g
-                (islp_interval_continuous 0 1 g gc))) in b.
       linarith. }
-    cbn beta. apply Rabs_eq_0. exact (Rle_antisym _ _ a (Rabs_pos _)).
+    apply Rabs_eq_0. exact (Rle_antisym _ _ a (Rabs_pos _)).
   Qed.
 
   (** * 3. Integration by parts *)

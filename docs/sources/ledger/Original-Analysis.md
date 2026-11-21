@@ -671,6 +671,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/SobolevH1.v` |
 | `theories/PDE/SobolevH10.v` |
 | `theories/PDE/SobolevH1Complete.v` |
+| `theories/PDE/SobolevH1Dense.v` |
 | `theories/PDE/SobolevH1Embedding.v` |
 | `theories/PDE/WeakDerivative.v` |
 | `theories/PDE/WeakDerivativeUnique.v` |
