@@ -33,6 +33,10 @@ then quotes the old error, "not a valid ring equation".
     x` keeps `f` and `g` as lambdas: write `ltac:(cbv beta;
     cring_paths)`, or cast it, `(ltac:(cring_paths) : c * f x = - c * -
     f x)`;
+  - the `1` or `0` that `kronecker_refl` or `kronecker_inl_inr` leaves,
+    which is `kronecker`'s generic ring unit and not `R`'s; a `0` went
+    through, a `1` did not: rewrite it away by hand (`Rmult_1_r`) first
+    (2026-11-21);
   - a side that only reduces to a ring term, which `cbn` and `unfold`
     do not expose: `sum_fin 0 _`, `scalar r x` at `Scalar R R`, a module
     operation on `fvec` as in `(y + scalar t (fbasis 1 i)) j`, the
