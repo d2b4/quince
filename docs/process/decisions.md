@@ -116,3 +116,17 @@ which `CLAUDE.md` links to, and an agent's own rules forbid it to edit
 its `CLAUDE.md` on another session's request. The fold leaves that line
 to a session the owner asks directly, and says so under "Questions for
 the owner".
+
+#### Change to item 4, 2026-11-20 (evening): the trial prunes imports only
+
+Relayed by another session during the batch that folds the two entries
+above, and recorded before that batch went on. The relay's text, as
+sent:
+
+> Owner decision of 2026-11-20 (evening), changing item 4 of `e8fd7abd`'s entry: the instance part of the one-directory trial is replaced. A script that converts all global instances to `#[export]` in one commit is being developed outside the repository, and will come to Quince as one batch to run. The trial keeps its import-pruning part only, and the instance conventions for new and touched files stand. Record this with `e8fd7abd`'s entry.
+>
+> If this conflicts with the repository or with a decision you think still stands, leave it, and say why in the commit message and in one backlog line under the owner's questions. The full text is saved at the relaying session's notes.
+
+Conflict noticed on recording: none. It narrows item 4 of the entry
+above (no instance is converted in the trial, so its report has no
+instance count), and items 1 to 3 and the addendum stand.
