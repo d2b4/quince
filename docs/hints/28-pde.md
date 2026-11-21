@@ -467,7 +467,18 @@ Missing, and what replaces each here:
 **Split.**
 
 - (a) The interval measure, `L² (0, 1)` and the indefinite integral: steps 1–2.
-  Locators: Hunter, Example 3.59 (p. 79) and Example 4.8 (p. 97).
+  Locators: Hunter, Example 3.59 (p. 79) and Example 4.8 (p. 97). Split in
+  the map (2026-11-21) into (a1), step 1, and (a2), step 2.
+  - (a1) landed in `Measure/IntervalMeasure` and `Measure/IntervalDense`,
+    for any `[a, b)`, under the names proposed above, with
+    `interval_measure_le` for "at most `x − y`" and the density statement
+    `continuous_dense_l2_interval` at the level of functions. Not done:
+    `islp_interval_bounded`. `Fourier/CircleWindow.ae_ne_point` (the
+    point `u` is null) lives in `Fourier/`, which `Measure/` may not
+    import, so `continuous_dense_l2_interval` builds the same `ae` term
+    inline; (a2) can do the same at the point `1`.
+  - (a2) is the second bullet list of "Sub-node (a)" above, from `l2i_one`
+    on, in `PDE/`, over `interval_measure 0 1`.
 - (b) `H¹ (0, 1)` as a Hilbert space and `H¹ ⊂ C [0, 1]`, with the two
   `Topology/` lemmas: steps 3–4. Locators: Hunter, Definition 3.23 (p. 58),
   (4.13) (p. 99); H–N, Theorem 10.25 (p. 266).

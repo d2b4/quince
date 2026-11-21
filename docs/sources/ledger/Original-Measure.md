@@ -56,7 +56,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/IntegralTranslate.v` |
 | `theories/Measure/IntegralTranslateExtended.v` |
 | `theories/Measure/IntervalApprox.v` |
+| `theories/Measure/IntervalDense.v` |
 | `theories/Measure/IntervalLength.v` |
+| `theories/Measure/IntervalMeasure.v` |
 | `theories/Measure/IteratedIntegrable.v` |
 | `theories/Measure/IteratedIntegral.v` |
 | `theories/Measure/IteratedVec.v` |
