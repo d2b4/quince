@@ -100,7 +100,27 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-None open.
+**The import-pruning trial** (owner, 2026-11-20, evening; the instance
+part of the trial was withdrawn the same evening, since one script will
+convert every global instance in a batch of its own).
+
+*What it is.* First, a committed and tested script for the method of
+the backlog line of 2026-11-12 ("needless imports outside `MDP/`"): the
+candidates are the Quince imports that a file's `.glob` never references,
+counting what they re-export; a removal is kept only when `Set Printing
+All. Print Module`, and `Print` of each transparent definition, run from
+a file that only `Require`s the module, is byte-identical; files go in
+dependency order. It writes imports one module per line as it rewrites
+them ([imports-and-layers.md](standards/imports-and-layers.md)). Then a
+trial on one directory, its file count stated first: prune its imports
+with the script, and convert no instance.
+
+*What it reports.* The imports removed (and any added), the files
+touched and the build time, put to the owner under "Questions for the
+owner" in the [backlog](process/backlog.md), with the options of a
+library-wide run or stopping. Nothing outside the trial directory
+changes before the answer. The work is a mechanical change
+([entry/mechanical-change.md](process/entry/mechanical-change.md)).
 
 ## Known defects, in the order the process takes them
 

@@ -147,6 +147,14 @@ STDLIB_RE = re.compile(
     r"^\s*(From\s+(Stdlib|Coq|Corelib)\s+Require\b"
     r"|Require\s+((Import|Export)\s+)?(Stdlib|Coq|Corelib)\.)", re.M)
 SENTENCE_END_RE = re.compile(r"\.(\s|$)")
+# A line that starts an import command, up to its first module name
+# (standards: imports-and-layers.md, "One module per import line").
+IMPORT_RE = re.compile(r"^\s*(?:From\s+\S+\s+)?(?:Require\s+(?:Import|Export)|Require"
+                       r"|(?:(?:Local|Global)\s+)?(?:Import|Export))(?=\s|$)")
+# A global instance (standards: hierarchy.md, "Instances are exported").
+GLOBAL_INSTANCE_RE = re.compile(r"^\s*(?:#\[[^\]]*\bglobal\b[^\]]*\]\s*|Global\s+)"
+                                r"(?:Program\s+)?(?:Existing\s+)?Instances?\b")
+HUNK_RE = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
 
 
 def strip_comments(text):
@@ -655,6 +663,69 @@ class Checker:
                 elif f"docs/sources/licenses/{max(names, key=len)}." not in lic:
                     self.report(f"{f}'s License line does not name docs/sources/licenses/{max(names, key=len)}")
 
+    def git(self, *args):
+        p = subprocess.run(["git", *args], cwd=self.root, stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL)
+        return p.stdout.decode("utf-8", "surrogateescape") if p.returncode == 0 else None
+
+    def added_lines(self):
+        """{file: set of line numbers} a batch adds to theories/*.v.
+
+        The batch starts from the branch's upstream (origin/main), or
+        from HEAD where there is none; untracked files count whole. With
+        no commit at all nothing is reported, so a bare tree passes.
+        """
+        base = None
+        for ref in ("@{upstream}", "HEAD"):
+            out = self.git("rev-parse", "--verify", "-q", ref + "^{commit}")
+            if out:
+                base = out.strip()
+                break
+        if base is None:
+            return {}
+        added = {}
+        diff = self.git("diff", "-U0", "--no-color", "--no-ext-diff", base, "--", "theories/*.v") or ""
+        f = None
+        for line in diff.split("\n"):
+            if line.startswith("+++ "):
+                f = line[6:] if line.startswith("+++ b/") else None
+            elif line.startswith("@@") and f:
+                m = HUNK_RE.match(line)
+                start, n = int(m.group(1)), int(m.group(2) or 1)
+                added.setdefault(f, set()).update(range(start, start + n))
+        for f in (self.git("ls-files", "--others", "--exclude-standard", "--", "theories/*.v") or "").split():
+            lines, _ = self.read_lines(f)
+            added[f] = set(range(1, len(lines) + 1))
+        return added
+
+    def check_added(self):
+        """Instance and import conventions on the lines a batch adds
+        (standards: hierarchy.md, "Instances are exported";
+        imports-and-layers.md, "One module per import line"; owner,
+        2026-11-20). Existing lines pass until a batch rewrites them."""
+        for f, nums in sorted(self.added_lines().items()):
+            if not os.path.isfile(self.path(f)):
+                continue
+            lines, _ = self.read_lines(f)
+            text = "\n".join(lines)
+            offsets = [0]
+            for l in lines:
+                offsets.append(offsets[-1] + len(l) + 1)
+            for i in sorted(nums):
+                if i > len(lines):
+                    continue
+                line = lines[i - 1]
+                m = IMPORT_RE.match(line)
+                if m:
+                    end = SENTENCE_END_RE.search(text, offsets[i - 1] + m.end())
+                    names = strip_comments(text[offsets[i - 1] + m.end():end.start() if end else len(text)]).split()
+                    if len(names) > 1:
+                        self.report(f"{f}:{i} imports {len(names)} modules in one command; write one module per line")
+                if GLOBAL_INSTANCE_RE.match(line):
+                    prev = lines[i - 2] if i > 1 else ""
+                    if "(*" not in line and "*)" not in prev:
+                        self.report(f"{f}:{i} declares a global instance with no comment on its line or the line before saying why inference is the intended interface (or make it #[export])")
+
     def run(self):
         vfiles = self.vfiles()
         files = []
@@ -686,6 +757,7 @@ class Checker:
         self.check_structures(files)
         self.check_packed(files)
         self.check_ledger(files)
+        self.check_added()
         if self.status == 0:
             print(f"standards: {len(vfiles)} files checked, no violations", flush=True)
         return self.status

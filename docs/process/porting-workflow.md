@@ -11,7 +11,12 @@ For one file from an already-selected source.
 2. **Write the header first.** Create `theories/<Subject>/<Name>.v`
    starting with the docstring of
    [file-layout.md](../standards/file-layout.md). dune picks the file
-   up; no list names it.
+   up; no list names it. Below the header come its imports, one module
+   per line ([imports-and-layers.md](../standards/imports-and-layers.md)),
+   and any instance the file declares is `#[export]` and lives with its
+   class or its type ([hierarchy.md](../standards/hierarchy.md),
+   "Instances are exported"); `make verify` fails on an added import
+   line naming several modules or a global instance without its reason.
 
 3. **Land on the hierarchy.** Before writing a definition, find the
    row in its section file under `docs/concept-map/` and the existing

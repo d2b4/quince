@@ -39,6 +39,16 @@ folds it removes the line.
   `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
   the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
   plan of its own (or an owner decision on the layer table).
+- 2026-11-20: the addendum to the decision on instances and imports
+  (f873fcaa) asks for one line in `AGENTS.md`'s "Rules that apply
+  everywhere", naming the three conventions (instances `#[export]`, no
+  orphan instances, one module per import line) and the check in
+  `scripts/check_standards.py`. `CLAUDE.md` is a link to `AGENTS.md`, and
+  a session may not edit its own `CLAUDE.md` on another session's
+  request, so the fold left the line out. Options: ask a session
+  directly to add it (one line, no other cost), or leave it out, since
+  the check fails `make verify` on an added line that breaks either
+  convention whether or not a session has read the rule.
 
 ## Open work
 

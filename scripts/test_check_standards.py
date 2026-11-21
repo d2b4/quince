@@ -5,7 +5,10 @@ Each directory under scripts/tests/standards/cases/ is a small tree laid
 over scripts/tests/standards/base/: its files replace or add to the
 base's, and the paths listed in its file "delete" are removed. The file
 deps.d stands for dune's dependency file and is moved to where the
-checker reads it. The checker runs on the tree, and its combined output,
+checker reads it. A case with a directory "committed" has that tree laid
+over the base and committed first, and the rest laid over it after, so
+that the check of added lines (2026-11-20) sees the rest as the batch's
+lines; a case without one has no commit, and that check passes it. The checker runs on the tree, and its combined output,
 followed by a line "exit N", must equal the case's file "expected". The
 cases were planted when the checks moved from shell and gawk to Python
 (2026-10-20), and each "expected" is what the shell script printed, so
@@ -26,19 +29,31 @@ FIXTURES = os.path.join(HERE, "tests", "standards")
 CHECKER = os.path.join(HERE, "check_standards.py")
 DEPS_FILE = os.path.join("_build", "default", "theories", ".Quince.theory.d")
 CASE_FILES = {"expected", "delete"}
+COMMITTED = "committed"
+
+
+def lay(src, dest, skip):
+    """Copy the files under src into dest, but for the top-level names in skip."""
+    for d, _, names in os.walk(src):
+        for n in names:
+            rel = os.path.relpath(os.path.join(d, n), src)
+            if rel in skip or rel.split(os.sep)[0] in skip:
+                continue
+            os.makedirs(os.path.join(dest, os.path.dirname(rel)), exist_ok=True)
+            shutil.copyfile(os.path.join(d, n), os.path.join(dest, rel))
 
 
 def build_tree(case, dest):
     """Lay the case over the base in dest, ready for the checker."""
     shutil.copytree(os.path.join(FIXTURES, "base"), dest, dirs_exist_ok=True)
     src = os.path.join(FIXTURES, "cases", case)
-    for d, _, names in os.walk(src):
-        for n in names:
-            rel = os.path.relpath(os.path.join(d, n), src)
-            if rel in CASE_FILES:
-                continue
-            os.makedirs(os.path.join(dest, os.path.dirname(rel)), exist_ok=True)
-            shutil.copyfile(os.path.join(d, n), os.path.join(dest, rel))
+    if os.path.isdir(os.path.join(src, COMMITTED)):
+        lay(os.path.join(src, COMMITTED), dest, set())
+        subprocess.run(["git", "init", "-q"], cwd=dest, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=dest, check=True)
+        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid",
+                        "commit", "-q", "--no-gpg-sign", "-m", "base"], cwd=dest, check=True)
+    lay(src, dest, CASE_FILES | {COMMITTED})
     delete = os.path.join(src, "delete")
     if os.path.exists(delete):
         with open(delete) as h:

@@ -1,0 +1,7 @@
+standards: theories/Numbers/New.v:6 imports 2 modules in one command; write one module per line
+standards: theories/Numbers/New.v:9 imports 2 modules in one command; write one module per line
+standards: theories/Numbers/New.v:13 imports 2 modules in one command; write one module per line
+standards: theories/Numbers/New.v:15 declares a global instance with no comment on its line or the line before saying why inference is the intended interface (or make it #[export])
+standards: theories/Numbers/New.v:16 declares a global instance with no comment on its line or the line before saying why inference is the intended interface (or make it #[export])
+standards: theories/Numbers/New.v:17 declares a global instance with no comment on its line or the line before saying why inference is the intended interface (or make it #[export])
+exit 1

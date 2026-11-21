@@ -3,12 +3,20 @@
 ## Import order
 
 1. `From HoTT Require Import ...` lines, most general first
-   (`Basics Types`, then `Truncations`, then specific spaces), from the
-   kernel directories of [kernel.md](kernel.md) only.
+   (`Basics`, `Types`, then `Truncations`, then specific spaces), from
+   the kernel directories of [kernel.md](kernel.md) only.
 2. `From Quince.<Subject> Require Import ...` lines, in dependency
    order (`Hierarchy` first, the file's own layer last).
 3. `Import`, `Open Scope`, `Local Set` lines. A file that uses the
    operation notations writes `Local Open Scope hierarchy_scope.` here.
+
+**One module per import line** (owner, 2026-11-20), for example
+`From Quince.Reals Require Import Order.`, and the same for `Import`
+and `Export`. A script that edits imports then edits whole lines: three
+of the bugs in [builds.md](../process/pitfalls/builds.md) came from
+editing lines with several names. `scripts/check_standards.py` fails
+on an import command a batch adds that names more than one module;
+existing lines pass until a batch rewrites them.
 
 Always `From X Require Import Y`, never a bare `Require Import Y`: the
 bare form resolves against the load path and can silently pick a
