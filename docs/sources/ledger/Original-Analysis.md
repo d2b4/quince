@@ -167,6 +167,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiIdentity.v` |
 | `theories/Analysis/MultiIndex.v` |
 | `theories/Analysis/MultiMajorant.v` |
+| `theories/Analysis/MultiMultBound.v` |
 | `theories/Analysis/MultiPartial.v` |
 | `theories/Analysis/MultiPolydisc.v` |
 | `theories/Analysis/MultiPower.v` |
@@ -690,6 +691,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiMajorantFamily.v` |
 | `theories/PDE/CauchyKowalevskiMajorantSystem.v` |
 | `theories/PDE/CauchyKowalevskiOde.v` |
+| `theories/PDE/CauchyKowalevskiQuasilinear.v` |
 | `theories/PDE/CauchyKowalevskiRadius.v` |
 | `theories/PDE/CauchyKowalevskiShift.v` |
 | `theories/PDE/CauchyKowalevskiShiftBound.v` |

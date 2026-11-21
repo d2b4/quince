@@ -3,7 +3,8 @@
     [|(f_j)_β| r^|β| ≤ M], there is a radius [ε > 0] on whose diamond [Σ |x_i| < ε] the
     formal solution [ck_coef σ f] sums to functions [u_j] with partial derivatives [p_ij],
     which solve (40), [∂_n u_j (x) = f_j (x, u (x), ∂' u (x))], with [u_j (x', 0) = 0]
-    ([cauchy_kowalevski]).
+    ([cauchy_kowalevski]); for any [η > 0] the diamond can be taken so small that every
+    argument of [f_j] there is at most [η] ([cauchy_kowalevski_small]).
 
     The proof is step 11 of the hint. With [c_j = (f_j)_0], the shifted right sides
     [f̃_j = f_j ∘ T − c_j] of [CauchyKowalevskiShift] have no constant term and are bounded,
@@ -13,7 +14,8 @@
     [CauchyKowalevskiShiftBound.ck_shift_f_sum] near [0], where the arguments of [f̃_j] are small
     ([ck_lift_small])); they are the sums of the families [ũ_j + c_j x_n], whose
     coefficients are therefore those of the formal solution for [f]
-    ([CauchyKowalevskiUnique.cauchy_kowalevski_unique]).
+    ([CauchyKowalevskiUnique.cauchy_kowalevski_unique]). The arguments of [f_j] are those of
+    [f̃_j] shifted by [c_j x_n], so they are small where those are ([ck_lift_arg_le]).
 
     Written here, following T. Gantumur, MATH 580 Lecture Notes 2: The Cauchy–Kovalevskaya
     theorem (McGill, 2011), Theorem 18, p. 9, existence, with the reduction in the first
@@ -43,6 +45,7 @@ From Quince.Reals Require Import Derived.
 From Quince.Reals Require Import Inequalities.
 From Quince.Reals Require Import Abs.
 From Quince.Reals Require Import AbsTriangle.
+From Quince.Reals Require Import MinMax.
 From Quince.Reals Require Import Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
@@ -196,6 +199,21 @@ Section Lift.
     exact (ck_shift_f_sum σ zn f M r hM hr hfM j (y x) hy _ (heq j x hx)).
   Qed.
 
+  (** Where the arguments of [f̃_j] are at most [η], those of [f_j] for the lifted functions
+      are at most [(1 + M) η]. *)
+  Lemma ck_lift_arg_le (x : Fin (S n') -> R) (η : R) (hy : forall k, Rabs (y x k) ≤ η) (k : Fin N)
+    : Rabs (ck_arg x (fun k => uf' k x) (fun l k => pf' k (inl l) x) (σ k)) ≤ (1 + M) * η.
+  Proof.
+    pose proof (ap10 (ck_lift_point x) k) as e. cbn beta in e. rewrite e.
+    assert (hc : Rabs (ck_shift_c σ f k) ≤ M).
+    { unfold ck_shift_c. destruct (σ k) as [l | k' | l k'];
+        [rewrite Rabs_R0; linarith | exact (ck_lift_c_le k') | rewrite Rabs_R0; linarith]. }
+    refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite Rabs_mult.
+    pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (y x zn)) hc).
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hM) (hy zn)).
+    pose proof (hy k). assert (e2 : (1 + M) * η = η + M * η) by cring_paths. linarith.
+  Qed.
+
 End Lift.
 
 (** * 2. The theorem *)
@@ -212,10 +230,11 @@ Section General.
   Local Notation D x := (sum_fin (S n') (fun i => Rabs (x i))).
   Local Notation u := (ck_coef σ f).
 
-  (** CK2 for any [f_j (0)]: on some diamond [Σ |x_i| < ε] the formal solution sums to
-      functions [u_j] with partial derivatives [p_ij], which solve (40) with
-      [u_j (x', 0) = 0]. *)
-  Theorem cauchy_kowalevski
+  (** CK2 for any [f_j (0)], with small arguments: for every [η > 0], on some diamond
+      [Σ |x_i| < ε] the formal solution sums to functions [u_j] with partial derivatives
+      [p_ij], which solve (40) with [u_j (x', 0) = 0], and every argument of [f_j] there is at
+      most [η] in absolute value. *)
+  Theorem cauchy_kowalevski_small (η : R) (hη : 0 < η)
     : {ε : R & ((0 < ε) *
        {uf : Fin m -> (Fin (S n') -> R) -> R &
         {pf : Fin m -> Fin (S n') -> (Fin (S n') -> R) -> R &
@@ -225,7 +244,9 @@ Section General.
                mps_sum (f j)
                  (fun t => ck_arg x (fun k => uf k x) (fun l k => pf k (inl l) x) (σ t))
                  (pf j (inr tt) x))
-          * (forall j x, D x < ε -> x (inr tt) = 0 -> uf j x = 0))%type}})%type}.
+          * (forall j x, D x < ε -> x (inr tt) = 0 -> uf j x = 0)
+          * (forall x t, D x < ε ->
+               Rabs (ck_arg x (fun k => uf k x) (fun l k => pf k (inl l) x) (σ t)) ≤ η))%type}})%type}.
   Proof.
     pose proof (ck_half (lem := lem)) as [[hh _] _].
     pose proof (ck_shift_s0_pos (N := N) M r hM hr) as hs0.
@@ -242,7 +263,11 @@ Section General.
     { refine (Rmult_lt_0_compat _ _ hsp (Rinv_pos _ _)). pose proof (INR_nonneg n'.+1).
       linarith. }
     clearbody t.
-    destruct (ck_lift_small σ M r hM hr _ C t ht hC uf pf hs hp hd _ hr2) as [e [[he0 het] hy]].
+    assert (hη1 : 0 < η / (1 + M))
+      by (refine (Rmult_lt_0_compat _ _ hη (Rinv_pos _ _)); linarith).
+    destruct (ck_lift_small σ M r hM hr _ C t ht hC uf pf hs hp hd _ (Rmin_pos _ _ hr2 hη1))
+      as [e [[he0 het] hy0]].
+    pose (hy := fun x hx k => Rle_trans _ _ _ (hy0 x hx k) (Rmin_l _ _)).
     pose proof (ck_half_lt t ht).
     assert (hxt : forall x, D x < e -> D x < t) by (intros x hx; linarith).
     pose (uf' := fun j x => uf j x + f j (fun _ => 0%nat) * x (inr tt)).
@@ -259,12 +284,37 @@ Section General.
       intros j' α'. refine (Rle_trans _ _ _ _ (ck_lift_bound M r hM hr f hfM _ C t ht hC j' α')).
       refine (Rmult_le_compat_l _ _ _ (Rabs_pos _) (pow_incr _ _ _ (Rlt_le_incl _ _ he0) _)).
       linarith. }
-    exists e. split; [exact he0|]. exists uf', pf'. refine (_, _, _, _).
+    exists e. split; [exact he0|]. exists uf', pf'. refine (_, _, _, _, _).
     - intros j x hx. rewrite <- (path_forall _ _ (hcoef j)).
       exact (ck_lift_sum f _ t uf hs j x (hxt x hx)).
     - intros j i x hx. exact (ck_lift_partial f t uf pf hp j i x (hxt x hx)).
     - intros j x hx. exact (ck_lift_eq σ M r hM hr f hfM t uf pf he j x (hxt x hx) (hy x hx)).
     - intros j x hx h0. exact (ck_lift_data f t uf hd j x (hxt x hx) h0).
+    - intros x k hx.
+      refine (Rle_trans _ _ _ (ck_lift_arg_le σ M r hM hr f hfM t ht uf pf x _
+                                 (fun k => Rle_trans _ _ _ (hy0 x hx k) (Rmin_r _ _)) k) _).
+      assert (h1 : 1 + M <> 0) by (intros p; linarith).
+      assert (e1 : (1 + M) * (η / (1 + M)) = η) by (cfield_paths; exact h1).
+      rewrite e1. exact (Rle_refl _).
+  Qed.
+
+  (** CK2 for any [f_j (0)]: on some diamond [Σ |x_i| < ε] the formal solution sums to
+      functions [u_j] with partial derivatives [p_ij], which solve (40) with
+      [u_j (x', 0) = 0]. *)
+  Theorem cauchy_kowalevski
+    : {ε : R & ((0 < ε) *
+       {uf : Fin m -> (Fin (S n') -> R) -> R &
+        {pf : Fin m -> Fin (S n') -> (Fin (S n') -> R) -> R &
+         ((forall j x, D x < ε -> mps_sum (u j) x (uf j x))
+          * (forall j i x, D x < ε -> rpartial (uf j) x i (pf j i x))
+          * (forall j x, D x < ε ->
+               mps_sum (f j)
+                 (fun t => ck_arg x (fun k => uf k x) (fun l k => pf k (inl l) x) (σ t))
+                 (pf j (inr tt) x))
+          * (forall j x, D x < ε -> x (inr tt) = 0 -> uf j x = 0))%type}})%type}.
+  Proof.
+    destruct (cauchy_kowalevski_small 1 Rlt_0_1) as [ε [hε [uf [pf [h _]]]]].
+    exact (ε; (hε, (uf; (pf; h)))).
   Qed.
 
 End General.

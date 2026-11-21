@@ -688,6 +688,20 @@ coefficients at `(0, e)`, with `u_j − e_j` the unknown. One variable is `Fin 1
 in `Fin 1` is `derivable_pt_lim`, by `derivable_unshift` and `derivable_pt_lim_shift`).
 The solution's series is stated as a family over `Fin 1 -> nat`, not as `nat -> R`.
 
+**(h1) split and (h1a) landed** on 2026-11-21. The map splits (h1) into (h1a) (Warnick's
+quasilinear form), (h1b) (general data at one point) and (h1c) (higher order, Corollaries 16
+and 20 at one point); (h2) now needs (h1c). (h1a): `Analysis/MultiMultBound`:
+`mps_sum_sum_fin`, `mps_mult_bound` (`|(a · b)_γ| (r / (2 (n + 1)))^|γ| ≤ (2 A) (2 B)`, by
+`mps_abs_cv`, `mps_mult_abs_cv` and `mps_coef_bound` at a constant point), and
+`sum_fin_abs_scale_le`. `CauchyKowalevskiGeneral.cauchy_kowalevski_small` adds to
+`cauchy_kowalevski` that every argument of `f_j` is at most a given `η` on the diamond
+(`ck_lift_arg_le`); (h1b) and (h1c) will need it too, to evaluate their data's series at
+those arguments. `PDE/CauchyKowalevskiQuasilinear`: `ck_ql_f`
+(`Σ_{i,l} mconv (b_i^{jl}) (mvar (σ⁻¹ (ck_p i l))) + c^j`), `ck_ql_f_bound` (at
+`s = r / (2 (N + 1))`), `ck_ql_f_sum`, and `cauchy_kowalevski_quasilinear`, at `η = s`.
+`b` and `c` are families in all `N` arguments; Warnick's case uses only the `u` and `x'`
+slots.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
