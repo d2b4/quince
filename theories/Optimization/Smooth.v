@@ -31,13 +31,23 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Orders.
+From Quince.Hierarchy Require Import CRingTactic.
+From Quince.Hierarchy Require Import CFieldTactic.
+From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Positivity.
+From Quince.Reals Require Import Derived.
+From Quince.Reals Require Import Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
-  LineDerivative IncrementBound.
+From Quince.Analysis Require Import Derivatives.
+From Quince.Analysis Require Import DirectionalDerivative.
+From Quince.Analysis Require Import Gradient.
+From Quince.Analysis Require Import LineDerivative.
+From Quince.Analysis Require Import IncrementBound.
 From Quince.Optimization Require Import ConvexVec.
 
 Local Open Scope hierarchy_scope.

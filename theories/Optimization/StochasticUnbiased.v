@@ -33,11 +33,16 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Order Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import OrderedSquares.
+From Quince.Hierarchy Require Import CRingTactic.
+From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Abs.
+From Quince.Reals Require Import AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule PairSums.
+From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import VectorBounds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable

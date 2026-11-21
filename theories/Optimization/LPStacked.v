@@ -23,8 +23,17 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations
-  Orders Monoid Ring Field DecField OrderedRing OrderedField CRingTactic.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import FinBlocks.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Orders.
+From Quince.Hierarchy Require Import Monoid.
+From Quince.Hierarchy Require Import Ring.
+From Quince.Hierarchy Require Import Field.
+From Quince.Hierarchy Require Import DecField.
+From Quince.Hierarchy Require Import OrderedRing.
+From Quince.Hierarchy Require Import OrderedField.
+From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
   MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct BlockVector.

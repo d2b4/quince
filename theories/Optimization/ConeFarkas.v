@@ -26,9 +26,18 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListLength FinSets Operations
-  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
-  OrderedSquares ListPairs CRingTactic.
+From Quince.Hierarchy Require Import List.
+From Quince.Hierarchy Require Import ListLength.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Orders.
+From Quince.Hierarchy Require Import Ring.
+From Quince.Hierarchy Require Import Field.
+From Quince.Hierarchy Require Import DecField.
+From Quince.Hierarchy Require Import OrderedRing.
+From Quince.Hierarchy Require Import OrderedSquares.
+From Quince.Hierarchy Require Import ListPairs.
+From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.

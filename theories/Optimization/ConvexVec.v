@@ -25,8 +25,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets OrderedSquares CRingTactic.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Orders.
+From Quince.Hierarchy Require Import HPropLattice.
+From Quince.Hierarchy Require Import Subsets.
+From Quince.Hierarchy Require Import OrderedSquares.
+From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.

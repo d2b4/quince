@@ -22,7 +22,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import HPropLattice.
+From Quince.Hierarchy Require Import Subsets.
+From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import ConvexSet ConvexFunction.

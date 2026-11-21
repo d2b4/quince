@@ -106,21 +106,12 @@ conversion of global instances dropped late that evening, since under
 Coq-HoTT's `Loose Hint Behavior "Strict"` a global instance is active
 only where its module is imported, like an `#[export]` one).
 
-*What it is.* First, a committed and tested script for the method of
-the backlog line of 2026-11-12 ("needless imports outside `MDP/`"): the
-candidates are the Quince imports that a file's `.glob` never references,
-counting what they re-export; a removal is kept only when `Set Printing
-All. Print Module`, and `Print` of each transparent definition, run from
-a file that only `Require`s the module, is byte-identical; files go in
-dependency order. It writes imports one module per line as it rewrites
-them ([imports-and-layers.md](standards/imports-and-layers.md)). Then a
-trial on one directory, its file count stated first: prune its imports
-with the script, and convert no instance. For the comparison, the
-first batch copies `scripts/print_modules.py` and
-`scripts/test_print_modules.py` from branch `instances-export`, commit
-`767effa7`, of a read-only clone outside the repository (the relayed
-decision in `git log -p -- docs/process/decisions.md`, 2026-11-20, late
-evening), reads them and runs the test.
+*Done:* the script, `scripts/prune_imports.py` with its test, and the
+trial on `Optimization/` (2026-11-20; the commit says what it removed).
+
+*Waits for the owner:* the report is under "Questions for the owner" in
+the [backlog](process/backlog.md); selection passes over this gap until
+the answer arrives.
 
 *What it reports.* The imports removed (and any added), the files
 touched and the build time, put to the owner under "Questions for the

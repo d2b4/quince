@@ -34,7 +34,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import HPropLattice.
+From Quince.Hierarchy Require Import Subsets.
+From Quince.Hierarchy Require Import OrderedSquares.
+From Quince.Hierarchy Require Import CRingTactic.
+From Quince.Hierarchy Require Import CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import FunctionLimits Derivatives MeanValue

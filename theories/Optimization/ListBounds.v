@@ -16,8 +16,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  Orders OrderedRing OrderedField ListPairs.
+From Quince.Hierarchy Require Import List.
+From Quince.Hierarchy Require Import ListTheory.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import OrderedRing.
+From Quince.Hierarchy Require Import OrderedField.
+From Quince.Hierarchy Require Import ListPairs.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

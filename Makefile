@@ -38,6 +38,8 @@ verify: toolchain-check build
 	python3 scripts/test_check_standards.py
 	python3 scripts/test_verify.py
 	python3 scripts/test_importers.py
+	python3 scripts/test_print_modules.py
+	python3 scripts/test_prune_imports.py
 	uv run -q --project .claude/skills/rocq-search python -m unittest discover -q -s .claude/skills/rocq-search
 	python3 scripts/check_standards.py
 	python3 scripts/test_check_assumptions.py

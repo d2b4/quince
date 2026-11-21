@@ -28,8 +28,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
- Subsets RangeSum.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Orders.
+From Quince.Hierarchy Require Import HPropLattice.
+From Quince.Hierarchy Require Import Subsets.
+From Quince.Hierarchy Require Import RangeSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
