@@ -587,6 +587,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BoundedMultilinearCurry.v` |
 | `theories/Functional/BoundedMultilinearPartition.v` |
 | `theories/Functional/BoundedMultilinearSpace.v` |
+| `theories/Functional/ClosedGraph.v` |
 | `theories/Functional/ContinuousMaps.v` |
 | `theories/Functional/ContinuousMapsComplete.v` |
 | `theories/Functional/ContinuousNormed.v` |

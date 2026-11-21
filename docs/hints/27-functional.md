@@ -1677,9 +1677,16 @@ norm `< 1`. The partial sums use `dependent_choice_staged` with
 `approx_rel`, an implication from the invariant at step `n`, so that
 the relation is total. `bounded_inverse` takes `S` with `T (S w) = w`
 and `S (T v) = v`, and bounds `S` by `bound_of_scaled` from
-`open_mapping_ball`, without `open_mapping`. For (c), the closed graph
-theorem applies `bounded_inverse` to the identity from the graph norm,
-so it takes `scalar_right_inverses` too.
+`open_mapping_ball`, without `open_mapping`.
+
+**Departures in (c).** Landed as `Functional/ClosedGraph`, by step 5.
+`isnormed_graph_norm` is a lemma, not a global instance, since an
+instance of `IsNormedModule` for `graph_norm T` would be an orphan;
+`closed_graph` puts it in context. `closed_graph` applies
+`bounded_inverse` to the identity from the graph norm, so it takes
+`scalar_right_inverses` and dependent choice at `nat * V` and
+`nat * (V * R)`. `closed_graph_of_bounded` is Axler's other direction,
+in the same sequential form.
 
 **Obstacles.**
 
@@ -1701,9 +1708,10 @@ so it takes `scalar_right_inverses` too.
 boundedness, present; (b) open mapping and bounded inverse; (c) the
 graph norm and the closed graph theorem. One batch each.
 
-**Checked against.** Axler, pp. 186–190 (text, and p. 190 rendered);
-step 5's graph-norm route is from memory; the statements typechecked at
-`05b6a89`.
+**Checked against.** Axler, pp. 186–190 (text, and pp. 186, 189 and
+190 rendered); step 5's graph-norm route is not Axler's, and (c) proves
+it. The proposed shapes above typechecked at `05b6a89`; the landed
+statements are in the files the departures name.
 
 ## Compact operators
 
