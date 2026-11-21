@@ -112,6 +112,11 @@ themselves. The other instance traps are in
   conclusion does not determine them: write `Hint Extern 1 (<conclusion
   pattern>) => simple apply <lemma>`, as `Reals/Positivity` does
   (2026-11-18).
+- "Cannot infer the implicit parameter Le of le whose type is "Le R"
+  (no type class instance found)" from `Build_HProp (… ≤ …)` in a
+  definition over only `` `{Funext} ``: `Rle_ishprop` takes
+  `Univalence`, and the failed `IsHProp` search is reported as the
+  missing `Le R`. Bind `` `{ua : Univalence} `` instead (2026-11-20).
 - `Axioms.archimedes`, qualified, not found: `Reals/Axioms` only
   re-exports `Reals/Dedekind`; write it unqualified. A `refine` that left
   a `Decidable (… < …)` goal for `Rle_lt_dec` gets it from `lem` by

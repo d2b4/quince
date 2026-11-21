@@ -14,10 +14,8 @@
     divide-and-conquer recurrences" (MIT, 1996-10-09), Section 3: the
     proof of Theorem 2, pages 6-7, read in the rendered pages. The
     hypotheses and their departures from the notes are those of
-    [Complexity/AkraBazziPerturbed], whose sections 2 and 3 these were
-    until 2026-11-05 (S18-8). Every lemma takes all of the section's
-    hypotheses, so that file states its own section with the same
-    [Context] and applies them alike.
+    [Complexity/AkraBazziPerturbed]. Every lemma takes all of the
+    section's hypotheses.
 
     Contents:
     1. One step of the induction

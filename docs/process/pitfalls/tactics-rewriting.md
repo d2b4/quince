@@ -5,11 +5,6 @@ is written and when to add one.
 
 ## rewrite
 
-- `rewrite <- !(lemma u m)` where the lemma's left side contains its
-  right side, as `update (fin_snoc_dep u m) (inr tt) a = fin_snoc_dep u
-  a`: each rewrite makes a new match, and the compile hangs. Write the
-  path out instead, `(ap Φ (lemma u m a))^ @ multilinear_plus _ _ _ _ @
-  ...` (2026-11-20).
 - `rewrite lemma` or `rewrite !lemma` with its arguments left open, which
   takes the wrong match, so that it or a later rewrite fails with "Found
   no subterm matching", or tries every match and hangs or runs out of
@@ -27,7 +22,11 @@ is written and when to add one.
   (w s))`; count the rewrites, `rewrite Cmod_mult, Cmod_mult`; rewrite
   under an explicit `ap`; or assert the fact and `rewrite ... in` it. A
   `Scalar` there may pick the polynomials' action: write `scalar
-  (kronecker (R := R) n i l)` (2026-11-06).
+  (kronecker (R := R) n i l)`. A repeated rewrite whose lemma's left
+  side contains its right side, as `rewrite <- !(lemma u m)` with
+  `update (fin_snoc_dep u m) (inr tt) a = fin_snoc_dep u a`, makes a new
+  match each time and hangs: write the path out, `(ap Φ (lemma u m a))^
+  @ ...` (2026-11-20).
 - `rewrite <- !assoc` in a category, then a later `rewrite` or `set` of a
   constant, "Found no subterm matching": the rewrite also went inside a
   constant whose body is a `cat_comp` (`glue_plus`, `cwf_glue_pair ·
@@ -50,14 +49,11 @@ is written and when to add one.
   explicit arguments, the moved binder. Name the arguments, by position
   (`@lemma _ t r _ φ ua`) where `(ua := ua)` is refused, or close the
   goals by number, `2: exact m.`, before the next tactic (2026-11-19).
-- `rewrite <- e` changing more of the goal once a `Context` binder moves
-  onto the lemma: in `MDP/SoftmaxRuleWeight.adv_zero_rule`, with `hopt`
-  and `huniq` in the section's `Context` it rewrote `ltv …` inside
-  `act_value` only, and the proof closed with `… @ ap10 e x`; with them
-  on the lemma it rewrote the right-hand `ltv … x` too, and that `exact`
-  failed with "has type … while it is expected to have type". Drop the
-  step that undid the rewrite, as `SoftmaxOptimalWeight.adv_zero_optimal`
-  does (2026-11-19).
+- `rewrite <- e` changing more of the goal than before, once a section
+  constant became a lemma's argument: it now also matches the copies the
+  constant had hidden, and a later `exact` that undid the rewrite fails
+  with "has type … while it is expected to have type". Drop the step
+  that undid it, or rewrite under an explicit `ap` (2026-11-19).
 - `rewrite` of a term it fails to elaborate though the same term checks
   elsewhere: `rewrite (_ : P) by tac`, "Cannot infer this placeholder";
   `rewrite (lemma ... (fun _ _ _ b => b)) in h`, "`⊥ a` expected `⊥ a0`",
@@ -115,17 +111,18 @@ is written and when to add one.
   instant: give the factor, `refine (Rmult_le_compat_l (d k x) _ _ h _)`.
   Find such a step with truncated copies, then `try (timeout 5 tac; idtac
   "ok")` lines after a `Show.` (2026-11-14).
-- `exact (path_sigma_hprop _ _ h)` for `F p = p` on a ball `cball nC c r`,
-  "`h` has type `K x = x` while it is expected to have type `?u.1 =
-  ?v.1`": the unifier does not reduce `(F p).1`. `apply path_sigma_hprop.
-  exact h.` works (2026-11-07).
 - `apply path_cmap` on `CMap (sub_dist Rdist (closed_interval a b)) nV`,
   then "2 goals are focused": `apply` leaves the instance `IsMetric dI` as
   a goal. Write `apply path_cmap; [exact _ | ]` (2026-11-07).
-- `refine (lemma _ _ a idpath)` for a transport lemma whose path is a large
-  term (from `path_codepsh`, `path_nattrans`), failing to unify: take it
-  from the goal, `match goal with |- (transport _ ?p ?N).1 a = _ => exact
-  (lemma p N a idpath) end` (2026-10-21).
+- `exact` or `refine` failing to unify a projection or a large path,
+  "has type … while it is expected to have type": `exact
+  (path_sigma_hprop _ _ h)` for `F p = p` on a ball, "`K x = x` … `?u.1
+  = ?v.1`", as the unifier does not reduce `(F p).1`: `apply
+  path_sigma_hprop. exact h.`; `refine (lemma _ _ a idpath)` for a
+  transport lemma whose path comes from `path_codepsh` or
+  `path_nattrans`: take the path from the goal, `match goal with |-
+  (transport _ ?p ?N).1 a = _ => exact (lemma p N a idpath) end`
+  (2026-11-07).
 - `transport` with motive `(fun w => _ ≤ w)`, a stack overflow from
   unfolding `ip_norm`: give the left side, or the path's type (2026-10-22).
 - `snrapply` warns as deprecated: write `snapply` (2026-10-29).

@@ -24,8 +24,7 @@
     [0 < m₀ ≤ T x ≤ M₀]. [p] is any real with [ab_sum k a b p = 1],
     which [Complexity/AkraBazziExponent] shows exists and is unique.
     The notes' [b i < 1] is not a hypothesis: [(1 - b i) x₀ ≥ 1] gives
-    it. Until 2026-10-31 [Complexity/AkraBazzi] proved this by its own
-    induction, the one [Complexity/AkraBazziPerturbed] runs.
+    it.
 
     Contents:
     1. The window

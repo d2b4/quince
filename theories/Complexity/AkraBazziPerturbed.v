@@ -40,12 +40,7 @@
     replaces the bound on [h i]; condition 3 is needed for [x > x₀]
     only. Indices run
     over [0, ..., k-1]; the integrability of [g(u) / u^(p+1)] on each
-    [[1, x]] is a hypothesis, as in [Complexity/AkraBazzi]. That [φ]
-    exists for [|h i x| ≤ x / ln^(1+ε) x] is section 18's
-    Recurrences (c4b).
-
-    Until 2026-11-05 this file also held Lemma 2 and the induction's
-    steps (S18-8).
+    [[1, x]] is a hypothesis, as in [Complexity/AkraBazzi].
 
     Layer: Complexity.
 

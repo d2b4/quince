@@ -11,8 +11,7 @@
     Lemma 2, page 6, read in the rendered page. The notes state the
     lemma for the perturbed arguments of Equation 2; here the window is
     any [[y, x]] in [[β x, β' x]], and the integrability of
-    [g(u) / u^(p+1)] on it is a hypothesis. Until 2026-11-05 this was
-    section 1 of [Complexity/AkraBazziPerturbed] (S18-8).
+    [g(u) / u^(p+1)] on it is a hypothesis.
 
     Layer: Complexity.
 
