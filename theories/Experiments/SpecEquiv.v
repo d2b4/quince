@@ -14,10 +14,7 @@
     its A counterpart through the commuting triangle; transport is what
     makes the move uniform in the property.
 
-    The reals here are the Dedekind cuts of Reals/Dedekind, the first
-    file moved onto them (2026-11-18): the ring identities take
-    excluded middle and univalence as section hypotheses, and the
-    definitions and the path of layers take none and univalence alone.
+    The reals here are the Dedekind cuts of Reals/Dedekind.
 
     Layer: Experiments.
 
