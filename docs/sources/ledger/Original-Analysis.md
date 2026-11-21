@@ -632,6 +632,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/RieszMarkovUnique.v` |
 | `theories/Functional/SelfAdjoint.v` |
 | `theories/Functional/SelfAdjointDefect.v` |
+| `theories/Functional/SpectralAdditive.v` |
 | `theories/Functional/SpectralCompact.v` |
 | `theories/Functional/SpectralDeflation.v` |
 | `theories/Functional/SpectralForm.v` |

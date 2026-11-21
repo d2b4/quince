@@ -2214,10 +2214,19 @@ uniqueness (Proposition 9.14).
   `0 ≤ q_v(U) ≤ ‖v‖²` and the parallelogram law; `isboundedform_half`
   normalises `x` and `y` to reach `‖x‖ ‖y‖`.
 
-For (d2b): `⟨P(U) v, v⟩ = q_v(U)` (`spec_op_diag`) is already a finite
-measure in `U`; `P(⊤) = I` needs `spec_form ⊤ x y = ⟨x, y⟩`, from
-`q_v(⊤) = ‖v‖²` (`SpectralMass.spec_mass_top`) and polarisation of the
-inner product. For (d2c), (9.5) needs `q` for `g(T) x` against the
+**Row (d2b), landed 2026-11-21** as `Functional/SpectralAdditive`.
+`spec_form U x y` is defined for every `U`, measurable or not, so
+`U ↦ spec_form U v v` is stated as an `IsFiniteMeasure` instance with
+no measurability proof in the map; `spec_op` needs one, so
+`spec_op_sigma_additive` uses `measurable_sup U mU` for the union.
+Countable additivity is `CV_minus` and `CV_scal` on the two measures
+`q_{x+y}` and `q_{x−y}`. The instance `IsFiniteMeasure (spec_mass v)`
+reaches a file only through `RampRep`'s `ramprep_finite`, so a file
+using `measure_bot` or `measure_sigma_additive` on `spec_mass` imports
+`Functional/RampRep`. `P(⊥) = 0` and `P(⊤) = I` go through
+`ip a y = ip b y` for all `y`, by `inner_self_zero` at `y = a − b`.
+
+For (d2c), (9.5) needs `q` for `g(T) x` against the
 measure `g q_x`, which `IsRampRep` cannot express for `g` of both
 signs; split `g` into its positive and negative parts there.
 
