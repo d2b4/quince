@@ -686,6 +686,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiMajorant.v` |
 | `theories/PDE/CauchyKowalevskiMajorantFamily.v` |
 | `theories/PDE/CauchyKowalevskiMajorantSystem.v` |
+| `theories/PDE/CauchyKowalevskiRadius.v` |
 | `theories/PDE/CauchyKowalevskiSums.v` |
 | `theories/PDE/CauchyKowalevskiZero.v` |
 | `theories/PDE/DirichletClassical.v` |

@@ -641,6 +641,17 @@ converse direction (G1 and `mps_subst_sum` with `F ≫ f`, `I (U) ≫ I (u)`).
 hypotheses; step 7's choice (`ρ = r / (r + 3 n' m M)`, `ω = M`,
 `σ_0 = r² / (6 (r + m M (r + 3 n')))`) must be shown to meet them, then steps 10–11.
 
+**(g4) split and (g4a) landed** on 2026-11-21. The map splits (g4) into (g4a) (step 7's
+constants), (g4b) (CK3, step 10) and (g4c) (general `f_j (0)`, step 11). (g4a) is
+`PDE/CauchyKowalevskiRadius`: `ck_radius_rho_pos`, `ck_radius_rho_le`, `ck_radius_aM`
+(`3 a' M ≤ r`), `ck_radius_xi` (`(1 / ρ + m M) s = r / 6`), `ck_radius_s_pos` and
+`cauchy_kowalevski_zero_radius` (`cauchy_kowalevski_zero` at `ρ = r / (r + 3 n' m M)`,
+`ω = M`, `s = r² / (6 (r + m M (r + 3 n')))`, from `0 < M`, `0 < r` alone). For (g4b): the
+class of solutions (families convergent on a diamond, or bounded at a radius), the slice
+of each `ũ_j` from the data on sums (G2 in `n'` variables), and a majorant of `I (ũ)` with
+no constant terms that converges at a point `y`, for `ck_system_of_sums`, then
+`ck_coef_unique`.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
