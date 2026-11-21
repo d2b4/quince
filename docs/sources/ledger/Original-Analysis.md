@@ -580,6 +580,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigSystem.v` |
 | `theories/Functional/BinomialOperator.v` |
+| `theories/Functional/BoundedForm.v` |
 | `theories/Functional/BoundedLinear.v` |
 | `theories/Functional/BoundedLinearComplete.v` |
 | `theories/Functional/BoundedLinearSpace.v` |

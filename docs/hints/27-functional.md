@@ -2195,8 +2195,13 @@ Riesz–Markov row, now row (b); a sum such as `μ_{x+y} + μ_{x−y}` is
 not a probability measure, but its normalisation by
 `‖x + y‖² + ‖x − y‖²` is a convex combination of two, so
 `riesz_markov_unique` applies to it. Then Proposition 9.17,
-a bounded bilinear form as an operator, by the Riesz representation in
-the Hilbert space.
+a bounded bilinear form as an operator, is `LaxMilgram.form_op` over
+`BilinearForm.IsBoundedForm`, made linear, bounded, unique, self-adjoint
+and positive in `Functional/BoundedForm` (landed 2026-11-20). It turns `(x, y) ↦ P_{x,y}(B)` into
+`P(B)`. What is left for (d2) is that construction: `P_{x,y}` by
+polarisation of `spectral_measure` (with `‖v‖²` scaling for non-unit
+`v`), its bilinearity and bound from `riesz_markov_unique`, then `P(B)`
+a projection and countably additive.
 
 ## Banach algebras
 
