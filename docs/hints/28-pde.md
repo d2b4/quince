@@ -816,6 +816,11 @@ not operators); sub-node (c) adds the continuous-coefficient case.
 - (a) Weak solutions of `−u'' = f`: steps 1–3. Locators: Hunter, Definition
   4.2 (p. 92), Theorem 4.11 (p. 99), Theorem 4.20 (p. 103); van Neerven,
   Theorem 11.44 (p. 412).
+  - (a) landed in `PDE/DirichletWeak` under the proposed names, with
+    `dirichlet_functional_bound` (`|F_f u| ≤ ‖f‖ ‖u'‖`) and
+    `dirichlet_weak_unique` for uniqueness. The map row was split into
+    (a)–(c) as above. The explicit solution of "Obstacles" is left to
+    (b), where `dirichlet_weak_derivative` computes it.
 - (b) Regularity and the Green function: steps 4–6. Locators: van Neerven,
   pp. 410–411 and Problem 11.19 (p. 432); H–N, p. 258.
 - (c) A non-symmetric equation by Lax–Milgram: step 7. Locators: Hunter,
