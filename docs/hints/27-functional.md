@@ -2095,7 +2095,8 @@ Theorem cfc_unique (Phi : forall f : R -> R, continuous_on f 0 1 -> V -> V)
   `binp`'s recursion.
 - The row's "the spectral theorem" is the projection-valued measure of
   Sørensen's log and Schnaubelt's Theorem 4.19. It needs the Riesz
-  representation theorem for measures, absent from the map; the scope
+  representation theorem for measures, now the row "The Riesz–Markov
+  theorem on `[0, 1]`" (2026-11-20, `Functional/RieszMarkov`); the scope
   is larger than one row, and this hint covers only the continuous
   calculus.
 
@@ -2146,6 +2147,29 @@ takes the hint's hypotheses.
 proof of 4.11 read); Sørensen's log (text); Axler, p. 298 (text); the
 real route is this hint's suggestion; the statements typechecked at
 `05b6a89`.
+
+## The Riesz–Markov theorem on `[0, 1]`
+
+**Landed** 2026-11-20 as `Functional/PositiveFunctional` and
+`Functional/RieszMarkov`, the prerequisite of row (d). The functional
+is a plain `L : (R -> R) -> R` and the class `IsUnitPositive L` asks
+additivity, homogeneity and positivity only of functions with
+`continuous_on f 0 1`, and `L 1 = 1`. `riesz_markov_unit` gives
+`L f = expectation (rm_measure L) (fun x => f (clamp 0 1 x))`. The
+measure is the law of the quantile of `rm_dist L` (moved for this from
+`Statistics/QuantileLaw` to `Probability/QuantileLaw`), so no extension
+of a premeasure is needed. The proof compares `L g` and `E g` with
+Riemann–Stieltjes sums on a grid of continuity points of the
+distribution function (`WeakConverse.continuity_grid`), through the
+ramps `ψ k = ramp (s k) (s k + d)`, whose differences form a partition
+of unity on `[0, 1]`.
+
+**For row (d).** For `v ≠ 0`, `f ↦ ⟨cfc f hc v, v⟩ / ‖v‖²` is positive
+and unital. `cfc` takes the proof `hc`, while `L` does not: define the
+functional by cases on `LEM (continuous_on f 0 1)` (it is an `HProp`
+under `Funext`), returning `0` off the continuous functions. Not done
+here: uniqueness of the representing measure, and the version without
+`L 1 = 1` (scale by `L 1`, or use the Dirac measure when `L 1 = 0`).
 
 ## Banach algebras
 

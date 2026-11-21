@@ -215,6 +215,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/PairHistory.v` |
 | `theories/Probability/ProbabilityAlgebra.v` |
 | `theories/Probability/ProbabilityMeasure.v` |
+| `theories/Probability/QuantileLaw.v` |
 | `theories/Probability/QuotientDensity.v` |
 | `theories/Probability/QuotientMap.v` |
 | `theories/Probability/Ramp.v` |
@@ -315,7 +316,6 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Statistics/Posterior.v` |
 | `theories/Statistics/PosteriorFinite.v` |
 | `theories/Statistics/ProductDensity.v` |
-| `theories/Statistics/QuantileLaw.v` |
 | `theories/Statistics/RaoBlackwell.v` |
 | `theories/Statistics/ScoreNormal.v` |
 | `theories/Statistics/Sufficiency.v` |

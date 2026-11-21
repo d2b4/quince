@@ -5,21 +5,20 @@
     ([levy_continuity_iff]).
 
     The route is the outline of Avigad, Hölzl and Serafin. The [Qₙ] are
-    tight (Statistics/CharFnTight). For a tight sequence, Helly's
+    tight. For a tight sequence, Helly's
     selection theorem gives a subsequence whose distribution functions
     converge to a monotone, right-continuous [G] at its continuity
     points; tightness gives [G] the limits [0] and [1] at [∓∞]
     ([cdf_limit_tail_neg], [cdf_limit_tail_pos]), so [G] is the
-    distribution function of a law (Statistics/QuantileLaw), and the
+    distribution function of a law, and the
     subsequence converges weakly to that law ([tight_subseq]). Along any
     subsequence of [Qₙ], a further subsequence so converges to some
     [Q']; its characteristic functions converge both to that of [Q']
     and to that of [Q₀], so the two agree, and Lévy's uniqueness theorem
     makes the distribution functions of [Q'] and [Q₀] equal. So at each
     continuity point of [F₀] every subsequence of [Fₙ(t)] has a further
-    subsequence converging to [F₀(t)], and Analysis/SubsequenceLimit
-    gives [Fₙ(t) → F₀(t)], which is weak convergence by
-    Probability/WeakConverse.
+    subsequence converging to [F₀(t)], so [Fₙ(t) → F₀(t)], which is
+    weak convergence.
 
     Original. Avigad, Hölzl and Serafin, "A formally verified proof of
     the central limit theorem", arXiv 1405.7012v3, section 4.4, p. 30
@@ -50,8 +49,9 @@ From Quince.Analysis Require Import Sequences Continuity Complex LimitOrder Mono
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasureMonotone.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable UnitUniform
   DistributionFunction WeakConvergence WeakConverse Slutsky.
+From Quince.Probability Require Import QuantileLaw.
 From Quince.Statistics Require Import CharacteristicFunction LevyUniqueness HellySelection
-  QuantileLaw CharFnTight.
+  CharFnTight.
 
 Local Open Scope hierarchy_scope.
 
@@ -183,7 +183,7 @@ Section LevyContinuity.
   End CdfLimit.
 
   (** Right-continuity in Helly's ε–δ form gives it along [t + 1/(n+1)],
-      the form Statistics/QuantileLaw takes. *)
+      the form the quantile of a distribution function takes. *)
   Lemma right_continuous_seq `{lem : ExcludedMiddle} `{ua : Univalence}
       (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t)
     (hr : forall t e, 0 < e

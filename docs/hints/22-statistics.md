@@ -283,7 +283,7 @@ right-continuity of `G` (ε–δ, under `merely`), which (c2) and (c4)
 need; the `F n` need not be right-continuous.
 
 **Landed (c2)** 2026-11-01: `Probability/UnitUniform` (`unit_uniform`,
-`unit_uniform_squeeze`) and `Statistics/QuantileLaw` (`quantile`,
+`unit_uniform_squeeze`) and `Probability/QuantileLaw` (`quantile`,
 `quantile_le`, `le_of_quantile_le`, `measurable_quantile`,
 `quantile_law_distribution`). The uniform law is `SigmaFinite.restrict
 lebesgue (open_interval 0 1)` read as reals, not `dprob (uniform 0 1 _)`:
@@ -1132,7 +1132,7 @@ Theorem skorokhod_pointwise `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
 These are L1–L7 in order. Tested by hand on `Fₙ` uniform on
 `(0, 1 + 1/n)`, where `qₙ(u) = u (1 + 1/n) → u`.
 
-**Already in Quince.** `Statistics/QuantileLaw.v`: `quantile`,
+**Already in Quince.** `Probability/QuantileLaw.v`: `quantile`,
 `quantile_spec`, `quantile_le`, `le_of_quantile_le`, `measurable_quantile`,
 `quantile_law_distribution`; `Probability/UnitUniform.v`: `unit_uniform`;
 `Probability/DistributionFunction.v`: `distribution_mono`,

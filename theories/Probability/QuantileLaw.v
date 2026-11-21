@@ -21,7 +21,7 @@
     4. The law of the quantile
     5. Examples
 
-    Layer: Statistics.
+    Layer: Probability.
 
     Provenance: original.
 

@@ -199,7 +199,7 @@ Gentle, pp. 43, 170, 222, 234 and 518 (batch 28):
 | `theories/Statistics/LevyUniqueness.v` | differs, says so | the same, p. 30 | their `Levy_uniqueness` concludes `M1 = M2`; here the distribution functions agree; note 145 named it, and the header, which said "for the statement", now does; the remainder is map row (b4) |
 | `theories/Statistics/HellySelection.v` | differs, says so | the same, section 4.4, p. 31 | `Helly_selection` without the right-continuity of each `f n`, named in the header and note 146; `G` bounded by `M`, as theirs; no remainder |
 | `theories/Analysis/DiagonalSubsequence.v` | matches | the same | the diagonal argument p. 31 describes in words |
-| `theories/Statistics/QuantileLaw.v` | matches | none | cites no work; "textbook statements" |
+| `theories/Probability/QuantileLaw.v` | matches | none | cites no work; "textbook statements" |
 | `theories/Probability/UnitUniform.v` | matches | none | cites no work |
 | `theories/Statistics/TruncationBound.v` | differs, says so | Mathlib, commit 56a00585, `Mathlib/MeasureTheory/Measure/IntegralCharFun.lean`, `measureReal_abs_gt_le_integral_charFun`, read 2026-11-07 | Mathlib's bound at `r = 2/u` is `(1/u) ‖∫_{-u}^{u} (1 - φ)‖`; here the Riemann integral of `1 - Re φ`, equal since `Im φ` is odd; now named in the header and ledger row; no remainder |
 | `theories/Statistics/CharFnRiemann.v` | matches | the same, `integral_charFun_Icc` | the computation behind it, for the statement only, as the header says |
