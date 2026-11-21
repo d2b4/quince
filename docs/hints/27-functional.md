@@ -2148,7 +2148,7 @@ proof of 4.11 read); Sørensen's log (text); Axler, p. 298 (text); the
 real route is this hint's suggestion; the statements typechecked at
 `05b6a89`.
 
-## The Riesz–Markov theorem on `[0, 1]`
+## The Riesz–Markov theorem on `[0, 1]`, and rows (d1) and (d2)
 
 **Landed** 2026-11-20 as `Functional/PositiveFunctional` and
 `Functional/RieszMarkov`, the prerequisite of row (d). The functional
@@ -2164,12 +2164,24 @@ distribution function (`WeakConverse.continuity_grid`), through the
 ramps `ψ k = ramp (s k) (s k + d)`, whose differences form a partition
 of unity on `[0, 1]`.
 
-**For row (d).** For `v ≠ 0`, `f ↦ ⟨cfc f hc v, v⟩ / ‖v‖²` is positive
-and unital. `cfc` takes the proof `hc`, while `L` does not: define the
-functional by cases on `LEM (continuous_on f 0 1)` (it is an `HProp`
-under `Funext`), returning `0` off the continuous functions. Not done
-here: uniqueness of the representing measure, and the version without
-`L 1 = 1` (scale by `L 1`, or use the Dirac measure when `L 1 = 0`).
+Not done: uniqueness of the representing measure, and the version
+without `L 1 = 1` (scale by `L 1`, or use the Dirac measure when
+`L 1 = 0`).
+
+**Row (d1), landed 2026-11-20** as `Functional/SpectralMeasure`. For a
+unit vector `v`, `spec_fun v` is `f ↦ ⟨cfc f hc v, v⟩`, defined by cases
+on `LEM (continuous_on f 0 1)` because `cfc` takes the proof `hc` and an
+`IsUnitPositive` functional does not; `cfc_path` makes the value
+independent of the proof. Positivity (`cfc_nonneg`) comes from
+`cfc_bound` applied to `f − B/2` and Cauchy–Schwarz, with no square root
+of `f` needed (Quince has no continuity lemma for `sqrt`).
+
+**Row (d2)** follows van Neerven's proof of Theorem 9.16 (pp. 317–318):
+the measures `P_{x,y}` by polarisation need uniqueness in the
+Riesz–Markov row (two laws agreeing on continuous functions have equal
+distribution functions, through ramps), and then Proposition 9.17,
+a bounded bilinear form as an operator, by the Riesz representation in
+the Hilbert space.
 
 ## Banach algebras
 
