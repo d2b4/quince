@@ -5,7 +5,9 @@
     [X = σ / ρ + m v (σ)], [(r − a' M) w = M X + X w + a' w²]
     ([ck_major_coef_identity]), [|X| + a' |w| < r] ([ck_major_coef_lt]),
     [w (r − X − a' w) = M (X + a' w)] ([ck_major_coef_solves]), and [v' = w]
-    ([ck_major_coef_deriv]). They are [MajorantScalarSum.v]'s results with
+    ([ck_major_coef_deriv]); the coefficients are non-negative and, with those of [w],
+    bounded at [s] ([ck_major_coef_nonneg], [ck_major_coef_bounded],
+    [ck_major_coef_deriv_bounded]). They are [MajorantScalarSum.v]'s results with
     [c_1 = M / (r − a' M)], [c_2 = 1 / (r − a' M)], [c_3 = a' / (r − a' M)], [x_1 = 1 / ρ].
 
     Original, following T. Gantumur, MATH 580 Lecture Notes 2: The Cauchy–Kovalevskaya
@@ -25,6 +27,7 @@
 
 From HoTT Require Import Basics.
 From HoTT Require Import Types.
+From HoTT Require Import Truncations.Core.
 From HoTT Require Import ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Hierarchy Require Import CRingTactic.
@@ -38,6 +41,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Analysis Require Import PowerSeriesTerms.
+From Quince.Analysis Require Import Radius.
 From Quince.Analysis Require Import MajorantScalar.
 From Quince.Analysis Require Import MajorantScalarBound.
 From Quince.Analysis Require Import MajorantScalarSum.
@@ -166,6 +170,23 @@ Section Constants.
   Theorem ck_major_coef_deriv (σ : R) (hσ : Rabs σ < s) : derivable_pt_lim v σ (w σ).
   Proof.
     exact (ck_major_deriv _ _ _ _ _ h1 h2 h3 hx hm ω s hω hs hc3' hξ' w v hwsum' hvsum σ hσ).
+  Qed.
+
+  (** [v_k ≥ 0]. *)
+  Lemma ck_major_coef_nonneg (k : nat) : 0 ≤ ck_major_coef M r ρ m n' k.
+  Proof. exact (ck_major_v_nonneg _ _ _ _ _ h1 h2 h3 hx hm k). Qed.
+
+  (** The coefficients of [v] and of [w] are bounded at [s], so their series converge
+      for [|σ| < s] ([Radius.abel_cv]). *)
+  Lemma ck_major_coef_bounded : ps_bounded (ck_major_coef M r ρ m n') s.
+  Proof. exact (ck_major_v_bounded _ _ _ _ _ h1 h2 h3 hx hm ω s hω hs hc3' hξ'). Qed.
+
+  Lemma ck_major_coef_deriv_bounded : ps_bounded (ps_deriv (ck_major_coef M r ρ m n')) s.
+  Proof.
+    refine (Trunc_functor (-1) (fun B => (B.1; fun k => _))
+              (ck_major_w_bounded _ _ _ _ _ h1 h2 h3 hx hm ω s hω hs hc3' hξ')).
+    exact (transport (fun z => Rabs z * pow s k ≤ B.1)
+             (ck_major_v_succ (M / dr) (1 / dr) (a' / dr) (1 / ρ) (INR m) k)^ (B.2 k)).
   Qed.
 
 End Constants.

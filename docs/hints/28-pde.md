@@ -613,6 +613,23 @@ the difference `v − u` of two solutions is in it (`cont2_plus`, `cont2_opp`,
 `integral_circle_continuous` and `lp_norm_square`, the last applied by `transport`, since
 `rewrite` finds no `l2_inner` subterm after the `change`.
 
+**(g2) landed** on 2026-11-21. `PDE/CauchyKowalevskiSums`: `mps_sum_mvar`,
+`ps_bounded_sum_fun` (a sum function on `|t| < s` from `ps_bounded`, by `LEM` and
+`Radius.abel_cv`), `ck_system_of_sums` (step 10's lemma: majorants `F_j ≫ f_j`, `G ≫ I (u)`
+with `G` zero in degree 0 and convergent at a point `y` with `s_0 ≤ θ y_l`; equal sums of
+`∂_n u_j` and `f_j` at `(x, I (u) (x))` on `Σ |x_i| < s_0` give the formal system), and
+`ck_slot_sum` for `σ : Fin N ≃ ck_slot n' m` (through `fsum` and `ck_slot_equiv`).
+`PDE/CauchyKowalevskiMajorantSystem`, for `σ` a bijection and the hypotheses of
+`MajorantScalarCoefSum` with `ρ ≤ 1`, `0 < s`: `ck_major_ell`, `ck_major_F_val_sum`,
+`ck_major_system` (the `v`, `w` of the scalar sums are built in the proof from the new
+`MajorantScalarCoefSum.ck_major_coef_bounded`, `ck_major_coef_deriv_bounded`; diamond
+`s_0 = s / (2 (n' + 1) + 2)`, `y = 2 s_0`, `θ = 1 / 2`) and `ck_major_dominates` (with
+`ck_majorises`: `U ≫ ck_coef σ f j` when `(f_j)_0 = 0` and `|(f_j)_β| r^|β| ≤ M`). For (g3):
+`ck_major_dominates` gives `|(u_j)_α| ≤ (U_j)_α`; `U` converges where `|L (z)| < s`
+(`ck_major_U_sum`), so the formal solution converges absolutely there; still to choose
+`ρ`, `ω`, `s` from `M`, `r` (step 7) and to prove the equation by `ck_system_of_sums`'s
+converse direction (G1 and `mps_subst_sum` with `F ≫ f`, `I (U) ≫ I (u)`).
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`

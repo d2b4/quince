@@ -156,3 +156,10 @@ is written and when to add one.
 - `nat_cring` failing on an identity of naturals written with the
   hierarchy's `+` on `nat`: it reads `+`, `*`, `S` and numerals only as
   `nat_add`, `nat_mul` (`%nat`) (2026-10-22).
+- "Cannot change h, it is used in hypothesis hv" inside a section: a
+  `Let hv := … h …` puts `hv` in every proof's context, so `rewrite p
+  in h` fails. Rewrite a copy, `pose proof h as q; rewrite p in q`
+  (2026-11-21).
+- A goal `(if dec (1%nat = d.+2) then a else b) = b`, at a variable `d`
+  too: `reflexivity` closes it, since `dec` on `nat` computes on the
+  successors it is given; no case split is needed (2026-11-21).
