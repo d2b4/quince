@@ -46,6 +46,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import MatrixApplyLinear.
 From Quince.Analysis Require Import Gradient.
 From Quince.Tensor Require Import TensorArray ArrayGradient AffineLayer.
 
@@ -62,53 +63,6 @@ Section Attention.
   Definition lin_attn {dk dv : nat} (k : nat -> fvec (R := R) dk) (v : nat -> fvec (R := R) dv)
     (T : nat) (q : fvec dk) : fvec dv
     := sum_range (fun t => scalar (dot (k t) q) (v t)) T.
-
-  (** The outer product [a bᵀ]. *)
-  Definition outer {m n : nat} (a : fvec (R := R) m) (b : fvec (R := R) n) : matrix m n
-    := fun i j => a i * b j.
-
-  (** [W ↦ W q] is linear in the matrix. *)
-  Lemma matrix_apply_mat_plus {m n : nat} (A B : matrix (R := R) m n) (q : fvec n)
-    : matrix_apply (A + B) q = matrix_apply A q + matrix_apply B q.
-  Proof.
-    apply path_forall; intro i.
-    change (sum_fin n (fun l => (A i l + B i l) * q l)
-            = sum_fin n (fun l => A i l * q l) + sum_fin n (fun l => B i l * q l)).
-    exact (sum_fin_ext n _ _ (fun l => ring_distr_r _ _ _) @ sum_fin_plus n _ _).
-  Qed.
-
-  Lemma matrix_apply_mat_scalar {m n : nat} (c : R) (A : matrix (R := R) m n) (q : fvec n)
-    : matrix_apply (scalar c A) q = scalar c (matrix_apply A q).
-  Proof.
-    apply path_forall; intro i.
-    change (sum_fin n (fun l => c * A i l * q l) = c * sum_fin n (fun l => A i l * q l)).
-    rewrite sum_fin_mult_l. apply sum_fin_ext; intro l. cring_paths.
-  Qed.
-
-  Lemma matrix_apply_mat_neg {m n : nat} (A : matrix (R := R) m n) (q : fvec n)
-    : matrix_apply (- A) q = - matrix_apply A q.
-  Proof.
-    apply path_forall; intro i.
-    change (sum_fin n (fun l => - A i l * q l) = - sum_fin n (fun l => A i l * q l)).
-    rewrite <- sum_fin_neg. apply sum_fin_ext; intro l. cring_paths.
-  Qed.
-
-  Lemma matrix_apply_mat_zero {m n : nat} (q : fvec (R := R) n)
-    : matrix_apply (0 : matrix (R := R) m n) q = 0.
-  Proof.
-    apply path_forall; intro i.
-    change (sum_fin n (fun l => 0 * q l) = 0).
-    refine (sum_fin_ext n _ (fun _ => 0) (fun l => _) @ sum_fin_zero n). cring_paths.
-  Qed.
-
-  (** [(a bᵀ) q = ⟨b, q⟩ a]. *)
-  Lemma matrix_apply_outer {m n : nat} (a : fvec (R := R) m) (b q : fvec (R := R) n)
-    : matrix_apply (outer a b) q = scalar (dot b q) a.
-  Proof.
-    apply path_forall; intro i.
-    change (sum_fin n (fun l => a i * b l * q l) = sum_fin n (fun l => b l * q l) * a i).
-    rewrite sum_fin_mult_r. apply sum_fin_ext; intro l. cring_paths.
-  Qed.
 
   (** Irie et al., Proposition 1: [(Σ_t v_t k_tᵀ) q] is linear attention. *)
   Theorem outer_sum_attn {dk dv : nat} (k : nat -> fvec (R := R) dk)
@@ -203,9 +157,6 @@ Section Attention.
   Qed.
 
   (** * 4. Examples *)
-
-  Example outer_at {m n : nat} (a : fvec (R := R) m) (b : fvec (R := R) n) (i : Fin.Fin m)
-    (j : Fin.Fin n) : outer a b i j = a i * b j := idpath.
 
   (** One token: [⟨k 0, q⟩ v 0]. *)
   Example lin_attn_one {dk dv : nat} (k : nat -> fvec (R := R) dk)

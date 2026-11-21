@@ -42,6 +42,7 @@ From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace DotProduct
   EuclideanNorm Dimension RankNullity Symmetric TraceBounds
   Rayleigh SVD SVDNorm.
+From Quince.LinearAlgebra Require Import MatrixApplyLinear.
 
 Local Open Scope hierarchy_scope.
 

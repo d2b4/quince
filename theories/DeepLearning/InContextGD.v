@@ -43,6 +43,7 @@ From Quince.Hierarchy Require Import List Notations RangeSum FinBlocks CRingTact
 From Quince.Reals Require Import Axioms Laws.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct BlockVector.
+From Quince.LinearAlgebra Require Import MatrixApplyLinear.
 From Quince.Analysis Require Import Gradient.
 From Quince.Tensor Require Import TensorArray ArrayGradient.
 From Quince.DeepLearning Require Import LinearAttention.

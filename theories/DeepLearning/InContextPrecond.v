@@ -46,6 +46,7 @@ From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTra
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.LinearAlgebra Require Import BlockVector.
 From Quince.LinearAlgebra Require Import VectorRangeSum.
+From Quince.LinearAlgebra Require Import MatrixApplyLinear.
 From Quince.DeepLearning Require Import LinearAttention.
 From Quince.DeepLearning Require Import InContextGD.
 

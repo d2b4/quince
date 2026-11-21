@@ -2480,7 +2480,8 @@ steps 1–4 with these differences:
 - Steps 1 and 2 go by induction on `T`, through
   `matrix_apply_mat_plus`, `_scalar`, `_neg`, `_zero` (`W ↦ W q` is
   linear in the matrix) and `matrix_apply_outer`
-  (`(a bᵀ) q = ⟨b, q⟩ a`), not by swapping sums.
+  (`(a bᵀ) q = ⟨b, q⟩ a`), not by swapping sums. These and `outer`
+  are `LinearAlgebra/MatrixApplyLinear`'s since 2026-11-21 (S21-11).
 - The real numbers' ring instances need `Univalence` in the section's
   context; without it `sum_fin_plus` finds no `IsCommutativeMonoid`.
 - `sq_loss_grad` is `grad_scal (/ 2)` of `grad_sq`, then

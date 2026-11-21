@@ -131,24 +131,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   the library.
 
 
-**S21-11: `matrix_apply` linear in the matrix, proved in `DeepLearning/` and again as a special case in `LinearAlgebra/`.**
-- `DeepLearning/LinearAttention` proves `matrix_apply_mat_plus`,
-  `_scalar`, `_neg`, `_zero`, the outer product `outer` and
-  `matrix_apply_outer`, all at the reals, though none is about
-  attention.
-- `LinearAlgebra/SVDNorm.matrix_apply_sub`, `(M - N) v = M v - N v`,
-  is `matrix_apply_mat_plus` and `matrix_apply_mat_neg` together,
-  proved again because `LinearAlgebra/` may not import
-  `DeepLearning/`.
-- Built on them: `InContextGD`, `InContextPrecond`, `TestTimeTraining`;
-  `EckartYoung` uses `matrix_apply_sub`.
-- *Fix:* a new file `LinearAlgebra/MatrixApplyLinear` (`MatrixRing`
-  has over 600 importers), with the six declarations over a
-  commutative ring under `Funext`, as `LinearAlgebra/BlockVector`'s
-  section states its lemmas, and `matrix_apply_sub` derived there from
-  them; delete the copies in `LinearAttention` and `SVDNorm`, and import
-  the new file where the build names them.
-
 **S21-12: `DeepLearning/InContextGD` (324 lines) has a part on block matrices that splits by subject.**
 - Its part 1, `fin_app_plus`, `fin_app_scalar`, `fin_app_zero`,
   `block` and `block_apply` (about 55 lines), is linear algebra on

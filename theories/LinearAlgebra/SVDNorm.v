@@ -37,6 +37,7 @@ From Quince.Algebra Require Import Module FreeModule FreeModuleRec Matrix
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace Symmetric
   Semidefinite DotProduct LeastSquares Householder Rayleigh SVD.
+From Quince.LinearAlgebra Require Import MatrixApplyLinear.
 
 Local Open Scope hierarchy_scope.
 
@@ -86,15 +87,6 @@ Section SVDNorm.
     unfold svd_apply. rewrite <- sum_fin_plus. apply sum_fin_ext; intro k.
     rewrite <- scalar_plus_l. apply (ap (fun r => scalar r (f k))).
     unfold svd_low, svd_high. destruct (dec (j < fin_to_nat k)%nat); cring_paths.
-  Qed.
-
-  Lemma matrix_apply_sub `{ua : Univalence} {m n : nat} (M N : matrix (R := R) m n) (v : fvec n)
-    : matrix_apply (M - N) v = matrix_apply M v - matrix_apply N v.
-  Proof.
-    apply path_forall; intro a.
-    change (sum_fin n (fun l => (M a l - N a l) * v l)
-            = sum_fin n (fun l => M a l * v l) - sum_fin n (fun l => N a l * v l)).
-    rewrite sum_fin_minus. apply sum_fin_ext; intro l. cring_paths.
   Qed.
 
   (** A part of an SVD, with some singular values set to [0], is an SVD. *)

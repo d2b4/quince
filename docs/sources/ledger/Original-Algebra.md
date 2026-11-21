@@ -146,6 +146,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/LinearFactors.v` |
 | `theories/LinearAlgebra/LinearMap.v` |
 | `theories/LinearAlgebra/LinearSystem.v` |
+| `theories/LinearAlgebra/MatrixApplyLinear.v` |
 | `theories/LinearAlgebra/OrthogonalProjection.v` |
 | `theories/LinearAlgebra/Orthonormal.v` |
 | `theories/LinearAlgebra/PermSum.v` |
