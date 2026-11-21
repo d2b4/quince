@@ -1866,6 +1866,14 @@ none waits on a source.
     `∂_t^k u (0, 0) = ψ^{(2k)} (0)`; for a suitable analytic `ψ` it
     has radius `0` in `t`. A companion to the heat equation row.
 
+**Split in the map and (a) landed** on 2026-11-21. The map carries the sub-nodes above as
+rows (a) to (i), in this list's order. (a) is `Analysis/Majorant`: `ps_majorises`,
+`ps_majorises_nonneg`, `ps_majorises_plus`, `ps_majorises_cauchy` (on `cauchy_coef`),
+`ps_majorises_geom`, `ps_majorant_of_cv` ((13) from convergence at one `x₀ ≠ 0`, by
+`Radius.ps_cv_bounded`), `geom_majorant_sum` (`Σ (M / r^k) x^k = M r / (r − x)`),
+`ps_majorises_abs_cv` and `ps_majorises_cv` (convergence at `|x| ≤ ρ` with the sum bounded
+by the majorant's). The proposed `ps_power`, `ps_subst` and `ode_ps_coef` are (b)'s.
+
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in
 exact rational arithmetic when the hint was written.
