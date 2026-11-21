@@ -1664,6 +1664,22 @@ vectors of norm `e / 2` by `2n` and rescales with
 Axler's `2n / r`. Excluded middle decides whether the uniform bound
 exists, rather than extracting a level set with interior.
 
+**Departures in (b).** Landed as `Functional/SelfAdjoint`,
+`Functional/SelfAdjointDefect` and `Functional/CompactEigen`, over a
+real inner product space, not assumed complete. `op_norm_le_quadratic`
+takes `0 ≤ c` and is proved by polarisation at `w = s T u` with
+`s = 1 / c` (`selfadjoint_square_le`); the statement
+`‖T‖ = sup |⟨Tv, v⟩|` is cited to van Neerven's Problem 9.7 (p. 336),
+which poses it for normal operators. Step 4 does not follow MIT's
+maximising sequence for `|⟨Tv, v⟩|`: `compact_selfadjoint_eigen` takes
+unit `v_n` with `‖T‖ − ‖T v_n‖ < 1/(n+1)` (dependent choice at
+`nat * V`, in place of `HasTrChoice 0 nat`), the estimate of Axler's
+proof of 10.96 (`square_defect_le`), compactness for a unit `e` with
+`T² e = ‖T‖² e`, and the factorisation of 10.99's proof, deciding by
+excluded middle whether `‖T e + ‖T‖ e‖ = 0`. It takes `T` bounded as an
+instance and a mere nonzero vector, which the shape above lacks, and
+concludes `lam = ‖T‖` or `lam = −‖T‖`.
+
 **Departures in (b).** Landed as `Functional/OpenMappingBaire` and
 `Functional/OpenMapping`. Over a ring, a vector cannot be scaled down,
 so the theorems take `scalar_right_inverses abs`, a right inverse for
@@ -1866,7 +1882,7 @@ Theorem spectral_compact_selfadjoint `{HasTrChoice 0 nat}
   Hilbert spaces, which no row holds.
 **Split** (map rows (a) to (d), 2026-11-20). (a) compact operators,
 the ideal and closedness, steps 1–2, present; (b) self-adjoint compact
-operators and the eigenvalue, steps 3–4; (c) the Fredholm alternative,
+operators and the eigenvalue, steps 3–4, present; (c) the Fredholm alternative,
 step 5; (d) the spectral theorem, step 6. One batch each.
 
 **Departures in (a).** Landed as `Functional/CompactOperator`,

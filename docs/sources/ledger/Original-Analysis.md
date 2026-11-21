@@ -589,6 +589,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BoundedMultilinearSpace.v` |
 | `theories/Functional/ClosedGraph.v` |
 | `theories/Functional/CompactBounded.v` |
+| `theories/Functional/CompactEigen.v` |
 | `theories/Functional/CompactFiniteRank.v` |
 | `theories/Functional/CompactLimit.v` |
 | `theories/Functional/CompactOperator.v` |
@@ -612,4 +613,6 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/OperatorNorm.v` |
 | `theories/Functional/ProductBanach.v` |
 | `theories/Functional/ProductNorm.v` |
+| `theories/Functional/SelfAdjoint.v` |
+| `theories/Functional/SelfAdjointDefect.v` |
 | `theories/Functional/UniformBoundedness.v` |
