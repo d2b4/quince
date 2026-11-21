@@ -589,6 +589,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BoundedMultilinearCurry.v` |
 | `theories/Functional/BoundedMultilinearPartition.v` |
 | `theories/Functional/BoundedMultilinearSpace.v` |
+| `theories/Functional/ClampIntegral.v` |
 | `theories/Functional/ClosedGraph.v` |
 | `theories/Functional/CompactBounded.v` |
 | `theories/Functional/CompactEigen.v` |
@@ -627,6 +628,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/PositiveOperator.v` |
 | `theories/Functional/ProductBanach.v` |
 | `theories/Functional/ProductNorm.v` |
+| `theories/Functional/ProjMeasure.v` |
+| `theories/Functional/ProjMeasureUnique.v` |
 | `theories/Functional/RampRep.v` |
 | `theories/Functional/RieszMarkov.v` |
 | `theories/Functional/RieszMarkovUnique.v` |
@@ -642,4 +645,5 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectralMult.v` |
 | `theories/Functional/SpectralSequence.v` |
 | `theories/Functional/SpectralTopEigen.v` |
+| `theories/Functional/SpectralUnique.v` |
 | `theories/Functional/UniformBoundedness.v` |

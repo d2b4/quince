@@ -2255,9 +2255,24 @@ gives the rest; for `v = 0` the zero measure is `0` times
 `iscontinuous_of_pt` and `continuity_pt_clamped`; `rewrite ... by
 exact mg` supplies it, since inference does not find the hypothesis.
 
-For (d2d2), van Neerven's proof uses `T^m = ∫ λ^m dP`, from the
-multiplicativity of the calculus of a projection-valued measure, then
-the uniqueness of the Riesz representation (`ramprep_unique` here).
+**Row (d2d2), landed 2026-11-21** as `Functional/ProjMeasure`, `ClampIntegral`,
+`Functional/ProjMeasureUnique` and `Functional/SpectralUnique`, by a
+route that needs no Borel calculus (van Neerven's proof uses
+`T^m = ∫ λ^m dP` from the calculus, then Riesz uniqueness):
+- `IsProjMeasure` is Definition 9.6 on a total family `E`; `P(∅) = 0`,
+  splitting, disjoint products and `E(A) E(B) = E(A ∩ B)` are derived.
+- `T E(B) = E(B) T`: for `E(B) a = a`, `E(B) b = 0`, `q_{a+b} = q_a + q_b`
+  (`integral_agree` with `measure_plus`), so `⟨T a, b⟩ = 0`.
+- On the range of `E((−∞, s])`, `⟨T u, u⟩ ≤ s ‖u‖²`; on the kernel of
+  `E((−∞, t])`, `≥ t ‖u‖²` (bounds of `∫ clamp` by indicators). With
+  commuting rays and `s < t`, `E₁((−∞, s]) (I − E₂((−∞, t])) = 0`, so
+  `q¹_v((−∞, s]) ≤ q²_v((−∞, t])`; right continuity and
+  `measure_unique_choice` finish.
+- Rays of `spec_op` commute with any `E(B)`: `E(B)` commutes with the
+  Bernstein polynomials of `T`, hence with `f(T)` (`cfc_approx`), hence
+  with the weak limits `cfc_ray_ramp`.
+- `spec_op` needs `mU`; `spec_pm` totalises it by `LEM` on
+  measurability, with `spec_pm_eq` back.
 
 ## Banach algebras
 
