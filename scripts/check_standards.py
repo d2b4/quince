@@ -151,9 +151,6 @@ SENTENCE_END_RE = re.compile(r"\.(\s|$)")
 # (standards: imports-and-layers.md, "One module per import line").
 IMPORT_RE = re.compile(r"^\s*(?:From\s+\S+\s+)?(?:Require\s+(?:Import|Export)|Require"
                        r"|(?:(?:Local|Global)\s+)?(?:Import|Export))(?=\s|$)")
-# A global instance (standards: hierarchy.md, "Instances are exported").
-GLOBAL_INSTANCE_RE = re.compile(r"^\s*(?:#\[[^\]]*\bglobal\b[^\]]*\]\s*|Global\s+)"
-                                r"(?:Program\s+)?(?:Existing\s+)?Instances?\b")
 HUNK_RE = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
 
 
@@ -699,8 +696,7 @@ class Checker:
         return added
 
     def check_added(self):
-        """Instance and import conventions on the lines a batch adds
-        (standards: hierarchy.md, "Instances are exported";
+        """The import convention on the lines a batch adds (standards:
         imports-and-layers.md, "One module per import line"; owner,
         2026-11-20). Existing lines pass until a batch rewrites them."""
         for f, nums in sorted(self.added_lines().items()):
@@ -721,10 +717,6 @@ class Checker:
                     names = strip_comments(text[offsets[i - 1] + m.end():end.start() if end else len(text)]).split()
                     if len(names) > 1:
                         self.report(f"{f}:{i} imports {len(names)} modules in one command; write one module per line")
-                if GLOBAL_INSTANCE_RE.match(line):
-                    prev = lines[i - 2] if i > 1 else ""
-                    if "(*" not in line and "*)" not in prev:
-                        self.report(f"{f}:{i} declares a global instance with no comment on its line or the line before saying why inference is the intended interface (or make it #[export])")
 
     def run(self):
         vfiles = self.vfiles()

@@ -37,10 +37,8 @@ and its reason are in the file named.
 - Each new or changed `.v` file imports what it uses and nothing else
   ([imports-and-layers.md](../standards/imports-and-layers.md)).
 - No new instance is an orphan: each lives in the file of its class or
-  of its type, and each new global instance's comment gives a reason
-  that holds, that inference is the intended interface
-  ([hierarchy.md](../standards/hierarchy.md), "Instances are
-  exported"). The script checks only that the comment is there.
+  of its type ([hierarchy.md](../standards/hierarchy.md), "No orphan
+  instances").
 - The commit touches the `.v` file, its ledger row, and the concept
   map row whose state it changes, together.
 - A `Review:` commit changes no `.v` file except to delete a stale

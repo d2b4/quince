@@ -101,13 +101,10 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Open foundation gaps, taken after defects and before new nodes
 
 **The import-pruning trial** (owner, 2026-11-20, evening; the instance
-part of the trial was withdrawn the same evening, since one script will
-convert every global instance in a batch of its own).
-
-*Blocked:* it waits until the batch that converts the global instances
-to `#[export]` has landed (owner, 2026-11-20, evening), since pruning
-before then would test imports against instances that are active
-without them. Selection passes over it until then.
+part of the trial was withdrawn the same evening, and the wait for a
+conversion of global instances dropped late that evening, since under
+Coq-HoTT's `Loose Hint Behavior "Strict"` a global instance is active
+only where its module is imported, like an `#[export]` one).
 
 *What it is.* First, a committed and tested script for the method of
 the backlog line of 2026-11-12 ("needless imports outside `MDP/`"): the
@@ -118,7 +115,12 @@ a file that only `Require`s the module, is byte-identical; files go in
 dependency order. It writes imports one module per line as it rewrites
 them ([imports-and-layers.md](standards/imports-and-layers.md)). Then a
 trial on one directory, its file count stated first: prune its imports
-with the script, and convert no instance.
+with the script, and convert no instance. For the comparison, the
+first batch copies `scripts/print_modules.py` and
+`scripts/test_print_modules.py` from branch `instances-export`, commit
+`767effa7`, of a read-only clone outside the repository (the relayed
+decision in `git log -p -- docs/process/decisions.md`, 2026-11-20, late
+evening), reads them and runs the test.
 
 *What it reports.* The imports removed (and any added), the files
 touched and the build time, put to the owner under "Questions for the

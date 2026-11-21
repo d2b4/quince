@@ -75,27 +75,14 @@ classes.
 lattice is `Definition lattice_le x y := meet x y = x`, with an instance
 `Le A` declared from it, not a record field that must be supplied.
 
-**Instances are exported, local or named** (owner, 2026-11-20). An
-instance is `#[export]`, which a plain `Instance` is in Rocq 9.1: it is
-active in a file that imports its module, not in one that loads the
-module only through another file. A global instance is active in every
-file that loads its module, even indirectly, so the file's imports do
-not show all it depends on, and removing an import can change a file
-further up.
+**Instances are local or named.** A `Global Instance` is declared only
+in the file that defines the structure it instantiates, and only when
+inference is the intended interface. Instances introduced for one file
+are `Local Instance` with a name, so a proof can pass `@lemma A inst`
+when inference fails.
 
-- `Global Instance`, `#[global] Instance` and `Global Existing
-  Instance` are used only where inference is the intended interface,
-  with a comment on the same line or the line before that says why.
-  `scripts/check_standards.py` fails on a line a batch adds without
-  one. A review judges whether the reason holds.
-- Instances introduced for one file are `Local Instance` with a name,
-  so a proof can pass `@lemma A inst` when inference fails.
-- **No orphan instances.** An instance lives in the file of its class
-  or of its type, so that whoever imports both finds it.
-- The conventions apply to new files and to the lines a batch writes
-  for another reason. The existing global instances (about 900 on
-  2026-11-20) are converted together by one script, as a batch of their
-  own (owner, 2026-11-20, evening), not one by one.
+**No orphan instances** (owner, 2026-11-20). An instance lives in the
+file of its class or of its type, so that whoever imports both finds it.
 
 **A structure definition never requires `Funext`, `Univalence` or
 `ExcludedMiddle`;** a theorem about it may. Where a theorem binds them

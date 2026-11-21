@@ -10,17 +10,11 @@ are in [instances-cuts.md](instances-cuts.md).
   `modulehom_scalar`, `isgrouphom_modulehom` and `grouphom_inv` is implicit. For a
   section hypothesis `hA : forall t, IsModuleHom (A t)`, `pose proof (hA t)` first, then
   `rewrite (modulehom_plus (A t))` and `grouphom_inv (A t) z` (2026-11-07).
-- "Could not find an instance" after an instance became `#[export]` (or a plain
-  `Instance`, which is `#[export]` in Rocq 9.1), in a file that found it while it was
-  `Global`: the file reached the instance's module only through another file's import,
-  and an export instance is active only where its module is imported. Import the
-  instance's module in that file, one module per line; do not make the instance global
-  again ([hierarchy.md](../../standards/hierarchy.md), "Instances are exported"; owner,
-  2026-11-20).
 - "Could not find an instance", "Cannot infer the implicit parameter", a leftover
   `IsHProp` goal or "2 goals are focused", when the instance's file is not imported.
-  Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance or `::` field is used only
-  in a file that imports, not merely requires, its file. The message does not name the
+  Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance or `::` field, global or
+  not, is used only in a file that imports, not merely requires, its file (measured
+  with files that load Coq-HoTT; owner, 2026-11-20, late evening). The message does not name the
   module, and may name the first stuck argument, not the class that failed. When one
   instance of a term is missing, search leaves all its instance arguments unsolved and
   reports each, as a missing `Plus Int` beside a missing `Le Int`. `rocq_start` with a

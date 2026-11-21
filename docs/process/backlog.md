@@ -41,14 +41,16 @@ folds it removes the line.
   plan of its own (or an owner decision on the layer table).
 - 2026-11-20: the addendum to the decision on instances and imports
   (f873fcaa) asks for one line in `AGENTS.md`'s "Rules that apply
-  everywhere", naming the three conventions (instances `#[export]`, no
-  orphan instances, one module per import line) and the check in
+  everywhere", naming the conventions (no orphan instances and one
+  module per import line, the two left after the correction of
+  2026-11-20, late evening) and the check in
   `scripts/check_standards.py`. `CLAUDE.md` is a link to `AGENTS.md`, and
   a session may not edit its own `CLAUDE.md` on another session's
   request, so the fold left the line out. Options: ask a session
   directly to add it (one line, no other cost), or leave it out, since
-  the check fails `make verify` on an added line that breaks either
-  convention whether or not a session has read the rule.
+  the check fails `make verify` on an added import line naming several
+  modules whether or not a session has read the rule, and reviews
+  raise orphans by the checklist.
 
 ## Open work
 
