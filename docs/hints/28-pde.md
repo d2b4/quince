@@ -735,6 +735,24 @@ series of `∂_i ψ` converges at `x'`, `U_j = w_j + ψ_j (x')`, and `f_j` is th
 order `k` to order 1 by new unknowns for the derivatives of order `< k`, and apply
 `cauchy_kowalevski_initial` to the first-order system.
 
+**(h1c) split and (h1c1) landed** on 2026-11-21. The map splits (h1c) into (h1c1)
+(Corollary 16, ordinary equations) and (h1c2) (Corollary 20 at one point); (h2) now needs
+(h1c2). `PDE/CauchyKowalevskiOdeHigher`: the order of `u_i` is `S (q i)`; the unknowns
+`u_i^(k)`, `k ≤ q i`, are indexed by `{i : Fin m & Fin (S (q i))}` and numbered by
+`τ : Fin m' ≃` that type, with `fin_incl k` and `fsucc k` (from `Hierarchy/Fin`) for `k` and
+`k + 1`, and `fin_last` for `q i`. `ck_ode_hi_f`: `f_i` at the last unknown, else
+`mvar (σ⁻¹ (ck_u (τ⁻¹ (i, k + 1)))) + e_(i,k+1) · mone`, the constant because
+`cauchy_kowalevski_ode` evaluates right sides at `u − e`; bounded by
+`M + r + Σ_a |e (τ a)|` (`mvar_bound`, `mone_scal_bound`, `Rabs_le_sum_fin_abs`).
+`cauchy_kowalevski_ode_higher` reads off `u_(i,k)' = u_(i,k+1)` by uniqueness of the sum
+(`infinite_sum_unique`), and `cauchy_kowalevski_ode_higher_unique` applies
+`cauchy_kowalevski_ode_unique` with `du'` defined by a match on `τ a`. Gantumur prints (39)
+as `u_i^(k) (0) = e_(j,k)`; the `j` is `i`. For (h1c2): the unknowns `u_(α,i)`, `|α| ≤ q_i − 1`,
+need an index type of bounded multi-indices, and the solution of the first-order system
+has `u_(α,i) = ∂^α u_i` only after an argument the notes do not give: (56)–(57) fix the
+`∂_n` derivatives, and the spatial ones, `∂_ℓ u_(α,i) = u_(α+e_ℓ,i)`, need a uniqueness
+argument for the differences.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
