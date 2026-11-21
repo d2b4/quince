@@ -52,6 +52,14 @@ folds it removes the line.
 
 ## Open work
 
+- 2026-11-20: section 23's "Infinite-dimensional geometry (h2)" (Fréchet
+  spaces) is blocked. It needs a seminorm class that `IsNormedModule`
+  (`Functional/Normed`) refines, and the hint (`docs/hints/23-calculus.md`,
+  "Obstacles") asks that it be settled with section 27 first. Making
+  `IsNormedModule` extend a seminorm class changes a class that 35 files
+  use (`normed_nonneg` 81 uses, `normed_scalar` 39, `normed_triangle` 36,
+  `Build_IsNormedModule` 3), so it is a mechanical change under
+  `entry/mechanical-change.md`, and it needs a plan of its own.
 - 2026-11-20: `Functional/McShane`'s header names the formula
   `Φ v = sup_{w ∈ W} (φ w − c ‖w − v‖)` after McShane from
   memory; no work of McShane's was read. Find his paper on extending
