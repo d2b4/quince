@@ -130,3 +130,51 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
+
+**S21-10: a vector sum read at one coordinate stated twice; `dot` over a range sum in an implicit-bias file.**
+- `DeepLearning/StageResidual.vec_sum_range_at` and
+  `DeepLearning/InContextPrecond.sum_range_at` both state
+  `sum_range f N t = sum_range (fun i => f i t) N` for `f : nat -> fvec n`.
+- `InContextPrecond` (in-context learning) imports
+  `DeepLearning/StageQPoint`, and with it the implicit-bias chain, only
+  for `StageQPoint.dot_sum_range`, `dot v (sum_range f n) = sum_range
+  (fun l => dot v (f l)) n`, a fact about vectors.
+- Built on them: `StageDecomposition` and `StageLogLog` use
+  `vec_sum_range_at`; `StageGradSplit` uses `dot_sum_range`.
+- *Fix:* a new file `LinearAlgebra/VectorRangeSum` (`DotProduct`,
+  `FreeModule` and `RangeSum` are each imported by over 600 files, so
+  not there) holding `vec_sum_range_at` and `dot_sum_range`; delete
+  the three old declarations, import the new file in `StageResidual`,
+  `StageQPoint`, `StageGradSplit`, `StageDecomposition`, `StageLogLog`
+  and `InContextPrecond`, rename `sum_range_at` to `vec_sum_range_at`
+  there, and drop `InContextPrecond`'s import of `StageQPoint`.
+
+**S21-11: `matrix_apply` linear in the matrix, proved in `DeepLearning/` and again as a special case in `LinearAlgebra/`.**
+- `DeepLearning/LinearAttention` proves `matrix_apply_mat_plus`,
+  `_scalar`, `_neg`, `_zero`, the outer product `outer` and
+  `matrix_apply_outer`, all at the reals, though none is about
+  attention.
+- `LinearAlgebra/SVDNorm.matrix_apply_sub`, `(M - N) v = M v - N v`,
+  is `matrix_apply_mat_plus` and `matrix_apply_mat_neg` together,
+  proved again because `LinearAlgebra/` may not import
+  `DeepLearning/`.
+- Built on them: `InContextGD`, `InContextPrecond`, `TestTimeTraining`;
+  `EckartYoung` uses `matrix_apply_sub`.
+- *Fix:* a new file `LinearAlgebra/MatrixApplyLinear` (`MatrixRing`
+  has over 600 importers), with the six declarations over a
+  commutative ring under `Funext`, as `LinearAlgebra/BlockVector`'s
+  section states its lemmas, and `matrix_apply_sub` derived there from
+  them; delete the copies in `LinearAttention` and `SVDNorm`, and import
+  the new file where the build names them.
+
+**S21-12: `DeepLearning/InContextGD` (324 lines) has a part on block matrices that splits by subject.**
+- Its part 1, `fin_app_plus`, `fin_app_scalar`, `fin_app_zero`,
+  `block` and `block_apply` (about 55 lines), is linear algebra on
+  vectors in two blocks, not in-context learning, and is stated at the
+  reals.
+- Built on it: `InContextPrecond`.
+- *Fix:* move part 1 to `LinearAlgebra/BlockVector` (23 importers),
+  over its section's commutative ring, adding its import of
+  `Algebra/MatrixRing` (`block_apply`'s proof needs only
+  `BlockVector.dot_app` and `FinBlocks`); `InContextGD` and
+  `InContextPrecond` use it from there.
