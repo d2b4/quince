@@ -605,3 +605,4 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/OperatorNorm.v` |
 | `theories/Functional/ProductBanach.v` |
 | `theories/Functional/ProductNorm.v` |
+| `theories/Functional/UniformBoundedness.v` |

@@ -1600,23 +1600,9 @@ Theorem baire_closed `{ExcludedMiddle} `{HasDependentChoice (nat * (X * R))%type
   (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior (F n))
   : ~ (forall x, merely {n : nat & F n x}).
 
-(* in a section over Funext, ExcludedMiddle, IsBanach V nV, IsNormed W nW;
-   local Open V and W from norm_dist *)
-Definition level_set {I : Type} (T : I -> V -> W) (n : nat) : V -> HProp
-  := fun v => Build_HProp (forall i, nW (T i v) ≤ INR n).
-Lemma closed_level_set {I : Type} (T : I -> V -> W)
-  (bT : forall i, IsBoundedLinear nV nW (T i)) (n : nat) : closed (level_set T n).
-Lemma level_set_cover {I : Type} (T : I -> V -> W)
-  (pb : forall v, merely {M : R & forall i, nW (T i v) ≤ M}) (v : V)
-  : merely {n : nat & level_set T n v}.
-Lemma ball_in_level_bound {I : Type} (T : I -> V -> W)
-  (bT : forall i, IsBoundedLinear nV nW (T i)) (n : nat) (x : V) (e : R) (he : 0 < e)
-  (hs : subset (ball (norm_dist nV) x e) (level_set T n))
-  : forall i v, nW (T i v) ≤ (2 * INR n / e) * nV v.
-Theorem uniform_boundedness `{HasDependentChoice (nat * (V * R))%type} {I : Type}
-  (T : I -> V -> W) (bT : forall i, IsBoundedLinear nV nW (T i))
-  (pb : forall v, merely {M : R & forall i, nW (T i v) ≤ M})
-  : merely {M : R & forall i v, nW (T i v) ≤ M * nV v}.
+(* (a) landed as Functional/UniformBoundedness (see "Departures" below);
+   (b) and (c) are over Funext, ExcludedMiddle, IsBanach V nV, IsNormed W nW,
+   with local Open V and W from norm_dist *)
 (* and IsBanach W nW *)
 Lemma open_mapping_closure `{HasDependentChoice (nat * (W * R))%type} (T : V -> W)
   `{!IsBoundedLinear nV nW T} (sT : forall w, merely {v : V & T v = w})
@@ -1653,12 +1639,30 @@ Theorem closed_graph `{HasDependentChoice (nat * V)%type}
 
 **Already in Quince.**
 
-- Nothing of Baire's theorem yet: `baire_closed`, `closed_ball`,
-  `empty_interior` and `HasDependentChoice` are section 12's proposed
-  shapes (its Baire hint), shown above unchanged.
-- `Topology/Space`: `closed`, `is_open`; `Topology/ClosedLimit.lim_dist_le`;
-  `Reals/Archimedean` (`archimedes_inv`, `INR_le`) for the cover.
+- `Topology/Baire.baire_closed`, `Topology/Dense.empty_interior`,
+  `Hierarchy/DependentChoice` (`HasDependentChoice`,
+  `dependent_choice_staged`), with the shapes above.
+- `Topology/MetricClosed` (`closed_forall`, `closed_sublevel`);
+  `Topology/ClosedLimit.lim_dist_le`; `Reals/Laws.archimedes` for the
+  cover.
+- `Functional/UniformBoundedness` (row (a)): `level_set`,
+  `continuous_norm_image` (`v ↦ ‖A v‖` continuous for a bounded linear
+  `A`), `closed_level_set`, `level_set_cover`, `ball_in_level_half`,
+  `ball_in_level_bound`, `uniform_boundedness`,
+  `uniform_boundedness_op_norm`.
 - `CompleteMetric.lim_complete` for the limit of the partial sums.
+
+**Departures in (a).** The section is over any ring `K` with an
+absolute value, and the theorems take `IsAbsSurjective abs` (so `R` and
+`C`), not the reals only. `V`'s completeness is `IsComplete (norm_dist
+nV)` on the theorem, which `IsBanachModule` gives. `level_set` takes
+`Univalence`, which `Build_HProp` over `≤` needs. The family's
+boundedness is an instance binder `` `{bT : forall i, IsBoundedLinear
+...} ``, so `op_norm nV nW (T i)` resolves. The ball step bounds the
+vectors of norm `e / 2` by `2n` and rescales with
+`BoundedLinear.bound_of_scaled`, so the constant is `4n / e`, twice
+Axler's `2n / r`. Excluded middle decides whether the uniform bound
+exists, rather than extracting a level set with interior.
 
 **Obstacles.**
 
@@ -1676,9 +1680,9 @@ Theorem closed_graph `{HasDependentChoice (nat * V)%type}
   existence of preimages; the image of an open set is a subset under
   `merely`.
 
-**Split.** (1) uniform boundedness; (2) open mapping and bounded
-inverse; (3) the graph norm and the closed graph theorem. One batch
-each, after section 12's Baire row.
+**Split** (map rows (a), (b), (c), 2026-11-20). (a) uniform
+boundedness, present; (b) open mapping and bounded inverse; (c) the
+graph norm and the closed graph theorem. One batch each.
 
 **Checked against.** Axler, pp. 186–190 (text, and p. 190 rendered);
 step 5's graph-norm route is from memory; the statements typechecked at
