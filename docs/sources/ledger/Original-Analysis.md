@@ -621,4 +621,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/ProductNorm.v` |
 | `theories/Functional/SelfAdjoint.v` |
 | `theories/Functional/SelfAdjointDefect.v` |
+| `theories/Functional/SpectralCompact.v` |
+| `theories/Functional/SpectralDeflation.v` |
+| `theories/Functional/SpectralSequence.v` |
+| `theories/Functional/SpectralTopEigen.v` |
 | `theories/Functional/UniformBoundedness.v` |

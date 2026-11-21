@@ -1920,6 +1920,22 @@ vectors contradict compactness. The self-adjoint form is
 `fredholm_selfadjoint`, `image (T − α) w <-> w ⊥ null(T − α)`, cited
 to Axler's remark after 10.77 (p. 317); MIT's lecture was not re-read.
 
+**Departures in (d).** Landed as `Functional/SpectralDeflation`,
+`SpectralTopEigen`, `SpectralSequence` and `SpectralCompact`. Step 6 is
+followed without forming the orthogonal complement: `deflate S e c` is
+`f ↦ S f − c⟨f, e⟩e`, which agrees with `S` on `e^⊥` and kills `e`, so
+10.99 applies to it on the whole space and no subspace is built.
+`IsTopEigen S e c` records `S e = c e`, `e` a unit vector or `0` with
+`c`, and `‖S f‖ ≤ |c| ‖f‖`; the last makes `|λ_n|` decrease and the
+remainder `‖T f − Σ_{j<n}‖ ≤ |λ_n| ‖f‖` without `op_norm`. The space is
+an inner product space, not assumed complete. The choice is
+`HasDependentChoice (nat * V)` (for 10.99) and plain dependent choice at
+the states `(V → V) × (V × R)`, not `nat * (V * R)`, since a state must
+carry the current map. `IsEigenSystem` is the shape above; the theorem
+adds `Un_cv lam 0` and states the sums with `eigen_partial`. The
+statement and pages are Axler pp. 326–329, rendered; MIT's lecture was
+not read and is not cited.
+
 **Checked against.** Axler, pp. 312–329 (text, and p. 319 rendered);
 MIT 18.102, lecture 22, its LaTeX source; the statements typechecked at
 `05b6a89`.
