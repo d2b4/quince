@@ -1169,7 +1169,7 @@ other map section lists the heat equation.
    `integral_circle_reflect`, reflection of a periodic integrand, as a
    starting point).
 
-Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d).
+Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a) and (b) are present.
 
 **(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
 `PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
@@ -1185,6 +1185,21 @@ are written `pow (pow (INR ν) 2) j * exp (- (pow (INR ν) 2 * t))`, and
 of `inverse_squares_summable`; it rests on `heat_decay_pow`
 (`s^{j+1} exp (−s t) ≤ ((j + 1)/t₀)^{j+1}` for `s ≥ 0`). (b) should
 write `exp (− ν² t)` in the same form.
+
+**(b) landed** on 2026-11-21 as `PDE/HeatSolution` and `PDE/HeatContinuity`, with
+two general files, `Analysis/SeriesValue` and `Analysis/JointSeries`. Departures from
+the list above: `heat_sol a t x` is `series_value (heat_term a t x)`, where
+`series_value f` is the sum when the series converges and `0` otherwise (by `LEM` on
+the proposition `{l & infinite_sum f l}`); it takes no bound and no `t > 0`, and
+`heat_sol_sum` (for `|a n| ≤ B`, `t > 0`) gives the sum. The partial derivatives are
+the series `heat_sol_x`, `heat_sol_xx`, `heat_sol_t` of the terms `heat_term_x`,
+`heat_term_xx`, `heat_term_t`; `heat_sol_equation` (`heat_sol_t a t x = heat_sol_xx a t x`)
+holds for every `t`, because the terms agree. All four series are dominated for
+`t ≥ t₀` by `heat_dom B t₀ n = B exp (−ν² t₀) (1 + ν²)/√π` (`heat_term_bound` and its
+three siblings; `heat_dom_summable`). The derivative in `t` is taken on `[t/2, t + 1]`.
+`heat_sol_x_cont2` and `heat_sol_xx_cont2` came with `heat_sol_cont2` and
+`heat_sol_t_cont2` at no cost. (c) should take `a = fourier_coef f`, bounded by Bessel,
+and use `series_value_eq` to identify sums.
 
 **Faults in the source.**
 

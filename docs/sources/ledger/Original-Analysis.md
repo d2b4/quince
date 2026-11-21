@@ -128,6 +128,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/IteratedLogTerm.v` |
 | `theories/Analysis/JointContinuity.v` |
 | `theories/Analysis/JointContinuityVec.v` |
+| `theories/Analysis/JointSeries.v` |
 | `theories/Analysis/LimitAlgebra.v` |
 | `theories/Analysis/LimitAtInfinity.v` |
 | `theories/Analysis/LimitFiniteSum.v` |
@@ -206,6 +207,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/SecondPartials.v` |
 | `theories/Analysis/Sequences.v` |
 | `theories/Analysis/Series.v` |
+| `theories/Analysis/SeriesValue.v` |
 | `theories/Analysis/SmoothFun.v` |
 | `theories/Analysis/SmoothStep.v` |
 | `theories/Analysis/Sqrt.v` |
@@ -671,6 +673,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/DirichletGreen.v` |
 | `theories/PDE/DirichletRegular.v` |
 | `theories/PDE/DirichletWeak.v` |
+| `theories/PDE/HeatContinuity.v` |
+| `theories/PDE/HeatSolution.v` |
 | `theories/PDE/HeatWeights.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
