@@ -39,7 +39,6 @@ From HoTT Require Import ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Hierarchy Require Import Monoid.
-From Quince.Hierarchy Require Import Group.
 From Quince.Hierarchy Require Import Subsets.
 From Quince.Hierarchy Require Import Projective.
 From Quince.Hierarchy Require Import CRingTactic.
@@ -53,6 +52,7 @@ From Quince.Algebra Require Import ModuleHom.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Hilbert.
 From Quince.Topology Require Import Parallelogram.
+From Quince.Topology Require Import LinearFunctional.
 From Quince.Analysis Require Import Sequences.
 From Quince.Analysis Require Import LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra.
@@ -85,13 +85,6 @@ Section Spectral.
   Local Notation form := (spec_form ip T sT h0 h1).
   Local Notation P := (spec_op ip T sT h0 h1).
 
-  (** Two vectors with the same inner products are equal. *)
-  Local Lemma vec_eq_of_inner (a b : V) (h : forall y, ip a y = ip b y) : a = b.
-  Proof.
-    apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
-    rewrite (inner_plus_l ip), (inner_neg_l ip), (h (a - b)). cring_paths.
-  Qed.
-
   (** * 1. The empty set and the whole line *)
 
   Lemma spec_form_bot (x y : V) : form ⊥ x y = 0.
@@ -110,12 +103,12 @@ Section Spectral.
 
   Theorem spec_op_bot (x : V) : P ⊥ (measurable_bot (X := R)) x = 0.
   Proof.
-    apply vec_eq_of_inner. intros y. rewrite spec_op_spec, spec_form_bot.
+    apply (inner_ext ip). intros y. rewrite spec_op_spec, spec_form_bot.
     exact (inner_zero_l ip y)^.
   Qed.
 
   Theorem spec_op_top (x : V) : P ⊤ (measurable_top (X := R)) x = x.
-  Proof. apply vec_eq_of_inner. intros y. rewrite spec_op_spec. exact (spec_form_top x y). Qed.
+  Proof. apply (inner_ext ip). intros y. rewrite spec_op_spec. exact (spec_form_top x y). Qed.
 
   (** * 2. Countable additivity *)
 

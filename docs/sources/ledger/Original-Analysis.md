@@ -638,6 +638,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectralForm.v` |
 | `theories/Functional/SpectralMass.v` |
 | `theories/Functional/SpectralMeasure.v` |
+| `theories/Functional/SpectralMult.v` |
 | `theories/Functional/SpectralSequence.v` |
 | `theories/Functional/SpectralTopEigen.v` |
 | `theories/Functional/UniformBoundedness.v` |

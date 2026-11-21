@@ -2224,11 +2224,27 @@ Countable additivity is `CV_minus` and `CV_scal` on the two measures
 reaches a file only through `RampRep`'s `ramprep_finite`, so a file
 using `measure_bot` or `measure_sigma_additive` on `spec_mass` imports
 `Functional/RampRep`. `P(⊥) = 0` and `P(⊤) = I` go through
-`ip a y = ip b y` for all `y`, by `inner_self_zero` at `y = a − b`.
+`ip a y = ip b y` for all `y` (`LinearFunctional.inner_ext`).
 
-For (d2c), (9.5) needs `q` for `g(T) x` against the
-measure `g q_x`, which `IsRampRep` cannot express for `g` of both
-signs; split `g` into its positive and negative parts there.
+**Row (d2c), landed 2026-11-21** as `Functional/SpectralMult`, not
+through (9.5) and (9.6): those need the measure `g q_x` and integrals
+of bounded Borel functions, which Quince lacks. Instead:
+
+- `P((−∞, t])` for `0 ≤ t < 1` is the weak limit of `r_n(T)`, `r_n =
+  ramp t (min(t + 1/(n+1), c))` (`cfc_ray_ramp`), by
+  `ramprep_squeeze` and `distribution_right_continuous`.
+- If `f = 1` up to `c > t`, then `r_n f = r_n` as functions, so
+  `cfc_mult` and `cfc_path` give `P(ray t) f(T) = P(ray t)`.
+- `P(ray s) P(ray t) = P(ray s)` for `s < t` from that with `f` the
+  ramps toward `t`; `s = t` by right continuity in `t`.
+- Borel sets: `spec_form_ext_ray`, the π-λ theorem applied to
+  `q_{a+b}(U) + q_{c−d}(U ∩ W)` and `q_{a−b}(U) + q_{c+d}(U ∩ W)`
+  (`isfinitemeasure_restrict`), once with `W` a ray, then with `W` a
+  Borel set.
+
+For (d2d), `T = ∫ λ dP` needs an integral against the
+projection-valued measure, or the statement `⟨T x, y⟩ = ∫ λ dP_{x,y}`
+through `expectation` of the normalised `q_x` and polarisation.
 
 ## Banach algebras
 
