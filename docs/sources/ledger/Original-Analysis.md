@@ -602,6 +602,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/NormFinBasis.v` |
 | `theories/Functional/Normed.v` |
 | `theories/Functional/NormedInstances.v` |
+| `theories/Functional/OpenMapping.v` |
+| `theories/Functional/OpenMappingBaire.v` |
 | `theories/Functional/OperatorNorm.v` |
 | `theories/Functional/ProductBanach.v` |
 | `theories/Functional/ProductNorm.v` |

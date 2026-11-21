@@ -1664,6 +1664,23 @@ vectors of norm `e / 2` by `2n` and rescales with
 Axler's `2n / r`. Excluded middle decides whether the uniform bound
 exists, rather than extracting a level set with interior.
 
+**Departures in (b).** Landed as `Functional/OpenMappingBaire` and
+`Functional/OpenMapping`. Over a ring, a vector cannot be scaled down,
+so the theorems take `scalar_right_inverses abs`, a right inverse for
+each scalar of positive absolute value (`scalar_right_inverses_R` for
+`R`); `rescale_down` writes `w = c (d w)` with `abs c = s`. The Baire
+step `open_mapping_closure` needs `T` linear and onto only, and gives
+`approx_on_ball T M e` (each `w` of norm `< e` approximated by `T v`
+with `‖v‖ ≤ M`) in place of the shape with `‖v‖ < 1` above.
+`open_mapping_ball` gives preimages of norm `≤ C` on `B(0, e)`, not of
+norm `< 1`. The partial sums use `dependent_choice_staged` with
+`approx_rel`, an implication from the invariant at step `n`, so that
+the relation is total. `bounded_inverse` takes `S` with `T (S w) = w`
+and `S (T v) = v`, and bounds `S` by `bound_of_scaled` from
+`open_mapping_ball`, without `open_mapping`. For (c), the closed graph
+theorem applies `bounded_inverse` to the identity from the graph norm,
+so it takes `scalar_right_inverses` too.
+
 **Obstacles.**
 
 - The theorems take `HasDependentChoice` at the carriers where choices
