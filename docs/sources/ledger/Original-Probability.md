@@ -80,6 +80,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/DeepLearning/UniversalApproximation.v` |
 | `theories/Learning/AdamCounterexample.v` |
 | `theories/Learning/AdamCycle.v` |
+| `theories/Learning/AdamMoment.v` |
+| `theories/Learning/AdamMomentCycle.v` |
+| `theories/Learning/AdamMomentPeriod.v` |
+| `theories/Learning/AdamMomentRegret.v` |
 | `theories/Learning/AdamStep.v` |
 | `theories/Learning/CyclicForgetting.v` |
 | `theories/Learning/ETCDecomposition.v` |
