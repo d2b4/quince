@@ -40,6 +40,12 @@ is written and when to add one.
   `(fun x => P x) (class_of _ f)`, as after `refine (ff_hom_ind …)` or
   `srapply Quotient_ind_hprop; intro f`: `rewrite` does not see through
   it; `cbv beta` first (2026-11-16).
+- `rewrite <- (lp_norm_square circle_measure)`, "Found no subterm
+  matching `l2_inner circle_measure ?M ?M`", on a goal that `change`
+  put in that form: the goal's implicit instance terms differ from the
+  lemma's though they are convertible. Apply the lemma by conversion,
+  `refine (transport (fun y => y < eps) (lp_norm_square circle_measure
+  _) _)` (2026-11-21).
 - `rewrite (e : (2 : R) = 1 + 1)`, "subgoal identical to the original
   goal": `2` already is `1 + 1` (2026-11-01).
 - `rewrite` leaving goals after the main one: `rewrite update_update in h1`

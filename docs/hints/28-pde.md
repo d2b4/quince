@@ -594,8 +594,8 @@ statement for `f` itself. The integrability of an `L²` function on the circle, 
 `circle_measure_finite`. (d) is next.
 
 **(d) split and (d1) landed** on 2026-11-21 as `PDE/HeatEnergy`. (d1) is the energy
-and uniqueness; (d2) is `heat_periodic_wellposed`. The class of solutions is a section
-`Context`: `u ut ux uxx : R -> R -> R` and `T`, with, for `0 < t < T`, `periodic (u t)`,
+and uniqueness; (d2) landed the same day as `PDE/HeatWellPosed`. The class of solutions
+is a section `Context`: `u ut ux uxx : R -> R -> R` and `T`, with, for `0 < t < T`, `periodic (u t)`,
 `derivable_pt_lim (u t) x (ux t x)`, `derivable_pt_lim (ux t) x (uxx t x)`,
 `derivable_pt_lim (fun s => u s x) t (ut t x)`, `ut t x = uxx t x`, and `cont2_at` of `u`
 and `ut`. `heat_ux_periodic` derives the periodicity of `u_x`. `heat_energy_deriv`
@@ -605,12 +605,13 @@ makes `param_derivative`'s integrability at every real `t` hold, and
 `derivable_pt_lim_local` removes it near `t₀`. `heat_energy_decreasing` takes `[a, b]`
 around `[t₁, t₂]` and applies `derive_increasing_interv` to `−E`. `heat_unique` states
 the energy's limit as: for every `ε > 0` merely a `δ > 0` with `∫ u (s, ·)² < ε` for
-`0 < s < δ`, for every integrability proof. For (d2): `heat_sol (fourier_coef f)` with
-`heat_sol_x`, `heat_sol_xx`, `heat_sol_t` is in this class on any `T` by
-`PDE/HeatSolution` and `PDE/HeatContinuity`; the difference of two solutions is in it
-(`cont2_plus`, `cont2_opp`); and `‖u (s, ·) − v (s, ·)‖₂ → 0` gives the energy hypothesis
-through `integral_circle_continuous` and `lp_norm_square`, with the triangle inequality
-for `lp_norm`.
+`0 < s < δ`, for every integrability proof. In (d2), `heat_periodic_wellposed`, the
+series solution is in this class on any `T` by `PDE/HeatSolution` and `PDE/HeatContinuity`;
+the difference `v − u` of two solutions is in it (`cont2_plus`, `cont2_opp`,
+`derivable_pt_lim_minus`); `l2_dist_triangle` is `minkowski` for
+`‖v − u‖₂ ≤ ‖f − v‖₂ + ‖f − u‖₂`; and the energy is `‖v − u‖₂²` by
+`integral_circle_continuous` and `lp_norm_square`, the last applied by `transport`, since
+`rewrite` finds no `l2_inner` subterm after the `change`.
 
 **Faults in the source.**
 

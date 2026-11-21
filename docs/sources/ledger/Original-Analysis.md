@@ -681,6 +681,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/HeatInitial.v` |
 | `theories/PDE/HeatSolution.v` |
 | `theories/PDE/HeatWeights.v` |
+| `theories/PDE/HeatWellPosed.v` |
 | `theories/PDE/IndefiniteIntegral.v` |
 | `theories/PDE/IndefiniteIntegralRiemann.v` |
 | `theories/PDE/IntegrationByParts.v` |
