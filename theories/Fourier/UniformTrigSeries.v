@@ -6,6 +6,11 @@
     [g − Σ_{k≤N} b k trig k] is at most [(1/√π) · 2π · sup |g − Σ_{k≤N} …|]
     ([RiemannLebesgue.fourier_coef_l1_bound]), and the supremum tends to [0].
 
+    A continuous periodic function whose coefficients are absolutely summable is the
+    sum of its Fourier series at every point: the series' partial sums converge, so their
+    Cesàro means, which are the Fejér means, converge to the same sum, and the Fejér
+    means converge to the function ([Fourier/Fejer]).
+
     Original. The integration of a uniformly convergent Fourier series term by term is
     J. Lebl, Basic Analysis II (version 6.3, 2026), Corollary 11.2.12 and Example 11.2.13,
     p. 149; the M-test is Theorem 11.2.4, p. 146.
@@ -13,6 +18,7 @@
     Contents:
     1. Trigonometric polynomials
     2. Uniformly convergent series
+    3. Absolutely convergent Fourier series
 
     Layer: Fourier.
 
@@ -46,6 +52,7 @@ From Quince.Analysis Require Import Pi.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Analysis Require Import UniformConvergence.
 From Quince.Analysis Require Import SeriesValue.
+From Quince.Analysis Require Import Cesaro.
 From Quince.Measure Require Import Borel.
 From Quince.Measure Require Import Integrable.
 From Quince.Measure Require Import IntegralLinear.
@@ -54,6 +61,9 @@ From Quince.Fourier Require Import CircleMeasure.
 From Quince.Fourier Require Import TrigFunctions.
 From Quince.Fourier Require Import TrigSystem.
 From Quince.Fourier Require Import RiemannLebesgue.
+From Quince.Fourier Require Import Periodic.
+From Quince.Fourier Require Import PartialSums.
+From Quince.Fourier Require Import Fejer.
 
 Local Open Scope hierarchy_scope.
 
@@ -182,3 +192,26 @@ Section UniformSeries.
       rewrite e, e'. exact (Rmult_lt_compat_l _ _ _ hK hr).
   Qed.
 End UniformSeries.
+
+(** * 3. Absolutely convergent Fourier series *)
+
+(** A continuous periodic [f] whose coefficients are absolutely summable is the sum of
+    its Fourier series at every [x]: the partial sums [Σ_{k≤2N} a k trig k x] converge to
+    the series' sum, so their Cesàro means, the Fejér means, converge to it as well, and
+    the Fejér means converge to [f x]. *)
+Theorem trig_series_fourier `{HasTrChoice 0 nat} `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f) (s : R)
+    (hs : infinite_sum (fun k => Rabs (fourier_coef f k)) s) (x : R)
+  : trig_series (fourier_coef f) x = f x.
+Proof.
+  set (a := fourier_coef f).
+  pose proof (trig_series_sum a (fun k => Rabs (a k)) s hs (fun k => Rle_refl _) x) as h0.
+  (* the partial sums of odd length are a subsequence *)
+  assert (h1 : Un_cv (fun k => fourier_partial f k x) (trig_series a x))
+    by exact (Un_cv_subseq _ _ (fun k => (k + k)%nat) (fun k => leq_add_r k k) h0).
+  pose proof (cvu_pointwise _ _ (x - 1) (x + 1) x (fejer f hf hp (x - 1) (x + 1))) as h3.
+  refine (UL_sequence _ _ _ (cesaro _ _ h1) (Un_cv_ext _ _ _ (fun N => _) (h3 _ _))).
+  - unfold fejer_mean, average. cring_paths.
+  - linarith.
+  - linarith.
+Qed.

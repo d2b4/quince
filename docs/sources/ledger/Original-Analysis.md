@@ -43,6 +43,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/CosineSum.v` |
 | `theories/Analysis/CylinderIntegral.v` |
 | `theories/Analysis/CylinderPartial.v` |
+| `theories/Analysis/DampedSeries.v` |
 | `theories/Analysis/DarbouxAlgebra.v` |
 | `theories/Analysis/DarbouxPlus.v` |
 | `theories/Analysis/DarbouxSums.v` |
@@ -676,6 +677,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/DirichletWeak.v` |
 | `theories/PDE/HeatCoefficients.v` |
 | `theories/PDE/HeatContinuity.v` |
+| `theories/PDE/HeatInitial.v` |
 | `theories/PDE/HeatSolution.v` |
 | `theories/PDE/HeatWeights.v` |
 | `theories/PDE/IndefiniteIntegral.v` |

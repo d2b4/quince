@@ -579,6 +579,20 @@ Missing, and what replaces each here:
 
 Row 2 needs (a)–(d). (e) and (f) can wait.
 
+**(c2) landed** on 2026-11-21 as `Analysis/DampedSeries` and `PDE/HeatInitial`, with
+`trig_series_fourier` added to `Fourier/UniformTrigSeries`. Departures from the list
+above: both limits are stated as `merely {d & 0 < d * forall t, 0 < t -> t < d -> …}`.
+They rest on one general lemma, `damped_series_small`: if `Σ m` converges, there is a
+`δ`, depending only on `m`, `w` and `ε`, such that every series with `c n ≤ m n` and
+`c n ≤ m n w n t` (`0 ≤ t < δ`) sums below `ε`. `damping_bounds` gives
+`0 ≤ 1 − exp (−y) ≤ min (1, y)` for `y ≥ 0`. `heat_sol_initial_uniform` compares
+`heat_sol a t` with `trig_series a` and needs no bound `B`. The identification `g = f` is
+`trig_series_fourier` (the partial sums converge, so do their Cesàro means, which are the
+Fejér means, and those converge to `f`), and `heat_sol_initial_continuous` is the uniform
+statement for `f` itself. The integrability of an `L²` function on the circle, which
+`fourier_coef_minus` needs, comes from `CondExpSets.integrable_l2` with
+`circle_measure_finite`. (d) is next.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
@@ -1169,7 +1183,7 @@ other map section lists the heat equation.
    `integral_circle_reflect`, reflection of a periodic integrand, as a
    starting point).
 
-Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a), (b) and (c1) are present.
+Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a), (b), (c1) and (c2) are present.
 
 **(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
 `PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
