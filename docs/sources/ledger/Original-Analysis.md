@@ -588,6 +588,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BoundedMultilinearPartition.v` |
 | `theories/Functional/BoundedMultilinearSpace.v` |
 | `theories/Functional/ClosedGraph.v` |
+| `theories/Functional/CompactBounded.v` |
+| `theories/Functional/CompactFiniteRank.v` |
+| `theories/Functional/CompactLimit.v` |
+| `theories/Functional/CompactOperator.v` |
 | `theories/Functional/ContinuousMaps.v` |
 | `theories/Functional/ContinuousMapsComplete.v` |
 | `theories/Functional/ContinuousNormed.v` |

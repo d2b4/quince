@@ -1864,14 +1864,31 @@ Theorem spectral_compact_selfadjoint `{HasTrChoice 0 nat}
 - Section 12's Hilbert spaces are real, so `F = R` throughout. Axler's
   10.85 holds for both fields; the complex form waits for complex
   Hilbert spaces, which no row holds.
-- The row omits normed spaces (a) as a prerequisite; it needs the
-  operator norm, and the order of the section puts (a) first, so the
-  corrected row names it.
+**Split** (map rows (a) to (d), 2026-11-20). (a) compact operators,
+the ideal and closedness, steps 1–2, present; (b) self-adjoint compact
+operators and the eigenvalue, steps 3–4; (c) the Fredholm alternative,
+step 5; (d) the spectral theorem, step 6. One batch each.
 
-**Split.** (1) compact operators, the ideal and closedness, steps 1–2;
-(2) self-adjoint compact operators and the eigenvalue, steps 3–4;
-(3) the Fredholm alternative, step 5; (4) the spectral theorem, step 6.
-One batch each.
+**Departures in (a).** Landed as `Functional/CompactOperator`,
+`Functional/CompactBounded`, `Functional/CompactFiniteRank` and
+`Functional/CompactLimit`.
+`IsCompactOperator nE nF T` is stated for any map between normed
+modules over a ring with an absolute value, not for operators on one
+Hilbert space; (b) to (d) take `nE = nF = inner_norm ip`, a normed
+module by `NormedInstances.isnormed_inner`. `isboundedlinear_compact`
+takes `HasDependentChoice (nat * E)` (the sequence Axler's 10.68 picks)
+and `IsAbsSurjective abs`, which the shape above lacks.
+`iscompact_finite_rank` is over the reals for `T v = Σ_j f_j(v) w_j`
+with `|f_j(v)| ≤ c ‖v‖`; Axler's form, `iscompact_unit_expansion`,
+takes the expansion `T v = Σ_j ⟨T v, e_j⟩ e_j` over unit vectors as its
+hypothesis in place of a finite-dimensional range, since
+`LinearAlgebra/GramSchmidt` needs decidable equality of scalars.
+`iscompact_limit` needs neither the limit nor the approximants linear
+or bounded: the hypothesis is the uniform bound
+`‖A v − T_k v‖ ≤ e ‖v‖` for large `k`. Its diagonal takes the index
+maps `ψ_{m+1} = ψ_m ∘ χ_m`, with images under `T_m` within `1/(m+1)`,
+by `dependent_choice_staged` at `nat * (nat -> nat)`, and the diagonal
+`k ↦ ψ_{k+1}(k)`.
 
 **Checked against.** Axler, pp. 312–329 (text, and p. 319 rendered);
 MIT 18.102, lecture 22, its LaTeX source; the statements typechecked at
@@ -2008,8 +2025,8 @@ Theorem cfc_unique (Phi : forall f : R -> R, continuous_on f 0 1 -> V -> V)
   `weierstrass`, `weierstrass_unit`. `Analysis/ExtremeValue.continuous_on`.
 - `Topology/LaxMilgram` and `BilinearForm.IsCoercive`, if the inverse of
   `T − λ` is wanted for `λ` outside `[0, 1]`.
-- Compact operators' `IsSelfAdjoint` and `op_norm_le_quadratic`
-  (proposed there), so the corrected row names the compact operators row.
+- Compact operators (b)'s `IsSelfAdjoint` and `op_norm_le_quadratic`
+  (proposed there), so the row names Compact operators (b).
 
 **Obstacles.**
 
