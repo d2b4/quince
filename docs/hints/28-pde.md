@@ -477,8 +477,16 @@ Missing, and what replaces each here:
     point `u` is null) lives in `Fourier/`, which `Measure/` may not
     import, so `continuous_dense_l2_interval` builds the same `ae` term
     inline; (a2) can do the same at the point `1`.
-  - (a2) is the second bullet list of "Sub-node (a)" above, from `l2i_one`
-    on, in `PDE/`, over `interval_measure 0 1`.
+  - (a2) landed in `PDE/IndefiniteIntegral` and
+    `PDE/IndefiniteIntegralRiemann`, over `interval_measure 0 1`, under the
+    names proposed above, with `l2i_ind_dist_le` for `l2i_ind_dist`,
+    `inner_norm_scalar_one` for `‖c · l2i_one‖ = |c|`, `l2i_class f hf` for
+    the class `[γ]` of a continuous function, and `lint_l2_plus`,
+    `lint_l2_scalar`, `lint_l2_norm` for `lint_l2`. Norms are
+    `inner_norm (l2_qinner mu)`. `L2I` is not a definition: the files
+    write `Lp (interval_measure 0 1) 2`, so no instance has to be named
+    again. `derivable_lint` goes through `Analysis/Primitive.primitive`
+    and `derivable_pt_lim_local`, on `(0, 1)` only.
 - (b) `H¹ (0, 1)` as a Hilbert space and `H¹ ⊂ C [0, 1]`, with the two
   `Topology/` lemmas: steps 3–4. Locators: Hunter, Definition 3.23 (p. 58),
   (4.13) (p. 99); H–N, Theorem 10.25 (p. 266).

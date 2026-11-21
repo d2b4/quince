@@ -51,3 +51,10 @@ is written and when to add one.
   `http://web.archive.org/web/2025id_/<bitstream URL>` returns the PDF
   itself. OpenAlex (`api.openalex.org/works/doi:<doi>`) lists the
   repositories that hold a copy (2026-11-20).
+- The first `.v` file of a new directory. `make verify` fails with
+  "audit/dune.inc does not name the directories that declare a
+  Theorem": run `python3 scripts/check_assumptions.py --dune >
+  audit/dune.inc` and commit the file with the batch; and add the
+  directory to an `Original-` ledger file and its line in
+  `docs/sources/ledger.md`, or `scripts/ledger.py --write` refuses the
+  file (2026-11-21).

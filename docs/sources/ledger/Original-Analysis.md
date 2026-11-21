@@ -2,7 +2,7 @@
 
 Rows for the original files (no upstream proof) under `theories/Analysis/`,
 `theories/Complex/`, `theories/Complexity/`, `theories/Differential/`,
-`theories/Fourier/` and `theories/Functional/`.
+`theories/Fourier/`, `theories/Functional/` and `theories/PDE/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -663,3 +663,5 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumNonempty.v` |
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
+| `theories/PDE/IndefiniteIntegral.v` |
+| `theories/PDE/IndefiniteIntegralRiemann.v` |

@@ -10,7 +10,7 @@ The count (first used 2026-11-07): every tracked `.v` file under
 `LC_ALL=C sort`; every section with files has a `Review:` commit.
 Section 30's files (`theories/AnalyticCombinatorics/`) were left out at
 `8380fb6a`, before its first review (`b8bc74d6`), and are counted from
-`b2157120` on; sections 28 and 29 have no `.v` files yet. Should the
+`b2157120` on; section 28's (`theories/PDE/`), first landed 2026-11-21, are left out until its first `Review:` commit; section 29 has no `.v` files yet. Should the
 chosen file cite no work, take the next one in that order. The parent hash is read as its first
 eight hexadecimal digits, as every audit from `ed9b6e0b` (2026-11-16) on
 did; the audits before it read the full forty-digit hash.

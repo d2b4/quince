@@ -443,6 +443,27 @@
    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l AssumptionsOrderTheory.v))))
 
 (rule
+ (targets AssumptionsPDE.v AssumptionsPDE.deps)
+ (deps
+  %{workspace_root}/scripts/check_assumptions.py
+  %{workspace_root}/scripts/importers.py
+  %{workspace_root}/theories/.Quince.theory.d
+  (glob_files_rec %{workspace_root}/theories/PDE/*.v))
+ (action
+  (run python3 %{workspace_root}/scripts/check_assumptions.py --generate %{workspace_root}/theories PDE)))
+
+(rule
+ (target AssumptionsPDE.out)
+ (deps
+  AssumptionsPDE.v
+  %{read-lines:AssumptionsPDE.deps})
+ (locks audit)
+ (action
+  (with-stdout-to
+   %{target}
+   (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l AssumptionsPDE.v))))
+
+(rule
  (targets AssumptionsProbability.v AssumptionsProbability.deps)
  (deps
   %{workspace_root}/scripts/check_assumptions.py
