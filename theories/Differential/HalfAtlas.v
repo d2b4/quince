@@ -1,7 +1,8 @@
 (** Charts and atlases with boundary. A chart with boundary [(Uc, φ, ψ, Vc)]
     identifies an open [Uc] of [M] with an open subset [Vc] of the half-space
     ([IsHalfChart]); an atlas with boundary covers [M] by such charts with smooth
-    transitions ([IsHalfAtlas]). The transitions are inverse to each other and
+    transitions ([IsHalfAtlas]), and a type with one is a set
+    ([ishset_halfatlas]). The transitions are inverse to each other and
     their domains are open in the half-space ([half_transition_dom_open],
     [half_transition_inverse]). The half-space itself is the first example
     ([half_model], [ishalfatlas_model]).
@@ -59,6 +60,27 @@ Class IsHalfAtlas `{lem : ExcludedMiddle} `{ua : Univalence}
   hatlas_cover : forall x, merely {i : I & Uc i x} ;
   hatlas_smooth : forall i j,
     IsSmoothHalf (Vc i ⊓ preimage (psi i) (Uc j)) (fun y => phi j (psi i y)) }.
+
+(** A manifold with an atlas with boundary is a set: a path read through a
+    chart at its start is a path of [Rⁿ⁺¹], which is a set. *)
+Theorem ishset_halfatlas `{lem : ExcludedMiddle} `{ua : Univalence} {M : Type} `{Open M}
+    {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+  (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
+  `{A : !IsHalfAtlas Uc phi psi Vc}
+  : IsHSet M.
+Proof.
+  apply istrunc_S. intros x y.
+  pose proof (hatlas_cover x) as cx. strip_truncations. destruct cx as [i u].
+  pose proof (hchart_left (IsHalfChart := hatlas_chart i)) as cl.
+  assert (key : forall (z : M) (p : x = z),
+             p = (cl x u)^ @ ap (psi i) (ap (phi i) p) @ cl z (transport (Uc i) p u)).
+  { intros z p. destruct p. cbn. rewrite concat_p1. exact (concat_Vp _)^. }
+  apply hprop_allpath. intros p q.
+  rewrite (key y p), (key y q).
+  rewrite (path_ishprop (ap (phi i) p) (ap (phi i) q)).
+  rewrite (path_ishprop (transport (Uc i) p u) (transport (Uc i) q u)).
+  reflexivity.
+Qed.
 
 (** * 2. Transitions *)
 

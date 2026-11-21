@@ -153,24 +153,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S24-11: `StokesManifold` binds `IsHSet M`, which its half atlas gives.**
-- `Differential/StokesManifold`'s section context takes `` `{IsHSet M} ``,
-  so `stokes_manifold` and every theorem of the file carry it, beside
-  `` `{A : !IsHalfAtlas Uc phi psi Vc} ``. `IntegralCurveExists.ishset_atlas`
-  proves a manifold with a smooth atlas a set, using only
-  `chart_left`, `atlas_cover` and that `fvec n` is a set; a half atlas
-  has the same two fields (`hchart_left`, `hatlas_cover`), so the
-  hypothesis is removable.
-- Nothing imports `StokesManifold`; `HalfAtlas` has 18 importers, and
-  adding a lemma there rebuilds them.
-- *Fix:* add `ishset_halfatlas` to `Differential/HalfAtlas`, proved as
-  `ishset_atlas` is; drop `` `{IsHSet M} `` from `StokesManifold`'s
-  context and supply it inside the section by a local instance that
-  takes the half atlas as an instance argument (the local instance
-  `ishset_index`, which uses `IsHSet M`, then takes it too).
-  `stokes_manifold` loses one hypothesis; `Print Assumptions` stays the
-  same.
-
 **S24-12: forty-four imports that nothing in their file uses, in five files.**
 - Each name below, removed alone from a scratch copy, compiles against
   the built tree with every declaration's printed statement unchanged,

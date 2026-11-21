@@ -49,7 +49,7 @@ Local Open Scope hierarchy_scope.
 Section StokesManifold.
 
   Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type} `{IsTopology M} `{!IsHausdorff M}
-    `{!IsSecondCountable M} `{IsHSet M} {n : nat} {I : Type} `{IsHSet I} (Uc : I -> M -> HProp)
+    `{!IsSecondCountable M} {n : nat} {I : Type} `{IsHSet I} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
     (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
@@ -81,7 +81,11 @@ Section StokesManifold.
   #[local] Instance ishausdorff_space' : IsHausdorff space := ishausdorff_boundary Uc phi.
   #[local] Instance issecondcountable_space : IsSecondCountable space
     := issecondcountable_boundary Uc phi.
-  #[local] Instance ishset_index : IsHSet index.
+  #[local] Instance ishset_halfatlas_M `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} : IsHSet M
+    := ishset_halfatlas Uc phi psi Vc.
+  #[local] Instance ishset_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} : IsHSet index.
   Proof. unfold boundary_index, boundary_space. exact _. Qed.
 
   Local Notation mint := (manifold_integral bdom chi theta cod).
