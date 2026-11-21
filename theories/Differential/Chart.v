@@ -6,7 +6,9 @@
     transition map [φⱼ ∘ ψᵢ] on [Vcᵢ ∩ ψᵢ⁻¹(Ucⱼ)], which is open
     ([chart_transition_open]); it maps into the transition domain the
     other way round ([chart_transition_into]), and the two transitions
-    are inverse ([chart_transition_inv]).
+    are inverse ([chart_transition_inv]). A chart is a chart onto the
+    model space [Rⁿ] of Differential/ModelChart, with [IsOpenVec] as its
+    open sets ([ischart_modelchart], [modelchart_ischart]).
 
     Original, following Michor, *Topics in Differential Geometry* (AMS
     Graduate Studies in Mathematics 93, 2008), 1.1 (p. 1), with the
@@ -16,7 +18,8 @@
     Contents:
     1. Charts
     2. Transitions
-    3. Examples
+    3. Charts onto a model space
+    4. Examples
 
     Layer: Differential.
 
@@ -28,6 +31,7 @@ From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
+From Quince.Differential Require Import ModelChart.
 
 Local Open Scope hierarchy_scope.
 
@@ -88,10 +92,37 @@ Section Charts.
 
 End Charts.
 
-(** * 3. Examples *)
+(** * 3. Charts onto a model space *)
 
-(** [Rⁿ] with its open sets [IsOpenVec], and the identity chart on it. *)
+(** [Rⁿ] with its open sets [IsOpenVec]. *)
 Definition open_fvec (n : nat) : Open (fvec (R := R) n) := fun U => IsOpenVec U.
+
+(** A chart onto [Rⁿ] is a chart onto the model space [Rⁿ] with the open
+    sets [IsOpenVec], and conversely: the fields are the same. *)
+Definition ischart_modelchart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
+  (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
+  (c : IsChart Uc phi psi Vc)
+  : IsModelChart (openE := open_fvec n) Uc phi psi Vc
+  := Build_IsModelChart _ _ _ (open_fvec n) _ _ _ _
+       (chart_open_dom (IsChart := c)) (chart_open_cod (IsChart := c))
+       (chart_maps_to (IsChart := c)) (chart_maps_from (IsChart := c))
+       (chart_left (IsChart := c)) (chart_right (IsChart := c))
+       (chart_open_image (IsChart := c)) (chart_open_preimage (IsChart := c)).
+
+Definition modelchart_ischart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
+  (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
+  (c : IsModelChart (openE := open_fvec n) Uc phi psi Vc)
+  : IsChart Uc phi psi Vc
+  := Build_IsChart _ _ _ _ _ _ _
+       (modelchart_open_dom (IsModelChart := c)) (modelchart_open_cod (IsModelChart := c))
+       (modelchart_maps_to (IsModelChart := c)) (modelchart_maps_from (IsModelChart := c))
+       (modelchart_left (IsModelChart := c)) (modelchart_right (IsModelChart := c))
+       (modelchart_open_image (IsModelChart := c))
+       (modelchart_open_preimage (IsModelChart := c)).
+
+(** * 4. Examples *)
+
+(** The identity chart on [Rⁿ]. *)
 
 Definition ischart_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : @IsChart (fvec (R := R) n) (open_fvec n) n (fun _ => Build_HProp Unit) idmap idmap
@@ -111,4 +142,12 @@ Defined. (* computes: the Example ischart_id_left *)
 Example ischart_id_left `{lem : ExcludedMiddle} `{ua : Univalence}
     (n : nat) (x : fvec (R := R) n)
   : @chart_left _ (open_fvec n) n _ _ _ _ (ischart_id n) x tt = idpath
+  := idpath.
+
+(** Read as a chart onto a model space and back, a chart is itself, by
+    computation. *)
+Example modelchart_ischart_roundtrip {M : Type} `{Open M} {n : nat} (Uc : M -> HProp)
+    (phi : M -> fvec (R := R) n) (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp)
+    (c : IsChart Uc phi psi Vc)
+  : modelchart_ischart Uc phi psi Vc (ischart_modelchart Uc phi psi Vc c) = c
   := idpath.

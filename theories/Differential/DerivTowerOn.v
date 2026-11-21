@@ -4,7 +4,8 @@
     [k < n], [D (k + 1) x] the derivative of [D k] at those points, curried
     in its last argument ([IsDerivTowerOn]). On the whole space it is a
     tower of Differential/DerivTower ([isderivtower_on_iff]); a tower on
-    [U] is one on every part of [U], and of every lower order. A tower
+    [U] is one on every part of [U], of every lower order, and of every
+    map that agrees with [f] on [U] ([derivtoweron_ext]). A tower
     of every order is a smooth tower ([IsSmoothTowerOn]).
 
     Composites: if [f] has a tower on [U], [g] one on [V] of the same
@@ -91,6 +92,16 @@ Section TowerOn.
     : IsDerivTowerOn U' n f D.
   Proof.
     exact (fun x hx => fst hD x (hU x hx), fun k x hx hk => snd hD k x (hU x hx) hk).
+  Qed.
+
+  (** A tower of [f] on [U] is one of every map that agrees with [f] on
+      [U]. *)
+  Lemma derivtoweron_ext (U : E -> HProp) (n : nat) (f g : E -> F)
+      (p : forall x, U x -> f x = g x) (D : forall k : nat, E -> L k)
+      (hD : IsDerivTowerOn U n f D)
+    : IsDerivTowerOn U n g D.
+  Proof.
+    exact (fun x hx => fst hD x hx @ p x hx, snd hD).
   Qed.
 
   (** A tower of order [n] on [U] is one of every lower order. *)

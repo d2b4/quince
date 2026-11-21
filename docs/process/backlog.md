@@ -37,6 +37,20 @@ folds it removes the line.
   files that alter only source text (`entry/mechanical-change.md`,
   guard rails 1 and 3), so they need the owner's go-ahead with this
   file count.
+- 2026-11-20: one definition of a chart. Section 23's (h1b) landed
+  `Differential/ModelChart.IsModelChart`, charts onto any space `E`,
+  and section 24's `Chart.IsChart` is its case `E = fvec n`
+  (`ischart_modelchart`, `modelchart_ischart`, a definitional round
+  trip). Section 24's 67 files that import `Chart` or `Atlas` still use
+  `IsChart`, its field names and `IsSmoothAtlas` (smoothness by
+  partials). Options: (a) keep both, with the agreement pair as now: no
+  further cost, two classes with the same fields; (b) make `IsChart` a
+  notation or definition for `IsModelChart (openE := open_fvec n)` and
+  rename its fields' uses: a mechanical change over those 67 files
+  that alters only source text, one full rebuild; (c) as (b), and also
+  state `IsSmoothAtlas` as `Differential/BanachAtlas.IsBanachAtlas` at
+  `R`ⁿ: needs smoothness by partials to give a Fréchet tower (the
+  converse of section 23's (c5)), a proof batch before the sweep.
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an

@@ -74,9 +74,10 @@ is written and when to add one.
 
 ## Names that clash
 
-- A variable named `o`, `oD` or `oR`, syntax errors "[open_binders] expected
+- A variable named `o`, `oD`, `oR` or `oE`, syntax errors "[open_binders] expected
   after 'fun'", "[simple_intropattern] expected after 'as'", "[name]
-  expected after '('", "[term level 200] expected after '('", and at `{o : T
+  expected after '('", "[term level 200] expected after '('", "[typeclass_constraint]
+  expected after '`{'" (`oE`, 2026-11-20), and at `{o : T
   & P o}`, "'{' or [term level 99] expected": these are
   tokens of HoTT's composition notations. `oR` and others come from
   `Reserved Infix` in `HoTT/Basics/Notations.v`, so `Locate "oR"` finds

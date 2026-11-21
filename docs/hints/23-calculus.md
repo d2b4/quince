@@ -4257,6 +4257,23 @@ towers on an open set is not yet proved. (h1b) also needs open sets of
 a normed space; `Topology/Metric` and section 27's normed spaces are
 where to look.
 
+**Landed (h1b).** `Differential/ModelChart`: `IsModelChart` over any
+`Open E`, with section 24's fields; `Chart.ischart_modelchart` and
+`modelchart_ischart` show `IsChart` is the case `E = fvec n` with
+`IsOpenVec`, and the round trip is `idpath`. `Differential/BanachAtlas`:
+`open_normed nE := open_metric (norm_dist nE)`, `HasSmoothTowerOn` (a
+tower as data, a sigma, since uniqueness on open sets is not proved),
+`IsBanachAtlas`, `IsBanachSmoothFunction`, and `banach_read_transition`
+by `smoothtoweron_compose` and `derivtoweron_ext` (new in
+`DerivTowerOn`). The model is any normed space; completeness is not
+assumed. Not done: section 24's `IsSmoothAtlas` as the case `R`ⁿ needs
+smoothness by partials to give a Fréchet tower (the converse of (c5));
+smooth maps between Banach manifolds need towers glued over open
+pieces, so uniqueness of towers on an open set first. The hint's
+`atlas_open` field is not used: `IsModelChart` asks the images of open
+sets to be open, which makes every overlap's image open
+(`modelchart_transition_open`).
+
 **Checked against.** Kriegl and Michor (1997), author's PDF, contents
 and 3.12, 27.1, 42.1, 51.17 (text); Hamilton not read; Lang from memory;
 the shapes typechecked at `05b6a89`.
