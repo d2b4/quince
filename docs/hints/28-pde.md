@@ -1203,7 +1203,7 @@ other map section lists the heat equation.
    `integral_circle_reflect`, reflection of a periodic integrand, as a
    starting point).
 
-Sub-nodes (a)–(e) are present; (f) is next.
+Sub-nodes (a)–(e) and (f1) are present; (f2) is next.
 
 **(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
 `PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
@@ -1262,6 +1262,20 @@ bounds each coefficient by `‖f‖₂ = √(∫ f²)` (`fourier_coef_abs_le_nor
 `bessel_trig` and `abs_le_sqrt`) instead of H&N's Cauchy–Schwarz, so its constant is
 `C (t₀) = e^{t₀} Σ_{n≥1} e^{−ν² t₀}/√π`, larger than the one below; the mean is
 `/ (2 * pi) * integral circle_measure f` (`heat_mean`, by `integral_scal`). (f) is next.
+
+**(f) split and (f1) landed** on 2026-11-21 as `Fourier/TrigParity` and `PDE/HeatSine`.
+(f1) takes the data's cosine coefficients `a (N + N)` as zero (`nat_double_or_succ`: every
+index is `N + N` or `N + N + 1`; `trig_even` and `trig_odd` of `Fourier/KernelProduct` give
+the parity), so each `heat_term` is odd in `x`, `heat_sol_odd` follows by `series_value_eq`,
+and `heat_sol_ends` gives `u (t, 0) = u (t, π) = 0` through `opp_eq_self_zero` and
+`heat_sol_periodic`. `heat_dirichlet_sine` adds `heat_sol_classical`. (f2) remains: the odd
+periodic extension `G` of `g ∈ L² (0, π)`, the proof that its cosine coefficients vanish,
+and uniqueness by the energy on `[0, π]`. The direct proof of the middle step fails:
+`integral_circle_reflect` applied to `G · trig (N + N)` gives `−∫ h = ∫ h` with the two
+integrals at strictly ordered universe levels, so `opp_eq_self_zero` does not apply ("has
+type T while it is expected to have type T"; `pitfalls/universes-diagnosis.md`, the entry on
+`integral_reflect`). That entry's remedy is to compute on the two halves `[−π, 0)` and
+`[0, π)`; for an `L²` `G` this needs the reflection on a half interval, which no file has.
 
 **Faults in the source.**
 

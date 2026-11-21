@@ -586,6 +586,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TrigFunctions.v` |
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigIterDeriv.v` |
+| `theories/Fourier/TrigParity.v` |
 | `theories/Fourier/TrigSystem.v` |
 | `theories/Fourier/UniformTrigSeries.v` |
 | `theories/Functional/BanachAlgebra.v` |
@@ -681,6 +682,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/HeatDecay.v` |
 | `theories/PDE/HeatEnergy.v` |
 | `theories/PDE/HeatInitial.v` |
+| `theories/PDE/HeatSine.v` |
 | `theories/PDE/HeatSmooth.v` |
 | `theories/PDE/HeatSolution.v` |
 | `theories/PDE/HeatWeights.v` |
