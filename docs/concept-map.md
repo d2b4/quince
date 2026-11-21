@@ -130,20 +130,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S20-10: `Learning/AdamMomentCycle` is 536 lines and splits by subject.**
-- Its section 1 (the moments inside a cycle, `adam_cycle_moments`,
-  `adam_cycle_start`) and its sections 2 and 3 (one round's move, from
-  `adam_cycle_rate`, and one cycle, `adam_lambda` to
-  `adam_cycle_progress`) are separate steps of the proof of Theorem 2,
-  over twice the line guideline together.
-- Two files import it, so the split rebuilds little; each later edit of
-  either step rereads the whole file.
-- *Fix:* move sections 2 and 3, the local lemmas only they use and the
-  `Example` on `adam_lambda` into a new `Learning/AdamMomentRound.v`
-  that imports `AdamMomentCycle`, with its own header and ledger row;
-  import it where `adam_cycle_progress` or `adam_lambda` is used, and
-  update the map row of "Adam does not converge (b)".
-
 **S20-11: the facts of a nearest point of a subspace, proved twice.**
 - `Topology/ProjectionProducts` section 2 (`proj_mem`, `proj_perp`,
   `proj_of_mem`, `proj_idem`, `proj_minus`, `proj_pythagoras`,

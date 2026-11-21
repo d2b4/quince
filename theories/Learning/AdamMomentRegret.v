@@ -7,7 +7,7 @@
     whole cycles ([adam_moment_comparator]).
 
     The iterate climbs by [α λ/√(Ck + 1)] a cycle while below [1]
-    ([Learning/AdamMomentCycle]); after [N] cycles that is at least
+    ([Learning/AdamMomentRound]); after [N] cycles that is at least
     [N α λ/√(1 + C(1 + N))], which passes [2] once
     [(αλ)² N ≥ 9(1 + 2C)]. The source takes the divergence of
     [Σ 1/√t] for granted at this point; this is that step. Its regret
@@ -48,7 +48,7 @@ From Quince.Reals Require Import MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Learning Require Import AdamMoment.
-From Quince.Learning Require Import AdamMomentCycle.
+From Quince.Learning Require Import AdamMomentRound.
 
 Local Open Scope hierarchy_scope.
 

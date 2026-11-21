@@ -84,6 +84,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/AdamMomentCycle.v` |
 | `theories/Learning/AdamMomentPeriod.v` |
 | `theories/Learning/AdamMomentRegret.v` |
+| `theories/Learning/AdamMomentRound.v` |
 | `theories/Learning/AdamStep.v` |
 | `theories/Learning/CyclicForgetting.v` |
 | `theories/Learning/ETCDecomposition.v` |
