@@ -647,8 +647,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectralMass.v` |
 | `theories/Functional/SpectralMeasure.v` |
 | `theories/Functional/SpectralMult.v` |
+| `theories/Functional/SpectralRadius.v` |
 | `theories/Functional/SpectralSequence.v` |
 | `theories/Functional/SpectralTopEigen.v` |
 | `theories/Functional/SpectralUnique.v` |
 | `theories/Functional/SpectrumNonempty.v` |
+| `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |

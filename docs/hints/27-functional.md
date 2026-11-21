@@ -2364,12 +2364,12 @@ Lemma resolvent_entire (a : A) (ne : forall z, ~ spectrum a z)
 Lemma resolvent_small (a : A) (ne : forall z, ~ spectrum a z) (eps : R) (he : 0 < eps)
   : merely {R0 : R & forall z, R0 < Cmod z -> nrm (resolvent a z (ne z)) ≤ eps}.
 Theorem spectrum_nonempty (sep : SeparatesPoints) (a : A) : merely {z : C & spectrum a z}.
-Definition radius_set (a : A) : R -> HProp
+Definition spectrum_moduli (a : A) : R -> HProp
   := fun r => Build_HProp (merely {z : C & prod (spectrum a z) (r = Cmod z)}).
-Lemma radius_set_bound (a : A) : bound (radius_set a).
-Lemma radius_set_inhabited (sep : SeparatesPoints) (a : A) : merely {r : R & radius_set a r}.
+Lemma spectrum_moduli_bound (a : A) : bound (spectrum_moduli a).
+Lemma spectrum_moduli_inhabited (sep : SeparatesPoints) (a : A) : merely {r : R & spectrum_moduli a r}.
 Definition spectral_radius (sep : SeparatesPoints) (a : A) : R
-  := (completeness (radius_set a) (radius_set_bound a) (radius_set_inhabited sep a)).1.
+  := (completeness (spectrum_moduli a) (spectrum_moduli_bound a) (spectrum_moduli_inhabited sep a)).1.
 Lemma spectrum_pow (a : A) (z : C) (n : nat) (hz : spectrum a z)
   : spectrum (npow a (S n)) (npow z (S n)).
 Theorem gelfand_lower (sep : SeparatesPoints) (a : A) (n : nat)
@@ -2443,6 +2443,20 @@ batch each.
 - `ishprop_balg_invertible` (in `Resolvent`) makes the resolvent data
   by excluded middle, so (c) can define `R` on the resolvent set the
   same way.
+
+**Row (c), landed 2026-11-21** as `Functional/SpectrumPow` and
+`Functional/SpectralRadius`.
+Departures from step 5 and the shapes above:
+- No `SeparatesPoints`: `spectral_radius` takes
+  `HasPrimeFilters ((A -> R) -> HProp)`, since `spectrum_moduli_inhabited`
+  uses `spectrum_nonempty`.
+- `spectrum_moduli a r` asks `Cmod z = r`, not `r = Cmod z`.
+- `spectrum_pow` comes from `pow_minus_factor`: for central `c`,
+  `aⁿ − cⁿ = (a − c) q = q (a − c)`; then `invertible_of_factor`.
+- From `|z|ⁿ⁺¹ ≤ ‖aⁿ⁺¹‖` to the supremum without roots:
+  `spectral_radius_approx` (a point of `σ(a)` within `ε` of `r(a)`)
+  and `pow_diff_le` (`rⁿ⁺¹ − tⁿ⁺¹ ≤ (n + 1) rⁿ (r − t)`).
+- The lower bound is on p. 54 of the notes, not p. 53.
 
 **Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (text, and
 p. 51 rendered); the statements typechecked at `05b6a89`.

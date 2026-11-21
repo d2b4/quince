@@ -55,6 +55,8 @@ are in [instances-cuts.md](instances-cuts.md).
   The same list, with every instance an `ismetric_norm_dist Rabs nE` needs, when the file
   does not import `Functional/NormedInstances` (`IsAbsValue Rabs`) or `Reals/Structure`
   (`R_ring`): add the import (2026-11-20).
+  A `Context` with `IsBanachAlgebra A Cmod nrm` reports `Plus C`, `IsRing C` and even
+  `ExcludedMiddle` missing when `Functional/NormedInstances` is not imported (2026-11-21).
   `npow_mult_distrib` at `C`, `IsCommutativeMonoid mult 1`: `CRoot.C_mult_commonoid`,
   local to `CRoot` and `ComplexExp`. `sum_range_add` at `C`, no `IsSemiRing C`:
   `CPolySum.C_sum_shift` takes off the first term without it. `fold_range_add` over a
