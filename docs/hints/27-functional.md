@@ -1906,6 +1906,20 @@ maps `ψ_{m+1} = ψ_m ∘ χ_m`, with images under `T_m` within `1/(m+1)`,
 by `dependent_choice_staged` at `nat * (nat -> nat)`, and the diagonal
 `k ↦ ψ_{k+1}(k)`.
 
+**Departures in (c).** Landed as `Functional/FredholmSeparated`,
+`FredholmLowerBound`, `FredholmClosedRange`, `FredholmSurjective`,
+`FredholmInjective` and `FredholmSelfAdjoint`, under `HasTrChoice 0 nat`
+with `T` bounded as an argument. Step 5 is followed for injective
+implies surjective, except that `range (T − α)ⁿ` is closed because
+`T − α`, injective, is bounded below on the whole space (10.78), so its
+powers are too; no compact `S` with `(T − α)ⁿ = S + (−α)ⁿ I` is built.
+Surjective implies injective does not use the adjoint or
+`Topology/Riesz`: the null spaces of `(T − α)ⁿ` increase strictly when
+`T − α` is surjective and not injective, and the same separated unit
+vectors contradict compactness. The self-adjoint form is
+`fredholm_selfadjoint`, `image (T − α) w <-> w ⊥ null(T − α)`, cited
+to Axler's remark after 10.77 (p. 317); MIT's lecture was not re-read.
+
 **Checked against.** Axler, pp. 312–329 (text, and p. 319 rendered);
 MIT 18.102, lecture 22, its LaTeX source; the statements typechecked at
 `05b6a89`.
