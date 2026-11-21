@@ -1,4 +1,6 @@
-(** Liouville's theorem: a bounded entire function is constant ([liouville]).
+(** Liouville's theorem: a bounded entire function is constant ([liouville]);
+    and an entire function with [|f| ≤ ε] outside some disc, for every
+    [ε > 0], vanishes at [0] ([entire_vanishing_zero]).
 
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First Course in
     Complex Analysis, edition 1.6 (August 2025), Corollary 5.3.4 (p. 86), read in
@@ -7,11 +9,17 @@
     has the same coefficients, by [C_ps_unique], and Cauchy's estimate bounds each
     coefficient after the first by [M / R], so the power series about [0] is its
     first term; no statement about [f'] and constancy is needed.
+    [entire_vanishing_zero] is this file's: Cauchy's estimate for the
+    coefficient [f 0] on one circle outside the disc gives [|f 0| ≤ ε].
+    It is the form in which Shapiro, MAT520 Lecture Notes (typeset
+    2025-12-10), proof of Theorem 6.23, pp. 52–53, uses Liouville: there
+    the resolvent is bounded and tends to [0] at infinity.
 
     Contents:
     1. The expansion of an entire function
     2. The coefficients after the first
     3. Liouville's theorem
+    4. Vanishing at infinity
 
     Layer: Complex/ (above Analysis/).
 
@@ -19,13 +27,23 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics.
+From HoTT Require Import Types.
+From HoTT Require Import Truncations.Core.
+From HoTT Require Import ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries ComplexPowerSeries.
-From Quince.Complex Require Import CDerivative CSeriesAlgebra CPathIntegral CCircle CPath
-  CCoefficient CAnalytic CPsIdentity.
+From Quince.Complex Require Import CDerivative.
+From Quince.Complex Require Import CSeriesAlgebra.
+From Quince.Complex Require Import CPathIntegral.
+From Quince.Complex Require Import CCircle.
+From Quince.Complex Require Import CPath.
+From Quince.Complex Require Import CCoefficient.
+From Quince.Complex Require Import CAnalytic.
+From Quince.Complex Require Import CPsIdentity.
+From Quince.Complex Require Import CWinding.
 Local Open Scope hierarchy_scope.
 
 Section Liouville.
@@ -122,6 +140,38 @@ Section Liouville.
     refine (C_infinite_sum_tail_zero _ _ (T _) (ha z Lz) @ _
               @ (C_infinite_sum_tail_zero _ _ (T _) (ha 0 L0))^).
     rewrite !C_ps_term_0. reflexivity.
+  Qed.
+
+  (** * 4. Vanishing at infinity *)
+
+  (** If for every [ε > 0] the entire map [f] has [|f| ≤ ε] outside some
+      disc, then [f 0 = 0]: on a circle outside that disc, Cauchy's
+      estimate bounds the coefficient [f 0] by [ε / 2]. *)
+  Theorem entire_vanishing_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z))
+    (hv : forall eps : R, 0 < eps -> merely {r : R & forall z, r < Cmod z -> Cmod (f z) ≤ eps})
+    : f 0 = 0.
+  Proof.
+    apply Cmod_lt_all_zero. intros eps he.
+    assert (he2 : 0 < eps / 2) by linarith.
+    pose proof (hv _ he2) as m. strip_truncations. destruct m as [r hr].
+    pose proof (Rle_abs r) as ar. pose proof (Rabs_pos r) as ap0.
+    set (s := Rabs r + 1).
+    assert (s0 : 0 < s) by (unfold s; linarith).
+    destruct (entire_expansion f f' hf s s0) as [a [hb hb']].
+    assert (hM : forall t, 0 ≤ t -> t ≤ 2 * pi -> Cmod (f (Ccircle 0 s t)) ≤ eps / 2).
+    { intros t _ _. apply hr.
+      assert (e : Ccircle 0 s t = Ccircle 0 s t - 0) by cring_paths.
+      rewrite e, (Ccircle_dist 0 s t (Rlt_le_incl _ _ s0)). unfold s; linarith. }
+    pose proof (cauchy_estimate f 0 s (eps / 2) s0 0 _ (hb 0%nat) hM) as E.
+    assert (L0 : Cmod (0 - 0) < s) by (rewrite Cmod_sub_self; exact s0).
+    assert (T : forall k, C_ps_term a (0 - 0) (S k) = 0).
+    { intro k. unfold C_ps_term. cbn [npow]. cring_paths. }
+    pose proof (C_infinite_sum_tail_zero _ _ T (hb' 0 L0)) as e0.
+    rewrite e0, C_ps_term_0.
+    rewrite pow_0 in E.
+    assert (e1 : eps / 2 / 1 = eps / 2) by (pose proof Rlt_0_2; cfield_lra).
+    rewrite e1 in E. assert (e2 : a 0%nat * 1 = a 0%nat) by cring_paths. rewrite e2. linarith.
   Qed.
 End Liouville.
 

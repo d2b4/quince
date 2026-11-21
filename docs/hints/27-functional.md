@@ -2431,6 +2431,19 @@ batch each.
   instance search otherwise takes the ring from `isalgebra_self`, and
   `isbanach_Rabs` does not unify with it.
 
+**Row (b), landed 2026-11-21** as `Functional/Resolvent`,
+`Functional/NormingFunctional` and `Functional/SpectrumNonempty`, with
+`CLiouville.entire_vanishing_zero`. Departures from step 4:
+- No `SeparatesPoints` and no global bound: `φ ∘ R` tends to `0` at
+  infinity, so Cauchy's estimate on one large circle gives
+  `φ (R 0) = 0`, and one norming functional of `R 0` (Axler 6.72, from
+  `hahn_banach_complex`) gives `R 0 = 0`.
+- The derivative of `φ ∘ R` is proved directly from the resolvent
+  identity and `‖R w‖ ≤ 2 ‖R z‖` near `z`; no Banach-valued derivative.
+- `ishprop_balg_invertible` (in `Resolvent`) makes the resolvent data
+  by excluded middle, so (c) can define `R` on the resolvent set the
+  same way.
+
 **Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (text, and
 p. 51 rendered); the statements typechecked at `05b6a89`.
 

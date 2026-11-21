@@ -621,6 +621,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/NormFinBasis.v` |
 | `theories/Functional/Normed.v` |
 | `theories/Functional/NormedInstances.v` |
+| `theories/Functional/NormingFunctional.v` |
 | `theories/Functional/OpenMapping.v` |
 | `theories/Functional/OpenMappingBaire.v` |
 | `theories/Functional/OperatorNorm.v` |
@@ -633,6 +634,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/ProjMeasure.v` |
 | `theories/Functional/ProjMeasureUnique.v` |
 | `theories/Functional/RampRep.v` |
+| `theories/Functional/Resolvent.v` |
 | `theories/Functional/RieszMarkov.v` |
 | `theories/Functional/RieszMarkovUnique.v` |
 | `theories/Functional/SelfAdjoint.v` |
@@ -648,4 +650,5 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectralSequence.v` |
 | `theories/Functional/SpectralTopEigen.v` |
 | `theories/Functional/SpectralUnique.v` |
+| `theories/Functional/SpectrumNonempty.v` |
 | `theories/Functional/UniformBoundedness.v` |
