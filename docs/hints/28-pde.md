@@ -681,6 +681,13 @@ argument of `f̃_j` is at most `s_0 / 2`), `ck_lift_eq`, and `cauchy_kowalevski`
 states the radius as an existential `ε`. For (e) and (h1): `cauchy_kowalevski` takes
 `σ` an equivalence and `|(f_j)_β| r^|β| ≤ M`, with no condition on `f_j (0)`.
 
+**(e) landed** on 2026-11-21 as `PDE/CauchyKowalevskiOde`: `cauchy_kowalevski` and
+`cauchy_kowalevski_unique` at `n' = 0`, for `σ : Fin N ≃ ck_slot 0 m` and `f_j` the
+coefficients at `(0, e)`, with `u_j − e_j` the unknown. One variable is `Fin 1`:
+`ck_ode_D` (`Σ |x_i| = |x_n|`), `ck_ode_of_rpartial` and `ck_ode_rpartial_of` (`rpartial`
+in `Fin 1` is `derivable_pt_lim`, by `derivable_unshift` and `derivable_pt_lim_shift`).
+The solution's series is stated as a family over `Fin 1 -> nat`, not as `nat -> R`.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
