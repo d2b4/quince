@@ -181,7 +181,7 @@ Section ReducibilityPi.
       exact ((cwf_ext_tm_subst M _)^ @ cwf_ext_tm_pair M _ _).
     - refine (transport_compose El (T.2 (fst m.1 y)) _ _ @ _).
       refine (_ @ ((red_tm_transport_fam M U El (fun B0 : RTy E => B0) eq q (y; u'; v')).2)^).
-      cbn. rewrite <- hv. rewrite <- !transport_pp. apply transport_el_path.
+      cbn. rewrite <- hv. rewrite <- !transport_pp. exact (transport2 El (path_ishprop _ _) _).
   Qed.
 
   Theorem red_pi_ty_subst {G G' : red_ctx M} (m : hom G' G) (T : RTy G)

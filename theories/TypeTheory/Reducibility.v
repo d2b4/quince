@@ -184,19 +184,12 @@ Section Reducibility.
        & (transport (RedTm G) e N).2 x = transport El l (N.2 x)}.
   Proof. destruct e. exact (idpath; idpath). Qed.
 
-  Lemma transport_el_loop {u : U} (l : u = u) (w : El u) : transport El l w = w.
-  Proof. exact (ap (fun r => transport El r w) (path_ishprop l idpath)). Qed.
-
   Lemma transport_el_three {u u' u'' : U} (l : u = u') (l' : u' = u'') (l'' : u'' = u) (w : El u)
     : transport El l'' (transport El l' (transport El l w)) = w.
   Proof.
     refine (ap (transport El l'') (transport_pp El l l' w)^ @ (transport_pp El _ l'' w)^ @ _).
-    exact (transport_el_loop _ w).
+    exact (transport2 El (path_ishprop _ idpath) w).
   Qed.
-
-  Lemma transport_el_path {u u' : U} (l l' : u = u') (w : El u)
-    : transport El l w = transport El l' w.
-  Proof. exact (ap (fun r => transport El r w) (path_ishprop l l')). Qed.
 
   Definition red_tm : Functor (elements red_ty) hset_precategory.
   Proof.
@@ -217,7 +210,7 @@ Section Reducibility.
         refine (ap (transport El l) (red_tm_transport _ _ z).2 @ _).
         refine (ap (transport El l) (transport_pp El _ _ _)^ @ (transport_pp El _ _ _)^ @ _).
         refine (_ @ transport_pp El _ _ _).
-        apply transport_el_path.
+        exact (transport2 El (path_ishprop _ _) _).
   Defined. (* data: terms are substituted in both parts *)
 
   (** Substituting a term substitutes its term of [M]. *)

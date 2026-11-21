@@ -194,7 +194,7 @@ Section ReducibilityLam.
   Lemma red_wit_path {G : red_ctx M} {T : RTy G} (N : RTm G T) {x x' : G.1} (p : x = x') {c : U}
     (l : T.2 x (tm_subst Ty Tm (G.2.2 x) N.1) = c) (l' : T.2 x' (tm_subst Ty Tm (G.2.2 x') N.1) = c)
     : transport El l (N.2 x) = transport El l' (N.2 x').
-  Proof. destruct p. apply transport_el_path. Qed.
+  Proof. destruct p. exact (transport2 El (path_ishprop _ _) _). Qed.
 
   (** [(λb)[s] = λ(b[m⁺])] in [M], with their types. *)
   Lemma red_lam_subst_fst {G G' : red_ctx M} (m : hom G' G) (T : RTy G)

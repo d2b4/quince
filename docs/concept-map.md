@@ -130,19 +130,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S17-17: transport in a family over a set stated twice.**
-- `TypeTheory/Reducibility.transport_el_loop` and `transport_el_path`
-  state `PresheafPiData.transport_El_loop` and `transport_El_any`, for
-  `U : HSet` and `El : U -> HSet`; neither file loads the other. Each is
-  `transport2 El (path_ishprop l l') w` of the kernel.
-- `Reducibility` has three importers; its copies are used in
-  `Reducibility`, `ReducibilityCwF`, `ReducibilityPi` and
-  `ReducibilityLam`. `PresheafPiData` has 124 importers and keeps its
-  lemmas.
-- *Fix:* delete the two lemmas from `Reducibility` and write their uses
-  as `transport2 El (path_ishprop _ _) _` (the loop at `idpath`), in
-  those four files; no import changes.
-
 **S17-18: `subst (lam_app s t) σ` stated in two sections.**
 - `Complexity/ScottEncoding.subst_lam_app` and
   `TypeTheory/LambdaBetaEta.subst_lam_app_tm` state the same equation

@@ -145,7 +145,7 @@ Section ReducibilityCwF.
                   (red_tm_transport_fam (fun s => ty_subst (red_ty M U) s T) _ _ y).2 @ _).
         refine (ap (transport El l)
                   (ap (transport El _) (red_tm_transport_fam (fun B => B) _ _ y).2) @ _).
-        cbn. rewrite <- !transport_pp. apply transport_el_loop.
+        cbn. rewrite <- !transport_pp. exact (transport2 El (path_ishprop _ idpath) _).
   Qed.
 
   Lemma red_pair_ext_map {G D : red_ctx M} {T : RTy G} (u : hom D (red_ext G T))
@@ -166,7 +166,7 @@ Section ReducibilityCwF.
                   (red_tm_transport_fam (fun B : RTy D => B)
                      (ty_subst_comp (red_ty M U) u (red_p G T) T)^
                      (red_tm_sub M U El u (red_q G T)) y).2 @ _).
-        cbn. rewrite <- !transport_pp. apply transport_el_loop.
+        cbn. rewrite <- !transport_pp. exact (transport2 El (path_ishprop _ idpath) _).
     - apply path_cwf_ext.
       + exact (cwf_p_pair M _ _).
       + refine (cwf_ext_tm_pair M _ _ @ _).

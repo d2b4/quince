@@ -1180,7 +1180,7 @@ _ (red_tm_sq ...))`. Every equation of closed terms goes through
 total terms (`path_tm_total`, `total_transport_fwd`,
 `total_tm_fmor_comp`), and every equation of witnesses through
 `transport El` along paths of codes, which are all equal since `U` is
-a set (`transport_el_path`, `transport_el_three`); a family `fun t =>
+a set (`transport2 El (path_ishprop _ _)`, `transport_el_three`); a family `fun t =>
 El (F t)` does not match `El ?u` in Ltac, so the witnesses are
 transported along `El` itself from the start. For (d2): the
 comprehension of `(X, Γ, ξ)` by `(A, P)` is `({x : X & {t : Tm (1;
@@ -1199,8 +1199,8 @@ object `glue_terminal (cwf_global M) 1`, and `red_proj : CwFMor red_cwf
 M`, every field of which is `idpath`. Transports of terms along a
 family of types go through `red_tm_transport_fam_fst` and
 `red_tm_transport_fam`; a chain of `transport El` back to the same code
-closes by `rewrite <- !transport_pp; apply transport_el_loop` after
-`cbn`.
+closes by `rewrite <- !transport_pp` and `transport2 El (path_ishprop
+_ idpath)` after `cbn`.
 (d3) was split on 2026-10-29 into (d3a), the Π type and its
 substitution law, and (d3b), abstraction and the Π-structure; (d3a)
 landed the same day in `TypeTheory/ReducibilityPi`, after Coquand's
