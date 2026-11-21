@@ -593,6 +593,25 @@ statement for `f` itself. The integrability of an `L²` function on the circle, 
 `fourier_coef_minus` needs, comes from `CondExpSets.integrable_l2` with
 `circle_measure_finite`. (d) is next.
 
+**(d) split and (d1) landed** on 2026-11-21 as `PDE/HeatEnergy`. (d1) is the energy
+and uniqueness; (d2) is `heat_periodic_wellposed`. The class of solutions is a section
+`Context`: `u ut ux uxx : R -> R -> R` and `T`, with, for `0 < t < T`, `periodic (u t)`,
+`derivable_pt_lim (u t) x (ux t x)`, `derivable_pt_lim (ux t) x (uxx t x)`,
+`derivable_pt_lim (fun s => u s x) t (ut t x)`, `ut t x = uxx t x`, and `cont2_at` of `u`
+and `ut`. `heat_ux_periodic` derives the periodicity of `u_x`. `heat_energy_deriv`
+differentiates `t ↦ ∫_{−π}^{π} u (clamp a b t, x)² dx` at `t₀ ∈ (a, b)`, for
+`0 < a < b < T` and any integrability proofs, with value `−2 ∫ u_x (t₀, ·)²`; the clamp
+makes `param_derivative`'s integrability at every real `t` hold, and
+`derivable_pt_lim_local` removes it near `t₀`. `heat_energy_decreasing` takes `[a, b]`
+around `[t₁, t₂]` and applies `derive_increasing_interv` to `−E`. `heat_unique` states
+the energy's limit as: for every `ε > 0` merely a `δ > 0` with `∫ u (s, ·)² < ε` for
+`0 < s < δ`, for every integrability proof. For (d2): `heat_sol (fourier_coef f)` with
+`heat_sol_x`, `heat_sol_xx`, `heat_sol_t` is in this class on any `T` by
+`PDE/HeatSolution` and `PDE/HeatContinuity`; the difference of two solutions is in it
+(`cont2_plus`, `cont2_opp`); and `‖u (s, ·) − v (s, ·)‖₂ → 0` gives the energy hypothesis
+through `integral_circle_continuous` and `lp_norm_square`, with the triangle inequality
+for `lp_norm`.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
@@ -1183,7 +1202,7 @@ other map section lists the heat equation.
    `integral_circle_reflect`, reflection of a periodic integrand, as a
    starting point).
 
-Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a), (b), (c1) and (c2) are present.
+Sub-nodes (a)–(d) are ready; (f) waits on (a)–(d). (a), (b), (c1), (c2) and (d1) are present; (d2) is next.
 
 **(a) landed** on 2026-11-21 as `Fourier/TrigDerivative` and
 `PDE/HeatWeights`. Departures from the list above: `trig_freq` is a
