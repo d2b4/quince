@@ -130,17 +130,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Algebra copy in `Algebra/CauchyTuples` and `Algebra/Cauchy`, and build
   the library.
 
-**S20-9: three imports nothing uses, in two Adam files.**
-- `Learning/AdamMoment` imports `Reals/Order`; `Learning/AdamMomentPeriod`
-  imports `Reals/Archimedean` and `Learning/AdamMomentCycle`. Each file
-  compiles without the line, and none of the three modules supplies a
-  name, notation or instance the file uses.
-- Two files import `Learning/AdamMoment`, none `AdamMomentPeriod`, so
-  the fix rebuilds little; waiting costs a wrong dependency edge, from
-  `AdamMomentPeriod` onto `AdamMomentCycle`.
-- *Fix:* delete the three import lines and build the two files and
-  their importers.
-
 **S20-10: `Learning/AdamMomentCycle` is 536 lines and splits by subject.**
 - Its section 1 (the moments inside a cycle, `adam_cycle_moments`,
   `adam_cycle_start`) and its sections 2 and 3 (one round's move, from

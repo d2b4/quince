@@ -45,12 +45,10 @@ From Quince.Reals Require Import Axioms.
 From Quince.Reals Require Import Derived.
 From Quince.Reals Require Import Order.
 From Quince.Reals Require Import Inequalities.
-From Quince.Reals Require Import Archimedean.
 From Quince.Reals Require Import Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Learning Require Import AdamMoment.
-From Quince.Learning Require Import AdamMomentCycle.
 From Quince.Learning Require Import AdamMomentRegret.
 
 Local Open Scope hierarchy_scope.

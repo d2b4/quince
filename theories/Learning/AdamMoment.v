@@ -41,7 +41,6 @@ From Quince.Hierarchy Require Import RangeSum.
 From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Reals Require Import Derived.
-From Quince.Reals Require Import Order.
 From Quince.Reals Require Import Inequalities.
 From Quince.Reals Require Import MinMax.
 From Quince.Reals Require Import Clamp.
