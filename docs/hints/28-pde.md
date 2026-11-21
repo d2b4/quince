@@ -1932,6 +1932,22 @@ series of `w`, `v`, `X` converge for `|σ| < s` by `ck_major_bounded` and
 `Radius.abel_cv`; Mertens (`CauchyProduct.cauchy_product`) turns `ck_major_formal` into
 the identity of sums; `ps_derivative` gives `v' = w` from `ck_major_v_succ`.
 
+**(f2b) landed** on 2026-11-21 as `Analysis/MajorantScalarSum` and
+`Analysis/MajorantScalarCoefSum`. The first, for any constants under
+`ck_major_bound`'s hypotheses: `ck_major_w_bounded`, `ck_major_v_bounded`,
+`ck_major_X_bounded` (`ps_bounded` at `s`); with functions `w`, `v` given as the sums
+on `|σ| < s` (the pattern of `Differential/AnalyticOde`), `ck_major_X_sum` (the series
+of `X` sums to `x_1 σ + m v (σ)`), `ck_major_identity`, `ck_major_sum_abs`
+(`|w| ≤ ω`, `|X| ≤ s (x_1 + m ω)`), `ck_major_deriv` (`v' = w`). The second, for
+`ck_major_coef M r ρ m n'`, with `w` the sum of `ps_deriv (ck_major_coef …)`, the
+hypotheses `0 < M`, `0 < ρ`, `a' M < r`, `2 a' ω ≤ r − a' M` and
+`2 (M + ω) (1 / ρ + m ω) s ≤ ω (r − a' M)`: `ck_major_coef_identity`,
+`ck_major_coef_lt`, `ck_major_coef_solves` (`w (r − X − a' w) = M (X + a' w)`),
+`ck_major_coef_deriv`. Not proved: that step 7's one choice of `ρ`, `ω = M`, `σ_0`
+meets these hypotheses; (g) proves it or picks its own. (g) also has to build `w`
+and `v` as functions on the disc, for instance from `Radius.abel_cv` by cases on
+`|σ| < s`.
+
 **Faults in the source.** Each was read on the rendered page; the
 method of each check is given. Checks marked "script" were run in
 exact rational arithmetic when the hint was written.

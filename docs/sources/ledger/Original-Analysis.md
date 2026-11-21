@@ -150,6 +150,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MajorantBound.v` |
 | `theories/Analysis/MajorantScalar.v` |
 | `theories/Analysis/MajorantScalarBound.v` |
+| `theories/Analysis/MajorantScalarCoefSum.v` |
+| `theories/Analysis/MajorantScalarSum.v` |
 | `theories/Analysis/MajorantSubst.v` |
 | `theories/Analysis/MajorantSubstSum.v` |
 | `theories/Analysis/MeanValue.v` |
