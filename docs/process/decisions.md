@@ -62,4 +62,18 @@ the rule file states only the rule now in force.
 
 ## Arrived, not yet folded
 
-(none)
+### 2026-11-20 (night): the import-pruning trial stops
+
+Relayed by another session, answering the trial's report under
+"Questions for the owner" in the backlog (`757caa6d`). The owner's
+words, as relayed:
+
+> stop here. No library-wide run. Keep `scripts/prune_imports.py` and
+> `print_modules.py` with their tests, for review batches that come
+> across needless imports. Close the concept map's open gap
+> accordingly, and remove the question from the backlog.
+
+Conflicts: none found. The gap "The import-pruning trial" under "Open
+foundation gaps" in `docs/concept-map.md` and the question in the
+backlog are the two places the fold changes; both scripts and their
+tests are in the tree and run in `make verify`.
