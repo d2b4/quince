@@ -1535,6 +1535,15 @@ is complex linear, and `|φ f| ≤ c ‖f‖` needs a unit `w` with
 `w φ f = |φ f|`. The prime filter hypothesis is then on the subsets of
 `V → R` for the real reading.
 
+**Landed (b3), 2026-11-20.** `Functional/HahnBanachComplex`. The
+complex space is read as a real one by `scalar_real` (a real `r` acts
+as `C_of_R r`), with `isleftmodule_real`, `isnormed_real` and
+`issubmodule_real`. `ψ` is a map `V → C`, additive and `C`-homogeneous
+on `U` (two hypotheses, not a complex `linear_on`). The bound needs no
+unit `w`: Axler's `|φ f|² = Φ (conj (φ f) f)` holds as stated, since
+`Re ∘ φ = Φ` (`re_complexify`), and the division by `|φ f|` is a case
+split by `Rle_lt_dec` and `Rmult_le_reg_l`; it takes `0 ≤ c`.
+
 **Checked against.** Axler, pp. 178–180 (text); the route is from
 memory; Luxemburg and Pincus not read; the statements typechecked at
 `05b6a89`.

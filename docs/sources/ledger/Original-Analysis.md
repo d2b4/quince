@@ -590,6 +590,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/ContinuousMaps.v` |
 | `theories/Functional/ContinuousMapsComplete.v` |
 | `theories/Functional/ContinuousNormed.v` |
+| `theories/Functional/HahnBanachComplex.v` |
 | `theories/Functional/HahnBanachFinite.v` |
 | `theories/Functional/HahnBanachPrime.v` |
 | `theories/Functional/HahnBanachSeparable.v` |

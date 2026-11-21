@@ -104,6 +104,11 @@ reading lists of sections 22–32, with proof ideas, are under
 part of the trial was withdrawn the same evening, since one script will
 convert every global instance in a batch of its own).
 
+*Blocked:* it waits until the batch that converts the global instances
+to `#[export]` has landed (owner, 2026-11-20, evening), since pruning
+before then would test imports against instances that are active
+without them. Selection passes over it until then.
+
 *What it is.* First, a committed and tested script for the method of
 the backlog line of 2026-11-12 ("needless imports outside `MDP/`"): the
 candidates are the Quince imports that a file's `.glob` never references,

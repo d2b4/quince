@@ -62,17 +62,4 @@ the rule file states only the rule now in force.
 
 ## Arrived, not yet folded
 
-### 2026-11-20 (evening): the import-pruning trial waits for the instance conversion
-
-Relayed by another session, and recorded before any batch went on. The
-relay asks for it to be recorded with `e8fd7abd`'s entry; that entry,
-with its addendum and the change of ce4ff885, was folded and deleted in
-ad8cf6f7, and its item 4 is now "The import-pruning trial" under "Open
-foundation gaps" in `docs/concept-map.md`. The relay's text, as sent:
-
-> Owner decision of 2026-11-20 (evening): the import-pruning trial of `e8fd7abd`'s item 4 waits until the batch that converts global instances to `#[export]` has landed. Record this with that entry.
->
-> If this conflicts with the repository or with a decision you think still stands, leave it, and say why in the commit message and in one backlog line under the owner's questions. The full text is saved at the relaying session's notes.
-
-Conflict noticed on recording: none. The fold marks the gap as waiting,
-so that selection passes over it until the conversion batch lands.
+(none)
