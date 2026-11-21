@@ -5,7 +5,9 @@
     lists, of [Dg |p| (f x)] composed with [Df |B| x] on each block [B]
     of [p]: [fdb_bml n x], the sum of [fdb_bml_level n j x] over the
     numbers [j] of blocks. These sums form a tower of [g ∘ f] of order
-    [N] ([faa_di_bruno_tower]).
+    [N] ([faa_di_bruno_tower]). The derivative of [fdb_bml k] at [x]
+    needs the towers' derivatives only at [x] and at [f x]
+    ([fdb_bml_fderiv_at]).
 
     The proof is Hardy's induction. Differential/FaaDiBrunoTerm gives
     the derivative of the term of one partition, the terms of [sp_new p]
@@ -122,14 +124,21 @@ Section Formula.
 
   (** * 3. The formula *)
 
-  (** Below the order of the towers, the derivative of [fdb_bml k] is
-      [fdb_bml (k + 1)], curried in its last argument. *)
-  Theorem fdb_bml_fderiv (N : nat) (g : F -> G)
-    (hDf : IsDerivTower nE nF N f Df) (hDg : IsDerivTower nF nG N g Dg)
-    (k : nat) (x : E) (hk : (k < N)%nat)
+  (** The derivative of [fdb_bml k] at [x] is [fdb_bml (k + 1) x],
+      curried in its last argument, if [f] has the derivative
+      [v ↦ Df 1 x (v)] at [x] and, below [N > k], each [Df i] the
+      derivative [Df (i + 1)] at [x] and each [Dg i] the derivative
+      [Dg (i + 1)] at [f x]. *)
+  Theorem fdb_bml_fderiv_at (N : nat) (x : E)
+    (hf0 : HasFDerivAt nE nF f x (fun v => Df 1%nat x (fun _ => v)))
+    (hf : forall i, (i < N)%nat
+                    -> HasFDerivAt nE (bml_norm nE nF) (Df i) x (bml_curry Rabs nE nF (Df (S i) x)))
+    (hg : forall i, (i < N)%nat
+                    -> HasFDerivAt nF (bml_norm nF nG) (Dg i) (f x)
+                         (bml_curry Rabs nF nG (Dg (S i) (f x))))
+    (k : nat) (hk : (k < N)%nat)
     : HasFDerivAt nE (bml_norm nE nG) (fdb_bml k) x (bml_curry Rabs nE nG (fdb_bml k.+1 x)).
   Proof.
-    destruct N as [| N]; [destruct (not_lt_zero_r _ hk) |].
     refine (fderiv_ext _ _ _ _ _ _ _ (fun _ => idpath)
               (fun h => ap (fun Z => bml_curry Rabs nE nG Z h)
                           (setparts_sum_range k (fun j p => term p x)))
@@ -137,7 +146,33 @@ Section Formula.
     refine (fderiv_ext _ _ _ _ _ _ _ (fun _ => idpath)
               (fun h => ap (fun Z => bml_curry Rabs nE nG Z h) (list_sum_map_plus _ _ _))
               (fderiv_bml_list_sum nE nG _ _ x _ (fun p => _))).
-    exact (fdb_bml_term_fderiv_tower nE nF nG f Df Dg N g hDf hDg p (leq_pred' hk) x).
+    apply fdb_bml_term_fderiv.
+    - exact hf0.
+    - exact (hg _ (leq_trans (leq_succ (setpart_le p)) hk)).
+    - intro b. exact (hf _ (leq_trans (leq_succ (length_sp_blocks_le p b)) hk)).
+  Qed.
+
+  (** Below the order of the towers, the derivative of [fdb_bml k] is
+      [fdb_bml (k + 1)], curried in its last argument. *)
+  Corollary fdb_bml_fderiv (N : nat) (g : F -> G)
+    (hDf : IsDerivTower nE nF N f Df) (hDg : IsDerivTower nF nG N g Dg)
+    (k : nat) (x : E) (hk : (k < N)%nat)
+    : HasFDerivAt nE (bml_norm nE nG) (fdb_bml k) x (bml_curry Rabs nE nG (fdb_bml k.+1 x)).
+  Proof.
+    destruct N as [| N]; [destruct (not_lt_zero_r _ hk) |].
+    exact (fdb_bml_fderiv_at N.+1 x (derivtower_one nE nF N f Df hDf x)
+             (fun i hi => snd hDf i x hi) (fun i hi => snd hDg i (f x) hi) k hk).
+  Qed.
+
+  (** At order [0] the sum is [Dg 0 (f x)]. *)
+  Lemma fdb_bml_zero (x : E) : bml0_eval nE nG (fdb_bml 0%nat x) = bml0_eval nF nG (Dg 0%nat (f x)).
+  Proof.
+    unfold bml0_eval, fdb_bml, fdb_bml_level.
+    cbn [sum_range fold_range setparts list_map list_sum fold_list fold_right].
+    change (0 + (term sp_nil x fin_zero_vec + 0) = Dg 0%nat (f x) fin_zero_vec).
+    rewrite (monoid_unit_l (op := plus) (unit := zero)),
+      (monoid_unit_r (op := plus) (unit := zero)).
+    exact (bml0_eval_at nF nG (Dg 0%nat (f x)) _).
   Qed.
 
   (** Hardy's Proposition 1: towers of order [N] of [f] and [g] give one
@@ -147,12 +182,7 @@ Section Formula.
     : IsDerivTower nE nG N (fun x => g (f x)) fdb_bml.
   Proof.
     split.
-    - intro x. unfold bml0_eval.
-      change (0 + (term sp_nil x fin_zero_vec + 0) = g (f x)).
-      rewrite (monoid_unit_l (op := plus) (unit := zero)),
-        (monoid_unit_r (op := plus) (unit := zero)).
-      refine (bml0_eval_at nF nG (Dg 0%nat (f x)) _ @ _).
-      exact (fst hDg (f x)).
+    - intro x. exact (fdb_bml_zero x @ fst hDg (f x)).
     - intros k x hk. exact (fdb_bml_fderiv N g hDf hDg k x hk).
   Qed.
 End Formula.

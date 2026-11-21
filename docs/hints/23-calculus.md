@@ -4237,11 +4237,25 @@ Definition IsFrechetSpace (V : Type) `{Plus V, Zero V, Neg V, Scalar R V} (p : n
   image. It needs that image to be open, which `atlas_open` gives only
   for each chart's own image. A batch should check the overlap.
 
-**Split.** (h1) Banach manifolds as section 24's atlases over a Banach
-model; (h2) Fréchet spaces by seminorms, with `C^∞ ([a, b])` as an
-example; (h3) convenient calculus and the exponential law; (h4) mapping
-spaces `C^∞ (M, N)`; (h5) Nash–Moser. Each is at least one batch; (h3)
-to (h5) are far targets.
+**Split (2026-11-20).** In the map: (h1a) towers on a subset, landed;
+(h1b) Banach manifolds as section 24's atlases over a normed model;
+(h2) Fréchet spaces by seminorms, with `C^∞ ([a, b])` as an example;
+(h3) convenient calculus and the exponential law, mapping spaces
+`C^∞ (M, N)`, and Nash–Moser, far targets in one row.
+
+**Landed (h1a).** `Differential/DerivTowerOn`: `IsDerivTowerOn U n f D`
+asks the tower's conditions at the points of `U` only, and
+`IsSmoothTowerOn` at every order; `derivtoweron_compose` gives the
+composite a tower on `U` from towers on `U` and `V` with `f` mapping `U`
+into `V`. The composite is Faà di Bruno's `fdb_bml` with `y ↦ D 0 y` in
+place of `f`, since `f` and `D 0` agree on `U` only and the chain rule
+needs a derivative of the map itself;
+`FaaDiBrunoTower.fdb_bml_fderiv_at` takes its hypotheses at one point.
+No openness is used: for (h1b), a derivative at `x` depends only on the
+values near `x`, which an open `U` provides, and the uniqueness of
+towers on an open set is not yet proved. (h1b) also needs open sets of
+a normed space; `Topology/Metric` and section 27's normed spaces are
+where to look.
 
 **Checked against.** Kriegl and Michor (1997), author's PDF, contents
 and 3.12, 27.1, 42.1, 51.17 (text); Hamilton not read; Lang from memory;
