@@ -11,7 +11,8 @@
     the term of [p] with the new element as a block of its own
     ([sp_new]), plus, by the product rule, the terms with it added to
     each block ([sp_ins]); the two list every partition of [n + 1]
-    elements ([fdb_level_succ]).
+    elements ([setparts_sum_succ], [setparts_sum_range]). These two
+    sums are stated in any commutative monoid.
 
     The results take [ExcludedMiddle] and, through the reals,
     [Univalence], but no choice.
@@ -26,7 +27,7 @@
     the whole line, and the formula is stated for the orders up to [n].
 
     Contents:
-    1. Sums over [fin_list]
+    1. Sums over set partitions
     2. The terms and their sums
     3. The derivative of a term
     4. The formula
@@ -37,7 +38,7 @@
     License: MIT (this repository's LICENSE). Written here. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List ListLength ListPairs FinSets Operations Notations
+From Quince.Hierarchy Require Import List ListLength ListPairs FinSets Operations Notations Monoid
   Update CRingTactic RangeSum.
 From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum ListConcat ListSumMap FiniteSumRing
@@ -49,18 +50,74 @@ From Quince.Differential Require Import FormSums.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** * 1. Sums over [fin_list] *)
+(** * 1. Sums over set partitions *)
 
-(** A sum over the list of [Fin m] is the sum over [Fin m]. *)
-Lemma list_sum_fin_list `{ua : Univalence} {X : Type} (h : X -> R) (m : nat) (g : Fin m -> X)
-  : list_sum (list_map h (fin_list m g)) = sum_fin m (fun i => h (g i)).
-Proof.
-  revert g. induction m as [| m IH]; intro g.
-  - reflexivity.
-  - change (h (g (inr tt)) + list_sum (list_map h (fin_list m (fun i => g (inl i))))
-            = sum_fin m (fun i => h (g (inl i))) + h (g (inr tt))).
-    rewrite IH. cring_paths.
-Qed.
+Section SetPartSums.
+
+  Context `{Funext} {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}.
+
+  (** A sum over the list of [Fin m] is the sum over [Fin m]. *)
+  Lemma list_sum_fin_list {X : Type} (h : X -> A) (m : nat) (g : Fin m -> X)
+    : list_sum (list_map h (fin_list m g)) = sum_fin m (fun i => h (g i)).
+  Proof.
+    revert g. induction m as [| m IH]; intro g.
+    - reflexivity.
+    - change (h (g (inr tt)) + list_sum (list_map h (fin_list m (fun i => g (inl i))))
+              = sum_fin m (fun i => h (g (inl i))) + h (g (inr tt))).
+      rewrite IH. exact (commonoid_comm _ _).
+  Qed.
+
+  (** Hardy's generation, summed: a partition of [n + 1] elements into
+      [j + 1] blocks has the new element alone, or in one of the blocks
+      of a partition of [n] elements into [j + 1]. *)
+  Lemma setparts_sum_succ (n j : nat) (T : SetPart n.+1 j.+1 -> A)
+    : list_sum (list_map T (setparts n.+1 j.+1))
+      = list_sum (list_map (fun p => T (sp_new p)) (setparts n j))
+        + list_sum (list_map (fun p => sum_fin j.+1 (fun b => T (sp_ins p b)))
+                             (setparts n j.+1)).
+  Proof.
+    change (setparts n.+1 j.+1)
+      with (list_map sp_new (setparts n j)
+            ++ list_concat (list_map (fun p => list_map (sp_ins p) (fin_list j.+1 idmap))
+                                     (setparts n j.+1))).
+    rewrite list_map_app. unfold list_sum. rewrite fold_list_app. apply ap011.
+    - rewrite <- list_map_compose. reflexivity.
+    - fold (list_sum (A := A)).
+      rewrite list_map_concat, list_sum_concat, <- !list_map_compose.
+      apply ap. apply (ap (fun F => list_map F _)). apply path_forall. intro p.
+      rewrite <- list_map_compose. exact (list_sum_fin_list _ _ _).
+  Qed.
+
+  (** The same over every number of blocks: the terms of [sp_new p] and
+      of each [sp_ins p b], over the partitions [p] of [k] elements, are
+      the terms of the partitions of [k + 1] elements. *)
+  Lemma setparts_sum_range (k : nat) (T : forall j, SetPart (S k) j -> A)
+    : sum_range (fun j : nat => list_sum (list_map (fun p => T (S j) (sp_new p)) (setparts k j))
+                          + list_sum (list_map (fun p => sum_fin j (fun b => T j (sp_ins p b)))
+                                               (setparts k j))) (S k)
+      = sum_range (fun j => list_sum (list_map (T j) (setparts (S k) j))) (S (S k)).
+  Proof.
+    set (New (j : nat) := list_sum (list_map (fun p => T (S j) (sp_new p)) (setparts k j))).
+    set (Ins (j : nat) := list_sum (list_map (fun p => sum_fin j (fun b => T j (sp_ins p b)))
+                                             (setparts k j))).
+    unfold sum_range.
+    rewrite fold_range_op, (fold_range_shift (fun j => list_sum (list_map (T j) _))).
+    change (list_sum (list_map (T 0%nat) (setparts (S k) 0%nat))) with (zero : A).
+    rewrite (monoid_unit_l (op := plus) (unit := zero)).
+    rewrite (fold_range_ext plus zero _ (fun i => New i + Ins (S i)) (S k)
+               (fun i _ => setparts_sum_succ k i (T (S i)))).
+    rewrite fold_range_op. apply ap.
+    change (fold_range plus zero Ins (S k) = fold_range plus zero (fun i => Ins (S i)) (S k)).
+    rewrite (fold_range_shift Ins).
+    assert (e0 : Ins 0%nat = 0) by exact (list_sum_map_zero _).
+    assert (e1 : Ins (S k) = 0).
+    { unfold Ins. rewrite (setparts_nil_lt k (S k) (leq_refl _)). reflexivity. }
+    change (fold_range plus zero (fun i => Ins (S i)) (S k))
+      with (fold_range plus zero (fun i => Ins (S i)) k + Ins (S k)).
+    rewrite e0, e1, (monoid_unit_l (op := plus) (unit := zero)). exact (monoid_unit_r _)^.
+  Qed.
+
+End SetPartSums.
 
 (** * 2. The terms and their sums *)
 
@@ -81,28 +138,6 @@ Section FaaDiBruno.
       elements, into [0] to [n] blocks. *)
   Definition fdb_real (n : nat) (t : R) : R
     := sum_range (fun j => fdb_level n j t) n.+1.
-
-  (** Hardy's generation, summed: a partition of [n + 1] elements into
-      [j + 1] blocks has the new element alone, or in one of the blocks
-      of a partition of [n] elements into [j + 1]. *)
-  Lemma fdb_level_succ (n j : nat) (t : R)
-    : fdb_level n.+1 j.+1 t
-      = list_sum (list_map (fun p => fdb_term (sp_new p) t) (setparts n j))
-        + list_sum (list_map (fun p => sum_fin j.+1 (fun b => fdb_term (sp_ins p b) t))
-                             (setparts n j.+1)).
-  Proof.
-    unfold fdb_level.
-    change (setparts n.+1 j.+1)
-      with (list_map sp_new (setparts n j)
-            ++ list_concat (list_map (fun p => list_map (sp_ins p) (fin_list j.+1 idmap))
-                                     (setparts n j.+1))).
-    rewrite list_map_app. unfold list_sum. rewrite fold_list_app. apply ap011.
-    - rewrite <- list_map_compose. reflexivity.
-    - fold (list_sum (A := R)).
-      rewrite list_map_concat, list_sum_concat, <- !list_map_compose.
-      apply ap. apply (ap (fun F => list_map F _)). apply path_forall. intro p.
-      rewrite <- list_map_compose. exact (list_sum_fin_list _ _ _).
-  Qed.
 
   (** * 3. The derivative of a term *)
 
@@ -171,18 +206,7 @@ Section FaaDiBruno.
       - exact (hf 0%nat t (leq_trans (leq_succ (leq_zero_l k)) hk)).
       - intro b. exact (hf _ t (leq_trans (leq_succ (length_sp_blocks_le p b)) hk)). }
     refine (transport _ _ d).
-    unfold fdb_real.
-    rewrite sum_range_plus, (sum_range_shift (fun j => fdb_level k.+1 j t)).
-    change (fdb_level k.+1 0%nat t) with (0 : R).
-    rewrite (sum_range_ext (fun i => fdb_level k.+1 (S i) t) (fun i => New i + Ins (S i)) k.+1
-               (fun i _ => fdb_level_succ k i t)).
-    rewrite sum_range_plus, (sum_range_shift Ins).
-    change (sum_range (fun i => Ins (S i)) (S k))
-      with (sum_range (fun i => Ins (S i)) k + Ins (S k)).
-    assert (e0 : Ins 0%nat = 0) by exact (list_sum_map_zero _).
-    assert (e1 : Ins (S k) = 0).
-    { unfold Ins. rewrite (setparts_nil_lt k (S k) (leq_refl _)). reflexivity. }
-    rewrite e0, e1. cring_paths.
+    exact (setparts_sum_range k (fun j p => fdb_term p t)).
   Qed.
 
   (** The sum at [0] is [g (f t)]. *)

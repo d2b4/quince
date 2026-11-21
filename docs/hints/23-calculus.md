@@ -1585,6 +1585,16 @@ are the plan; its sums are over `R` with `cring_paths`, so the bounded
 multilinear version needs them in an abelian group, and a derivative of
 a `list_sum`.
 
+**Landed (d2b3b).** As planned. `Differential/FaaDiBrunoReal` now states
+Hardy's generation (`setparts_sum_succ`, replacing `fdb_level_succ`) and
+the block-count shift (`setparts_sum_range`) in any commutative monoid,
+and both formulas use them; `Combinatorics/ListSumMap`'s
+`list_sum_map_plus` and `list_sum_map_zero` were generalized the same
+way. `Differential/FaaDiBrunoTower` differentiates `list_sum` and
+`sum_range` of maps into `L^k` with derivatives in curried form
+(`fderiv_bml_list_sum`, `fderiv_bml_sum_range`), each step by
+`fderiv_plus` and `fderiv_ext` with a pointwise `idpath`.
+
 **Checked against.** Hardy (2006), arXiv source, the introduction,
 Propositions 1–2 (section 2) and the proof of Proposition 1 (section 3); the Banach-space restatement and the
 inductive encoding are this hint's; the statements typechecked at

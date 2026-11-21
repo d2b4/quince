@@ -1,6 +1,7 @@
-(** Sums of mapped lists: extensionality under membership, and under a
-    semiring the sum of a pointwise sum, of a scalar multiple and of a
-    constant map, and the exchange of two sums; under a ring the sum of
+(** Sums of mapped lists: extensionality under membership; in a
+    commutative monoid the sum of a pointwise sum and of zeros; under a
+    semiring the sum of a scalar multiple and of a constant map, and the
+    exchange of two sums; under a ring the sum of
     a negation and of a pointwise difference; and under an ordered ring
     the order laws: a sum is monotone in the terms on the list,
     non-negative when they are, at least each listed term when they are
@@ -15,9 +16,10 @@
 
     Contents:
     1. Extensionality
-    2. Sums under a semiring
-    3. Sums under a ring
-    4. Sums under an ordered ring
+    2. Sums in a commutative monoid
+    3. Sums under a semiring
+    4. Sums under a ring
+    5. Sums under an ordered ring
 
     Layer: Combinatorics.
 
@@ -40,11 +42,11 @@ Proof.
   exact (ap011 plus (h x (inl idpath)) (IH (fun y i => h y (inr i)))).
 Qed.
 
-(** * 2. Sums under a semiring *)
+(** * 2. Sums in a commutative monoid *)
 
-Section SemiRing.
+Section CommutativeMonoid.
 
-  Context {A : Type} `{IsSemiRing A} {X : Type}.
+  Context {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero} {X : Type}.
 
   Lemma list_sum_map_plus (f g : X -> A) (l : list X)
     : list_sum (list_map (fun x => f x + g x) l)
@@ -53,6 +55,20 @@ Section SemiRing.
     induction l as [| x l IH]; [exact (monoid_unit_l 0)^ |].
     exact (ap (plus (f x + g x)) IH @ commonoid_interchange (f x) (g x) _ _).
   Qed.
+
+  Lemma list_sum_map_zero (l : list X) : list_sum (list_map (fun _ => 0 : A) l) = 0.
+  Proof.
+    induction l as [| x l IH]; [reflexivity |].
+    exact (ap (plus 0) IH @ monoid_unit_l 0).
+  Qed.
+
+End CommutativeMonoid.
+
+(** * 3. Sums under a semiring *)
+
+Section SemiRing.
+
+  Context {A : Type} `{IsSemiRing A} {X : Type}.
 
   Lemma list_sum_map_mult_l (c : A) (f : X -> A) (l : list X)
     : list_sum (list_map (fun x => c * f x) l) = c * list_sum (list_map f l).
@@ -66,12 +82,6 @@ Section SemiRing.
   Proof.
     induction l as [| x l IH]; [exact (semiring_absorb_l c)^ |].
     exact (ap (plus (f x * c)) IH @ (semiring_distr_r _ _ c)^).
-  Qed.
-
-  Lemma list_sum_map_zero (l : list X) : list_sum (list_map (fun _ => 0 : A) l) = 0.
-  Proof.
-    induction l as [| x l IH]; [reflexivity |].
-    exact (ap (plus 0) IH @ monoid_unit_l 0).
   Qed.
 
   Lemma list_sum_map_const (c : A) (l : list X)
@@ -95,7 +105,7 @@ Proof.
   - exact (ap (plus _) IH @ (list_sum_map_plus (c x) _ m)^).
 Qed.
 
-(** * 3. Sums under a ring *)
+(** * 4. Sums under a ring *)
 
 Section Ring.
 
@@ -113,13 +123,13 @@ Section Ring.
     : list_sum (list_map (fun x => f x - g x) l)
       = list_sum (list_map f l) - list_sum (list_map g l).
   Proof.
-    refine (@list_sum_map_plus A _ _ _ _ issemiring_isring X f (fun x => - g x) l @ _).
+    refine (list_sum_map_plus (A := A) f (fun x => - g x) l @ _).
     exact (ap (plus _) (list_sum_map_neg g l)).
   Qed.
 
 End Ring.
 
-(** * 4. Sums under an ordered ring *)
+(** * 5. Sums under an ordered ring *)
 
 Section OrderedRing.
 
