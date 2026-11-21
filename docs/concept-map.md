@@ -115,6 +115,18 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   Require Import` line in the next batch that edits the file, and
   build the library.
 
+**S28-1: the bound `‖[f]‖ ≤ sup |f|` proved twice.**
+- `PDE/IndefiniteIntegralRiemann.lint_l2_norm` (`‖[∫₀ˣ g]‖ ≤ ‖g‖`)
+  re-derives inline, by an integral bound, the special case of
+  `PDE/WeakDerivativeUnique.l2i_class_norm_le` (`‖[f]‖ ≤ K` when
+  `|f| ≤ K` on `[0, 1]`) with `K = ‖g‖`, by `lint_bound`.
+- Builds on it: `PDE/SobolevH1Complete`, `PDE/Poincare`,
+  `PDE/IntegrationByParts` (statement unchanged by the fix).
+- *Fix:* move `l2i_class_norm_le` into `PDE/IndefiniteIntegralRiemann`
+  beside `l2i_class` (its imports `Analysis/IntegralLinear` for
+  `RiemannInt_le`), prove `lint_l2_norm` from it and `lint_bound`, drop
+  it from `PDE/WeakDerivativeUnique`, and build the section.
+
 **S5-33: `n + 1 = S n` stated twice.**
 - `Analysis/Sequences.nat_add_1` and `Algebra/CauchyTuples.nat_add_one_r`
   both state `(n + 1)%nat = S n`, by the kernel's `nat_add_succ_r` and
