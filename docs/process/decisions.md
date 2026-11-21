@@ -62,4 +62,37 @@ the rule file states only the rule now in force.
 
 ## Arrived, not yet folded
 
-(none)
+### 2026-11-20 (evening): the ledger from the headers, and one definition of a chart
+
+Relayed by another session, answering the two 2026-11-20 lines under
+"Questions for the owner" in the backlog, which it asks to remove.
+The owner's words, as relayed:
+
+1. **The source ledger generated from the headers: option (b), with
+   the notes dropped.**
+   - Each file's header gains a short provenance line: source,
+     module, commit, upstream lines, kind.
+   - A script in `make verify` generates the ledger's tables from
+     those lines.
+   - The ledger's notes are dropped, not kept by file; git keeps
+     them. This matches the owner's decision for Loquat's ledger the
+     same day.
+   - It is a mechanical change over the 3,331 files under
+     `entry/mechanical-change.md`, with this file count as the owner's
+     go-ahead: a committed script, and at most two batches.
+2. **One definition of a chart: option (b).**
+   - `IsChart` becomes a definition for `IsModelChart` at `fvec n`,
+     and its field uses are renamed in the 67 files.
+   - It is a mechanical change that alters only source text, under the
+     same rule.
+   - Restating `IsSmoothAtlas` as the Banach atlas, option (c), is not
+     asked now.
+
+"If an item conflicts with the repository or with a decision you think
+still stands, leave that item, and say why in the commit message and in
+one backlog line under the owner's questions."
+
+Conflicts seen on recording: none yet checked. Item 1 drops the
+ledger's notes, which the standing goal's "ledger row ... with upstream
+line count and port kind" and `docs/standards/file-layout.md` describe;
+the folding batch checks those rules and restates them.
