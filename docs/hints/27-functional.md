@@ -2114,6 +2114,21 @@ instance. The powers are Coq-HoTT's `nat_iter`, not a new `op_pow`, and
 semi-inner product: `T − T² = T(I − T)T + (I − T)T(I − T)` gives
 `positive_sub_square`, and `square_le_form` follows.
 
+**Departures in (b)** (2026-11-20). Landed as
+`Functional/BinomialOperator` and `Functional/PolyOperatorBound`. Step 5
+does not use the convergence of Bernstein coefficients. The binomial
+masses of `T` are their own family `binp_op n k`, by Pascal's
+recursion in `T` and `I − T`, not `poly_op` of `binp_polyfun`, so no
+`Qed` had to become `Defined`. `poly_op_bound` compares `⟨f(T) v, v⟩`
+with `Σ_k f(k/n) ⟨binp_op n k v, v⟩` through `f(y) − f(T) = (y − T) R_y`
+(`quot_op`, built along the derivation), Young's inequality for each
+positive `binp_op n k`, and the variance `Σ_k ⟨binp_op n k (k/n − T) v,
+(k/n − T) v⟩ ≤ ‖v‖²/n` (`op_variance_le`). `bernstein_op_bound` is then
+`poly_op_bound` for the derivation `bernstein_polyfun f n`, and
+`poly_op_positive` and `poly_op_agree` follow in the same way.
+The bounds are pointwise (`‖f(T) v‖ ≤ c ‖v‖`), not on `op_norm`, so
+they need no `IsBoundedLinear` instance for `poly_op`.
+
 **Checked against.** Schnaubelt, 2025 notes, pp. 95–96 (text, and the
 proof of 4.11 read); Sørensen's log (text); Axler, p. 298 (text); the
 real route is this hint's suggestion; the statements typechecked at

@@ -579,6 +579,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/TrigFunctions.v` |
 | `theories/Fourier/TrigIntegrals.v` |
 | `theories/Fourier/TrigSystem.v` |
+| `theories/Functional/BinomialOperator.v` |
 | `theories/Functional/BoundedLinear.v` |
 | `theories/Functional/BoundedLinearComplete.v` |
 | `theories/Functional/BoundedLinearSpace.v` |
@@ -618,6 +619,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/OpenMappingBaire.v` |
 | `theories/Functional/OperatorNorm.v` |
 | `theories/Functional/PolyOperator.v` |
+| `theories/Functional/PolyOperatorBound.v` |
 | `theories/Functional/PositiveOperator.v` |
 | `theories/Functional/ProductBanach.v` |
 | `theories/Functional/ProductNorm.v` |
