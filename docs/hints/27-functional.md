@@ -2242,9 +2242,22 @@ of bounded Borel functions, which Quince lacks. Instead:
   (`isfinitemeasure_restrict`), once with `W` a ray, then with `W` a
   Borel set.
 
-For (d2d), `T = ∫ λ dP` needs an integral against the
-projection-valued measure, or the statement `⟨T x, y⟩ = ∫ λ dP_{x,y}`
-through `expectation` of the normalised `q_x` and polarisation.
+**Row (d2d) split 2026-11-21** into (d2d1), the integral
+representation, and (d2d2), uniqueness (Proposition 9.14), which needs
+a class of projection-valued measures and their bounded Borel calculus.
+
+**Row (d2d1), landed 2026-11-21** as `Functional/SpectralIntegral`.
+`⟨f(T) v, v⟩ = integral (of_real ∘ q_v) (f ∘ clamp 0 1)`: unfold
+`spec_mass`; for `v ≠ 0`, `of_real_scale` and
+`integral_measure_scale` take out `‖v‖²`, and `riesz_markov_unit`
+gives the rest; for `v = 0` the zero measure is `0` times
+`dirac 0`. Measurability of `f ∘ clamp` is `borel_continuous_R` with
+`iscontinuous_of_pt` and `continuity_pt_clamped`; `rewrite ... by
+exact mg` supplies it, since inference does not find the hypothesis.
+
+For (d2d2), van Neerven's proof uses `T^m = ∫ λ^m dP`, from the
+multiplicativity of the calculus of a projection-valued measure, then
+the uniqueness of the Riesz representation (`ramprep_unique` here).
 
 ## Banach algebras
 

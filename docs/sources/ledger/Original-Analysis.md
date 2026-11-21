@@ -636,6 +636,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectralCompact.v` |
 | `theories/Functional/SpectralDeflation.v` |
 | `theories/Functional/SpectralForm.v` |
+| `theories/Functional/SpectralIntegral.v` |
 | `theories/Functional/SpectralMass.v` |
 | `theories/Functional/SpectralMeasure.v` |
 | `theories/Functional/SpectralMult.v` |
