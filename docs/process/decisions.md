@@ -62,4 +62,32 @@ the rule file states only the rule now in force.
 
 ## Arrived, not yet folded
 
-(none)
+### 2026-11-20 (evening): instance locality, no orphan instances, one module per import line, an import-pruning trial
+
+Relayed by another session during a porting batch (section 20, "Adam
+does not converge (b)"), and recorded before that batch went on. The
+relay's text, as sent:
+
+> Owner decision of 2026-11-20 (evening): three conventions so that the library stays manageable at scale. Record this message first, as the record-first rule says. They apply at once to new files and to files a batch touches for another reason. Existing files change only through the trial in item 4.
+>
+> 1. **Instance locality.** An instance is `#[export]` (a plain `Instance` is `#[export]` in Rocq 9.1). `Global` and `#[global]` are used only where inference is the intended interface, as `docs/standards/hierarchy.md` already says.
+>    - The reason: a global instance is active in every file that merely loads its module, even indirectly. So a file's imports do not show everything it depends on, and removing an import can change a file further up.
+>    - Main today has 861 `Global Instance`, 48 `#[global]` and 6 `Global Existing Instance` declarations.
+> 2. **No orphan instances.** An instance lives in the file of its class or of its type.
+> 3. **One module per import line,** for example `From Quince.Reals Require Import Order.` Scripts that edit imports then edit whole lines; three of the bugs in `docs/process/pitfalls/builds.md` came from editing lines with several names.
+> 4. **A committed import-pruning script, then a trial.**
+>    - Commit a tested script for the method of the backlog's line of 2026-11-12: candidates are the Quince imports a file's `.glob` never references; a removal is kept only when `Set Printing All. Print Module`, and `Print` of each transparent definition, is byte-identical; files go in dependency order. It writes imports one per line as it rewrites them.
+>    - Then run a trial on one directory of your choice, with its file count stated first: convert its global instances to `#[export]`, adding the imports that files relied on implicitly, and prune its imports.
+>    - Report the instances converted, imports added and removed, files touched and build time.
+>    - Put the result to the owner, with the options of a library-wide conversion or stopping. Nothing beyond the trial directory changes before that answer.
+>
+> Record items 1 to 3 in `docs/standards/` (`hierarchy.md` and `imports-and-layers.md`), and item 4 as an open gap.
+>
+> If an item conflicts with the repository or with a decision you think still stands, leave that item, and say why in the commit message and in one backlog line under the owner's questions. The full text is saved at the relaying session's notes.
+
+Conflicts noticed on recording: none with a standing rule. Every existing
+file differs from items 1 to 3 (the relay counts the instances), which
+the decision itself allows until the trial of item 4 is answered. Item 3
+applies at once to new files, so the batch in progress writes its new
+files' imports one module per line.
+
