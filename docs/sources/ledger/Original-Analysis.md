@@ -711,6 +711,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiOdeHigher.v` |
 | `theories/PDE/CauchyKowalevskiQuasilinear.v` |
 | `theories/PDE/CauchyKowalevskiRadius.v` |
+| `theories/PDE/CauchyKowalevskiReExpand.v` |
 | `theories/PDE/CauchyKowalevskiShift.v` |
 | `theories/PDE/CauchyKowalevskiShiftBound.v` |
 | `theories/PDE/CauchyKowalevskiSums.v` |

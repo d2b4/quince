@@ -854,7 +854,15 @@ partials along the translation (`y - c` is `y + - c` syntactically). (h2c2b), as
 `mps_sum_fun`, partials by `mps_partial` at half the radius, and compares them on the
 line `x + t e_l` (`sum_fin_abs_line_le`, `rpartial_line_unique`). For (h2c2c): the data at `ζ''` are any expansions of the data functions
 there; `h0` at `ζ''` follows from (h2c2b) for `∂^(α') ψ_(i,k)`, the solution's families
-recentred at `(ζ'' − ζ, 0)` by `mps_recentre_cv`, and then `ck_hi_unique_at` at `ζ''`.
+recentred at `(ζ'' − ζ, 0)` by `mps_recentre_cv`, and then `ck_hi_unique_at` at `ζ''`. (h2c2c), as built in
+`PDE/CauchyKowalevskiReExpand`: the old point is `p`, the new one `ζ`; the solution is
+any `U`, `P` near `(p, 0)` whose unknowns are sums of families `w_x` bounded by `K` at `ρ`
+(so `ck_hi_coef` at `p` with `ck_hi_coef_bound` qualifies), and the data `ψ0` at `p` and
+`ψ` at `ζ` expand functions `φ_(i,k)`. For `Σ_l |ζ_l − p_l| < min ρ (mps_rad r0 Q)`,
+`ck_hi_reexpand` gives `t > 0` with `U_x` the sum of `ck_hi_coef` at `ζ` on the diamond
+of radius `t` at `(ζ, 0)`. The index `x` is finite (`|α'| ≤ q_i ≤ Q`), so one radius
+`mps_rad r Q` serves every `∂^(α') ψ` (`mps_dmulti_bound`); the recentred families get
+one bound for all `x` from `mps_recentre_bound_const`.
 
 **Faults in the source.**
 
