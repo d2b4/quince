@@ -839,6 +839,19 @@ term, and `ck_sum_small` bounds such sums uniformly (`mps_abs_cv_half`,
 `ψ_(i,k)` at `ζ` and `F_i` at the translated `w_0` (`real_analytic_at` is merely
 inhabited, so the statement is too); a solution near `(ζ, 0)` re-expanded at a nearby
 `(ζ'', 0)` (`expansion_at_recentre`) satisfies the hypotheses of `ck_hi_unique_fun` there.
+(h2c2) was split on 2026-11-25 into (h2c2a), (h2c2b) and (h2c2c). (h2c2a), as built in
+`PDE/CauchyKowalevskiHigherAt`: the data are families at `ζ`, the initial point is
+`ck_at_point ζ = (ζ, 0)`, and `F_i` is expanded at the initial values there; the shifted
+`F_i (w + (ζ, 0, 0))` (in the variable slots only) has the expansion `f_i` at the initial
+values at `0` (`ck_at_shift_expansion`), so `cauchy_kowalevski_higher_fun` and
+`ck_hi_unique_fun` apply to the unknowns translated by `(ζ, 0)`; `rpartial_shift` moves
+partials along the translation (`y - c` is `y + - c` syntactically). For (h2c2b): if `a`
+at `p` and `b` at `p'` expand one function, then `Σ ∂^γ a (x - p) = Σ ∂^γ b (x - p')`
+where both diamonds (shrunk as `MultiDerivIter.mps_rad` asks) meet, by induction on the
+fuel of `mps_dmulti`, `mps_partial` at each step and `rpartial_local` with uniqueness
+of the limit. For (h2c2c): the data at `ζ''` are any expansions of the data functions
+there; `h0` at `ζ''` follows from (h2c2b) for `∂^(α') ψ_(i,k)`, the solution's families
+recentred at `(ζ'' − ζ, 0)` by `mps_recentre_cv`, and then `ck_hi_unique_at` at `ζ''`.
 
 **Faults in the source.**
 
