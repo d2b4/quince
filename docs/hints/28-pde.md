@@ -827,6 +827,18 @@ of `∂_j v_x` on `D y < t/2`; `mps_unique` turns (56) and the spatial identity 
 at `ζ = α' − e_ℓ` (`minc_mdec`, `mps_deriv_comm`); `ck_hu_slot` checks each right side of
 `ck_hi_f` by cases on `k = q i` and `|α'| + k + 1 ≤ q i`, and `ck_init_unique` at radius
 `t/2` and the constants of `ck_hi_coef_bound` gives `ck_hi_unique`.
+(h2c) was split on 2026-11-25 into (h2c1), (h2c2) and (h2c3). (h2c1), as built in
+`PDE/CauchyKowalevskiHigherFun`: `F_i` is given with `hF`, the third clause of
+`expansion_at (F i) w_0 (f i) r`, `w_0` the initial values `ck_arg 0 (Ψ (0)) (∂' Ψ (0))`;
+`ck_hi_arg_split` writes the arguments of `F_i` as `w_0` plus those of `f_i`. Near `0` the
+latter are at most `r / (2 (N + 1))` in each slot, so their sum is below `r`
+(`ck_unique_point_lt`): `ck_iu_small` writes each slot as the sum of `ck_inner σ w` (bounded
+by `ck_unique_inner_small`) plus `ck_init_D`, the sum of `ck_init_d`, which has no constant
+term, and `ck_sum_small` bounds such sums uniformly (`mps_abs_cv_half`,
+`mps_sum_scale_le`, `mps_majorises_sum_le`). For (h2c2): translate `(ζ, 0)` to `0`, expand
+`ψ_(i,k)` at `ζ` and `F_i` at the translated `w_0` (`real_analytic_at` is merely
+inhabited, so the statement is too); a solution near `(ζ, 0)` re-expanded at a nearby
+`(ζ'', 0)` (`expansion_at_recentre`) satisfies the hypotheses of `ck_hi_unique_fun` there.
 
 **Faults in the source.**
 
