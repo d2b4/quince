@@ -753,6 +753,23 @@ has `u_(α,i) = ∂^α u_i` only after an argument the notes do not give: (56)�
 `∂_n` derivatives, and the spatial ones, `∂_ℓ u_(α,i) = u_(α+e_ℓ,i)`, need a uniqueness
 argument for the differences.
 
+(h1c2) was split on 2026-11-21 into (h1c2a), (h1c2b) and (h1c2c). (h1c2a), as built in
+`PDE/CauchyKowalevskiHigher`: the order of `u_i` is `S (q i)`, so the unknowns are
+`ck_hi_ix n' q`, triples `(i, (α', k))` with `|α'| + k ≤ q i`, `k` the `∂_n` index, numbered by
+`τ : Fin m' ≃ ck_hi_ix n' q`. `ck_hi_f` matches on `dec (k = q i)` ((55): `f_i`), then on
+`dec (|α'| + k < q i)` ((56): the `u` slot of `(α', k + 1)` plus `ψ` of it at `0`), then on
+`MultiIndexStep.mlast_nz α'` ((57): the `p_ℓ` slot of `(mdec ℓ α', k + 1)` plus `∂_ℓ ψ` of it
+at `0`); the proofs inside `ck_hi_ix` are propositions, so `ck_hi_f_at_top`, `_at_low` and
+`_at_mid` restate each branch for any proof by `path_ishprop`. The data `ψ_x` are free
+families with `|(ψ_x)_β| r^|β| ≤ M`; `|ψ_x (0)| ≤ M` and `|∂_ℓ ψ_x (0)| ≤ M / (r − r/2)`
+(`mps_deriv_coef_bound`) give `ck_hi_f_bound` with `M + r + M + M / (r − r/2)`, and
+`cauchy_kowalevski_higher_system` applies `cauchy_kowalevski_initial` and reads (55)–(57) off
+by `infinite_sum_unique`, as `cauchy_kowalevski_ode_higher` does. For (h1c2b): the data of
+(54) are `ψ_(α,i) = ∂'^(α') ψ_(i,k)` for `x = (i, (α', k))`, with a common bound for these
+derivatives of the given families at a smaller radius. For (h1c2c): (55)–(57) give the `∂_n`
+derivatives of every `U_x`; the spatial ones, `∂_ℓ U_(i,(α',k)) = U_(i,(α' + e_ℓ,k))` for
+`|α'| + k < q i`, are what the uniqueness argument must supply.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
