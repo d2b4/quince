@@ -779,6 +779,29 @@ at `(ρ_Q, M_Q)`. For (h1c2c), `Q` can be any bound on the orders, and the sum o
 `mps_dmulti α' a` is the `α'`-th partial derivative of the sum of `a` by `mps_partial`, once
 for each unit.
 
+(h1c2c) was split on 2026-11-25 into (h1c2c1), (h1c2c2) and (h1c2c3), for an argument on
+coefficients rather than on functions. (h1c2c1), as built: `MultiDerivComm.minc l α` is
+`α + e_l`; `mps_deriv_minc` reads `∂_i a (α) = (α_i + 1) a (α + e_i)`, all by recursion on
+`n` with `fin_snoc` and no arithmetic; `mps_deriv_comm` follows, and `mps_dmulti_step` lets
+the first unit of `∂^γ` be any `l` with `γ_l > 0` (induction on the fuel, the two orders
+meeting at `∂_l ∂_(l0)` of `γ − e_l − e_(l0)`). `ck_hi_data_step` is the compatibility
+`∂_ℓ ψ_(i,(α',k)) = ψ_(i,(α' + e_ℓ,k))`. For (h1c2c2): give each `U_x` a coefficient family
+`c_x` (the formal family of `cauchy_kowalevski_higher_system`'s first clause plus `ψ_x`
+placed at `β_n = 0`, a lift this session did not find in the library) with `|c_x β| ρ^|β| ≤ K` on some `ρ > 0`. The theorems
+do not export a bound on the formal family; `cauchy_kowalevski_small` (in
+`CauchyKowalevskiGeneral`) has one inside its proof (`hcoef`, `ck_lift_bound`, at radius
+`t` from `cauchy_kowalevski_zero_radius_bounded`), so a bounded variant of it and of
+`cauchy_kowalevski_initial` is the first step. Then `mps_partial` and uniqueness of the
+derivative give `P_x j = Σ mps_deriv j c_x`, and `MultiIdentity.mps_unique` turns (56),
+(57) and the initial values into `∂_n c_x = c_(x + e_n)`, `∂_n c_x = ∂_ℓ c_(...)` and
+`c_x (β', 0) = ψ_x β'`. For (h1c2c3): prove `∂_ℓ c_(i,(α',k)) (β', t) = c_(i,(α'+e_ℓ,k)) (β', t)`
+for `|α'| + k < q i` by induction on `t`, for all `β'`, `i`, `α'`, `k` at once. At `t = 0` it
+is `ck_hi_data_step`. From `t` to `t + 1`, (56) moves both sides to `k + 1`; when
+`|α'| + k + 1 < q i` the hypothesis closes it, and when `|α'| + k + 1 = q i` the right side
+is given by (57) at `ℓ' = mlast_nz (α' + e_ℓ)`. If `ℓ' ≠ ℓ`, write `α' = ζ + e_ℓ'`; the
+hypothesis at `t` for `ζ` along `ℓ'` and along `ℓ`, and `mps_deriv_comm`, close it. The
+spatial identities of `U` then follow by `mps_unique` in reverse, as sums.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`

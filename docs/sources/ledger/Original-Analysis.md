@@ -165,6 +165,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiConstTerm.v` |
 | `theories/Analysis/MultiDelta.v` |
 | `theories/Analysis/MultiDeriv.v` |
+| `theories/Analysis/MultiDerivComm.v` |
 | `theories/Analysis/MultiDerivIter.v` |
 | `theories/Analysis/MultiIdentity.v` |
 | `theories/Analysis/MultiIndex.v` |

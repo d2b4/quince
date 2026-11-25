@@ -6,7 +6,9 @@
     [|(ψ_(i,k))_β| r^|β| ≤ M] and every order [q i] is at most [Q], all these data, and the
     right sides [f_i], are bounded at the radius [ρ_Q] by the constant [M_Q] of
     [MultiDerivIter] ([ck_hi_data_hyps]): these are the hypotheses
-    [CauchyKowalevskiHigher.cauchy_kowalevski_higher_system] takes.
+    [CauchyKowalevskiHigher.cauchy_kowalevski_higher_system] takes. The data are
+    compatible, [∂_ℓ ψ_(i,(α',k)) = ψ_(i,(α' + e_ℓ,k))] ([ck_hi_data_step], sub-node
+    (h1c2c1), by [MultiDerivComm.mps_dmulti_minc]).
 
     Original, following T. Gantumur, MATH 580 Lecture Notes 2: The Cauchy–Kovalevskaya
     theorem (McGill, 2011), proof of Corollary 20, p. 11: "The initial condition for
@@ -32,7 +34,9 @@ From Quince.Reals Require Import Inequalities.
 From Quince.Reals Require Import Abs.
 From Quince.Reals Require Import Pow.
 From Quince.Analysis Require Import MultiIndex.
+From Quince.Analysis Require Import MultiDeriv.
 From Quince.Analysis Require Import MultiDerivIter.
+From Quince.Analysis Require Import MultiDerivComm.
 From Quince.PDE Require Import CauchyKowalevskiHigher.
 Local Open Scope hierarchy_scope.
 
@@ -46,6 +50,15 @@ Example ck_hi_data_top (ψ : Fin 1 -> nat -> (Fin 1 -> nat) -> R)
   : ck_hi_data (q := fun _ : Fin 1 => 1%nat) ψ
       (inr tt; ((fun _ : Fin 1 => 0%nat); (1%nat; leq_refl 1))) = ψ (inr tt) 1%nat
   := idpath.
+
+(** The data are compatible: [∂_ℓ ψ_(i,(α',k)) = ψ_(i,(α' + e_ℓ,k))], whatever the
+    proofs of [|α'| + k ≤ q i] and [|α' + e_ℓ| + k ≤ q i]. *)
+Theorem ck_hi_data_step `{ua : Univalence} {n' m : nat} {q : Fin m -> nat}
+  (ψ : Fin m -> nat -> (Fin n' -> nat) -> R) (i : Fin m) (α' : Fin n' -> nat) (k : nat)
+  (l : Fin n') (h : (nat_add (mdeg α') k <= q i)%nat)
+  (h' : (nat_add (mdeg (minc l α')) k <= q i)%nat)
+  : ck_hi_data ψ (i; (minc l α'; (k; h'))) = mps_deriv n' l (ck_hi_data ψ (i; (α'; (k; h)))).
+Proof. exact (mps_dmulti_minc (ψ i k) α' l). Qed.
 
 Section Data.
   Context `{lem : ExcludedMiddle} `{ua : Univalence} {n' m N : nat} (q : Fin m -> nat)
