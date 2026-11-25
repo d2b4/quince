@@ -4,7 +4,9 @@
     formal solution [ck_coef σ f] sums to functions [u_j] with partial derivatives [p_ij],
     which solve (40), [∂_n u_j (x) = f_j (x, u (x), ∂' u (x))], with [u_j (x', 0) = 0]
     ([cauchy_kowalevski]); for any [η > 0] the diamond can be taken so small that every
-    argument of [f_j] there is at most [η] ([cauchy_kowalevski_small]).
+    argument of [f_j] there is at most [η] ([cauchy_kowalevski_small]); and the formal
+    solution is bounded on some polydisc, [|(u_j)_α| t^|α| ≤ K]
+    ([cauchy_kowalevski_coef_bound]).
 
     The proof is step 11 of the hint. With [c_j = (f_j)_0], the shifted right sides
     [f̃_j = f_j ∘ T − c_j] of [CauchyKowalevskiShift] have no constant term and are bounded,
@@ -315,6 +317,49 @@ Section General.
   Proof.
     destruct (cauchy_kowalevski_small 1 Rlt_0_1) as [ε [hε [uf [pf [h _]]]]].
     exact (ε; (hε, (uf; (pf; h)))).
+  Qed.
+
+  (** The formal solution is bounded on some polydisc: [|(u_j)_α| t^|α| ≤ K] for some
+      [t > 0]. In the proof of [cauchy_kowalevski_small], [u_j] is the formal solution of
+      the shifted system plus [f_j (0) x_n], and both are bounded. *)
+  Theorem cauchy_kowalevski_coef_bound
+    : {t : R & {K : R & ((0 < t) * (forall j α, Rabs (u j α) * pow t (mdeg α) ≤ K))%type}}.
+  Proof.
+    pose proof (ck_half (lem := lem)) as [[hh _] _].
+    pose proof (ck_shift_s0_pos (N := N) M r hM hr) as hs0.
+    assert (hM2 : 0 < 2 * M) by linarith.
+    assert (hr2 : 0 < 1 / 2 * s0) by exact (Rmult_lt_0_compat _ _ hh hs0).
+    pose proof (ck_shift_f0 σ zn f) as hft0.
+    pose proof (ck_shift_f_bound σ zn f M r hM hr hfM) as hftM.
+    destruct (cauchy_kowalevski_zero_radius σ (2 * M) _ hM2 hr2 _ hft0 hftM)
+      as [uf [pf [[[hs hp] he] hd]]].
+    destruct (cauchy_kowalevski_zero_radius_bounded σ (2 * M) _ hM2 hr2 _ hft0 hftM) as [C hC].
+    pose proof (ck_radius_s_pos (2 * M) _ n' m hM2 hr2) as hsp.
+    match type of hC with forall j α, _ * pow ?e _ ≤ _ => set (t := e) in * end.
+    assert (ht : 0 < t).
+    { refine (Rmult_lt_0_compat _ _ hsp (Rinv_pos _ _)). pose proof (INR_nonneg n'.+1).
+      linarith. }
+    clearbody t.
+    destruct (ck_lift_small σ M r hM hr _ C t ht hC uf pf hs hp hd _ hr2)
+      as [e [[he0 het] hy0]].
+    pose proof (ck_half_lt t ht).
+    assert (hxt : forall x, D x < e -> D x < t) by (intros x hx; linarith).
+    pose (uf' := fun j x => uf j x + f j (fun _ => 0%nat) * x (inr tt)).
+    pose (pf' := fun j i x => pf j i x + f j (fun _ => 0%nat) * fbasis (S n') (inr tt) i).
+    assert (hcoef : forall j α, ck_coef σ ft j α + f j (fun _ => 0%nat) * mvar (n := S n') (inr tt) α
+                                = u j α).
+    { intros j α.
+      refine (cauchy_kowalevski_unique σ f M r hr hfM _ (C + M * t) e he0 _ uf' pf'
+               (fun j x hx => ck_lift_sum f _ t uf hs j x (hxt x hx))
+               (fun j i x hx => ck_lift_partial f t uf pf hp j i x (hxt x hx))
+               (fun j x hx => ck_lift_eq σ M r hM hr f hfM t uf pf he j x (hxt x hx)
+                                (hy0 x hx))
+               (fun j x hx h0 => ck_lift_data f t uf hd j x (hxt x hx) h0) j α).
+      intros j' α'. refine (Rle_trans _ _ _ _ (ck_lift_bound M r hM hr f hfM _ C t ht hC j' α')).
+      refine (Rmult_le_compat_l _ _ _ (Rabs_pos _) (pow_incr _ _ _ (Rlt_le_incl _ _ he0) _)).
+      linarith. }
+    exists t, (C + M * t). split; [exact ht |]. intros j α. rewrite <- (hcoef j α).
+    exact (ck_lift_bound M r hM hr f hfM _ C t ht hC j α).
   Qed.
 
 End General.

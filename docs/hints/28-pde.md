@@ -785,16 +785,16 @@ coefficients rather than on functions. (h1c2c1), as built: `MultiDerivComm.minc 
 `n` with `fin_snoc` and no arithmetic; `mps_deriv_comm` follows, and `mps_dmulti_step` lets
 the first unit of `∂^γ` be any `l` with `γ_l > 0` (induction on the fuel, the two orders
 meeting at `∂_l ∂_(l0)` of `γ − e_l − e_(l0)`). `ck_hi_data_step` is the compatibility
-`∂_ℓ ψ_(i,(α',k)) = ψ_(i,(α' + e_ℓ,k))`. For (h1c2c2): give each `U_x` a coefficient family
-`c_x` (the formal family of `cauchy_kowalevski_higher_system`'s first clause plus `ψ_x`
-placed at `β_n = 0`, a lift this session did not find in the library) with `|c_x β| ρ^|β| ≤ K` on some `ρ > 0`. The theorems
-do not export a bound on the formal family; `cauchy_kowalevski_small` (in
-`CauchyKowalevskiGeneral`) has one inside its proof (`hcoef`, `ck_lift_bound`, at radius
-`t` from `cauchy_kowalevski_zero_radius_bounded`), so a bounded variant of it and of
-`cauchy_kowalevski_initial` is the first step. Then `mps_partial` and uniqueness of the
-derivative give `P_x j = Σ mps_deriv j c_x`, and `MultiIdentity.mps_unique` turns (56),
-(57) and the initial values into `∂_n c_x = c_(x + e_n)`, `∂_n c_x = ∂_ℓ c_(...)` and
-`c_x (β', 0) = ψ_x β'`. For (h1c2c3): prove `∂_ℓ c_(i,(α',k)) (β', t) = c_(i,(α'+e_ℓ,k)) (β', t)`
+`∂_ℓ ψ_(i,(α',k)) = ψ_(i,(α' + e_ℓ,k))`. (h1c2c2), as built: `CauchyKowalevskiGeneral.cauchy_kowalevski_coef_bound` takes the
+bound on the formal solution out of `cauchy_kowalevski_small`'s proof, and
+`CauchyKowalevskiInitial.ck_init_coef_bound` gives it for the system with data.
+`MultiZeroExt.mps_zext` places a family at `β_n = 0`. `CauchyKowalevskiHigherCoef.ck_hi_coef x` is
+the formal family plus the extended `ψ_x`, bounded by `ck_hi_coef_bound` at some `(ρ, K)`; its
+section `Coef` takes `U`, `P`, `ε` and the six clauses of `cauchy_kowalevski_higher_system`
+as hypotheses, and on `D y < min ε (ρ/2)` gives `U_x` and `P_x j` as sums
+(`ck_hi_coef_sum`, `ck_hi_coef_partial`, the latter by `mps_partial` and
+`uniqueness_limite`), then `ck_hi_coef_low` (56), `ck_hi_coef_mid` (57) and
+`ck_hi_coef_init` (`c_x (β', 0) = ψ_x β'`) by `mps_unique`. For (h1c2c3): prove `∂_ℓ c_(i,(α',k)) (β', t) = c_(i,(α'+e_ℓ,k)) (β', t)`
 for `|α'| + k < q i` by induction on `t`, for all `β'`, `i`, `α'`, `k` at once. At `t = 0` it
 is `ck_hi_data_step`. From `t` to `t + 1`, (56) moves both sides to `k + 1`; when
 `|α'| + k + 1 < q i` the hypothesis closes it, and when `|α'| + k + 1 = q i` the right side

@@ -185,6 +185,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiSubstSum.v` |
 | `theories/Analysis/MultiSumExchange.v` |
 | `theories/Analysis/MultiVar.v` |
+| `theories/Analysis/MultiZeroExt.v` |
 | `theories/Analysis/Multinomial.v` |
 | `theories/Analysis/NatRound.v` |
 | `theories/Analysis/OpenSubsets.v` |
@@ -693,6 +694,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiFormal.v` |
 | `theories/PDE/CauchyKowalevskiGeneral.v` |
 | `theories/PDE/CauchyKowalevskiHigher.v` |
+| `theories/PDE/CauchyKowalevskiHigherCoef.v` |
 | `theories/PDE/CauchyKowalevskiHigherData.v` |
 | `theories/PDE/CauchyKowalevskiInitial.v` |
 | `theories/PDE/CauchyKowalevskiLift.v` |

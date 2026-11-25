@@ -10,6 +10,7 @@
     [CauchyKowalevskiGeneral.cauchy_kowalevski_small] to the [g_j], and adds back [ψ (x')],
     whose partial derivatives in [x] come from [MultiPartial.mps_partial] in [x']
     ([MultiConstTerm.rpartial_restrict_inl], [MultiConstTerm.rpartial_restrict_inr]).
+    The formal solution of the [g_j] is bounded on some polydisc ([ck_init_coef_bound]).
 
     Original, written in docs/hints/28-pde.md, for Corollary 20 of Gantumur, MATH 580
     Lecture Notes 2 (McGill, 2011), p. 11, (53)–(54), in its first-order case
@@ -254,6 +255,19 @@ Section Initial.
       rewrite (hd j x hx1 h0).
       assert (e0 : 0 + Ψ j (y x) = Ψ j (y x)) by cring_paths. rewrite e0.
       exact (ck_init_psi_sum j (y x) (Rlt_trans _ _ _ hy2 h2r)).
+  Qed.
+
+  (** The formal solution of the system with data is bounded on some polydisc. *)
+  Theorem ck_init_coef_bound
+    : {t : R & {K : R & ((0 < t)
+       * (forall j α, Rabs (ck_coef σ (ck_data_f e d f) j α) * pow t (mdeg α) ≤ K))%type}}.
+  Proof.
+    destruct ck_init_half as [[h2 h2r] hK].
+    assert (hMd : 0 ≤ Md) by (pose proof (Rlt_le_incl _ _ hK); linarith).
+    destruct (ck_data_f_bounded e d f ck_init_d_low M r hM hr hfM Md (r / 2) hMd h2
+                ck_init_d_bound) as [s [[[hs hgM] _] _]].
+    assert (hM2 : 0 < 2 * M) by exact (Rmult_lt_0_compat _ _ Rlt_0_2 hM).
+    exact (cauchy_kowalevski_coef_bound σ (2 * M) s hM2 hs (ck_data_f e d f) hgM).
   Qed.
 
 End Initial.
