@@ -845,11 +845,14 @@ inhabited, so the statement is too); a solution near `(ζ, 0)` re-expanded at a 
 `F_i (w + (ζ, 0, 0))` (in the variable slots only) has the expansion `f_i` at the initial
 values at `0` (`ck_at_shift_expansion`), so `cauchy_kowalevski_higher_fun` and
 `ck_hi_unique_fun` apply to the unknowns translated by `(ζ, 0)`; `rpartial_shift` moves
-partials along the translation (`y - c` is `y + - c` syntactically). For (h2c2b): if `a`
-at `p` and `b` at `p'` expand one function, then `Σ ∂^γ a (x - p) = Σ ∂^γ b (x - p')`
-where both diamonds (shrunk as `MultiDerivIter.mps_rad` asks) meet, by induction on the
-fuel of `mps_dmulti`, `mps_partial` at each step and `rpartial_local` with uniqueness
-of the limit. For (h2c2c): the data at `ζ''` are any expansions of the data functions
+partials along the translation (`y - c` is `y + - c` syntactically). (h2c2b), as built in
+`PDE/CauchyKowalevskiDerivAgree` (in `PDE/` for `mps_sum_fun` and `rpartial_shift`): if
+`a` at `p` and `b` at `p'` expand one function, `mps_dmulti_sum_agree` gives
+`Σ ∂^γ a (x - p) = Σ ∂^γ b (x - p')` where both diamonds of radius `mps_rad r |γ|`,
+`mps_rad r' |γ|` meet, by induction on the fuel of `mps_dmulti_fuel` (bounded by
+`mps_dmulti_fuel_bound`); each step (`mps_deriv_sum_agree`) takes sum functions by
+`mps_sum_fun`, partials by `mps_partial` at half the radius, and compares them on the
+line `x + t e_l` (`sum_fin_abs_line_le`, `rpartial_line_unique`). For (h2c2c): the data at `ζ''` are any expansions of the data functions
 there; `h0` at `ζ''` follows from (h2c2b) for `∂^(α') ψ_(i,k)`, the solution's families
 recentred at `(ζ'' − ζ, 0)` by `mps_recentre_cv`, and then `ck_hi_unique_at` at `ζ''`.
 

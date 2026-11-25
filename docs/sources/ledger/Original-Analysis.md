@@ -691,6 +691,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/SpectrumPow.v` |
 | `theories/Functional/UniformBoundedness.v` |
 | `theories/PDE/CauchyKowalevskiData.v` |
+| `theories/PDE/CauchyKowalevskiDerivAgree.v` |
 | `theories/PDE/CauchyKowalevskiFormal.v` |
 | `theories/PDE/CauchyKowalevskiGeneral.v` |
 | `theories/PDE/CauchyKowalevskiHigher.v` |
