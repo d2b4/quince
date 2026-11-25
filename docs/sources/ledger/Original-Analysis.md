@@ -165,6 +165,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MultiConstTerm.v` |
 | `theories/Analysis/MultiDelta.v` |
 | `theories/Analysis/MultiDeriv.v` |
+| `theories/Analysis/MultiDerivIter.v` |
 | `theories/Analysis/MultiIdentity.v` |
 | `theories/Analysis/MultiIndex.v` |
 | `theories/Analysis/MultiIndexStep.v` |
@@ -691,6 +692,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiFormal.v` |
 | `theories/PDE/CauchyKowalevskiGeneral.v` |
 | `theories/PDE/CauchyKowalevskiHigher.v` |
+| `theories/PDE/CauchyKowalevskiHigherData.v` |
 | `theories/PDE/CauchyKowalevskiInitial.v` |
 | `theories/PDE/CauchyKowalevskiLift.v` |
 | `theories/PDE/CauchyKowalevskiMajorant.v` |

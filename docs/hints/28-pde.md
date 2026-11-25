@@ -769,6 +769,15 @@ by `infinite_sum_unique`, as `cauchy_kowalevski_ode_higher` does. For (h1c2b): t
 derivatives of the given families at a smaller radius. For (h1c2c): (55)–(57) give the `∂_n`
 derivatives of every `U_x`; the spatial ones, `∂_ℓ U_(i,(α',k)) = U_(i,(α' + e_ℓ,k))` for
 `|α'| + k < q i`, are what the uniqueness argument must supply.
+(h1c2b), as built: `MultiDerivIter.mps_dmulti γ a` takes `|γ|` termwise derivatives, one
+unit at a time from `mlast_nz γ`, through a fuelled `mps_dmulti_fuel`; the radii halve
+(`mps_rad`) and the bounds grow, `M_(d+1) = M_d + M_d / (ρ_d − ρ_d/2)` (`mps_bd`), the added
+`M_d` making them increasing so that one pair `(ρ_Q, M_Q)` serves every `|γ| ≤ Q`.
+`CauchyKowalevskiHigherData.ck_hi_data ψ (i, (α', k)) = mps_dmulti α' (ψ i k)`, and
+`ck_hi_data_hyps`, for `q i ≤ Q`, gives the hypotheses of `cauchy_kowalevski_higher_system`
+at `(ρ_Q, M_Q)`. For (h1c2c), `Q` can be any bound on the orders, and the sum of
+`mps_dmulti α' a` is the `α'`-th partial derivative of the sum of `a` by `mps_partial`, once
+for each unit.
 
 **Faults in the source.**
 
