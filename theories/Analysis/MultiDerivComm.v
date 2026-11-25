@@ -133,6 +133,22 @@ Section Laws.
     - rewrite (minc_ne l x _ ne), (mdec_ne l x _ ne). reflexivity.
   Qed.
 
+  (** At two different indices, [mdec] and [minc] commute. *)
+  Lemma mdec_minc_ne {n : nat} (l l' : Fin n) (α : Fin n -> nat) (h : l <> l')
+    : mdec l' (minc l α) = minc l (mdec l' α).
+  Proof.
+    apply path_forall; intros x.
+    destruct (dec (l = x)) as [e | ne], (dec (l' = x)) as [e' | ne'].
+    - destruct e, e'. destruct (h idpath).
+    - destruct e. rewrite (mdec_ne l' l _ ne'), !minc_eq, (mdec_ne l' l _ ne').
+      reflexivity.
+    - destruct e'. rewrite mdec_eq, (minc_ne l l' _ ne), (minc_ne l l' _ ne), mdec_eq.
+      reflexivity.
+    - rewrite (mdec_ne l' x _ ne'), (minc_ne l x _ ne), (minc_ne l x _ ne),
+        (mdec_ne l' x _ ne').
+      reflexivity.
+  Qed.
+
   Lemma mdeg_minc {n : nat} (l : Fin n) (α : Fin n -> nat) : mdeg (minc l α) = S (mdeg α).
   Proof.
     pose proof (mdeg_mdec (minc l α) l) as h. rewrite minc_eq, mdec_minc in h.

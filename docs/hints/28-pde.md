@@ -794,13 +794,21 @@ section `Coef` takes `U`, `P`, `ε` and the six clauses of `cauchy_kowalevski_hi
 as hypotheses, and on `D y < min ε (ρ/2)` gives `U_x` and `P_x j` as sums
 (`ck_hi_coef_sum`, `ck_hi_coef_partial`, the latter by `mps_partial` and
 `uniqueness_limite`), then `ck_hi_coef_low` (56), `ck_hi_coef_mid` (57) and
-`ck_hi_coef_init` (`c_x (β', 0) = ψ_x β'`) by `mps_unique`. For (h1c2c3): prove `∂_ℓ c_(i,(α',k)) (β', t) = c_(i,(α'+e_ℓ,k)) (β', t)`
-for `|α'| + k < q i` by induction on `t`, for all `β'`, `i`, `α'`, `k` at once. At `t = 0` it
-is `ck_hi_data_step`. From `t` to `t + 1`, (56) moves both sides to `k + 1`; when
-`|α'| + k + 1 < q i` the hypothesis closes it, and when `|α'| + k + 1 = q i` the right side
-is given by (57) at `ℓ' = mlast_nz (α' + e_ℓ)`. If `ℓ' ≠ ℓ`, write `α' = ζ + e_ℓ'`; the
-hypothesis at `t` for `ζ` along `ℓ'` and along `ℓ`, and `mps_deriv_comm`, close it. The
-spatial identities of `U` then follow by `mps_unique` in reverse, as sums.
+`ck_hi_coef_init` (`c_x (β', 0) = ψ_x β'`) by `mps_unique`. (h1c2c3), as built in `PDE/CauchyKowalevskiHigherSolve`: the section `Spatial` takes the
+data's compatibility as a hypothesis `hψ` (given by `ck_hi_data_step`) and proves
+`∂_ℓ c_(i,(α',k)) (β', t) = c_(i,(α'+e_ℓ,k)) (β', t)` by induction on `t`, for all `i`,
+`α'`, `k`, `ℓ`, `β'` at once. `mps_deriv (S n') (inl ℓ) a (fin_snoc β' t)` is
+convertibly `mps_deriv n' ℓ (fun γ => a (fin_snoc γ t)) β'`, and
+`mps_deriv (S n') (inr tt) a (fin_snoc β' t)` is `INR (S t) * a (fin_snoc β' (S t))`, so the
+step multiplies by `INR (S t)` (`Rmult_eq_reg_l`, `INR_S_pos`) and commutes `∂_ℓ` past
+`∂_n`. At `t = 0` it is `hψ` through `ck_hi_coef_init`. When `|α' + e_ℓ| + k < q i`, (56)
+and the hypothesis close it; when it is `= q i`, (57) at `ℓ' = mlast_nz (α' + e_ℓ)`, which
+is `inl ℓ'` since `|α' + e_ℓ| > 0`: if `ℓ' = ℓ`, `mdec_minc`; otherwise `α' = ζ + e_ℓ'`
+(`minc_mdec`), `mdec ℓ' (α' + e_ℓ) = ζ + e_ℓ` (`MultiDerivComm.mdec_minc_ne`), and the
+hypothesis at `ζ` along `ℓ'` and `ℓ` with `mps_deriv_comm`. Proofs of the bound inside
+the index are replaced by `ck_hi_coef_ix` (`path_ishprop`). `ck_hi_spatial` reads it on
+functions by `infinite_sum_unique`, and `cauchy_kowalevski_higher` assembles Corollary 20
+at one point on `D y < min ε (ρ/2)`.
 
 **Faults in the source.**
 
