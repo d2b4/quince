@@ -820,7 +820,13 @@ diamond `D x < c`, where that lemma's third clause turns the equation for `f` in
 equation for `f ∘ T`; then `cauchy_kowalevski_unique`. For (h2b): a solution in the form
 of `cauchy_kowalevski_higher` gives one of (55)–(57), (57) from the spatial identities and
 commuting `∂_n` with `∂_ℓ` on coefficients, so (h2a) for the system of
-`cauchy_kowalevski_higher_system` applies.
+`cauchy_kowalevski_higher_system` applies. (h2b), as built in
+`PDE/CauchyKowalevskiHigherUnique`: `ck_unique_deriv_sum` (through `τ`) makes `P_x j` the sum
+of `∂_j v_x` on `D y < t/2`; `mps_unique` turns (56) and the spatial identity into
+`ck_hu_low` and `ck_hu_spatial` on coefficients, and `ck_hu_mid` is (57) on coefficients
+at `ζ = α' − e_ℓ` (`minc_mdec`, `mps_deriv_comm`); `ck_hu_slot` checks each right side of
+`ck_hi_f` by cases on `k = q i` and `|α'| + k + 1 ≤ q i`, and `ck_init_unique` at radius
+`t/2` and the constants of `ck_hi_coef_bound` gives `ck_hi_unique`.
 
 **Faults in the source.**
 

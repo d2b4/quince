@@ -697,6 +697,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiHigherCoef.v` |
 | `theories/PDE/CauchyKowalevskiHigherData.v` |
 | `theories/PDE/CauchyKowalevskiHigherSolve.v` |
+| `theories/PDE/CauchyKowalevskiHigherUnique.v` |
 | `theories/PDE/CauchyKowalevskiInitial.v` |
 | `theories/PDE/CauchyKowalevskiInitialUnique.v` |
 | `theories/PDE/CauchyKowalevskiLift.v` |
