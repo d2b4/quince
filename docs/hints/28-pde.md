@@ -810,6 +810,18 @@ the index are replaced by `ck_hi_coef_ix` (`path_ishprop`). `ck_hi_spatial` read
 functions by `infinite_sum_unique`, and `cauchy_kowalevski_higher` assembles Corollary 20
 at one point on `D y < min ε (ρ/2)`.
 
+(h2) was split on 2026-11-25 into (h2a), (h2b) and (h2c). (h2a), as built in
+`PDE/CauchyKowalevskiInitialUnique`: `ck_init_unique` runs the change of unknown of
+`cauchy_kowalevski_initial` backwards. `w = v − mps_zext ψ` is bounded at
+`t' = min t (r/2)`, sums to `U − Ψ (x')`, has partials `P − Ψ'` (`derivable_pt_lim_minus`,
+`rpartial_restrict_inl`, `_inr`) and zero data; `ck_unique_inner_small` needs no equation,
+so it makes the arguments of the `w`-problem at most the `s` of `ck_data_f_bounded` on a
+diamond `D x < c`, where that lemma's third clause turns the equation for `f` into the
+equation for `f ∘ T`; then `cauchy_kowalevski_unique`. For (h2b): a solution in the form
+of `cauchy_kowalevski_higher` gives one of (55)–(57), (57) from the spatial identities and
+commuting `∂_n` with `∂_ℓ` on coefficients, so (h2a) for the system of
+`cauchy_kowalevski_higher_system` applies.
+
 **Faults in the source.**
 
 - Hunter, Theorem 3.63 (p. 80), reads: for `f ∈ L¹_loc (a, b)`, `f ∈ AC [a, b]`
