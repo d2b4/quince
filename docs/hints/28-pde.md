@@ -863,6 +863,22 @@ any `U`, `P` near `(p, 0)` whose unknowns are sums of families `w_x` bounded by 
 of radius `t` at `(ζ, 0)`. The index `x` is finite (`|α'| ≤ q_i ≤ Q`), so one radius
 `mps_rad r Q` serves every `∂^(α') ψ` (`mps_dmulti_bound`); the recentred families get
 one bound for all `x` from `mps_recentre_bound_const`.
+(h2c3) was split on 2026-11-25 into (h2c3a) and (h2c3b). (h2c3a), as built in
+`PDE/CauchyKowalevskiLocalAgree`: two solutions in the form of `ck_hi_reexpand`'s context,
+near `(p, 0)` with radius `ρ0 = min ρ (mps_rad r0 Q)` and near `(p', 0)` with `ρ1`, and a
+hypothesis `hdat` that at each `ζ` with `Σ |ζ − p| < ρ0` and `Σ |ζ − p'| < ρ1` data and
+right sides merely expand. For `y` in both diamonds, its projection `(y_inl, 0)` is in both
+(`ck_la_proj`), where `ck_hi_reexpand` makes both solutions the sums of `ck_hi_coef`; the
+intersection is convex (`sum_fin_abs_segment_le`) and `U_x + (−1) U'_x` real analytic on it
+(`real_analytic_at_of_sum`, `expansion_at_scal` in `Analysis/RealAnalyticCentre`), so
+`analytic_identity_convex` gives `U_x y = U'_x y` (`ck_hi_local_agree`). This replaces the
+source's point `ζ''` of `B_ζ ∩ B_ζ' ∩ (Ω × {0})` by the projection of `y`. For (h2c3b):
+from `real_analytic_on Ω ψ_(i,k)` and `F_i` real analytic, get at each `ζ ∈ Ω` (merely)
+bounded families, `cauchy_kowalevski_higher_at` and `ck_hi_coef_bound` (for `hwK`); the
+glued value at `y` is the unique `L` with merely a local solution at some `ζ` whose diamond
+holds `y` and gives `L`, a proposition by `ck_hi_local_agree`; `hdat` needs the diamonds'
+projections inside `Ω`, so shrink each radius below the distance from `ζ` to the outside
+of `Ω`.
 
 **Faults in the source.**
 

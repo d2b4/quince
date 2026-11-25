@@ -211,6 +211,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Radius.v` |
 | `theories/Analysis/RatioTest.v` |
 | `theories/Analysis/RealAnalytic.v` |
+| `theories/Analysis/RealAnalyticCentre.v` |
 | `theories/Analysis/RealPoly.v` |
 | `theories/Analysis/RealsUncountable.v` |
 | `theories/Analysis/Reciprocal.v` |
@@ -704,6 +705,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/PDE/CauchyKowalevskiInitial.v` |
 | `theories/PDE/CauchyKowalevskiInitialUnique.v` |
 | `theories/PDE/CauchyKowalevskiLift.v` |
+| `theories/PDE/CauchyKowalevskiLocalAgree.v` |
 | `theories/PDE/CauchyKowalevskiMajorant.v` |
 | `theories/PDE/CauchyKowalevskiMajorantFamily.v` |
 | `theories/PDE/CauchyKowalevskiMajorantSystem.v` |
