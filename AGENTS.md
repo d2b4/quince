@@ -46,8 +46,8 @@ full. Earlier lines win (owner, 2026-11-20).
    "Questions for the owner" in the backlog. For any question that a
    rule here sends to the owner, a session may follow Danblick's
    [Settling a question without Dan](https://github.com/d2b4/danblick/blob/main/y2026/m12/d27/feijoa_foundations/settling-a-question.md)
-   instead of asking. That page lists what always stays with the owner
-   (owner, 2026-12-26).
+   instead of asking (owner, 2026-12-26). That page lists what always
+   stays with the owner.
 4. **A script-checked standard before a guideline.** The guidelines
    (about fifteen tactics a proof, about 250 lines a file) are for
    reviews to raise. No script enforces them, and code is never
