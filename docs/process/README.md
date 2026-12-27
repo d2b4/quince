@@ -51,7 +51,11 @@ where it finds the need, in the same commit (owner, 2026-11-20).
   rules and the checks' strictness change only by an owner decision.
   A session that thinks one of them is wrong writes the question under
   "Questions for the owner" in the backlog and follows the rule
-  meanwhile.
+  meanwhile. It may instead settle the question with a procedure
+  accepted under Danblick's
+  [Accepting a procedure that replaces asking Dan](https://github.com/d2b4/danblick/blob/main/y2026/m12/d27/feijoa_foundations/review/accepting-a-procedure.md),
+  which lists what always stays with the owner, licensing included
+  (owner, 2026-12-26).
 - No session adds a script check for a guideline (proof length, file
   length); the owner keeps those for reviews to raise.
 

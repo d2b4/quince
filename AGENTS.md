@@ -43,7 +43,9 @@ full. Earlier lines win (owner, 2026-11-20).
 3. **An owner decision, as the rule file states it.** Where a decision
    and the repository disagree, do the part that is clear, say the
    conflict in the commit message, and put the question under
-   "Questions for the owner" in the backlog.
+   "Questions for the owner" in the backlog, or settle it with an
+   accepted procedure (`docs/process/README.md`, "Changing these
+   documents").
 4. **A script-checked standard before a guideline.** The guidelines
    (about fifteen tactics a proof, about 250 lines a file) are for
    reviews to raise. No script enforces them, and code is never
