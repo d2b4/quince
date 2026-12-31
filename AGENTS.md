@@ -44,10 +44,10 @@ full. Earlier lines win (owner, 2026-11-20).
    and the repository disagree, do the part that is clear, say the
    conflict in the commit message, and put the question under
    "Questions for the owner" in the backlog. For any question that a
-   rule here sends to the owner, a session may follow Danblick's
-   [Settling a question without Dan](https://github.com/d2b4/danblick/blob/main/y2026/m12/d27/feijoa_foundations/settling-a-question.md)
-   instead of asking (owner, 2026-12-26). That page lists what always
-   stays with the owner.
+   rule here sends to the owner, a session may settle it by the steps
+   that the owner's agents get with their work, instead of asking
+   (owner, 2026-12-26). Those steps are not public. They come with a
+   list of what always stays with the owner.
 4. **A script-checked standard before a guideline.** The guidelines
    (about fifteen tactics a proof, about 250 lines a file) are for
    reviews to raise. No script enforces them, and code is never
